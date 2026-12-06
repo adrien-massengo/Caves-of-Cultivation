@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option ID="OptionQebReducedMotion" DisplayText="Evolution Benchmark: reduced motion for evolution sequences" Category="Accessibility" Type="Checkbox" Default="No">
+    <helptext>Replaces the animated evolution sequence with a single still frame and the message-log summary. The game's own options "Disable most tile-based flashing effects" and "Disable all idle tile-based animations" have the same effect.</helptext>
+  </option>
+  <option ID="OptionQebSpendReserves" DisplayText="Evolution Benchmark: techniques spend Auspice, Portent and other reserves for their boons" Category="Evolution Benchmark" Type="Checkbox" Default="Yes">
+    <helptext>Some techniques state a boon bought with a reserve the creature gathers ("Spend 1 Auspice for 2 more cells", "Spend all Portent for +5% damage per point"). When this is on, a technique pays for its boon whenever you hold enough. Turn it off to keep your reserves; turn it on again before the technique you saved them for.</helptext>
+  </option>
+  <option ID="OptionQebTitleScreen" DisplayText="Caves of Cultivation: title screen art" Category="Evolution Benchmark" Type="Checkbox" Default="Yes">
+    <helptext>Shows the Caves of Cultivation title on the main menu in place of the Caves of Qud logo. Turn it off to see the original title again at once; nothing else in the menu changes. Disabling the mod also restores the original title.</helptext>
+  </option>
+</options>

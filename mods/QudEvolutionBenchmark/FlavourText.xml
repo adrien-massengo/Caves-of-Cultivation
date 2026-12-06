@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<qebFlavour SchemaVersion="1">
+  <form Id="qeb.f.slime.apex.holy.2" Text="A low clear dome with a gold seed hung in a split vacuole. Its rim curls into a glass lip, like a cup held out in offering." />
+  <form Id="qeb.f.slime.apex.holy.3" Text="Three droplets hang in its jelly, each one a small vow not yet fallen. The gold seed drifts slowly among them." />
+  <form Id="qeb.f.slime.apex.holy.4" Text="Inside its membrane stands a column of still water with the gold seed at its heart. Pilgrims are said to kneel before it as before a font." />
+  <form Id="qeb.f.slime.apex.holy.5" Text="Nested vats of clear glass float in a row above it, each held inside the next, and the gold seed burns in the innermost. The deep waters are said to bow to it." />
+  <form Id="qeb.f.slime.bastion.holy.2" Text="Flat as a paving stone and doubly skinned, it spreads over the floor like a quiet threshold. A glass lip rises along its edge." />
+  <form Id="qeb.f.slime.bastion.holy.3" Text="Droplets hang between its two membranes like lamps behind a screen. It lies across doorways and does not stir until the rite is done." />
+  <form Id="qeb.f.slime.bastion.holy.4" Text="A column of clear fluid rises through its broad body and holds up the ceiling of its own small chapel. Wanderers rest in its shade and are not turned out." />
+  <form Id="qeb.f.slime.bastion.holy.5" Text="Its body is a floor of nested glass vats, each skin laid over the last like the leaves of a sealed book. Whoever stands upon it is said to be kept." />
+  <form Id="qeb.f.slime.digestor.holy.2" Text="A serrated seam runs down its middle like a row of small teeth, and what it dissolves leaves no stain. A glass lip gathers the runoff." />
+  <form Id="qeb.f.slime.digestor.holy.3" Text="Beads of cleansed acid ride in its jelly and never touch its sides. Along the seam the air smells of rain on hot stone." />
+  <form Id="qeb.f.slime.digestor.holy.4" Text="Its seam has become a clear channel running through a tall basin of fluid. What enters it comes out washed, and so do those who watch." />
+  <form Id="qeb.f.slime.digestor.holy.5" Text="A triptych of nested vats floats over its seam, and every vat holds a different clarity. Old texts say its waters dissolve only what asks to be dissolved." />
+  <form Id="qeb.f.slime.apex.demonic.2" Text="Its jelly is grainy along one seam, as if something were sprouting there. The gold seed has gone dark and begins to write itself in spores." />
+  <form Id="qeb.f.slime.apex.demonic.3" Text="Vent mouths gape along its sides and sigh out a sweet, rotten warmth. Whatever breathes there for long is said to begin to ferment." />
+  <form Id="qeb.f.slime.apex.demonic.4" Text="Pressure bellies stack one upon another inside it, dark and shining and tight as drums. It groans when it is full, and the floor groans back." />
+  <form Id="qeb.f.slime.apex.demonic.5" Text="An inverted chalice as tall as a doorway rises over its low mass and pours nothing upward. The culture inside is sealed, hungry, and very old." />
+  <form Id="qeb.f.slime.bastion.demonic.2" Text="A thin grey sheet that lies flat and waits, grainy along the seam where its two skins meet. Spores gather there like writing." />
+  <form Id="qeb.f.slime.bastion.demonic.3" Text="It spreads its flat body over a passage and opens small vents in the floor of itself. The doubled skin swells above them like rising bread." />
+  <form Id="qeb.f.slime.bastion.demonic.4" Text="Beneath its broad membrane the pressure bellies are stacked in rows, each one a closed room of ferment. It lies in corridors the way a lid lies on a pot." />
+  <form Id="qeb.f.slime.bastion.demonic.5" Text="A great chalice hangs upside down above its sprawling body, and the sealed culture drips upward into it. Where it lies, the walls are said to sweat." />
+  <form Id="qeb.f.slime.digestor.demonic.2" Text="A grainy, serrated seam splits it from crown to base, weeping a slow brown acid. It seems to taste the ground before it crosses." />
+  <form Id="qeb.f.slime.digestor.demonic.3" Text="Mouths along its seam hiss and cough, each one a small vent for a gnawing breath. The jelly around them is pitted like old iron." />
+  <form Id="qeb.f.slime.digestor.demonic.4" Text="Swollen bellies of acid ride one above another in its body. Whatever it presses against begins to soften, willing or not." />
+  <form Id="qeb.f.slime.digestor.demonic.5" Text="It wears an upside-down chalice over a low, seething mass, and every drop from the rim ferments the floor. Nothing is ever finished with it." />
+  <form Id="qeb.f.goblin.apex.holy.2" Text="A small goblin with a seal pressed into its palm and a badge pinned high on its chest. It runs errands for the law and is never turned away at a gate." />
+  <form Id="qeb.f.goblin.apex.holy.3" Text="Pennons sprout from its shoulders and stir as if in a wind that is not there. The clauses on its coat are read aloud by those who walk beside it." />
+  <form Id="qeb.f.goblin.apex.holy.4" Text="Frames of thin brass walk beside it, each one holding a witness who never speaks. Its quick tinkering hands mend them as it goes." />
+  <form Id="qeb.f.goblin.apex.holy.5" Text="Epaulets sweep wide from its shoulders, ringed with a halo of shields that all face outward. Its voice is said to open citadels and to close no door." />
+  <form Id="qeb.f.goblin.raider.holy.2" Text="Plumes lean forward from its crown, and its ankles are thin and ready as a sprinter's. A badge shines on its breast, and the road ahead seems to know it." />
+  <form Id="qeb.f.goblin.raider.holy.3" Text="Long pennons stream behind it as it runs. Where it passes, a witness is left standing to say that it came." />
+  <form Id="qeb.f.goblin.raider.holy.4" Text="A brass banner rides above it on a pole of its own making, and witness frames trot at its heels. Its plumes lie flat with speed, yet it never outruns its oath." />
+  <form Id="qeb.f.goblin.raider.holy.5" Text="Shields circle it in a slow halo and sweep the road ahead of its quick feet. The citadel is said to open at the first sound of its voice." />
+  <form Id="qeb.f.goblin.saboteur.holy.2" Text="A coil of wire rings its belt, and one shoulder bears a single barbed angle like a gatepost. It sets its snares only where a warning is owed." />
+  <form Id="qeb.f.goblin.saboteur.holy.3" Text="Pennons hang from its barbed shoulder, each tied with a knot of fine wire. It lays its lines across thresholds and sits beside them to witness." />
+  <form Id="qeb.f.goblin.saboteur.holy.4" Text="Brass witness frames follow it on thin legs, holding its wires taut across the dark. Its tinker hands never stop adjusting them." />
+  <form Id="qeb.f.goblin.saboteur.holy.5" Text="Behind its barbed shoulder hangs a ring of facing shields, and its coil-belt has become a long bright thread that crosses the whole citadel. Those who cross it are said to be told the truth." />
+  <form Id="qeb.f.goblin.apex.demonic.2" Text="Its nails are streaked with ink, and the palm seal has been cut into the flesh. It follows debtors at a short distance and licks its pen." />
+  <form Id="qeb.f.goblin.apex.demonic.3" Text="A belt of chain hangs from its hips, each link stamped with a name. It gnaws the margins of agreements until the paper gives." />
+  <form Id="qeb.f.goblin.apex.demonic.4" Text="Its ribs fold like an abacus, and the beads click when it draws near. It sits at the end of every road with an open hand and a patient smile." />
+  <form Id="qeb.f.goblin.apex.demonic.5" Text="A bent crown of collector's iron sits on its head, hung with tally weights that swing and never rest. It writes the last line in every ledger, and the line is always a name." />
+  <form Id="qeb.f.goblin.raider.demonic.2" Text="Ink runs under its fingernails and its feet fall light. Plumes lean forward on its head like the flags of a creditor's cart." />
+  <form Id="qeb.f.goblin.raider.demonic.3" Text="Chains clink at its waist as it sprints, one link for every step that has not been paid. Its grin shows more teeth than a face should hold." />
+  <form Id="qeb.f.goblin.raider.demonic.4" Text="It folds and unfolds like an abacus when it runs, ribs clicking out a sum. Behind it, the road is said to grow longer for those who owe." />
+  <form Id="qeb.f.goblin.raider.demonic.5" Text="A crown of bent iron and swinging weights bobs above its fast, forward-leaning body. Every ledger ends where it stops, and it never stops for long." />
+  <form Id="qeb.f.goblin.saboteur.demonic.2" Text="Its nails leave streaks of ink on every wire it touches, and the barbed angle of its shoulder snags at coats. It writes small debts into its traps." />
+  <form Id="qeb.f.goblin.saboteur.demonic.3" Text="A chain belt coils at its waist and drags a thin trail behind it. It gnaws the rope that holds a bridge and leaves a tally mark in the gap." />
+  <form Id="qeb.f.goblin.saboteur.demonic.4" Text="Counting beads rattle in a frame of folded ribs, and its coil-belt is knotted with hooks. What it snares is added to the sum, and the sum never shrinks." />
+  <form Id="qeb.f.goblin.saboteur.demonic.5" Text="Weights hang from a bent crown over its barbed shoulder and sway like pendulums above a pit. It is said to have written itself into the last line of the last ledger." />
+  <form Id="qeb.f.kobold.apex.holy.2" Text="Hot veins glow through the scales of its flanks, and a slit of light opens in its throat when it breathes. It keeps a small fire the way others keep a vow." />
+  <form Id="qeb.f.kobold.apex.holy.3" Text="One flank has hardened into a single shield of overlapping scales, warm to the touch. Younger kobolds shelter against it as against a hearth wall." />
+  <form Id="qeb.f.kobold.apex.holy.4" Text="Twin bellows fins work at its sides and fan the veins of its flanks to a steady glow. Metal that passes near it is said to temper itself in respect." />
+  <form Id="qeb.f.kobold.apex.holy.5" Text="An anvil juts from its brow like a prow, and wings of layered shields spread behind it, each tempered in a different flame. Seven fires are said to burn in its keeping." />
+  <form Id="qeb.f.kobold.delver.holy.2" Text="Its brow arches over deep eyes, and a work harness sits low on its small scaled shoulders. A slit of light in its throat glows like a lantern at the end of a gallery." />
+  <form Id="qeb.f.kobold.delver.holy.3" Text="A shield of scales covers one flank, and the harness holds a pick worn smooth. It shores up the tunnel behind it before it digs the next." />
+  <form Id="qeb.f.kobold.delver.holy.4" Text="Linked fins fan out at its sides and push warm air down long galleries. Miners follow its glow, and it is said to count them back out." />
+  <form Id="qeb.f.kobold.delver.holy.5" Text="A prow of anvil iron leads it through the stone, and shield wings fold over its back in layers. Seven hearths are said to burn along the galleries it has opened." />
+  <form Id="qeb.f.kobold.dragon.holy.2" Text="Upright scales run along its spine, and its muzzle narrows to a bright slit of a mouth. When it breathes out, the light in its throat is steady as a candle." />
+  <form Id="qeb.f.kobold.dragon.holy.3" Text="Plates of shield-scale cover one flank, and it stands beside a wall as if it were part of the wall. Its breath is a narrow, steady line of heat, never a flood." />
+  <form Id="qeb.f.kobold.dragon.holy.4" Text="Two bellows fins join at its ribs, and its dorsal scales stand like a row of banners. Its breath is a forge heat that makes iron kind." />
+  <form Id="qeb.f.kobold.dragon.holy.5" Text="The prow of an anvil leads its long muzzle, and wings of layered shields stand behind its spine. It is said to keep seven forges and to waste no heat in any." />
+  <form Id="qeb.f.kobold.apex.demonic.2" Text="A black seam splits the hot scales of its flank and glows at the edges. It has been bitten, and what bit it is still in there." />
+  <form Id="qeb.f.kobold.apex.demonic.3" Text="Vents open along its jaws and hiss under pressure, and the net of hot scales on its flanks bristles. It breaks stone with its breath and does not stop to look." />
+  <form Id="qeb.f.kobold.apex.demonic.4" Text="A tunnel of dark carapace shapes its back, triangular and ribbed like a mine roof. Blows upon it ring, and the ring comes back a moment late." />
+  <form Id="qeb.f.kobold.apex.demonic.5" Text="Over a wide anchor of a jaw, an inverted crown of mine timbers hangs from its brow, as if the vault above it had fallen upward. It rules whatever lies below." />
+  <form Id="qeb.f.kobold.delver.demonic.2" Text="A black seam runs through its scales beneath an arched digger's brow. The low harness chafes there and leaves a dark stain." />
+  <form Id="qeb.f.kobold.delver.demonic.3" Text="Pressure vents flank its jaw, and the harness at its waist is stained with soot. Its pick rings against rock long before it is seen." />
+  <form Id="qeb.f.kobold.delver.demonic.4" Text="A triangular shell of tunnel carapace covers its back and sheds falling stone like a roof. It digs downward and calls the dark its own." />
+  <form Id="qeb.f.kobold.delver.demonic.5" Text="An inverted mine-crown rises over its wide jaw, and the arched brow beneath it never blinks. Every gallery it opens runs downward into the dark." />
+  <form Id="qeb.f.kobold.dragon.demonic.2" Text="Its dorsal scales stand up around a black seam, and its muzzle is stained at the tip. It breathes sidelong, and the stone cracks away from the wall." />
+  <form Id="qeb.f.kobold.dragon.demonic.3" Text="Pressure vents flare at either side of its tapered muzzle and shriek when it breathes. The stone near it is said to split in sympathy." />
+  <form Id="qeb.f.kobold.dragon.demonic.4" Text="A tunnel-shaped carapace of iron scales rides its upright spine. Its roar is answered a moment later by something under the floor." />
+  <form Id="qeb.f.kobold.dragon.demonic.5" Text="A mine-crown hangs upside down over its great anchor jaw, and its dorsal scales point at the ground. The vault is said to hold its breath whenever it speaks." />
+  <form Id="qeb.f.skeleton.apex.holy.2" Text="A small crown like a seat is fused to its skull, and a bronze nameplate is set in its chest. The bones rattle softly, as if reciting a name." />
+  <form Id="qeb.f.skeleton.apex.holy.3" Text="A lantern hangs inside the arch of its ribs and lights the crown on its skull from below. It walks slowly, as in a procession, and the dead stand aside." />
+  <form Id="qeb.f.skeleton.apex.holy.4" Text="It carries a small alcove of bone on its back, and in it a name is kept as a flame is kept. The crown on its skull has grown into a modest throne." />
+  <form Id="qeb.f.skeleton.apex.holy.5" Text="Cathedral shoulders rise on either side of its crowned skull, and bands of script drift in the air around them. It keeps a court of the unburied." />
+  <form Id="qeb.f.skeleton.knight.holy.2" Text="A broad plate of scapula lies across its arm like a shield, and a nameplate is set into its sternum. It stands guard over a grave it does not leave." />
+  <form Id="qeb.f.skeleton.knight.holy.3" Text="Fused shoulder-bone forms its shield, and a lantern burns within its arched ribs. It walks at the head of the dead, and the dead keep step." />
+  <form Id="qeb.f.skeleton.knight.holy.4" Text="Its shield-scapula has grown wide enough to shelter a bone alcove, where a name is kept safe. It kneels to those it guards and does not rise until they are gone." />
+  <form Id="qeb.f.skeleton.knight.holy.5" Text="Shoulders tall as cathedral buttresses carry the shield-plate of its arm, and bands of inscription circle it slowly. The unburied are said to take their rest in its shadow." />
+  <form Id="qeb.f.skeleton.oracle.holy.2" Text="Its jaw hangs open and split, and its skull is tall and slender as a vase. A small nameplate on its chest holds the last word it said." />
+  <form Id="qeb.f.skeleton.oracle.holy.3" Text="Curved ribs hold a lantern below the open jaw, and from the jaw comes a thin, clear whisper. Pilgrims lean in to hear their own names." />
+  <form Id="qeb.f.skeleton.oracle.holy.4" Text="A bone alcove sits in its chest like a shrine, and the high skull above it tilts to listen. It is said to hold a name for those who cannot remember theirs." />
+  <form Id="qeb.f.skeleton.oracle.holy.5" Text="Tall cathedral shoulders hold up its slender skull, and bands of script float about the split jaw. What it says is written in the air before it is heard." />
+  <form Id="qeb.f.skeleton.apex.demonic.2" Text="Its skull wears a small seat of a crown, and it counts on cracked fingers whenever it is near anything of value. The ribs click with each sum." />
+  <form Id="qeb.f.skeleton.apex.demonic.3" Text="A scapula hangs from its shoulder like a page in a ledger, scratched all over with marks. A black pall drapes from the crown." />
+  <form Id="qeb.f.skeleton.apex.demonic.4" Text="Lamps of black marrow burn in its ribs and flicker with whatever it has borrowed. The crown on its skull seems to lean toward the light." />
+  <form Id="qeb.f.skeleton.apex.demonic.5" Text="A jagged ossuary rises from its chest, hung with empty masks like wings. It sits over the charnel as a creditor over his books, and every bone owes it something." />
+  <form Id="qeb.f.skeleton.knight.demonic.2" Text="It carries a broad plate of scapula as a shield and clicks cracked finger bones along its edge. Each click is a debt it has not forgotten." />
+  <form Id="qeb.f.skeleton.knight.demonic.3" Text="A ledger of bone hangs from its great shoulder-plate, and a black pall trails from its helm of skull. It marshals the dead as a creditor marshals accounts." />
+  <form Id="qeb.f.skeleton.knight.demonic.4" Text="Black pools of marrow burn like lamps within its rib arches and fill its shield with stale light. What it borrows from the dead it never gives back." />
+  <form Id="qeb.f.skeleton.knight.demonic.5" Text="The jagged ossuary of its thorax is crowned with the empty masks of the dead, spread like wings behind the shield plate. Every grave is said to be in arrears to it." />
+  <form Id="qeb.f.skeleton.oracle.demonic.2" Text="Its jaw is split wide and its skull tall and thin, and cracked fingers tap out what it whispers. The words are a price." />
+  <form Id="qeb.f.skeleton.oracle.demonic.3" Text="A black pall hangs from its long skull, and a bone page is tied at its side. It speaks in the voice of someone who is owed." />
+  <form Id="qeb.f.skeleton.oracle.demonic.4" Text="Lamps of black marrow burn under its open jaw and light the words as they leave. Whoever listens is said to leave a little of themselves behind." />
+  <form Id="qeb.f.skeleton.oracle.demonic.5" Text="Empty masks spread behind its split jaw like wings, and its thorax is a jagged ossuary of voices. The charnel it keeps is built from borrowed breath." />
+  <form Id="qeb.f.snake.apex.holy.2" Text="Two pearl scales shine at the centre of its hood, and a thin river stripe runs the length of its coil. It moves between thresholds without a sound." />
+  <form Id="qeb.f.snake.apex.holy.3" Text="Its hood rises like a ceremonial arch above a coil banded in the colours of bright water. Travelers who see it are said to fall into step behind." />
+  <form Id="qeb.f.snake.apex.holy.4" Text="Three bands of scales lie one inside another along its body, like roads folded within roads. It rests at the crossing and keeps the way." />
+  <form Id="qeb.f.snake.apex.holy.5" Text="A great hood arches high above it, pierced by gate-shaped holes through which the sky shows. A hundred roads are said to begin beneath it." />
+  <form Id="qeb.f.snake.constrictor.holy.2" Text="A broad band of muscle crosses its shoulders, and two pearls sit in the stout loop of its coil. It holds a trespasser as a gate holds shut, without cruelty." />
+  <form Id="qeb.f.snake.constrictor.holy.3" Text="It rears a ceremonial hood above a body wound in stout, patient loops. Pilgrims say it has never crushed a faithful traveller." />
+  <form Id="qeb.f.snake.constrictor.holy.4" Text="Three nested bands wrap its heavy shoulders, each tighter than the one outside it. It lies across crossroads, and the roads are said to keep still beneath it." />
+  <form Id="qeb.f.snake.constrictor.holy.5" Text="A towering hood pierced with gate holes crowns its mountain of loops. The coil is said to surround a whole city and to hold it in peace." />
+  <form Id="qeb.f.snake.venom.holy.2" Text="Two long fangs shine like thorns of pearl on its narrow head, and its coil is slim as a ribbon. It strikes once, then lowers its head as if sorry." />
+  <form Id="qeb.f.snake.venom.holy.3" Text="A ceremonial hood rises behind its paired fangs, and the narrow coil beneath it sways like a censer on a chain. Its bite is a lesson, not a sentence." />
+  <form Id="qeb.f.snake.venom.holy.4" Text="Three nested scale bands wrap its slim body, and its fangs shine like the tips of two lanterns. It is said to bite only at the crossing of roads." />
+  <form Id="qeb.f.snake.venom.holy.5" Text="Its hood arches high and open with gate-shaped holes, and below it the narrow coil carries two long fangs that gleam like the bolts of a gate. Its poison is said to be a form of mercy." />
+  <form Id="qeb.f.snake.apex.demonic.2" Text="A forked sac of fangs bulges under its jaw, and the pearl on its hood is clouded. A river stripe runs backward down its coil." />
+  <form Id="qeb.f.snake.apex.demonic.3" Text="Its neck has stretched long and narrow, marked with stripes like the banks of a dry stream. The head drifts toward whatever is returning home." />
+  <form Id="qeb.f.snake.apex.demonic.4" Text="The coil doubles back on itself in two channels, like rivers that run to the same sea. It lies in the trough between them and waits." />
+  <form Id="qeb.f.snake.apex.demonic.5" Text="A jaw lies at each end of its low coil, and the pearl at the centre of its hood is dull as a drowned eye. It is said that both rivers meet in its belly." />
+  <form Id="qeb.f.snake.constrictor.demonic.2" Text="A bag of forked fangs hangs at its jaw, and its stout shoulder band tightens on whatever it passes. It bends around a place a moment before anything arrives." />
+  <form Id="qeb.f.snake.constrictor.demonic.3" Text="It stretches a long neck marked with bank stripes and loops it round the trespasser before the warning is finished. The coil is stout and cold." />
+  <form Id="qeb.f.snake.constrictor.demonic.4" Text="Two thick coils run side by side like river channels, and what lies between them is slowly pressed flat. It tightens with a patience that has no end." />
+  <form Id="qeb.f.snake.constrictor.demonic.5" Text="Two heads hold its low mass like bookends, and its broad band of muscle runs between them as a dam. What enters the space beneath is said to be gone before it hears the water." />
+  <form Id="qeb.f.snake.venom.demonic.2" Text="Its fangs are paired in a forked bag, narrow as needles and kept wet with something bitter. The coil beneath is slim and draws back like a tide." />
+  <form Id="qeb.f.snake.venom.demonic.3" Text="A long, striped neck sways from its slim coil like a reed over a dead bank. It waits for the one who looks back." />
+  <form Id="qeb.f.snake.venom.demonic.4" Text="Two narrow coils run in channels around its fangs. Poison seeps along them like water in a ditch, and the bite is only the start of it." />
+  <form Id="qeb.f.snake.venom.demonic.5" Text="A jaw opens at either end of its low coil, each one dripping into the other. Under the two rivers, the old ones say, it drinks what they carry down." />
+  <form Id="qeb.f.water.apex.holy.2" Text="A dark pearl hangs inside a clear cap of water, held there by nothing but its own stillness. Travellers who drink near it are said to speak more gently." />
+  <form Id="qeb.f.water.apex.holy.3" Text="Water parts around the pearl in a split rim, and every stream that leaves it runs clean. It keeps weirs for rivers that have no keeper." />
+  <form Id="qeb.f.water.apex.holy.4" Text="Four streaming fins fan out from the pearl like the mouths of a delta, each carrying a different vow to the sea. Silt settles, and grudges settle with it." />
+  <form Id="qeb.f.water.apex.holy.5" Text="Terraces of water fall from the pearl like a tiered cloak, with channels of empty air running between them. Every river is said to learn its name from this one." />
+  <form Id="qeb.f.water.frostspring.holy.2" Text="A thin frill of mist circles a single cold droplet. Where it passes, the air tastes of snowmelt and the sick are said to rest easier." />
+  <form Id="qeb.f.water.frostspring.holy.3" Text="Mist gathers around its cold heart and settles into a shallow basin that follows it from place to place. Pilgrims leave small offerings of salt at the edge." />
+  <form Id="qeb.f.water.frostspring.holy.4" Text="Fog drapes its shoulders like a priest's stole, and the droplet within never warms. It pours clear water over those who kneel and ask nothing." />
+  <form Id="qeb.f.water.frostspring.holy.5" Text="A frozen spring walks as a mountain of mist, its cold droplet burning like a lantern in the white. Wounds washed in its runoff are said to close without a scar." />
+  <form Id="qeb.f.water.tide.holy.2" Text="Wide side fins beat slowly around a wet pearl, drawing the water in and letting it out again. It keeps a patient rhythm, like a breath held on behalf of others." />
+  <form Id="qeb.f.water.tide.holy.3" Text="Broad fins have grown into sluice-gates that open and close in time with a slow pulse. Streams that reach it are guided gently toward the sea." />
+  <form Id="qeb.f.water.tide.holy.4" Text="Great fins sweep out on either side like the arms of a harbor, and the pearl rides between them. Ships and small creatures alike are said to find safe landing there." />
+  <form Id="qeb.f.water.tide.holy.5" Text="Here is a harbor of living water, with fins as wide as quays and a pearl at its center like a tide-lamp. The sea itself is said to wait for its leave before rising." />
+  <form Id="qeb.f.water.apex.demonic.2" Text="A dark bubble floats where a drop should fall, trembling as if it were drawing breath. Those it brushes feel a thirst they cannot name." />
+  <form Id="qeb.f.water.apex.demonic.3" Text="Its droplets split and climb upward, rain running backward into a sky that did not ask for it. The ground beneath stays dry and cracked, as if forbidden." />
+  <form Id="qeb.f.water.apex.demonic.4" Text="A wide whirl circles the pearl, its crest rising and sinking in a slow, wet breath. Whatever is caught in the spiral hears the sea calling from inside its own chest." />
+  <form Id="qeb.f.water.apex.demonic.5" Text="Against all sense, a tall breakwater of water stands upright, with a single vacant eye at its crown. The ocean, they say, has finally learned to refuse the shore." />
+  <form Id="qeb.f.water.frostspring.demonic.2" Text="A cold droplet sits wrapped in a thin frill of mist, ringed by dry ground where nothing grows wet. It takes the damp from others and keeps it." />
+  <form Id="qeb.f.water.frostspring.demonic.3" Text="Droplets drift upward through its mist, each one cold and bright as a stolen tear. Around it the air dries until lips crack and tongues stick." />
+  <form Id="qeb.f.water.frostspring.demonic.4" Text="Fog thickens around it into a cold, breathing shroud, with a ring of parched stone left clean at the heart. Those who shelter there pay in thirst." />
+  <form Id="qeb.f.water.frostspring.demonic.5" Text="Behind a standing wall of frozen mist, a vacant eye opens where the cold droplet used to be. It drinks the dew from every leaf for miles and leaves only dry ground in return." />
+  <form Id="qeb.f.water.tide.demonic.2" Text="Two wide fins ripple around a wet pearl that draws water inward and gives none back. Puddles shrink where it passes, as if frightened." />
+  <form Id="qeb.f.water.tide.demonic.3" Text="Its fins rise and fall against the current, and droplets spring from its back to hang in the air. Each wave it makes pulls inward toward the pearl." />
+  <form Id="qeb.f.water.tide.demonic.4" Text="A great whirl of fin and spray surrounds it, drawing every stream toward a pearl that never fills. Lakes are said to shrink in its presence like a sleeper's breath." />
+  <form Id="qeb.f.water.tide.demonic.5" Text="Fins like black sails stand upright around a vacant eye, and the water around it leans in to listen. Rivers are said to flow uphill to reach it, and the sea follows." />
+  <form Id="qeb.f.wind.apex.holy.2" Text="One bright feather, hooked like a clasp, spins in a hollow center and trails a single looping ribbon of air. It breathes softly through the seams of shut doors." />
+  <form Id="qeb.f.wind.apex.holy.3" Text="Twin hollow vanes spin about a bright feather, and a clear note rises from the empty space between them. It sings from rooftops at dawn, and the air under it is clean." />
+  <form Id="qeb.f.wind.apex.holy.4" Text="Three wing arches rise over the feather like the ribs of a choir loft, and the wind within them sings in layers. Those who hear it from far off stop and listen." />
+  <form Id="qeb.f.wind.apex.holy.5" Text="Great fan piers stand apart and frame an empty core, as if the choir had stepped aside to let silence sing. All lost breath is said to find its way back to it in the end." />
+  <form Id="qeb.f.wind.storm.holy.2" Text="Its forked vane spins on a bare center, and a thin fork of light flickers between the tines. It speaks first as a hush and answers in a gust." />
+  <form Id="qeb.f.wind.storm.holy.3" Text="Hollow vanes crackle with pale fork-light, and each flash is followed by a low, answering sigh. Shepherds watch it from the valleys and drive their flocks home in time." />
+  <form Id="qeb.f.wind.storm.holy.4" Text="Arches of wind carry bolts of pale fire along their edges, a choir of thunder in measured verses. Where it sings, storms come when called and leave when thanked." />
+  <form Id="qeb.f.wind.storm.holy.5" Text="Split into great fan piers, a sovereign storm forks lightning across an empty core. It is said to answer prayer with one clean thunderclap and then with rain." />
+  <form Id="qeb.f.wind.zephyr.holy.2" Text="A long streamer trails behind it as it leans sideways into the breeze, as if bowing to something unseen. Wanderers say it walks ahead of them down safe roads." />
+  <form Id="qeb.f.wind.zephyr.holy.3" Text="Two hollow vanes spin gently, and its streamer stretches across the room like a banner on a still day. It leans always toward the way out." />
+  <form Id="qeb.f.wind.zephyr.holy.4" Text="Bright arches bend into the wind, and the streamer behind them reaches the length of a street. Travellers who follow it are said to find shelter before dark." />
+  <form Id="qeb.f.wind.zephyr.holy.5" Text="Its streamer has grown into a road of moving air, held between great split piers and leading to the horizon. Pilgrims say it leans, always, toward whoever is lost." />
+  <form Id="qeb.f.wind.apex.demonic.2" Text="A crooked hook of nothing hangs beside a bright feather, and the air near it goes thin and still. Candles gutter where it passes, and no one hears why." />
+  <form Id="qeb.f.wind.apex.demonic.3" Text="Counter-rotating fins grind against each other without a sound, and a breath drawn nearby catches in the throat. It hangs its hook where the air should be." />
+  <form Id="qeb.f.wind.apex.demonic.4" Text="Four vanes circle a blank center, each spinning against the last, and talk dies within their reach. Those who walk near it forget what they were about to say." />
+  <form Id="qeb.f.wind.apex.demonic.5" Text="With a pinwheel torso full of long, lopsided cutouts, it spins over a hollow, and every step beneath it feels like walking through a held breath. It rules where no wind is allowed." />
+  <form Id="qeb.f.wind.storm.demonic.2" Text="A hooked vane spits a thin fork of light into the dark, and the echo comes back a heartbeat late and wrong. Stillness follows it like a debt." />
+  <form Id="qeb.f.wind.storm.demonic.3" Text="Its fins grind together and the fork-light shears sideways, leaving a second flash behind the first. Doors shake in their frames before it arrives." />
+  <form Id="qeb.f.wind.storm.demonic.4" Text="Cold fork-light flickers around a blank center, and each crack of sound is answered by a second that never left its source. Thunder here has learned to lie." />
+  <form Id="qeb.f.wind.storm.demonic.5" Text="Forked light pours through the cutouts of a black pinwheel torso and into every corner of the sky. Its thunder is said to arrive before the lightning, to warn no one." />
+  <form Id="qeb.f.wind.zephyr.demonic.2" Text="A long streamer drags behind a crooked hook and leans against the draught, as if keeping a sheltered corner for itself. The air in its lee is oddly warm." />
+  <form Id="qeb.f.wind.zephyr.demonic.3" Text="Counter-rotating fins hold a patch of dead calm in the lee of its body while a hard cold wind shoves everything else aside. Travellers learn to fear that quiet." />
+  <form Id="qeb.f.wind.zephyr.demonic.4" Text="The whole gale bends around its four vanes, and in the empty lee at the center a small stillness waits, reserved. The streamer behind it snaps like a whip." />
+  <form Id="qeb.f.wind.zephyr.demonic.5" Text="Its pinwheel body shoves every wind aside and keeps one calm place behind it for itself alone. All other breath must walk in the gale." />
+  <form Id="qeb.f.fire.apex.holy.2" Text="A bright heart burns inside angular shards of sunlight, and each ember it drops is stamped white like a seal. It marks the hours the way a lamp marks a road." />
+  <form Id="qeb.f.fire.apex.holy.3" Text="Above its sun-fragments sits a crown of flame shaped like a gavel, and its light falls hard on every shadow. Liars are said to fall silent beneath it." />
+  <form Id="qeb.f.fire.apex.holy.4" Text="Mirrored flame spans its shoulders like a yoke, throwing its single light into many courts at once. It judges without heat and sentences without haste." />
+  <form Id="qeb.f.fire.apex.holy.5" Text="Three white-hot mirrors float above a spine of flame, and the whole sky seems to sit in session beneath them. No crime done in sunlight is said to go unheard." />
+  <form Id="qeb.f.fire.inferno.holy.2" Text="A pointed core burns outward through wide ribs of flame, and its white ember falls like a seal onto cold stone. It lights the edges of dark aisles and asks nothing." />
+  <form Id="qeb.f.fire.inferno.holy.3" Text="Over its ribs of fire rests a gavel-shaped crown, and the furnace within glows like a hearth kept for strangers. Cold halls warm slowly behind it." />
+  <form Id="qeb.f.fire.inferno.holy.4" Text="An arch of mirrored flame yokes the wide ribs, each rib a bright oven door standing open. Wayfarers say they were warmed without being asked their purpose." />
+  <form Id="qeb.f.fire.inferno.holy.5" Text="This furnace is the size of a nave and walks on ribs of white flame, with mirrors burning above its spine. Pilgrims are said to cross whole winters in its light and leave their debts at the door." />
+  <form Id="qeb.f.fire.phoenix.holy.2" Text="Long ember feathers trail behind a narrow beak, and a white spark falls from its tail at every leap. It keeps watch over those who flee and does not look away." />
+  <form Id="qeb.f.fire.phoenix.holy.3" Text="A flame crown sits above its beak like a magistrate's gavel, and the tail streams bright feathers that never quite burn out. It lights, and it witnesses." />
+  <form Id="qeb.f.fire.phoenix.holy.4" Text="Mirrored wings of flame spread behind a narrow beak, and each ember feather carries a small white seal. It is said to remember every face that ever ran from it." />
+  <form Id="qeb.f.fire.phoenix.holy.5" Text="Over three burning mirrors hangs a great bird of white fire, its tail the length of a procession. It is said to die at dusk and rise again before anyone has finished mourning." />
+  <form Id="qeb.f.fire.apex.demonic.2" Text="A greedy spark trails two dark tongues behind its bright heart. It eats candle wicks first and then the wax they stood in." />
+  <form Id="qeb.f.fire.apex.demonic.3" Text="A vent opens in its belly and breathes a thin line of ash across the floor. Where the line is drawn, lamps burn low and dark things lean in." />
+  <form Id="qeb.f.fire.apex.demonic.4" Text="Smoke breaks around its neck like a snapped collar, and the sun within burns from below. Hearth-wardens of old keeps are said to dread its approach." />
+  <form Id="qeb.f.fire.apex.demonic.5" Text="Deep in a jaw of red jets sits a black sun, and every flame it passes bows toward it like a wick. Fire in its presence forgets the hand that lit it." />
+  <form Id="qeb.f.fire.inferno.demonic.2" Text="Two dark tongues lick out from a pointed core that opens wide, flaring over any cold wick it can find. It sucks the heat from one place and spits it into another." />
+  <form Id="qeb.f.fire.inferno.demonic.3" Text="Its belly is a furnace vent, always open, and wide ribs of flame heave around it like a bellows. It leaves ash lines on the floor as a warning to others." />
+  <form Id="qeb.f.fire.inferno.demonic.4" Text="The ribs glow red from within like a furnace left unwatched, and broken smoke hangs about its neck. Whole halls are said to burn from a single touch." />
+  <form Id="qeb.f.fire.inferno.demonic.5" Text="Wide ribs of flame heave around a black sun that hangs in a jaw of red jets. Everything that burns, in its sight, burns for it." />
+  <form Id="qeb.f.fire.phoenix.demonic.2" Text="Ember tail feathers trail behind a narrow beak, and two dark tongues of flame curl at its sides. It leaves a thin line of ash behind it and comes back for the one who followed." />
+  <form Id="qeb.f.fire.phoenix.demonic.3" Text="A belly like a furnace vent glows through its feathers, and ash falls from its wings like snow after a pyre. It flees only to choose its next meal." />
+  <form Id="qeb.f.fire.phoenix.demonic.4" Text="Its beak is a knife of smoke, and the collar of broken smoke behind it trails like a funeral banner. It is said to rise from every ash heap with a hunger newly sharpened." />
+  <form Id="qeb.f.fire.phoenix.demonic.5" Text="A black sun glows between the jaws of this red-jetted bird, and its tail drags a river of embers. It dies often and gladly, because each rebirth brings a larger appetite." />
+  <form Id="qeb.f.earth.apex.holy.2" Text="A pebble wrapped in a mantle of layered stone bears a narrow keyhole groove cut into its face. Petitioners press small coins to it and walk away lighter." />
+  <form Id="qeb.f.earth.apex.holy.3" Text="Two broad shoulders lean toward each other, and the mantle of layered rock settles over them like a mountain's brow. It stands in doorways and does not stir." />
+  <form Id="qeb.f.earth.apex.holy.4" Text="Three heavy piers hold up its chest, each one a pillar of a quiet sanctum. A wall it rests against is said to grow stronger overnight." />
+  <form Id="qeb.f.earth.apex.holy.5" Text="Overhead spans a great arch of stone, braced on a low living footing that moves a hand's breadth at a time. Whole villages shelter in its shadow and call it home." />
+  <form Id="qeb.f.earth.bulwark.holy.2" Text="Blocky shoulders sit atop a dense, low foundation, with a keyhole groove carved in the middle like a vow. It stands patiently in courtyards and waits to be asked." />
+  <form Id="qeb.f.earth.bulwark.holy.3" Text="Leaning shoulders crown a body as wide as a gate, and its foundation sinks slightly into the ground at each step. It guards what stands behind it as if it were its own." />
+  <form Id="qeb.f.earth.bulwark.holy.4" Text="Piers rise from a broad foundation like the pillars of a hall, and the courtyard around it feels warded by habit. Children are said to play safely in its shade." />
+  <form Id="qeb.f.earth.bulwark.holy.5" Text="This walking citadel rests on a low living footing, under an arch as heavy as a hill. It is said to move only to put itself between harm and home." />
+  <form Id="qeb.f.earth.quake.holy.2" Text="A slanted train of small blocks follows a head cut with a keyhole groove, and a thin trail of dust sharpens behind them. It moves like a slow procession toward a shrine." />
+  <form Id="qeb.f.earth.quake.holy.3" Text="A train of cracked blocks carries its leaning shoulders, and fine dust streams from each step like incense. Where it stops, loose stones settle quietly into place." />
+  <form Id="qeb.f.earth.quake.holy.4" Text="The piers shift against one another as it moves, passing weight from one to the next like a prayer. The dust it trails smells of rain on a threshing floor." />
+  <form Id="qeb.f.earth.quake.holy.5" Text="An arch of living stone walks over a long, slanting train of blocks, with dust rising behind it like a banner. Fault lines are said to close in its wake, out of respect." />
+  <form Id="qeb.f.earth.apex.demonic.2" Text="A seam splits the face of this small stone, and its mouth opens off to one side. Every pebble beside it seems to hold its breath." />
+  <form Id="qeb.f.earth.apex.demonic.3" Text="Four offset blocks crawl along the ground, and each hollow between them sounds like a throat. It crawls under things, and the things above it sag." />
+  <form Id="qeb.f.earth.apex.demonic.4" Text="Stepped plates rise at its shoulders like the foundations of a house that was never built. A wall it leans against is said to fail within a season." />
+  <form Id="qeb.f.earth.apex.demonic.5" Text="A giant hollow lintel balances on shattered feet, its empty doorway opening on nothing. Whatever walks beneath it carries a little less of itself afterward." />
+  <form Id="qeb.f.earth.bulwark.demonic.2" Text="A small mouth crooks open on one side of a blocky, dense little body. It swallows echoes and holds them for later." />
+  <form Id="qeb.f.earth.bulwark.demonic.3" Text="Heavy blocks sit unevenly on a low foundation, and the earth beneath them settles with a groan. Anything standing too close is said to begin sinking." />
+  <form Id="qeb.f.earth.bulwark.demonic.4" Text="Plates crown a wide, dense body, and the ground around it feels hollow underfoot. It leans, and the buried things beneath it lean with it." />
+  <form Id="qeb.f.earth.bulwark.demonic.5" Text="Resting on shattered feet and a dense foundation, a vast lintel carries its emptiness like a crown. Fields it crosses are said to bear nothing for seven years." />
+  <form Id="qeb.f.earth.quake.demonic.2" Text="A crooked mouth gapes in a slanted train of blocks, and sharp dust whips behind it like a split tongue. The ground cracks in its wake." />
+  <form Id="qeb.f.earth.quake.demonic.3" Text="Offset blocks shuffle forward with a grinding clatter, shedding dust that stings the eyes. Wherever it goes, the road forks." />
+  <form Id="qeb.f.earth.quake.demonic.4" Text="Plates scrape at its shoulders, and a long scar of broken ground trails behind it. Those who see the fault open ahead are said to freeze before it reaches them." />
+  <form Id="qeb.f.earth.quake.demonic.5" Text="A hollow lintel on broken feet lurches over a trail of shattered stone, and the dust behind it never settles. It is said to walk the faults beneath cities." />
+  <form Id="qeb.f.ice.apex.holy.2" Text="A dark crystal sun sits in a narrow white rim, and a thin silver foot clicks softly beneath it. It copies the pattern of frost on a window and keeps it faithfully." />
+  <form Id="qeb.f.ice.apex.holy.3" Text="Its facets fold like the pages of a folio, each one holding a small, perfect pattern of frost. It reads the cold as others read scripture." />
+  <form Id="qeb.f.ice.apex.holy.4" Text="Tabs of clear ice stand at three heights along its edge, each marking a place in some long, patient record. It never forgets which winter it is in." />
+  <form Id="qeb.f.ice.apex.holy.5" Text="A stack of prisms opens like a book around a dark spine, and every page of it is white glass. It is said to have written the first frost and to keep the last." />
+  <form Id="qeb.f.ice.blizzard.holy.2" Text="Three granular wisps of snow circle a narrow center, and a faint silver note rings from within. It brings a stillness that is not unkind." />
+  <form Id="qeb.f.ice.blizzard.holy.3" Text="Folded facets of frost hide in the drifting grains, and a fine veil of snow follows like a cloak. It is said to shelter lost travellers in the whitest hour." />
+  <form Id="qeb.f.ice.blizzard.holy.4" Text="Ice tabs mark three heights in the drifting snow, each one a place where a traveller may rest. The storm around it never touches the one who stays still." />
+  <form Id="qeb.f.ice.blizzard.holy.5" Text="Open at the heart of the storm stands a prism of clear ice, with white pages stirring around a dark spine. Winter, they say, keeps its records there." />
+  <form Id="qeb.f.ice.glacier.holy.2" Text="A thick, beveled foot of ice carries a square-edged crystal body with a dark sun at its center. It moves like a shelf of ancient glass, slow and exact." />
+  <form Id="qeb.f.ice.glacier.holy.3" Text="Folded facets of white glass sit on a heavy shelf foot, their square corners cut clean as a ledger. It leaves a faint margin of frost wherever it rests." />
+  <form Id="qeb.f.ice.glacier.holy.4" Text="Index tabs stand at three heights along its beveled edge, and the glacier beneath it keeps a patient count. Whatever is placed upon it stays where it was put." />
+  <form Id="qeb.f.ice.glacier.holy.5" Text="Shaped like an open book on a shelf of living ice, this glacier points its dark spine at the pole. It keeps what winter cannot afford to lose." />
+  <form Id="qeb.f.ice.apex.demonic.2" Text="A lopsided icicle juts from a dark crystal sun, and the frost on it grows in the wrong direction. Anything that stands too near finds its corners growing stiff." />
+  <form Id="qeb.f.ice.apex.demonic.3" Text="Two chisel facets catch the light and show a face that is not quite its own. It drifts like a mirror that has learned to move." />
+  <form Id="qeb.f.ice.apex.demonic.4" Text="Broken spines of crystal radiate from its center like a crown struck by a hammer. Each shard holds a reflection of someone it has seen." />
+  <form Id="qeb.f.ice.apex.demonic.5" Text="On its head sits a diamond crown with a wedge missing from the center, and a cold light leaks through the gap. Every mirror in the world is said to shiver at its name." />
+  <form Id="qeb.f.ice.blizzard.demonic.2" Text="A thorn of rime glass hangs among three wisps of grainy snow, and every flake points the same way. It picks a victim out of the whirl and leaves its mark." />
+  <form Id="qeb.f.ice.blizzard.demonic.3" Text="Wisps of snow spin around a pair of chisel facets, throwing back a face that is slightly wrong. The blizzard around it holds one cold glance for every living thing." />
+  <form Id="qeb.f.ice.blizzard.demonic.4" Text="Broken crystal spines ride the whirling snow, each one aimed along a ray of the storm. The wind carries their sound like a thousand tiny bells." />
+  <form Id="qeb.f.ice.blizzard.demonic.5" Text="A shivered diamond crown floats in the heart of the storm, and the snow forms a ring of glassy rays around it. Every flake that falls is said to know a name." />
+  <form Id="qeb.f.ice.glacier.demonic.2" Text="A thorn of rime glass sits on a thick, beveled foot, and its square corners reflect something that has not happened yet. It likes to wait for its image to catch up." />
+  <form Id="qeb.f.ice.glacier.demonic.3" Text="Chisel facets lean from a heavy shelf of ice, and each flat face shows a second, slightly later room. Those who look too long begin to walk toward it." />
+  <form Id="qeb.f.ice.glacier.demonic.4" Text="Splintered spines crown a slab of square glass, and every corner of the slab reflects another. The cold arrives a heartbeat behind the sight of it." />
+  <form Id="qeb.f.ice.glacier.demonic.5" Text="Upon a vast shelf of ice rests a broken diamond crown, and every square corner holds a mirror that remembers the wrong thing. It is said to collect the reflections of the drowned." />
+  <form Id="qeb.f.gravity.apex.holy.2" Text="A dark little sphere wears a gold arc, and a diamond glint hangs on the far side of it. It keeps its course so exactly that travellers set their steps by it." />
+  <form Id="qeb.f.gravity.apex.holy.3" Text="Two points of light now hold the sphere between them, and a rite of fixed paths is kept about them. It is said that whoever walks the arc is taught the way and not crushed." />
+  <form Id="qeb.f.gravity.apex.holy.4" Text="A mantle of gold arcs hangs from the core, each arc a road that may not be left. The diamond satellite rides opposite and keeps the roads honest." />
+  <form Id="qeb.f.gravity.apex.holy.5" Text="Many orbits sit in council about the core, and the diamond satellite speaks for all of them. Whatever falls toward it is said to fall by a lawful road." />
+  <form Id="qeb.f.gravity.orbit.holy.2" Text="Heavy for its size, the core slings its satellite from a bright arm, swinging like a censer. The swing never hurries and never skips." />
+  <form Id="qeb.f.gravity.orbit.holy.3" Text="The swing has widened into a slow, sacred sweep, and the core stands at its still centre as at an altar. Where the pendulum passes, the ground keeps a calm." />
+  <form Id="qeb.f.gravity.orbit.holy.4" Text="Long gold swings hang about the core like a mantle, each one a path laid down once. The satellite, set well apart, tolls the time for all of them." />
+  <form Id="qeb.f.gravity.orbit.holy.5" Text="Great pendulums wheel about the core like the arms of a celestial clock, and each swing is a word spoken in council. The satellite rings the hour of the whole orbit." />
+  <form Id="qeb.f.gravity.singularity.holy.2" Text="One dark hollow sits at its heart, ringed in gold like a well in a courtyard. It draws gently, as a cistern draws rain." />
+  <form Id="qeb.f.gravity.singularity.holy.3" Text="Ring upon ring gathers about the hollow, each one a vow of the well. What falls in is said to be carried, not lost." />
+  <form Id="qeb.f.gravity.singularity.holy.4" Text="Tightly fixed rings hang about the hollow like a mantle, each a path that cannot be crossed in error. The dark at the centre is perfectly still." />
+  <form Id="qeb.f.gravity.singularity.holy.5" Text="The hollow is a still mouth at the centre of a whole parliament of rings. It is said to speak only once, and everything within hearing then keeps its place." />
+  <form Id="qeb.f.gravity.apex.demonic.2" Text="A dark sphere branded with a pale drop-stroke, and a diamond glint hung opposite like a hook. Whatever it passes begins to fall a little." />
+  <form Id="qeb.f.gravity.apex.demonic.3" Text="The core drags a long grey furrow through the air, a mile of fall gathered into one pull. The diamond follows opposite and counts every step lost to it." />
+  <form Id="qeb.f.gravity.apex.demonic.4" Text="A crown of falling distance hangs about the core, ring over ring of lowered air. The diamond rides opposite and weighs each thing beneath it." />
+  <form Id="qeb.f.gravity.apex.demonic.5" Text="It sits on a throne that is only a fall, and everything below is drawn down to kneel. The diamond opposite its core is the one point that does not sink." />
+  <form Id="qeb.f.gravity.orbit.demonic.2" Text="A heavy sphere swings a satellite on a cord of dark, striking the air like a weighted hook. Each swing leaves the ground a little lower." />
+  <form Id="qeb.f.gravity.orbit.demonic.3" Text="The pendulum swings a grave's length at a time, and the core drags behind it. Whatever stands in the arc feels the floor tilt toward a pit." />
+  <form Id="qeb.f.gravity.orbit.demonic.4" Text="Crown-rings of falling distance spin about the core while the satellite swings out from them like a plumb. It measures how far things have yet to drop." />
+  <form Id="qeb.f.gravity.orbit.demonic.5" Text="The satellite swings from the underside of a throne that is only a long fall. The world hangs beneath like a weight on a cord, and the tyrant sets the swing." />
+  <form Id="qeb.f.gravity.singularity.demonic.2" Text="A hollow dark as a pit is set in its heart, with a pale brand above it. It is the first thing it ever swallowed, and it is hungry for a second." />
+  <form Id="qeb.f.gravity.singularity.demonic.3" Text="Rings of grey ash close about the pit, tightening a little more with each pass. A long drop is held inside the core, waiting for a foot to slip." />
+  <form Id="qeb.f.gravity.singularity.demonic.4" Text="A crown of ring over ring hangs above the pit, narrowing as it descends. The dark at the centre has stopped being a hollow and become a floor." />
+  <form Id="qeb.f.gravity.singularity.demonic.5" Text="Its throne is the bottom of every fall, and the pit at its heart is the seat. Everything that sinks is said to sink toward its feet." />
+  <form Id="qeb.f.angel.choir.2" Text="One resonance feather grows at its shoulder and a half-bowl hollows its throat. It sings a single note and the air behind it answers." />
+  <form Id="qeb.f.angel.choir.3" Text="Its wings have split into long tuning forks that stand beside it like paired balconies. One voice begins a note and a companion across the gap finishes it." />
+  <form Id="qeb.f.angel.choir.4" Text="Ringed sacs swell along its throat, each shining pale, and a bridge of stars seems to span between them. A second voice is always waiting on the far side." />
+  <form Id="qeb.f.angel.choir.5" Text="Broad wings sweep out like a conductor's arms, and a disc of star hangs in the frame of its throat. The song it carries is said to be older than the sky's name." />
+  <form Id="qeb.f.angel.lantern.2" Text="The tips of its wings have become small bright mirrors that look at each other. A thin light bounces between them and settles where it is asked to." />
+  <form Id="qeb.f.angel.lantern.3" Text="A nested ring of lenses sits at its chest, with long tubes that open like a spyglass. It studies the world through one clear eye and forgets nothing it sees." />
+  <form Id="qeb.f.angel.lantern.4" Text="A great mirror, split and tilted, hangs behind it like a shutter half open on the sun. Its light falls slantwise and leaves a cool place where the old lens stood." />
+  <form Id="qeb.f.angel.lantern.5" Text="Four spokes of glass make a halo about its sharp beak and tall swept wings, a lens held up against the dawn. Light reaches the horizon only when it has finished looking." />
+  <form Id="qeb.f.angel.mandate.2" Text="A seal like a pale lens unfolds from its brow, holding a second writ not yet read. It stands very still, as a letter does before it is opened." />
+  <form Id="qeb.f.angel.mandate.3" Text="Wide forked wings hold a halo like a dais, and a court seems to sit in their shade. It does not hurry sentence; it hears each ray through." />
+  <form Id="qeb.f.angel.mandate.4" Text="An upright crown stands on it like an axle, with jointed rods that carry rays outward. Every judgement it gives is balanced on the line of the pole." />
+  <form Id="qeb.f.angel.mandate.5" Text="It stands upright as a pole in the sky, a blade floating crosswise at its waist and verdict wings spread in opposition. The heavens are said to take their level from it." />
+  <form Id="qeb.f.angel.choir.holy.2" Text="Two bowed wings frame a pair of hollow chambers where its song rings twice. It walks with open palms, carrying a vow to anyone who will hear." />
+  <form Id="qeb.f.angel.choir.holy.3" Text="Its hollow chambers stand like pillars on a stair of light, and each note it sounds climbs a step. Those who stand beneath it are said to hear their own vows given back." />
+  <form Id="qeb.f.angel.choir.holy.4" Text="Wings curve about the paired chambers like the walls of a choir hall, and every voice that enters is brought to one key. It offers mercy freely and pardon only when it is earned." />
+  <form Id="qeb.f.angel.choir.holy.5" Text="A single voice rises from its twin chambers and crosses every horizon at once. The heavens, it is said, keep silence while it speaks." />
+  <form Id="qeb.f.angel.lantern.holy.2" Text="One lens shines at its brow, and the feathers of its wings are tilted like small mirrors. It looks at the dark steadily until the dark looks back and is calm." />
+  <form Id="qeb.f.angel.lantern.holy.3" Text="Its feather mirrors fan out in order, each angled to catch the next, and the lens at its brow burns a steady gold. It lights the path for another and walks behind." />
+  <form Id="qeb.f.angel.lantern.holy.4" Text="Wings of mirrored feathers hold a great lens above the brow, and a quiet light is poured through them. It is said to find the lost by the road they would have walked." />
+  <form Id="qeb.f.angel.lantern.holy.5" Text="The lens at its brow is a sun at rest, and every feather is a mirror carrying that light to a far window. It is the lamp that never needs to be lit." />
+  <form Id="qeb.f.angel.mandate.holy.2" Text="A quill rests crosswise at its side, and two squared wings fold behind like shutters. It writes a short promise on the air and keeps it." />
+  <form Id="qeb.f.angel.mandate.holy.3" Text="The quill has grown long as a staff, and the squared wings stand like the two leaves of a great ledger. Whoever swears before it is written down once, and kindly." />
+  <form Id="qeb.f.angel.mandate.holy.4" Text="Its quill crosses the line of its wings, and the squared pinions hold open a high gate. Oaths made there are said to be weighed without fear." />
+  <form Id="qeb.f.angel.mandate.holy.5" Text="Squared wings span the sky like the covers of a book, with a quill laid across them on the cross-axis. All the vows of the world are said to be kept in that book." />
+  <form Id="qeb.f.angel.choir.demonic.2" Text="Its two hollow chambers sound out of tune with each other, and one wing bows crookedly. The song it sings is a note someone else once wrote." />
+  <form Id="qeb.f.angel.choir.demonic.3" Text="The chambers have split into rival voices, each shouting the other down within the bowed frame of the wings. It announces a schism and then enforces it." />
+  <form Id="qeb.f.angel.choir.demonic.4" Text="A cleft runs through its choir of wings, and the writ it carries is torn lengthwise. Both halves of the song are sung at once, and neither may end." />
+  <form Id="qeb.f.angel.choir.demonic.5" Text="Wings stretch over a heaven no hand ever wrote, and its twin chambers fill it with a voice that was never given. It sings its way onto the throne." />
+  <form Id="qeb.f.angel.lantern.demonic.2" Text="A cracked lens sits at its brow, and its wing feathers are tilted to catch light that was never offered. It looks at the quiet and finds it disputed." />
+  <form Id="qeb.f.angel.lantern.demonic.3" Text="Mirror feathers are angled inward and the beams cross where no one expected. It lights a path and then says whose path it is." />
+  <form Id="qeb.f.angel.lantern.demonic.4" Text="A split lens parts its brow like a wound, and each half throws a different dawn. Whoever stands between them is told which writ is true." />
+  <form Id="qeb.f.angel.lantern.demonic.5" Text="Lenses of dim red hang in its wings and gather on an empty throne. Where it looks, a heaven that was never written begins to shine." />
+  <form Id="qeb.f.angel.mandate.demonic.2" Text="A quill is held crossways in a grudging hand, and two squared wings stand in a stiff, challenging pose. It strikes out one word of the law and waits to be contradicted." />
+  <form Id="qeb.f.angel.mandate.demonic.3" Text="The squared wings stand open like a book torn in half, and the quill scratches the edge of a new page. It reads out a schism as though it were an old decree." />
+  <form Id="qeb.f.angel.mandate.demonic.4" Text="Its quill is split into two nibs, and the squared wings divide the writ down the middle. Each half of the law is true, and both are said to be enforced." />
+  <form Id="qeb.f.angel.mandate.demonic.5" Text="Black squared wings fill the sky like blank pages, with a long quill held upright above them. It writes itself into a heaven that was never written, and the ink does not dry." />
+  <form Id="qeb.f.devil.covenant.2" Text="Horned and slight, the scribe carries an open rectangle on its chest, like a frame awaiting a clause. It stamps the ground and the ground remembers the debt." />
+  <form Id="qeb.f.devil.covenant.3" Text="Seals float at its shoulders and mark out the bounds of a signed room. Anyone who steps out and back in is said to owe something for the passage." />
+  <form Id="qeb.f.devil.covenant.4" Text="Loose signets drift in a ring above three gates that open on one another. It cuts the rectangle across a corner with red wax and keeps the key." />
+  <form Id="qeb.f.devil.covenant.5" Text="Tall diagonal horns form a doorway above wheels of rotating seals. The red chancery assembles in its shadow, and every host is counted and signed." />
+  <form Id="qeb.f.devil.pyre.2" Text="A furnace burns in its belly and vents through channels at the elbows. It breathes out in lines, as a kiln-master lays a flue." />
+  <form Id="qeb.f.devil.pyre.3" Text="A ruff of smoke curls at its neck, opening a road of dark air to escape by. Where it vents, the heat follows after like a hound." />
+  <form Id="qeb.f.devil.pyre.4" Text="Pipes cross its shoulders in an inverted trident, and the fire is steered through them. It flies the flame as a captain flies a ship." />
+  <form Id="qeb.f.devil.pyre.5" Text="Two towering horns hold a black sun above a ribbed column of fire. It is said to steer the deep pyre as a pilot steers a vessel through the dark." />
+  <form Id="qeb.f.devil.sepulchre.2" Text="Two tubes hang beneath its chin, and in them imprisoned voices whisper. It carries the murmurs of the unburied for its master." />
+  <form Id="qeb.f.devil.sepulchre.3" Text="Three masks sit on its shoulders and open avenues of ghostly sound. Each cry that crosses them comes back from a different alcove, late." />
+  <form Id="qeb.f.devil.sepulchre.4" Text="Long hollow horns sit apart like alcoves in a crypt wall. A word spoken at one is answered from the other, in a voice not quite the speaker's." />
+  <form Id="qeb.f.devil.sepulchre.5" Text="Splayed ghost-white masks hang above a narrow body like a funeral crown. The dead are said to borrow a voice from it and to give it back thinner." />
+  <form Id="qeb.f.devil.covenant.holy.2" Text="A chain splits at its wrist, one link kept and one shed, and a palm signet glows like a coal. Its horns make an open frame, not a cage." />
+  <form Id="qeb.f.devil.covenant.holy.3" Text="No chain binds it now, and its heart shows hot and open through the ribs. It stands in the doorway and speaks for the one who cannot." />
+  <form Id="qeb.f.devil.covenant.holy.4" Text="Loops of chain hang from its shoulders like a stole, each link a debt it has agreed to carry. Its ash-grey writ is read out softly and then burned." />
+  <form Id="qeb.f.devil.covenant.holy.5" Text="Broad gate-shaped horns frame severed chains that swing from them like banners. It stands at the final threshold, and what is tied there is let go." />
+  <form Id="qeb.f.devil.pyre.holy.2" Text="Soot-dark horns curve over twin vents at its elbows, and a thin warm light seeps from them. It lights a lamp for the cold and keeps none of the heat." />
+  <form Id="qeb.f.devil.pyre.holy.3" Text="Its heart glows open and unchained, and the vents at its elbows breathe a steady glow. Those who shelter at its side are said to forget the cold." />
+  <form Id="qeb.f.devil.pyre.holy.4" Text="Looped links sit at its shoulders, and sooty vents glow like banked coals. It carries the ash of old wrongs, and the warmth beneath them." />
+  <form Id="qeb.f.devil.pyre.holy.5" Text="Gate-shaped horns stand over severed chains while the vents burn low and gold. A last fire is kept at the gate for those who come late." />
+  <form Id="qeb.f.devil.sepulchre.holy.2" Text="Two vocal tubes sit beneath inward-bending horns and murmur very low. The voices it keeps are penitent ones, asking to be let out." />
+  <form Id="qeb.f.devil.sepulchre.holy.3" Text="The tubes are open, the chain is gone, and the heart burns bare. It speaks for the dead in a borrowed voice, and the dead do not object." />
+  <form Id="qeb.f.devil.sepulchre.holy.4" Text="Looped links hang on its shoulders, each one holding a spoken pardon. The funeral horns bend inward as if to listen." />
+  <form Id="qeb.f.devil.sepulchre.holy.5" Text="Gate-shaped horns frame broken chains, and the tubes beneath them sing a low farewell. Each voice it has kept is set free through the gate, one by one." />
+  <form Id="qeb.f.devil.covenant.demonic.2" Text="Imp-sized and horned, it bears a notched seal burned into its palm and a rectangle of horn points over its brow. It draws a red triangle and waits for someone to step in." />
+  <form Id="qeb.f.devil.covenant.demonic.3" Text="Trident horns crown it, and the seal in its palm is wet with fresh wax. Anyone who crosses two signed sides finds the third already tallied." />
+  <form Id="qeb.f.devil.covenant.demonic.4" Text="A mantle in the shape of a triangle drapes its shoulders, stitched with nine small clauses. No one leaves a corner of it without paying toll." />
+  <form Id="qeb.f.devil.covenant.demonic.5" Text="A black-red crown shaped like a broken cage sits on its head, and the cage opens only from within. It owns the name of everything that has ever signed." />
+  <form Id="qeb.f.devil.pyre.demonic.2" Text="Soot-black horns crown this imp, with vents at each elbow and a notched seal on its palm. It leaves a coal at a corner and comes back for it at its own hour." />
+  <form Id="qeb.f.devil.pyre.demonic.3" Text="Trident horns rise through a cloud of soot, and its vents glow where it has signed. A debt lit in one place is collected in another." />
+  <form Id="qeb.f.devil.pyre.demonic.4" Text="A mantle of three corners hangs about its shoulders, hot at every point. The vents at its elbows count off the clauses one at a time." />
+  <form Id="qeb.f.devil.pyre.demonic.5" Text="A broken crown of black and red hangs over its head like a cage of embers. The pyre within is fed with every name it has taken." />
+  <form Id="qeb.f.devil.sepulchre.demonic.2" Text="Twin vocal tubes sit beneath its inward funeral horns, and a notched seal marks its palm. It repeats a contract in a stranger's voice." />
+  <form Id="qeb.f.devil.sepulchre.demonic.3" Text="Trident horns above, and tubes that whisper the terms of the debt from the far corner of the room. The whisper always arrives early." />
+  <form Id="qeb.f.devil.sepulchre.demonic.4" Text="A triangular mantle hangs on its shoulders, and each point whispers a clause. The tubes in its throat hold nine voices, and all of them are bound." />
+  <form Id="qeb.f.devil.sepulchre.demonic.5" Text="A cage of black and red, broken at the top, crowns it, and its throat sounds with every name it has claimed. The funeral horns lean in to hear themselves." />
+  <form Id="qeb.f.taotie.crucible.2" Text="A heavy four-footed beast with a mouth set on either side of a double crop. Heat gathers in its belly and leaves it in a single fixed breath." />
+  <form Id="qeb.f.taotie.crucible.3" Text="Its body is a canister with three staggered vats set into the flanks. Whatever it swallows is cooked there and given back in another shape." />
+  <form Id="qeb.f.taotie.crucible.4" Text="Earthen ribs tilt out into spouts, each marked with its own sign. A second, lower vessel sits beneath the belly and sorts the burning from the rest." />
+  <form Id="qeb.f.taotie.crucible.5" Text="A broad furnace-beast on four legs, with two spouts set off-centre and a tall corona above them. It is said to have poured out the sky in two halves." />
+  <form Id="qeb.f.taotie.famine.2" Text="A thin gullet and a ridge of gills along the flanks, all pointing toward a line it has scoured bare. Nothing crosses that line without being fed upon." />
+  <form Id="qeb.f.taotie.famine.3" Text="Long paired jaws like combs hang over two strips of ground it has scraped clean. Whatever walks the strip is breathed in a little at a time." />
+  <form Id="qeb.f.taotie.famine.4" Text="Its legs spread wide about a patch of ground that is no longer there, a hole shaped like a track. The beast sits on the edge and waits for a step." />
+  <form Id="qeb.f.taotie.famine.5" Text="A wide starved shell crowned with teeth like masts and a great chevron jaw. A whole province is said to have walked into its throat." />
+  <form Id="qeb.f.taotie.reliquary.2" Text="Two sacs swell in its neck, each holding a different sound. When it opens its mouth, the sky it swallowed speaks back in a borrowed tone." />
+  <form Id="qeb.f.taotie.reliquary.3" Text="Faceted relics set in its flanks face one another across its back. Each holds a kind of thing it ate and sounds it back from the opposite side." />
+  <form Id="qeb.f.taotie.reliquary.4" Text="Its long shoulders are a hall of cavities, each cut to a different sign. Where one is blocked another opens, and the answer comes from there." />
+  <form Id="qeb.f.taotie.reliquary.5" Text="A low four-legged beast with a carved crest and three masks rising from its back. It has kept what the world failed to digest, and it shows it to no one." />
+  <form Id="qeb.f.taotie.crucible.holy.2" Text="Paired doors open in the flanks of this young beast, with red vents glowing beneath them and a pale inner jaw. It swallows storms to wash them clean." />
+  <form Id="qeb.f.taotie.crucible.holy.3" Text="A neat opening is cut along its belly like a vessel's lip, and white vats shine behind the doors. It walks the pilgrim roads and takes the weather from their path." />
+  <form Id="qeb.f.taotie.crucible.holy.4" Text="Three horns of discharge rise from its back like chimneys, and its belly is a warm basin. A quiet kiln heart cleans whatever it is given." />
+  <form Id="qeb.f.taotie.crucible.holy.5" Text="A porcelain beast on four legs, with a great white vat strapped to its back and offset mask eyes. The kiln within is empty and open, so that the sea may be poured through." />
+  <form Id="qeb.f.taotie.famine.holy.2" Text="Flat teeth and two long gills lie along its jaw like combs. It feeds only on what is offered and leaves a clean way out between the gutters." />
+  <form Id="qeb.f.taotie.famine.holy.3" Text="A vessel-cut opening runs down its belly, and its comb jaws are rinsed white. It eats the husks of old drought and leaves the road open for others." />
+  <form Id="qeb.f.taotie.famine.holy.4" Text="Three horned spouts rise on its back, and its jaws are combed smooth like a priest's hair. It gathers hunger from the many and offers a clean breath in return." />
+  <form Id="qeb.f.taotie.famine.holy.5" Text="A porcelain beast with offset mask eyes, its comb jaws white as ash after a rite. It is said to drain the famine from a province and leave the grain behind." />
+  <form Id="qeb.f.taotie.reliquary.holy.2" Text="Two hollow cavities hang in its throat, and relic spines line its back. It swallows a sound and keeps a clean echo of it, as a bell keeps a note." />
+  <form Id="qeb.f.taotie.reliquary.holy.3" Text="A cleft runs along its belly like a vessel's mouth, and the spines on its back hold small white echoes. Each echo is a prayer it has heard and not forgotten." />
+  <form Id="qeb.f.taotie.reliquary.holy.4" Text="Three horns rise from its back, and its throat cavities are lined with pale relic spines. Echoes gather in the basin of its chest and settle there." />
+  <form Id="qeb.f.taotie.reliquary.holy.5" Text="A porcelain beast with offset mask eyes and a hall of spines down its back that sing very softly. The sky is said to be sung back from them, as it was." />
+  <form Id="qeb.f.taotie.crucible.demonic.2" Text="A cub with a notch between its two jaws and red vents flickering in its flanks. Its mouth opens wider than its head, and what goes in is not seen again." />
+  <form Id="qeb.f.taotie.crucible.demonic.3" Text="Blind teeth line its belly, and paired crop doors open on a hunger that has no bottom. It digests one meal and begins at once on the next." />
+  <form Id="qeb.f.taotie.crucible.demonic.4" Text="A ring of throat sits off-centre in its great face, and red vents blaze round it. It swallows the shape of what it eats and wears it." />
+  <form Id="qeb.f.taotie.crucible.demonic.5" Text="Between two gigantic horned mask halves it holds a maw made of nothing at all. The last meal of the world is said to wait there, already chewed." />
+  <form Id="qeb.f.taotie.famine.demonic.2" Text="A cub with a double notch in its jaw, flat teeth, gills at its sides and a broken arc of jaw at its leading edge. It eats the scent of a thing before the thing itself." />
+  <form Id="qeb.f.taotie.famine.demonic.3" Text="Blind teeth line the pit of its belly and its comb jaws gape wide. The ground draws toward the gap as water draws toward a drain." />
+  <form Id="qeb.f.taotie.famine.demonic.4" Text="An off-centre throat ring opens in its face, and the gills along its flanks pulse one after another. It breathes in whole roads at a swallow." />
+  <form Id="qeb.f.taotie.famine.demonic.5" Text="A negative-space maw hangs between two horned mask halves, with flat teeth like a row of masts. The meridian itself is said to have moved to feed it." />
+  <form Id="qeb.f.taotie.reliquary.demonic.2" Text="A cub with a notched double jaw, two cavities hanging in its throat and relic spines on its back. It keeps a stolen echo in each hollow and licks it." />
+  <form Id="qeb.f.taotie.reliquary.demonic.3" Text="Blind teeth line the belly, and the throat cavities hang over them like old bells. Every echo it has stolen is rung back at the wrong moment." />
+  <form Id="qeb.f.taotie.reliquary.demonic.4" Text="A ring of throat set off-centre holds whole choirs of stolen voices, and the spines rattle with them. It sings back a threat in the voice of its victim." />
+  <form Id="qeb.f.taotie.reliquary.demonic.5" Text="Its great maw is a negative space held between two horned masks. Whatever the world said before it fell silent is stored there, and not one word is lost." />
+</qebFlavour>

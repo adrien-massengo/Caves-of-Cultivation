@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='utf-8'?>
+<subtypes>
+  <class ID="QEBMonsters" ChargenTitle="choose monster species" SingularTitle="species" StatBoxDisplay="true">
+    <subtype Name="qeb.f.slime.root" DisplayName="Slime" BodyObject="QEB_slime" Species="slime" Tile="QEB/Forms/slime_root_0.png" DetailColor="G" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="2" />
+      <stat Name="Agility" Bonus="2" />
+      <stat Name="Toughness" Bonus="10" />
+      <stat Name="Intelligence" Bonus="2" />
+      <stat Name="Willpower" Bonus="4" />
+      <stat Name="Ego" Bonus="4" />
+    </subtype>
+    <subtype Name="qeb.f.goblin.root" DisplayName="Goblin" BodyObject="QEB_goblin" Species="goblin" Tile="QEB/Forms/goblin_root_0.png" DetailColor="W" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="4" />
+      <stat Name="Agility" Bonus="8" />
+      <stat Name="Toughness" Bonus="4" />
+      <stat Name="Intelligence" Bonus="8" />
+      <stat Name="Willpower" Bonus="2" />
+      <stat Name="Ego" Bonus="2" />
+    </subtype>
+    <subtype Name="qeb.f.kobold.root" DisplayName="Kobold" BodyObject="QEB_kobold" Species="kobold" Tile="QEB/Forms/kobold_root_0.png" DetailColor="O" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="4" />
+      <stat Name="Agility" Bonus="6" />
+      <stat Name="Toughness" Bonus="6" />
+      <stat Name="Intelligence" Bonus="4" />
+      <stat Name="Willpower" Bonus="4" />
+      <stat Name="Ego" Bonus="4" />
+    </subtype>
+    <subtype Name="qeb.f.skeleton.root" DisplayName="Skeleton" BodyObject="QEB_skeleton" Species="skeleton" Tile="QEB/Forms/skeleton_root_0.png" DetailColor="m" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="6" />
+      <stat Name="Agility" Bonus="6" />
+      <stat Name="Toughness" Bonus="4" />
+      <stat Name="Intelligence" Bonus="4" />
+      <stat Name="Willpower" Bonus="6" />
+      <stat Name="Ego" Bonus="2" />
+    </subtype>
+    <subtype Name="qeb.f.snake.root" DisplayName="Snake" BodyObject="QEB_snake" Species="snake" Tile="QEB/Forms/snake_root_0.png" DetailColor="W" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="6" />
+      <stat Name="Agility" Bonus="8" />
+      <stat Name="Toughness" Bonus="6" />
+      <stat Name="Intelligence" Bonus="0" />
+      <stat Name="Willpower" Bonus="6" />
+      <stat Name="Ego" Bonus="2" />
+    </subtype>
+    <subtype Name="qeb.f.water.root" DisplayName="Lesser Water Elemental" BodyObject="QEB_water" Species="water" Tile="QEB/Forms/water_root_0.png" DetailColor="C" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="2" />
+      <stat Name="Agility" Bonus="4" />
+      <stat Name="Toughness" Bonus="8" />
+      <stat Name="Intelligence" Bonus="4" />
+      <stat Name="Willpower" Bonus="6" />
+      <stat Name="Ego" Bonus="6" />
+    </subtype>
+    <subtype Name="qeb.f.wind.root" DisplayName="Lesser Wind Elemental" BodyObject="QEB_wind" Species="wind" Tile="QEB/Forms/wind_root_0.png" DetailColor="C" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="0" />
+      <stat Name="Agility" Bonus="10" />
+      <stat Name="Toughness" Bonus="2" />
+      <stat Name="Intelligence" Bonus="6" />
+      <stat Name="Willpower" Bonus="6" />
+      <stat Name="Ego" Bonus="6" />
+    </subtype>
+    <subtype Name="qeb.f.fire.root" DisplayName="Lesser Fire Elemental" BodyObject="QEB_fire" Species="fire" Tile="QEB/Forms/fire_root_0.png" DetailColor="W" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="4" />
+      <stat Name="Agility" Bonus="6" />
+      <stat Name="Toughness" Bonus="4" />
+      <stat Name="Intelligence" Bonus="2" />
+      <stat Name="Willpower" Bonus="4" />
+      <stat Name="Ego" Bonus="10" />
+    </subtype>
+    <subtype Name="qeb.f.earth.root" DisplayName="Lesser Earth Elemental" BodyObject="QEB_earth" Species="earth" Tile="QEB/Forms/earth_root_0.png" DetailColor="W" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="10" />
+      <stat Name="Agility" Bonus="0" />
+      <stat Name="Toughness" Bonus="10" />
+      <stat Name="Intelligence" Bonus="2" />
+      <stat Name="Willpower" Bonus="2" />
+      <stat Name="Ego" Bonus="0" />
+    </subtype>
+    <subtype Name="qeb.f.ice.root" DisplayName="Lesser Ice Elemental" BodyObject="QEB_ice" Species="ice" Tile="QEB/Forms/ice_root_0.png" DetailColor="Y" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="2" />
+      <stat Name="Agility" Bonus="4" />
+      <stat Name="Toughness" Bonus="8" />
+      <stat Name="Intelligence" Bonus="6" />
+      <stat Name="Willpower" Bonus="6" />
+      <stat Name="Ego" Bonus="4" />
+    </subtype>
+    <subtype Name="qeb.f.gravity.root" DisplayName="Lesser Gravity Elemental" BodyObject="QEB_gravity" Species="gravity" Tile="QEB/Forms/gravity_root_0.png" DetailColor="M" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="2" />
+      <stat Name="Agility" Bonus="2" />
+      <stat Name="Toughness" Bonus="6" />
+      <stat Name="Intelligence" Bonus="8" />
+      <stat Name="Willpower" Bonus="8" />
+      <stat Name="Ego" Bonus="4" />
+    </subtype>
+    <subtype Name="qeb.f.angel.root" DisplayName="Angel" BodyObject="QEB_angel" Species="angel" Tile="QEB/Forms/V040/angel_root_0.png" DetailColor="b" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="2" />
+      <stat Name="Agility" Bonus="7" />
+      <stat Name="Toughness" Bonus="3" />
+      <stat Name="Intelligence" Bonus="4" />
+      <stat Name="Willpower" Bonus="8" />
+      <stat Name="Ego" Bonus="5" />
+    </subtype>
+    <subtype Name="qeb.f.devil.root" DisplayName="Devil" BodyObject="QEB_devil" Species="devil" Tile="QEB/Forms/V040/devil_root_0.png" DetailColor="W" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="5" />
+      <stat Name="Agility" Bonus="5" />
+      <stat Name="Toughness" Bonus="5" />
+      <stat Name="Intelligence" Bonus="3" />
+      <stat Name="Willpower" Bonus="7" />
+      <stat Name="Ego" Bonus="4" />
+    </subtype>
+    <subtype Name="qeb.f.taotie.root" DisplayName="Taotie" BodyObject="QEB_taotie" Species="taotie" Tile="QEB/Forms/V040/taotie_root_0.png" DetailColor="C" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="7" />
+      <stat Name="Agility" Bonus="2" />
+      <stat Name="Toughness" Bonus="8" />
+      <stat Name="Intelligence" Bonus="1" />
+      <stat Name="Willpower" Bonus="4" />
+      <stat Name="Ego" Bonus="3" />
+    </subtype>
+    <subtype Name="qeb.f.ghost.root" DisplayName="Unlaid Shade" BodyObject="QEB_ghost" Species="ghost" Tile="QEB/Forms/V050/ghost_root_0_0.png" DetailColor="b" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="-2" />
+      <stat Name="Agility" Bonus="8" />
+      <stat Name="Toughness" Bonus="1" />
+      <stat Name="Intelligence" Bonus="4" />
+      <stat Name="Willpower" Bonus="9" />
+      <stat Name="Ego" Bonus="8" />
+    </subtype>
+    <subtype Name="qeb.f.hivemind.root" DisplayName="Knotjewel Brood" BodyObject="QEB_hivemind" Species="hivemind" Tile="QEB/Forms/V050/hivemind_root_0_0.png" DetailColor="b" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="0" />
+      <stat Name="Agility" Bonus="5" />
+      <stat Name="Toughness" Bonus="3" />
+      <stat Name="Intelligence" Bonus="7" />
+      <stat Name="Willpower" Bonus="7" />
+      <stat Name="Ego" Bonus="6" />
+    </subtype>
+    <subtype Name="qeb.f.void.root" DisplayName="Lesser Void Elemental" BodyObject="QEB_void" Species="void" Tile="QEB/Forms/V050/void_root_0_0.png" DetailColor="k" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="1" />
+      <stat Name="Agility" Bonus="4" />
+      <stat Name="Toughness" Bonus="4" />
+      <stat Name="Intelligence" Bonus="4" />
+      <stat Name="Willpower" Bonus="8" />
+      <stat Name="Ego" Bonus="5" />
+    </subtype>
+    <subtype Name="qeb.f.time.root" DisplayName="Lesser Time Elemental" BodyObject="QEB_time" Species="time" Tile="QEB/Forms/V050/time_root_0_0.png" DetailColor="b" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="-1" />
+      <stat Name="Agility" Bonus="6" />
+      <stat Name="Toughness" Bonus="3" />
+      <stat Name="Intelligence" Bonus="7" />
+      <stat Name="Willpower" Bonus="8" />
+      <stat Name="Ego" Bonus="4" />
+    </subtype>
+    <subtype Name="qeb.f.space.root" DisplayName="Lesser Space Elemental" BodyObject="QEB_space" Species="space" Tile="QEB/Forms/V050/space_root_0_0.png" DetailColor="k" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="0" />
+      <stat Name="Agility" Bonus="7" />
+      <stat Name="Toughness" Bonus="4" />
+      <stat Name="Intelligence" Bonus="8" />
+      <stat Name="Willpower" Bonus="7" />
+      <stat Name="Ego" Bonus="4" />
+    </subtype>
+    <subtype Name="qeb.f.soul.root" DisplayName="Lesser Soul Elemental" BodyObject="QEB_soul" Species="soul" Tile="QEB/Forms/V050/soul_root_0_0.png" DetailColor="Y" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="1" />
+      <stat Name="Agility" Bonus="4" />
+      <stat Name="Toughness" Bonus="4" />
+      <stat Name="Intelligence" Bonus="5" />
+      <stat Name="Willpower" Bonus="8" />
+      <stat Name="Ego" Bonus="7" />
+    </subtype>
+    <subtype Name="qeb.f.kirin.root" DisplayName="Kirin Hatchling" BodyObject="QEB_kirin" Species="kirin" Tile="QEB/Forms/V050/kirin_root_0_0.png" DetailColor="k" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="4" />
+      <stat Name="Agility" Bonus="5" />
+      <stat Name="Toughness" Bonus="4" />
+      <stat Name="Intelligence" Bonus="3" />
+      <stat Name="Willpower" Bonus="6" />
+      <stat Name="Ego" Bonus="4" />
+    </subtype>
+    <subtype Name="qeb.f.draconic.root" DisplayName="Draconic Hatchling" BodyObject="QEB_draconic" Species="draconic" Tile="QEB/Forms/V050/draconic_root_0_0.png" DetailColor="Y" BaseMPGain="0" BaseHPGain="2" BaseSPGain="25" Gear="qeb.pop.starting">
+      <stat Name="Strength" Bonus="5" />
+      <stat Name="Agility" Bonus="3" />
+      <stat Name="Toughness" Bonus="5" />
+      <stat Name="Intelligence" Bonus="3" />
+      <stat Name="Willpower" Bonus="5" />
+      <stat Name="Ego" Bonus="4" />
+    </subtype>
+  </class>
+</subtypes>

@@ -1,0 +1,11 @@
+# Keep the bytes of every file exactly as exported (SHA256SUMS.txt and the asset hashes in
+# mods/QudEvolutionBenchmark/EvolutionCatalog.xml are computed over these bytes).
+* -text
+
+*.png binary
+*.ttf binary
+*.otf binary
+mods/QebCelestialFx/Bundles/** binary
+
+*.cs diff=csharp
+*.md diff=markdown

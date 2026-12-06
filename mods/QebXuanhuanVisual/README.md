@@ -1,0 +1,106 @@
+# QEB Xuanhuan Visual Overhaul 0.5.0 (optional companion mod)
+
+**0.5.0 / UNVERIFIED CONTROLLED REVIEW - pending examiner acceptance.** Caves of Qud 2.0.211.57.
+
+Optional companion to the Qud Evolution Benchmark gameplay mod (Objective G, ARCHITECTURE 2.10,
+DL-01, DL-15 to DL-19). It replaces base-game tile art, connected walls, the map glyph sheet and
+interface frames with original Xuanhuan artwork drawn procedurally, adds a high-resolution layer
+for the map and for the tile icons of the interface, and two open-licence typefaces. It adds no blueprints, saves no state and changes no game rules:
+removing it, or turning its options off, restores the base presentation.
+
+This build is not released. It has only been run in disposable test profiles; nobody has reviewed
+it by hand, and it has not been published anywhere.
+
+## Install, switch off, remove
+
+Quit Qud. Extract `QebXuanhuanVisual-0.5.0-UNVERIFIED.zip` so that its single root becomes
+`YOUR-PROFILE/Mods/QebXuanhuanVisual/manifest.json`, beside (not inside) the gameplay mod's folder
+`Mods/QudEvolutionBenchmark`. Start the game with the same `-savepath`, and enable the mod and C#
+scripting mods in the native mod manager. Use a separate profile first.
+
+- The companion has its own mod ID, `qeb.visual.xuanhuan`. The gameplay mod
+  (`qeb.mod.evolutionbenchmark`) does not need it and works identically without it.
+- It can also run without the gameplay mod: it then only re-skins the base game.
+- To switch it off without removing it, untick its five options (Options > Display) or disable the
+  mod in the mod manager. To remove it, quit Qud and delete only the `Mods/QebXuanhuanVisual`
+  folder. Saves are not affected either way: the mod stores nothing in them.
+
+## What is in the folder
+
+| Path | Content | How it takes effect |
+|---|---|---|
+| `Textures/<Folder>/…png` | 16x24 three-value tiles at the base game's own texture keys | Loaded by the game's sprite index; no code needed |
+| `Textures/QebHD/…png` | 32x48 anti-aliased twins of those tiles (and of the gameplay mod's form art) | `Code/QxvHiRes.cs` swaps them into map cells when a cell is at least 1.3x its 16x24 size; `Code/QxvUiTiles.cs` gives them to the tile icons of the interface |
+| `Textures/QebKit/Walls*/…png` | One five-tile kit per connected wall or liquid family (80x24 and 160x48) | `Code/QxvHiRes.cs` assembles the neighbour variants of each family on demand |
+| `UiTheme/Sprites/*.png`, `UiTheme/theme.txt` | Interface frames, borders, icons, main-menu backdrop; tint palette; display-font rules | `Code/QxvUiTheme.cs` writes the pixels into the game's own UI sprites and restores them when switched off |
+| `Fonts/*.ttf` (+ licence texts) | Ma Shan Zheng (brush titles), ZCOOL XiaoWei (Chinese glyph fallback), both SIL OFL 1.1 | `Code/QxvUiTheme.cs` builds TextMeshPro fonts at run time |
+| `Options.xml` | Five checkboxes under Display, all default Yes | See below |
+| `Textures/Text/<n>.png` | 256-glyph sheet for the map console (code page 437): letters rasterised from ZCOOL XiaoWei (OFL 1.1), box and symbol glyphs drawn by code | Loaded by the game's sprite index |
+| `Code/*.cs` | Three components, no Harmony, no patches, no saved data | Compiled by the game's mod loader |
+
+## Options (Options > Display)
+
+- High-resolution tiles (map and interface icons); smooth high-resolution tiles.
+- Overhauled walls (the run-time wall composer).
+- Themed interface frames; brush titles and Chinese glyph support.
+
+Every option can be changed during play; the native art comes back immediately.
+
+## Status (2026-12-03)
+
+| Part | State | Evidence |
+|---|---|---|
+| Creatures 594, items 611, furniture 405 tiles with HD twins | Built, all automatic checks pass | STATIC; creature art with HD seen in game at 2560x1440 and 1920x1080 (NATIVE) |
+| World map 249, icons 403, misc 309, terrain 249, puddles 4, liquid edge pieces 16 | Built, all automatic checks pass | STATIC; world map, ability icons and terrain seen in game (NATIVE, `ui_tour`) |
+| Map glyph sheet: 256 code-page-437 glyphs | Built, 256/256 pass | STATIC; installed in the NATIVE tour runs without errors, cells not yet examined one by one |
+| Connected walls and liquids: 89 families as kits (73 walls, 16 liquids) | Built, 89/89 pass | NATIVE: composed in game in HD and 16x24, option off restores native walls |
+| Fences, pipes, wires, tents: 443 connected pieces in 13 families | Built, 443/443 pass | STATIC |
+| Template tiles (Moon Stair and mountain world-map pieces, brick trail floor): 20 | Built, 20/20 pass | STATIC |
+| Coverage of the base game's tile keys | 2,846 of 2,849 single keys (3 have no base asset), 117 of 117 variant families | STATIC (`post_benchmark/v050/transcendent_overhaul/visual/coverage_report.md`) |
+| HD twins of the gameplay mod's 2,672 form and spawn sprites (smoothed, not redrawn) | Built | STATIC |
+| Interface theme: 117 sprites (8 of them the ending emblems, `scripts/v050/visual/ui_emblems.py`), palette, fonts | Built | NATIVE: the screens from the main menu to the world map, trade, container, save list, death popup and game summary with its seven ending marks (`post_benchmark/v050/transcendent_overhaul/visual/UI_SCREEN_MATRIX.md`); checked at 1920x1080, 1280x720 and 800x600; endings other than death were shown through a test verb only, the file browser is not yet opened |
+| High-resolution tile icons in the interface | Built | NATIVE: inventory list, category filters and ability bar; option off restores the 16x24 icons |
+
+## Known limits
+
+- With scripting mods disabled only the plain 16x24 tiles apply: no HD layer, no composed walls
+  (connected walls then show the native art except for the isolated wall piece), no interface theme.
+- The wall composer acts on the map view only. Interface icons get the 32x48 twin when the icon is
+  drawn by the game's standard tile image; any other consumer uses the 16x24 file at that key.
+- The interface icons rely on reading one private field of the game (`SpriteManager.SpriteMap`,
+  read only). If a game update renames it, the icons fall back to 16x24 and one warning is logged.
+- Interface sprites the game keeps in packed atlases, the title logo and the edition badge are left
+  as they are. Legacy (non-TextMeshPro) labels keep the game's face except the main-menu entries,
+  which get the brush face through an overlay label.
+- Body text keeps the game's own typeface; only large titles use the brush face.
+- The glyph sheet has no high-resolution twin.
+
+## How the tile keys work
+
+`Kobold.SpriteManager` indexes every `.png` below a `textures` path segment of an active mod by
+its normalised key: lower-case, `_` and `\` become `/`, cut at the first `.`; the last active mod
+wins (`Kobold/SpriteManager.cs`, VERIFIED_LOCAL, game 2.0.211.57). File naming:
+`Textures/<Folder>/<rest of key with / replaced by _>.png`, e.g. key `creatures/sw/snapjaw` is
+`Textures/Creatures/sw_snapjaw.png`. Tiles use exactly three values (transparent, black =
+foreground, white = detail); the game tints them with each blueprint's own colours, which this
+pack does not change. `LoadAfter: ["qebmodevolutionbenchmark"]` is a soft ordering hint, not a
+dependency.
+
+## Do not edit generated files by hand
+
+(The scripts and reports named in this section and in the status table belong to the development
+tree; they are not part of this package.)
+
+Everything under `Textures/` and `UiTheme/` is generated by scripts in `scripts/v050/visual/`
+(`build_visual.py` with the `cat_*.py` recipes, `wall_kit.py`, `fence_kit.py`, `liquid_singles.py`,
+`template_singles.py`, `glyph_sheet.py`, `hd_upscale.py`, `ui_menu.py`, `ui_chrome.py`, `ui_theme_cfg.py`); each has a `--check` mode that fails on any drift. Provenance
+per file is recorded under `post_benchmark/v050/transcendent_overhaul/visual/`.
+
+No base-game pixels were read or copied into any shipped file.
+
+## Licences
+
+Code and data: MIT. Original artwork: CC0 1.0. Fonts: SIL Open Font License 1.1, unmodified
+(`Fonts/MaShanZheng-OFL.txt`, `Fonts/ZCOOLXiaoWei-OFL.txt`). The map glyph sheet (`Textures/Text/`)
+is rasterised from ZCOOL XiaoWei and is distributed under the OFL 1.1 as well, not under CC0.
+Full texts: `LICENSE.md`.

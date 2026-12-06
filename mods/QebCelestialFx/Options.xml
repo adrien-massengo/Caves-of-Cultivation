@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option ID="OptionQcfEnabled" DisplayText="Celestial Effects: enable shader effects" Category="QEB Celestial Effects" Type="Checkbox" Default="Yes">
+    <helptext>Master switch. When off, Qud Evolution Benchmark draws its own tile effects exactly as it does without this mod.</helptext>
+  </option>
+  <option ID="OptionQcfMode" Requires="OptionQcfEnabled==Yes" DisplayText="Celestial Effects: mode" Category="QEB Celestial Effects" Type="Combo" Values="Full,Reduced motion,Off" Default="Full" SearchKeywords="Full Reduced motion Off">
+    <helptext>
+      {{W|Full}}: all effects.
+
+      {{W|Reduced motion}}: effects that bend or shake the map are not used and the remaining ones hold still. The option "Evolution Benchmark: reduced motion for evolution sequences" selects this mode as well.
+
+      {{W|Off}}: no shader effect; the tile effects are used.
+    </helptext>
+  </option>
+  <option ID="OptionQcfIntensity" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: intensity" Category="QEB Celestial Effects" Type="Combo" Values="Low,Normal,High" Default="Normal" SearchKeywords="Low Normal High">
+    <helptext>Scales the strength of every effect.</helptext>
+  </option>
+  <option ID="OptionQcfQuality" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: quality" Category="QEB Celestial Effects" Type="Combo" Values="Low,Normal,High" Default="Normal" SearchKeywords="Low Normal High">
+    <helptext>Limits how many effects are drawn at the same time (2, 4 or 6) and how detailed each one is. Effects over the limit are replaced by the tile effects; at Low, passive aura rims always stay tile effects. Lower it on slow graphics hardware.</helptext>
+  </option>
+  <option ID="OptionQcfFlashLimit" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: limit flashes (photosensitivity)" Category="QEB Celestial Effects" Type="Checkbox" Default="Yes">
+    <helptext>Removes effects that flash the whole map, softens the start of every effect, and starts at most three effects per second. The game option "Disable most tile-based flashing effects" turns this on as well.</helptext>
+  </option>
+  <option ID="OptionQcfAttacks" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: natural-weapon and melee hits" Category="QEB Celestial Effects" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQcfTechniques" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: techniques and summons" Category="QEB Celestial Effects" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQcfDomains" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: Dao Domains" Category="QEB Celestial Effects" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQcfUltimates" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: ultimates" Category="QEB Celestial Effects" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQcfEvolutions" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: evolutions" Category="QEB Celestial Effects" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQcfAuras" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: passive auras" Category="QEB Celestial Effects" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQcfStatus" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: status indicators" Category="QEB Celestial Effects" Type="Checkbox" Default="Yes">
+    <helptext>A restrained mark on visible creatures that carry a status of Qud Evolution Benchmark (rooted, warded, bound, ...): at most 2, 4 or 6 at a time by the quality option, the player and creatures targeting the player first, then the nearest. Read once per turn; nothing about the creatures is changed.</helptext>
+  </option>
+  <option ID="OptionQcfTargeting" Requires="OptionQcfEnabled==Yes,OptionQcfMode!=Off" DisplayText="Celestial Effects: targeting decoration" Category="QEB Celestial Effects" Type="Checkbox" Default="Yes">
+    <helptext>Reserved. This version draws nothing on area previews; the cell marks of the preview are always the game's own.</helptext>
+  </option>
+</options>

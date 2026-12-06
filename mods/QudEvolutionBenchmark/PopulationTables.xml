@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<populations>
+  <population Name="qeb.pop.starting">
+    <group Name="Items" Style="pickeach">
+      <object Blueprint="QEB_StartingWaterskin" Number="2" />
+      <object Blueprint="Sun-Dried Banana" Number="5" />
+      <object Blueprint="Cloth Robe" Number="1" />
+      <object Blueprint="Club" Number="1" />
+    </group>
+  </population>
+</populations>

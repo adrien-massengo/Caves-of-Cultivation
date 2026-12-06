@@ -1,0 +1,11 @@
+{
+  "ID": "qeb.mod.evolutionbenchmark",
+  "Title": "Caves of Cultivation",
+  "Description": "0.5.4 Caves of Cultivation / UNVERIFIED public preview. An unofficial, fan-made cultivation and monster-evolution overhaul for Caves of Qud. The first evolution of every lineage now opens at character level 5, and every evolution permanently raises all six attributes (the destination form's main attribute the most). Adds the Caves of Cultivation title screen (Options can turn it off). Twenty-two Monster lineages: 72 primary branches, 144 Holy and Demonic ascension routes, 958 forms and 936 evolutions, with natural weapons, trainable organs, Dao Domains and ultimate techniques. Optional companions: QEB Celestial Effects (needs Qud Shader Library) and QEB Xuanhuan Visual. Tested on Caves of Qud 2.0.211.58 (Windows, Direct3D 11).",
+  "Version": "0.5.4",
+  "Author": "Qud Evolution Benchmark contributors",
+  "Tags": [
+    "Genotype",
+    "Mutations"
+  ]
+}

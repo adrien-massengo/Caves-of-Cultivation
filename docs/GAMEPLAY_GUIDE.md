@@ -1,0 +1,109 @@
+# Gameplay guide
+
+This guide describes the gameplay mod as a player meets it. Numbers marked "design value" are the mod's settings,
+not the result of long play-testing. The in-game Evolution page always shows the real requirements of your build.
+
+## Starting as a monster
+
+Choose **New Game → Monster**. The genotype offers 22 species:
+Slime, Goblin, Kobold, Skeleton, Snake, Lesser Water Elemental, Lesser Wind Elemental, Lesser Fire Elemental, Lesser Earth Elemental, Lesser Ice Elemental, Lesser Gravity Elemental, Angel, Devil, Taotie, Unlaid Shade, Knotjewel Brood, Lesser Void Elemental, Lesser Time Elemental, Lesser Space Elemental, Lesser Soul Elemental, Kirin Hatchling, Draconic Hatchling.
+
+Each species has a fixed body, fixed starting organs (its mutations) and fixed starting abilities. Monsters **cannot
+buy ordinary mutations** with mutation points; instead, levelling up gives **organ mutation points (OMP)**, which
+train organs you already own (one point and one action per rank, within the game's usual caps). Mutated Human and
+True Kin are unchanged.
+
+## Evolving
+
+Open the character sheet (**Tab**) and select the **Evolution** page. It has three sections:
+
+- **Evolution** (Ctrl+1): your lineage as a tree of icons. Lanes are marked primary ("-"), Holy ("^") and Demonic
+  ("v"), so colour is never the only cue. Forms are current (@), completed (+), available (>), locked (#) or sealed
+  (x). **Ctrl+T** switches tree and list view, **Ctrl+G** fits the tree, **Ctrl+R** returns to your form, **Ctrl+B**
+  previews the evolution animation. Selecting a form shows its requirements, attribute and HP changes, anatomy, organs
+  and techniques. Inspection never commits.
+- **Natural Weapons** (Ctrl+2): temper your innate weapons (claws, fangs, horns, tails...).
+- **Organs** (Ctrl+3): train your organs with OMP.
+
+To evolve, select an available form, choose the action, then **Review evolution**, then **Become**. Evolution is
+permanent and commits the branch.
+
+**Requirements.** An evolution asks for a character level, a minimum in one attribute (the branch's main
+attribute), ranks in your core and branch organs and, on later stages of some branches, a skill. The catalogue's
+level gates are: L5 x 94, L6 x 22, L7 x 22, L8 x 22, L10 x 194, L11 x 194, L12 x 194, L13 x 194 (number of evolutions per level). The first evolution of every species is
+available from level 5.
+
+**What resets.** After an evolution your character level returns to **1** and XP to 0, and your organ ranks return
+to **1**; unused OMP is lost. What you trained is not lost: each organ keeps a *retained mastery*, and its power uses
+an effective mastery that never drops when you evolve. Identity, skills, items, compatible equipment and the world
+are kept.
+
+**Attributes.** Every evolution permanently raises all six attributes. Each branch has a **main attribute** (the
+attribute its evolutions ask for; Holy and Demonic routes have their own). The main attribute rises by at least +2,
+each of the other five by at least +1, never less than the destination form's own authored gain, and the main
+attribute always rises the most. With the default settings that is +2 / +1 / +1 / +1 / +1 / +1, 7 points per
+evolution and 35 over a five-stage branch. The gains go to base values, so they survive the level and organ-rank
+resets and saving and loading; they are applied once per evolution, a cancelled evolution grants nothing, and they
+give no attribute or mutation points. The review popup and the Evolution page show "Required character level: N"
+(met, or how many levels remain), the remaining requirements, the main attribute and a **Permanent attribute gains**
+list with the main row highlighted. Characters from earlier versions keep their attributes; the rule applies from
+their next evolution.
+
+## Branches
+
+Every species has at least two **primary branches** (72 in all), each five transformations
+long. The eleven original species also have an **Apex** cultivation branch with a cultivation organ, signature and
+support techniques, a Dao Domain and an ultimate.
+
+### Holy and Demonic ascension
+
+At the first stage of a branch the menu offers **Continue** (the primary branch), **Holy** or **Demonic** ascension.
+Ascension is irreversible: the review shows an IRREVERSIBLE warning, and the primary forms you left become sealed.
+There are 144 ascension routes. Each grants a **law organ** that adds, stage by stage, a
+signature and a support technique, a Dao Domain and its development, then an ultimate, an Enhanced Domain and a
+passive toggle. Holy laws place judgement marks that later Domain beats sentence; Demonic laws sign debts that later
+beats rupture.
+
+## Natural weapons
+
+Hitting with your own natural weapon earns *refinement*. On the Natural Weapons page you **temper** it: tiers run
+from 0 to 10, capped at twice your stage, so a starter cannot temper yet. Tiers raise the damage die, penetration and
+to-hit; some lineages add an element (Heat, Cold, Electric) from tier 2. All innate weapons share one tier and keep it
+through evolution.
+
+## Organs
+
+Organs are your mutations. Training raises an organ's rank; evolving returns ranks to 1 but keeps mastery. Each
+organ's page shows the next rank's values, the techniques it unlocks and what is still missing.
+
+## Techniques, Dao Domains and ultimates
+
+- Every targeted technique opens an **area preview** that marks each cell: guaranteed (square), secondary risk
+  (bullet), collateral (!), obstructed (#), invalid (x). Previewing and cancelling are free.
+- Techniques declare a **collateral policy** (Indiscriminate, Discriminating, Precise, Protective) and what terrain
+  they may damage. Before an Indiscriminate effect would hit a friendly or neutral creature, the game asks again.
+  Important world characters and engine objects are protected.
+- **Dao Domains** are discs centred on you (design values: radius 6, 8, 10 and 13 for the Enhanced Stage 5). Each
+  beat strikes the creatures inside; the pattern cells hit hardest. A Domain ends on death, zone change or load.
+  The **Dao Domain – Passive** toggle (off by default) keeps a small aura around you.
+- **Ultimates** are telegraphed and resolve after your next action; cast inside your own Domain they consume it.
+
+## Heat and cold
+
+Evolved Fire and Ice forms climb temperature ladders and radiate an aura that is Indiscriminate. Use the **Contain
+Heat** / **Still the Cold** toggle in settlements: an uncontained Fire form can burn villagers and turn them hostile.
+
+## Options
+
+See [INSTALL.md](../INSTALL.md#6-options).
+
+## Optional visual mods
+
+- **QEB Celestial Effects** draws attacks, techniques, Domains, ultimates, auras, summons and evolutions as
+  full-map shader effects (25 elemental matters, Holy and Demonic ornaments, motifs). It needs Qud Shader Library and
+  Windows. It has a master switch, a reduced-motion mode, intensity and quality settings and a flash limiter that is
+  on by default; it honours the game's "Disable fullscreen color effects" and "Disable fullscreen screen-warping
+  effects" options.
+- **QEB Xuanhuan Visual Overhaul** replaces the base game's tiles, connected walls, the map glyph sheet and the
+  interface frames with original cultivation-fantasy artwork, adds a high-resolution tile layer and two open-licence
+  typefaces. It changes no rules and stores nothing in saves.

@@ -1,0 +1,75 @@
+# Changelog
+
+Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a companion mod is named. This is the
+first public release of the project; earlier versions were developed privately and are listed for save-compatibility
+reference only.
+
+## 0.5.4 "Caves of Cultivation" (2026-12-06, first public release, UNVERIFIED preview)
+
+Gameplay mod (displayed title **Caves of Cultivation**, version 0.5.4):
+
+- Public name **Caves of Cultivation**; internal folder names, mod IDs, namespaces and save identifiers are unchanged,
+  so existing characters keep loading.
+- **First evolution at level 5** for all 72 primary branches of the 22 species. Before, the two historical branches
+  of each of the eleven original species opened at level 4 (22 branches) and every other first evolution at level 9
+  (50 branches). Every later evolution keeps its level (5/6/7/8 or 10/11/12/13, counted from the reset). Current
+  first-evolution level in the catalogue: 5.
+- **Permanent attribute gains**: every evolution raises the destination form's main attribute by at least +2 and each
+  other attribute by at least +1, never less than the form's own authored gain, with the main attribute always
+  strictly the largest (7 points per evolution with the default table). Gains go to base values, survive the level
+  and mutation resets and save/load, and grant no attribute or mutation points. Prospective only: existing characters
+  keep their attributes and nothing is awarded for earlier evolutions.
+- **Evolution screens**: the preview, the confirmation and the Evolution page show the required character level (met,
+  or how many levels remain), the remaining requirements, the main attribute and every permanent gain, with the main
+  attribute highlighted.
+- **Title screen**: original Caves of Cultivation title art on the main menu, with the option
+  "Caves of Cultivation: title screen art" (Options, category *Evolution Benchmark*, on by default) to turn it off.
+  Disabling the mod restores the original title.
+- Local paths removed from code comments.
+
+Companion mods:
+
+- **QEB Celestial Effects 0.5.4**: renumbered for this release only. README, manifest version and
+  description, the start-up log line and one code comment changed; the shader bundle and every other file are
+  byte-identical to 0.5.3.
+- **QEB Xuanhuan Visual Overhaul 0.5.0**: unchanged.
+
+Repository: public repository with licence notices, install and gameplay guides, a static validator and a ZIP builder.
+
+## 0.5.3 "Elemental Animation"
+
+- Gameplay mod unchanged except for its README and version.
+- **QEB Celestial Effects 0.5.3**: every shader effect redrawn with one identity per element (25 "matters", each with
+  its own shape, motion, colour ramp and residue), Holy and Demonic ornaments, a motif layer for signatures, Domains,
+  ultimates and ascensions, status indicators, and a recipe for each of the 936 evolution transitions. 230 shaders in
+  one bundle.
+
+## 0.5.2 "Celestial Shader Effects"
+
+- Gameplay mod: a small effect bus (`QebFxBus`) announcing attacks, techniques, Domains, ultimates, auras, summons and
+  evolutions as plain data; no rule, cost or save field changed.
+- New optional mod **QEB Celestial Effects** that draws those moments as full-map shader effects through Qud Shader
+  Library.
+
+## 0.5.1 "Cultivation Training Interface"
+
+- The Evolution page gains three sections: Evolution, Natural Weapons (tempering) and Organs (training), with full
+  information and actions; seven original weapon icons.
+
+## 0.5.0 "Transcendent Evolution"
+
+- Eight new starters (Ghost, Hivemind, Lesser Void, Time, Space and Soul Elementals, Kirin Hatchling, Draconic
+  Hatchling): 22 starters, 72 primary branches, 144 ascension routes, 958 forms, 936 transitions.
+- Natural weapon tempering, retained organ mastery, per-family ability scaling, collateral policies, temperature
+  ladders, a unique animation per transition, an icon evolution tree, area previews for every technique, circular
+  Dao Domains centred on the player.
+- New optional companion mod **QEB Xuanhuan Visual Overhaul** 0.5.0.
+
+## Earlier private versions
+
+- 0.4.0 "Celestial and Demonic Ascension": Angel, Devil and Taotie; Holy and Demonic ascension on every primary branch;
+  law organs, Domains, ultimates; heritage attunement.
+- 0.3.1 "Dao Domain Modes" and 0.3.0 "Apex Cultivation Expansion": Apex branches with cultivation organs, Dao Domains
+  and ultimates; Enhanced Domains and the passive Domain toggle.
+- 0.2.x: the Monster genotype with the eleven original species, fixed starting organs, branching evolution with level
+  and organ-rank reset, and the Evolution page.

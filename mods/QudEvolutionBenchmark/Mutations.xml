@@ -1,0 +1,296 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mutations>
+  <category Name="QEBMonsters" DisplayName="Monster Organs" ExcludeFromPool="true">
+    <mutation Name="Ascendant Frame" Class="QebAscendant" Cost="0" MaxSelected="1" Tile="QEB/Mutations/ascendant_icon.png" />
+    <mutation Name="Flow Gland" Class="QebSlimeSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_core_icon.png" />
+    <mutation Name="Reinforced Ribs" Class="QebSkeletonSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/skeleton_core_icon.png" />
+    <mutation Name="Current Membrane" Class="QebWaterSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/water_core_icon.png" />
+    <mutation Name="Slick Core" Class="QebSlimeCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_core_icon.png" />
+    <mutation Name="Corrode Organ" Class="QebSlimeDigestor" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_digestor_icon.png" />
+    <mutation Name="Harden Organ" Class="QebSlimeBastion" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_bastion_icon.png" />
+    <mutation Name="Scavenger Nerves" Class="QebGoblinCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/goblin_core_icon.png" />
+    <mutation Name="Ravage Organ" Class="QebGoblinRaider" Cost="0" MaxSelected="1" Tile="QEB/Abilities/goblin_raider_icon.png" />
+    <mutation Name="Arc Trap Organ" Class="QebGoblinSaboteur" Cost="0" MaxSelected="1" Tile="QEB/Abilities/goblin_saboteur_icon.png" />
+    <mutation Name="Drake Spark" Class="QebKoboldCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/kobold_core_icon.png" />
+    <mutation Name="Breath Organ" Class="QebKoboldDragon" Cost="0" MaxSelected="1" Tile="QEB/Abilities/kobold_dragon_icon.png" />
+    <mutation Name="Stoneguard Organ" Class="QebKoboldDelver" Cost="0" MaxSelected="1" Tile="QEB/Abilities/kobold_delver_icon.png" />
+    <mutation Name="Bone Lattice" Class="QebSkeletonCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/skeleton_core_icon.png" />
+    <mutation Name="Grave Strike Organ" Class="QebSkeletonKnight" Cost="0" MaxSelected="1" Tile="QEB/Abilities/skeleton_knight_icon.png" />
+    <mutation Name="Grave Whisper Organ" Class="QebSkeletonOracle" Cost="0" MaxSelected="1" Tile="QEB/Abilities/skeleton_oracle_icon.png" />
+    <mutation Name="Venom Glands" Class="QebSnakeCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/snake_core_icon.png" />
+    <mutation Name="Toxin Lance Organ" Class="QebSnakeVenom" Cost="0" MaxSelected="1" Tile="QEB/Abilities/snake_venom_icon.png" />
+    <mutation Name="Crush Organ" Class="QebSnakeConstrictor" Cost="0" MaxSelected="1" Tile="QEB/Abilities/snake_constrictor_icon.png" />
+    <mutation Name="Flow Essence" Class="QebWaterCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/water_core_icon.png" />
+    <mutation Name="Surge Organ" Class="QebWaterTide" Cost="0" MaxSelected="1" Tile="QEB/Abilities/water_tide_icon.png" />
+    <mutation Name="Mend Organ" Class="QebWaterFrostspring" Cost="0" MaxSelected="1" Tile="QEB/Abilities/water_frostspring_icon.png" />
+    <mutation Name="Gale Essence" Class="QebWindCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/wind_core_icon.png" />
+    <mutation Name="Thunderbolt Organ" Class="QebWindStorm" Cost="0" MaxSelected="1" Tile="QEB/Abilities/wind_storm_icon.png" />
+    <mutation Name="Slipstream Organ" Class="QebWindZephyr" Cost="0" MaxSelected="1" Tile="QEB/Abilities/wind_zephyr_icon.png" />
+    <mutation Name="Flame Essence" Class="QebFireCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/fire_core_icon.png" />
+    <mutation Name="Conflagrate Organ" Class="QebFireInferno" Cost="0" MaxSelected="1" Tile="QEB/Abilities/fire_inferno_icon.png" />
+    <mutation Name="Rekindle Organ" Class="QebFirePhoenix" Cost="0" MaxSelected="1" Tile="QEB/Abilities/fire_phoenix_icon.png" />
+    <mutation Name="Stone Essence" Class="QebEarthCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/earth_core_icon.png" />
+    <mutation Name="Fortify Organ" Class="QebEarthBulwark" Cost="0" MaxSelected="1" Tile="QEB/Abilities/earth_bulwark_icon.png" />
+    <mutation Name="Rupture Organ" Class="QebEarthQuake" Cost="0" MaxSelected="1" Tile="QEB/Abilities/earth_quake_icon.png" />
+    <mutation Name="Rime Essence" Class="QebIceCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/ice_core_icon.png" />
+    <mutation Name="Ice Wall Organ" Class="QebIceGlacier" Cost="0" MaxSelected="1" Tile="QEB/Abilities/ice_glacier_icon.png" />
+    <mutation Name="Hailburst Organ" Class="QebIceBlizzard" Cost="0" MaxSelected="1" Tile="QEB/Abilities/ice_blizzard_icon.png" />
+    <mutation Name="Mass Essence" Class="QebGravityCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/gravity_core_icon.png" />
+    <mutation Name="Collapse Organ" Class="QebGravitySingularity" Cost="0" MaxSelected="1" Tile="QEB/Abilities/gravity_singularity_icon.png" />
+    <mutation Name="Orbit Step Organ" Class="QebGravityOrbit" Cost="0" MaxSelected="1" Tile="QEB/Abilities/gravity_orbit_icon.png" />
+    <mutation Name="Scavenger Fingers" Class="QebGoblinSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/goblin_core_icon.png" />
+    <mutation Name="Coiling Muscles" Class="QebSnakeSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/snake_core_icon.png" />
+    <mutation Name="Air Cushion" Class="QebWindSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/wind_core_icon.png" />
+    <mutation Name="Digging Claws" Class="QebKoboldSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/kobold_core_icon.png" />
+    <mutation Name="Stone Hide" Class="QebEarthSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/earth_core_icon.png" />
+    <mutation Name="Living Furnace" Class="QebFireSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/fire_core_icon.png" />
+    <mutation Name="Frost Skin" Class="QebIceSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/ice_core_icon.png" />
+    <mutation Name="Orbit Shield" Class="QebGravitySecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/gravity_core_icon.png" />
+    <mutation Name="Confluence Core" Class="QebApexSlime" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_apex_s_icon.png" />
+    <mutation Name="Edict Heart" Class="QebApexGoblin" Cost="0" MaxSelected="1" Tile="QEB/Abilities/goblin_apex_s_icon.png" />
+    <mutation Name="Crucible Meridian" Class="QebApexKobold" Cost="0" MaxSelected="1" Tile="QEB/Abilities/kobold_apex_s_icon.png" />
+    <mutation Name="Sepulchral Crownseed" Class="QebApexSkeleton" Cost="0" MaxSelected="1" Tile="QEB/Abilities/skeleton_apex_s_icon.png" />
+    <mutation Name="Deluge Pearl" Class="QebApexSnake" Cost="0" MaxSelected="1" Tile="QEB/Abilities/snake_apex_s_icon.png" />
+    <mutation Name="Hadopelagic Heart" Class="QebApexWater" Cost="0" MaxSelected="1" Tile="QEB/Abilities/water_apex_s_icon.png" />
+    <mutation Name="Firmament Lung" Class="QebApexWind" Cost="0" MaxSelected="1" Tile="QEB/Abilities/wind_apex_s_icon.png" />
+    <mutation Name="Heliarch Nucleus" Class="QebApexFire" Cost="0" MaxSelected="1" Tile="QEB/Abilities/fire_apex_s_icon.png" />
+    <mutation Name="Orogenic Heart" Class="QebApexEarth" Cost="0" MaxSelected="1" Tile="QEB/Abilities/earth_apex_s_icon.png" />
+    <mutation Name="Pale Solstice Core" Class="QebApexIce" Cost="0" MaxSelected="1" Tile="QEB/Abilities/ice_apex_s_icon.png" />
+    <mutation Name="Apsis Nucleus" Class="QebApexGravity" Cost="0" MaxSelected="1" Tile="QEB/Abilities/gravity_apex_s_icon.png" />
+    <mutation Name="Stress Vacuole" Class="QebLaw_slime_bastion" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/slime_bastion_heritage.png" />
+    <mutation Name="Catalyst Cilia" Class="QebLaw_slime_digestor" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/slime_digestor_heritage.png" />
+    <mutation Name="Mercy Vacuole (apex)" DisplayName="Mercy Vacuole" Class="QebLaw_slime_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/slime_apex_holy.png" />
+    <mutation Name="Mercy Vacuole (bastion)" DisplayName="Mercy Vacuole" Class="QebLaw_slime_bastion_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/slime_bastion_holy.png" />
+    <mutation Name="Mercy Vacuole (digestor)" DisplayName="Mercy Vacuole" Class="QebLaw_slime_digestor_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/slime_digestor_holy.png" />
+    <mutation Name="Widow Culture (apex)" DisplayName="Widow Culture" Class="QebLaw_slime_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/slime_apex_demonic.png" />
+    <mutation Name="Widow Culture (bastion)" DisplayName="Widow Culture" Class="QebLaw_slime_bastion_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/slime_bastion_demonic.png" />
+    <mutation Name="Widow Culture (digestor)" DisplayName="Widow Culture" Class="QebLaw_slime_digestor_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/slime_digestor_demonic.png" />
+    <mutation Name="Spur Reflex" Class="QebLaw_goblin_raider" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/goblin_raider_heritage.png" />
+    <mutation Name="Circuit Eyetooth" Class="QebLaw_goblin_saboteur" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/goblin_saboteur_heritage.png" />
+    <mutation Name="Witness Knuckles (apex)" DisplayName="Witness Knuckles" Class="QebLaw_goblin_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/goblin_apex_holy.png" />
+    <mutation Name="Witness Knuckles (raider)" DisplayName="Witness Knuckles" Class="QebLaw_goblin_raider_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/goblin_raider_holy.png" />
+    <mutation Name="Witness Knuckles (saboteur)" DisplayName="Witness Knuckles" Class="QebLaw_goblin_saboteur_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/goblin_saboteur_holy.png" />
+    <mutation Name="Liability Tendon (apex)" DisplayName="Liability Tendon" Class="QebLaw_goblin_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/goblin_apex_demonic.png" />
+    <mutation Name="Liability Tendon (raider)" DisplayName="Liability Tendon" Class="QebLaw_goblin_raider_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/goblin_raider_demonic.png" />
+    <mutation Name="Liability Tendon (saboteur)" DisplayName="Liability Tendon" Class="QebLaw_goblin_saboteur_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/goblin_saboteur_demonic.png" />
+    <mutation Name="Resonant Scute" Class="QebLaw_kobold_delver" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/kobold_delver_heritage.png" />
+    <mutation Name="Wyrm Bellows" Class="QebLaw_kobold_dragon" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/kobold_dragon_heritage.png" />
+    <mutation Name="Steward Bellows (apex)" DisplayName="Steward Bellows" Class="QebLaw_kobold_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/kobold_apex_holy.png" />
+    <mutation Name="Steward Bellows (delver)" DisplayName="Steward Bellows" Class="QebLaw_kobold_delver_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/kobold_delver_holy.png" />
+    <mutation Name="Steward Bellows (dragon)" DisplayName="Steward Bellows" Class="QebLaw_kobold_dragon_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/kobold_dragon_holy.png" />
+    <mutation Name="Root Furnace (apex)" DisplayName="Root Furnace" Class="QebLaw_kobold_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/kobold_apex_demonic.png" />
+    <mutation Name="Root Furnace (delver)" DisplayName="Root Furnace" Class="QebLaw_kobold_delver_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/kobold_delver_demonic.png" />
+    <mutation Name="Root Furnace (dragon)" DisplayName="Root Furnace" Class="QebLaw_kobold_dragon_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/kobold_dragon_demonic.png" />
+    <mutation Name="Standard Sternum" Class="QebLaw_skeleton_knight" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/skeleton_knight_heritage.png" />
+    <mutation Name="Omen Hyoid" Class="QebLaw_skeleton_oracle" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/skeleton_oracle_heritage.png" />
+    <mutation Name="Reliquary Sternum (apex)" DisplayName="Reliquary Sternum" Class="QebLaw_skeleton_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/skeleton_apex_holy.png" />
+    <mutation Name="Reliquary Sternum (knight)" DisplayName="Reliquary Sternum" Class="QebLaw_skeleton_knight_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/skeleton_knight_holy.png" />
+    <mutation Name="Reliquary Sternum (oracle)" DisplayName="Reliquary Sternum" Class="QebLaw_skeleton_oracle_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/skeleton_oracle_holy.png" />
+    <mutation Name="Marrow Ledger (apex)" DisplayName="Marrow Ledger" Class="QebLaw_skeleton_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/skeleton_apex_demonic.png" />
+    <mutation Name="Marrow Ledger (knight)" DisplayName="Marrow Ledger" Class="QebLaw_skeleton_knight_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/skeleton_knight_demonic.png" />
+    <mutation Name="Marrow Ledger (oracle)" DisplayName="Marrow Ledger" Class="QebLaw_skeleton_oracle_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/skeleton_oracle_demonic.png" />
+    <mutation Name="Grip Myomere" Class="QebLaw_snake_constrictor" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/snake_constrictor_heritage.png" />
+    <mutation Name="Bile Meridian" Class="QebLaw_snake_venom" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/snake_venom_heritage.png" />
+    <mutation Name="Pilgrim Pearl (apex)" DisplayName="Pilgrim Pearl" Class="QebLaw_snake_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/snake_apex_holy.png" />
+    <mutation Name="Pilgrim Pearl (constrictor)" DisplayName="Pilgrim Pearl" Class="QebLaw_snake_constrictor_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/snake_constrictor_holy.png" />
+    <mutation Name="Pilgrim Pearl (venom)" DisplayName="Pilgrim Pearl" Class="QebLaw_snake_venom_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/snake_venom_holy.png" />
+    <mutation Name="Floodfang Sac (apex)" DisplayName="Floodfang Sac" Class="QebLaw_snake_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/snake_apex_demonic.png" />
+    <mutation Name="Floodfang Sac (constrictor)" DisplayName="Floodfang Sac" Class="QebLaw_snake_constrictor_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/snake_constrictor_demonic.png" />
+    <mutation Name="Floodfang Sac (venom)" DisplayName="Floodfang Sac" Class="QebLaw_snake_venom_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/snake_venom_demonic.png" />
+    <mutation Name="Fogstone Pearl" Class="QebLaw_water_frostspring" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/water_frostspring_heritage.png" />
+    <mutation Name="Shoal Chamber" Class="QebLaw_water_tide" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/water_tide_heritage.png" />
+    <mutation Name="Decanter Pearl (apex)" DisplayName="Decanter Pearl" Class="QebLaw_water_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/water_apex_holy.png" />
+    <mutation Name="Decanter Pearl (frostspring)" DisplayName="Decanter Pearl" Class="QebLaw_water_frostspring_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/water_frostspring_holy.png" />
+    <mutation Name="Decanter Pearl (tide)" DisplayName="Decanter Pearl" Class="QebLaw_water_tide_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/water_tide_holy.png" />
+    <mutation Name="Trench Lung (apex)" DisplayName="Trench Lung" Class="QebLaw_water_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/water_apex_demonic.png" />
+    <mutation Name="Trench Lung (frostspring)" DisplayName="Trench Lung" Class="QebLaw_water_frostspring_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/water_frostspring_demonic.png" />
+    <mutation Name="Trench Lung (tide)" DisplayName="Trench Lung" Class="QebLaw_water_tide_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/water_tide_demonic.png" />
+    <mutation Name="Thunder Vane" Class="QebLaw_wind_storm" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/wind_storm_heritage.png" />
+    <mutation Name="Slipstream Gill" Class="QebLaw_wind_zephyr" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/wind_zephyr_heritage.png" />
+    <mutation Name="Breath Meridian (apex)" DisplayName="Breath Meridian" Class="QebLaw_wind_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/wind_apex_holy.png" />
+    <mutation Name="Breath Meridian (storm)" DisplayName="Breath Meridian" Class="QebLaw_wind_storm_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/wind_storm_holy.png" />
+    <mutation Name="Breath Meridian (zephyr)" DisplayName="Breath Meridian" Class="QebLaw_wind_zephyr_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/wind_zephyr_holy.png" />
+    <mutation Name="Void Vane (apex)" DisplayName="Void Vane" Class="QebLaw_wind_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/wind_apex_demonic.png" />
+    <mutation Name="Void Vane (storm)" DisplayName="Void Vane" Class="QebLaw_wind_storm_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/wind_storm_demonic.png" />
+    <mutation Name="Void Vane (zephyr)" DisplayName="Void Vane" Class="QebLaw_wind_zephyr_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/wind_zephyr_demonic.png" />
+    <mutation Name="Red Draft Heart" Class="QebLaw_fire_inferno" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/fire_inferno_heritage.png" />
+    <mutation Name="Flight Coal" Class="QebLaw_fire_phoenix" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/fire_phoenix_heritage.png" />
+    <mutation Name="Solar Gavel (apex)" DisplayName="Solar Gavel" Class="QebLaw_fire_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/fire_apex_holy.png" />
+    <mutation Name="Solar Gavel (inferno)" DisplayName="Solar Gavel" Class="QebLaw_fire_inferno_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/fire_inferno_holy.png" />
+    <mutation Name="Solar Gavel (phoenix)" DisplayName="Solar Gavel" Class="QebLaw_fire_phoenix_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/fire_phoenix_holy.png" />
+    <mutation Name="Debt Wick (apex)" DisplayName="Debt Wick" Class="QebLaw_fire_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/fire_apex_demonic.png" />
+    <mutation Name="Debt Wick (inferno)" DisplayName="Debt Wick" Class="QebLaw_fire_inferno_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/fire_inferno_demonic.png" />
+    <mutation Name="Debt Wick (phoenix)" DisplayName="Debt Wick" Class="QebLaw_fire_phoenix_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/fire_phoenix_demonic.png" />
+    <mutation Name="Loadstone Kernel" Class="QebLaw_earth_bulwark" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/earth_bulwark_heritage.png" />
+    <mutation Name="Crackstone Nerve" Class="QebLaw_earth_quake" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/earth_quake_heritage.png" />
+    <mutation Name="Keystone Heart (apex)" DisplayName="Keystone Heart" Class="QebLaw_earth_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/earth_apex_holy.png" />
+    <mutation Name="Keystone Heart (bulwark)" DisplayName="Keystone Heart" Class="QebLaw_earth_bulwark_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/earth_bulwark_holy.png" />
+    <mutation Name="Keystone Heart (quake)" DisplayName="Keystone Heart" Class="QebLaw_earth_quake_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/earth_quake_holy.png" />
+    <mutation Name="Seam Gullet (apex)" DisplayName="Seam Gullet" Class="QebLaw_earth_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/earth_apex_demonic.png" />
+    <mutation Name="Seam Gullet (bulwark)" DisplayName="Seam Gullet" Class="QebLaw_earth_bulwark_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/earth_bulwark_demonic.png" />
+    <mutation Name="Seam Gullet (quake)" DisplayName="Seam Gullet" Class="QebLaw_earth_quake_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/earth_quake_demonic.png" />
+    <mutation Name="Snow Lung" Class="QebLaw_ice_blizzard" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/ice_blizzard_heritage.png" />
+    <mutation Name="Shelf Prism" Class="QebLaw_ice_glacier" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/ice_glacier_heritage.png" />
+    <mutation Name="Witness Prism (apex)" DisplayName="Witness Prism" Class="QebLaw_ice_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/ice_apex_holy.png" />
+    <mutation Name="Witness Prism (blizzard)" DisplayName="Witness Prism" Class="QebLaw_ice_blizzard_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/ice_blizzard_holy.png" />
+    <mutation Name="Witness Prism (glacier)" DisplayName="Witness Prism" Class="QebLaw_ice_glacier_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/ice_glacier_holy.png" />
+    <mutation Name="Mirror Marrow (apex)" DisplayName="Mirror Marrow" Class="QebLaw_ice_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/ice_apex_demonic.png" />
+    <mutation Name="Mirror Marrow (blizzard)" DisplayName="Mirror Marrow" Class="QebLaw_ice_blizzard_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/ice_blizzard_demonic.png" />
+    <mutation Name="Mirror Marrow (glacier)" DisplayName="Mirror Marrow" Class="QebLaw_ice_glacier_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/ice_glacier_demonic.png" />
+    <mutation Name="Pendulum Iris" Class="QebLaw_gravity_orbit" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/gravity_orbit_heritage.png" />
+    <mutation Name="Compression Navel" Class="QebLaw_gravity_singularity" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/gravity_singularity_heritage.png" />
+    <mutation Name="Mandate Gyre (apex)" DisplayName="Mandate Gyre" Class="QebLaw_gravity_apex_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/gravity_apex_holy.png" />
+    <mutation Name="Mandate Gyre (orbit)" DisplayName="Mandate Gyre" Class="QebLaw_gravity_orbit_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/gravity_orbit_holy.png" />
+    <mutation Name="Mandate Gyre (singularity)" DisplayName="Mandate Gyre" Class="QebLaw_gravity_singularity_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/gravity_singularity_holy.png" />
+    <mutation Name="Inward Crown (apex)" DisplayName="Inward Crown" Class="QebLaw_gravity_apex_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/gravity_apex_demonic.png" />
+    <mutation Name="Inward Crown (orbit)" DisplayName="Inward Crown" Class="QebLaw_gravity_orbit_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/gravity_orbit_demonic.png" />
+    <mutation Name="Inward Crown (singularity)" DisplayName="Inward Crown" Class="QebLaw_gravity_singularity_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/gravity_singularity_demonic.png" />
+    <mutation Name="Antiphon Lungs" Class="QebLaw_angel_choir" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_choir.png" />
+    <mutation Name="Dawn Lens" Class="QebLaw_angel_lantern" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_lantern.png" />
+    <mutation Name="High Mandate Diadem" Class="QebLaw_angel_mandate" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_mandate.png" />
+    <mutation Name="Concordance Halo (choir)" DisplayName="Concordance Halo" Class="QebLaw_angel_choir_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_choir_holy.png" />
+    <mutation Name="Concordance Halo (lantern)" DisplayName="Concordance Halo" Class="QebLaw_angel_lantern_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_lantern_holy.png" />
+    <mutation Name="Concordance Halo (mandate)" DisplayName="Concordance Halo" Class="QebLaw_angel_mandate_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_mandate_holy.png" />
+    <mutation Name="Broken Mandate (choir)" DisplayName="Broken Mandate" Class="QebLaw_angel_choir_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_choir_demonic.png" />
+    <mutation Name="Broken Mandate (lantern)" DisplayName="Broken Mandate" Class="QebLaw_angel_lantern_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_lantern_demonic.png" />
+    <mutation Name="Broken Mandate (mandate)" DisplayName="Broken Mandate" Class="QebLaw_angel_mandate_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_mandate_demonic.png" />
+    <mutation Name="Clause Heart" Class="QebLaw_devil_covenant" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_covenant.png" />
+    <mutation Name="Cinder Meridians" Class="QebLaw_devil_pyre" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_pyre.png" />
+    <mutation Name="Sepulchral Larynx" Class="QebLaw_devil_sepulchre" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_sepulchre.png" />
+    <mutation Name="Absolution Furnace (covenant)" DisplayName="Absolution Furnace" Class="QebLaw_devil_covenant_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_covenant_holy.png" />
+    <mutation Name="Absolution Furnace (pyre)" DisplayName="Absolution Furnace" Class="QebLaw_devil_pyre_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_pyre_holy.png" />
+    <mutation Name="Absolution Furnace (sepulchre)" DisplayName="Absolution Furnace" Class="QebLaw_devil_sepulchre_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_sepulchre_holy.png" />
+    <mutation Name="Cinder Signet (covenant)" DisplayName="Cinder Signet" Class="QebLaw_devil_covenant_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_covenant_demonic.png" />
+    <mutation Name="Cinder Signet (pyre)" DisplayName="Cinder Signet" Class="QebLaw_devil_pyre_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_pyre_demonic.png" />
+    <mutation Name="Cinder Signet (sepulchre)" DisplayName="Cinder Signet" Class="QebLaw_devil_sepulchre_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_sepulchre_demonic.png" />
+    <mutation Name="Bifurcated Stomach" Class="QebLaw_taotie_crucible" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_crucible.png" />
+    <mutation Name="Famine Comb" Class="QebLaw_taotie_famine" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_famine.png" />
+    <mutation Name="Echo Crop" Class="QebLaw_taotie_reliquary" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_reliquary.png" />
+    <mutation Name="White Kiln Stomach (crucible)" DisplayName="White Kiln Stomach" Class="QebLaw_taotie_crucible_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_crucible_holy.png" />
+    <mutation Name="White Kiln Stomach (famine)" DisplayName="White Kiln Stomach" Class="QebLaw_taotie_famine_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_famine_holy.png" />
+    <mutation Name="White Kiln Stomach (reliquary)" DisplayName="White Kiln Stomach" Class="QebLaw_taotie_reliquary_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_reliquary_holy.png" />
+    <mutation Name="Hunger Reservoir (crucible)" DisplayName="Hunger Reservoir" Class="QebLaw_taotie_crucible_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_crucible_demonic.png" />
+    <mutation Name="Hunger Reservoir (famine)" DisplayName="Hunger Reservoir" Class="QebLaw_taotie_famine_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_famine_demonic.png" />
+    <mutation Name="Hunger Reservoir (reliquary)" DisplayName="Hunger Reservoir" Class="QebLaw_taotie_reliquary_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_reliquary_demonic.png" />
+    <mutation Name="Embryonic Halo" Class="QebStarter_angel_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_core.png" />
+    <mutation Name="Pinion Cartilage" Class="QebStarter_angel_secondary" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/angel_secondary.png" />
+    <mutation Name="Cinder Ventricle" Class="QebStarter_devil_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_core.png" />
+    <mutation Name="Contract Tendon" Class="QebStarter_devil_secondary" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/devil_secondary.png" />
+    <mutation Name="First Stomach" Class="QebStarter_taotie_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_core.png" />
+    <mutation Name="Digestive Plate" Class="QebStarter_taotie_secondary" Cost="0" MaxSelected="1" Tile="QEB/Organs/V040/taotie_secondary.png" />
+    <mutation Name="Unlaid Veil" Class="QebStarter_ghost_unlaid" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_unlaid.png" />
+    <mutation Name="Murmur Behind the Wall" Class="QebStarter_ghost_murmur" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_murmur.png" />
+    <mutation Name="Grave-Chill Core" Class="QebStarter_ghost_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_core.png" />
+    <mutation Name="Lintel-Knot" Class="QebLaw_ghost_haunt" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_haunt.png" />
+    <mutation Name="Seep-Marrow Veil" Class="QebLaw_ghost_veil" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_veil.png" />
+    <mutation Name="Hun-and-Po Seat" Class="QebLaw_ghost_nether" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_nether.png" />
+    <mutation Name="Ancestral Tablet-Hun" Class="QebLaw_ghost_haunt_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_haunt_holy.png" />
+    <mutation Name="Lamp-Seam Heart" Class="QebLaw_ghost_veil_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_veil_holy.png" />
+    <mutation Name="Mirror of Deeds" Class="QebLaw_ghost_nether_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_nether_holy.png" />
+    <mutation Name="Needle-Throat Hunger" Class="QebLaw_ghost_haunt_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_haunt_demonic.png" />
+    <mutation Name="Bricked-In Grudge" Class="QebLaw_ghost_veil_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_veil_demonic.png" />
+    <mutation Name="Broken-Bridge Seat" Class="QebLaw_ghost_nether_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/ghost_nether_demonic.png" />
+    <mutation Name="Knot of Many Bodies" Class="QebStarter_hivemind_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_core.png" />
+    <mutation Name="Clicking Thread" Class="QebStarter_hivemind_click" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_click.png" />
+    <mutation Name="Unopened Maw" Class="QebStarter_hivemind_maw" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_maw.png" />
+    <mutation Name="Step-Drum Ganglion" Class="QebLaw_hivemind_swarm" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_swarm.png" />
+    <mutation Name="Mother-Bead" Class="QebLaw_hivemind_mother" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_mother.png" />
+    <mutation Name="Jewel-Thread Spinneret" Class="QebLaw_hivemind_lattice" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_lattice.png" />
+    <mutation Name="Ledger-Ganglion" Class="QebLaw_hivemind_swarm_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_swarm_holy.png" />
+    <mutation Name="Law-Bead" Class="QebLaw_hivemind_mother_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_mother_holy.png" />
+    <mutation Name="Facet-Spinneret" Class="QebLaw_hivemind_lattice_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_lattice_holy.png" />
+    <mutation Name="Unbored Gut" Class="QebLaw_hivemind_swarm_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_swarm_demonic.png" />
+    <mutation Name="Bitter-Comb Crop" Class="QebLaw_hivemind_mother_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_mother_demonic.png" />
+    <mutation Name="Drinking Spinneret" Class="QebLaw_hivemind_lattice_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/hivemind_lattice_demonic.png" />
+    <mutation Name="Lacuna Core" Class="QebStarter_void_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_core.png" />
+    <mutation Name="Quieting Rim" Class="QebStarter_void_secondary" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_secondary.png" />
+    <mutation Name="Hollow Ventricle" Class="QebStarter_void_tertiary" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_tertiary.png" />
+    <mutation Name="Palimpsest Marrow" Class="QebLaw_void_erasure" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_erasure.png" />
+    <mutation Name="Gourd-Hollow Heart" Class="QebLaw_void_vessel" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_vessel.png" />
+    <mutation Name="Stillmarrow" Class="QebLaw_void_quietus" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_quietus.png" />
+    <mutation Name="White-Knife Ventricle" Class="QebLaw_void_erasure_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_erasure_holy.png" />
+    <mutation Name="Alms-Bowl Sternum" Class="QebLaw_void_vessel_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_vessel_holy.png" />
+    <mutation Name="Closed-Mouth Seal-Gland" Class="QebLaw_void_quietus_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_quietus_holy.png" />
+    <mutation Name="Margin-Gullet" Class="QebLaw_void_erasure_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_erasure_demonic.png" />
+    <mutation Name="Siphon Throat" Class="QebLaw_void_vessel_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_vessel_demonic.png" />
+    <mutation Name="Kalpa-Ash Lung" Class="QebLaw_void_quietus_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/void_quietus_demonic.png" />
+    <mutation Name="Clepsydra Heart" Class="QebStarter_time_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_core.png" />
+    <mutation Name="Gnomon Root" Class="QebStarter_time_gnomon" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_gnomon.png" />
+    <mutation Name="Drip Reservoir" Class="QebStarter_time_reservoir" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_reservoir.png" />
+    <mutation Name="Escapement Ventricle" Class="QebLaw_time_hastening" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_hastening.png" />
+    <mutation Name="Stillwater Bladder" Class="QebLaw_time_stilled" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_stilled.png" />
+    <mutation Name="Recurrence Valve" Class="QebLaw_time_echo" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_echo.png" />
+    <mutation Name="Ripening Gnomon" Class="QebLaw_time_hastening_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_hastening_holy.png" />
+    <mutation Name="Sanctuary Meniscus" Class="QebLaw_time_stilled_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_stilled_holy.png" />
+    <mutation Name="Witness Seal" Class="QebLaw_time_echo_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_echo_holy.png" />
+    <mutation Name="Lifespan Gullet" Class="QebLaw_time_hastening_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_hastening_demonic.png" />
+    <mutation Name="Resin Craw" Class="QebLaw_time_stilled_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_stilled_demonic.png" />
+    <mutation Name="Split-Road Hook" Class="QebLaw_time_echo_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/time_echo_demonic.png" />
+    <mutation Name="Crease Heart" Class="QebStarter_space_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_core.png" />
+    <mutation Name="Seam Membrane" Class="QebStarter_space_secondary" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_secondary.png" />
+    <mutation Name="Whetted Crease" Class="QebStarter_space_whetted" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_whetted.png" />
+    <mutation Name="Pleat Ganglion" Class="QebLaw_space_crease" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_crease.png" />
+    <mutation Name="Selvedge Lining" Class="QebLaw_space_seam" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_seam.png" />
+    <mutation Name="Honed Interval" Class="QebLaw_space_edge" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_edge.png" />
+    <mutation Name="Lamp-Pleat Writ" Class="QebLaw_space_crease_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_crease_holy.png" />
+    <mutation Name="Cloister Selvedge" Class="QebLaw_space_seam_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_seam_holy.png" />
+    <mutation Name="Plumb-Line Conscience" Class="QebLaw_space_edge_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_edge_holy.png" />
+    <mutation Name="Throat-Pleat" Class="QebLaw_space_crease_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_crease_demonic.png" />
+    <mutation Name="Pocket-Stomach" Class="QebLaw_space_seam_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_seam_demonic.png" />
+    <mutation Name="Notched Interval" Class="QebLaw_space_edge_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/space_edge_demonic.png" />
+    <mutation Name="Hun-Lantern Kernel" Class="QebStarter_soul_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_core.png" />
+    <mutation Name="Po-Anchor" Class="QebStarter_soul_secondary" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_secondary.png" />
+    <mutation Name="Name-Knot" Class="QebStarter_soul_tertiary" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_tertiary.png" />
+    <mutation Name="Lamp-Tether Spine" Class="QebLaw_soul_lantern" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_lantern.png" />
+    <mutation Name="Name-Stele Marrow" Class="QebLaw_soul_pressure" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_pressure.png" />
+    <mutation Name="Knot-Reading Filaments" Class="QebLaw_soul_rend" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_rend.png" />
+    <mutation Name="Halo-Wick" Class="QebLaw_soul_lantern_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_lantern_holy.png" />
+    <mutation Name="Mirror-Plate Heart" Class="QebLaw_soul_pressure_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_pressure_holy.png" />
+    <mutation Name="Clean-Thread Reel" Class="QebLaw_soul_rend_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_rend_holy.png" />
+    <mutation Name="Cage-Rib Gullet" Class="QebLaw_soul_lantern_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_lantern_demonic.png" />
+    <mutation Name="Name-Gizzard" Class="QebLaw_soul_pressure_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_pressure_demonic.png" />
+    <mutation Name="Seven-Mouthed Gullet" Class="QebLaw_soul_rend_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/soul_rend_demonic.png" />
+    <mutation Name="Omen-Horn" Class="QebStarter_kirin_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_core.png" />
+    <mutation Name="Fivefold Pelt" Class="QebStarter_kirin_pelt" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_pelt.png" />
+    <mutation Name="Graze-Not Hooves" Class="QebStarter_kirin_hooves" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_hooves.png" />
+    <mutation Name="Hearth-Coal Marrow" Class="QebLaw_kirin_flame" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_flame.png" />
+    <mutation Name="Wellspring Hocks" Class="QebLaw_kirin_tide" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_tide.png" />
+    <mutation Name="Underyellow Belly" Class="QebLaw_kirin_loam" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_loam.png" />
+    <mutation Name="Sap-Marrow Antlers" Class="QebLaw_kirin_verdant" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_verdant.png" />
+    <mutation Name="Whetstone Scales" Class="QebLaw_kirin_aurous" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_aurous.png" />
+    <mutation Name="Cloud-Drum Belly" Class="QebLaw_kirin_thunder" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_thunder.png" />
+    <mutation Name="Breathwinter Lungs" Class="QebLaw_kirin_frost" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_frost.png" />
+    <mutation Name="Noon-Lamp Heart" Class="QebLaw_kirin_flame_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_flame_holy.png" />
+    <mutation Name="Mirror-Water Heart" Class="QebLaw_kirin_tide_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_tide_holy.png" />
+    <mutation Name="Boundary-Stone Heart" Class="QebLaw_kirin_loam_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_loam_holy.png" />
+    <mutation Name="Grove-Seed Heart" Class="QebLaw_kirin_verdant_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_verdant_holy.png" />
+    <mutation Name="Bell-Throat" Class="QebLaw_kirin_aurous_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_aurous_holy.png" />
+    <mutation Name="Proclaiming Drumskin" Class="QebLaw_kirin_thunder_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_thunder_holy.png" />
+    <mutation Name="Still-Snow Heart" Class="QebLaw_kirin_frost_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_frost_holy.png" />
+    <mutation Name="Pyre-Gullet" Class="QebLaw_kirin_flame_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_flame_demonic.png" />
+    <mutation Name="Salt-Drinking Throat" Class="QebLaw_kirin_tide_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_tide_demonic.png" />
+    <mutation Name="Barrow Gut" Class="QebLaw_kirin_loam_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_loam_demonic.png" />
+    <mutation Name="Strangler Seedpouch" Class="QebLaw_kirin_verdant_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_verdant_demonic.png" />
+    <mutation Name="Rust-Eating Gizzard" Class="QebLaw_kirin_aurous_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_aurous_demonic.png" />
+    <mutation Name="Lightning-Swallowing Gullet" Class="QebLaw_kirin_thunder_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_thunder_demonic.png" />
+    <mutation Name="Heat-Thief Marrow" Class="QebLaw_kirin_frost_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/kirin_frost_demonic.png" />
+    <mutation Name="Pearl Gullet" Class="QebStarter_draconic_core" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_core.png" />
+    <mutation Name="Weir-Leaping Spine" Class="QebStarter_draconic_spine" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_spine.png" />
+    <mutation Name="Hatch-Shell Scales" Class="QebStarter_draconic_scales" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_scales.png" />
+    <mutation Name="Floodgate Gullet" Class="QebLaw_draconic_jiao" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_jiao.png" />
+    <mutation Name="Lidded Lantern-Eyes" Class="QebLaw_draconic_torch" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_torch.png" />
+    <mutation Name="Thunder-Drum Wing-Roots" Class="QebLaw_draconic_rain" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_rain.png" />
+    <mutation Name="Bronze-Ring Spine" Class="QebLaw_draconic_coil" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_coil.png" />
+    <mutation Name="Hoard-Pearl Crop" Class="QebLaw_draconic_abyss" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_abyss.png" />
+    <mutation Name="Clear-Water Pearl" Class="QebLaw_draconic_jiao_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_jiao_holy.png" />
+    <mutation Name="Unshuttered Sun-Eye" Class="QebLaw_draconic_torch_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_torch_holy.png" />
+    <mutation Name="Timely-Rain Feather Crown" Class="QebLaw_draconic_rain_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_rain_holy.png" />
+    <mutation Name="Steleback Vertebrae" Class="QebLaw_draconic_coil_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_coil_holy.png" />
+    <mutation Name="Petition-Hearing Pearl" Class="QebLaw_draconic_abyss_holy" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_abyss_holy.png" />
+    <mutation Name="Undertow Belly" Class="QebLaw_draconic_jiao_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_jiao_demonic.png" />
+    <mutation Name="Sealed Night-Eye" Class="QebLaw_draconic_torch_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_torch_demonic.png" />
+    <mutation Name="Eye-of-the-Storm Gizzard" Class="QebLaw_draconic_rain_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_rain_demonic.png" />
+    <mutation Name="Grinding Gizzard-Ring" Class="QebLaw_draconic_coil_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_coil_demonic.png" />
+    <mutation Name="Wreck-Hold Crop" Class="QebLaw_draconic_abyss_demonic" Cost="0" MaxSelected="1" Tile="QEB/Organs/V050/draconic_abyss_demonic.png" />
+  </category>
+</mutations>

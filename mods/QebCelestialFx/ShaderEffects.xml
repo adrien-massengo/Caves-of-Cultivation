@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Read by Qud Shader Library (once per game launch). Registers this mod's own shader bundle:
+  Bundles/windows/qebfx_windows. Mod is left out on purpose: the library then uses this mod's own ID.
+  No preset and no sequence is declared here: a preset or sequence named like a shader would hide that shader
+  from QudShaders.GetShader.
+-->
+<shadereffects>
+  <bundle Name="qebfx" />
+</shadereffects>

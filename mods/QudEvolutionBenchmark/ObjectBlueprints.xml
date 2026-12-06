@@ -1,0 +1,611 @@
+<?xml version='1.0' encoding='utf-8'?>
+<objects>
+  <object Name="QEB_MonsterBase" Inherits="Creature">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <part Name="Brain" Factions="Humanoids-100" />
+    <part Name="Render" RenderString="@" ColorString="&amp;g" />
+    <intproperty Name="Bleeds" Value="1" />
+    <tag Name="Species" Value="monster" />
+    <stat Name="XP" Value="0" />
+    <stat Name="SP" Value="0" />
+    <stat Name="AP" Value="0" />
+    <stat Name="MP" Value="0" />
+    <stat Name="Level" Value="1" />
+    <stat Name="AV" Value="0" />
+  </object>
+  <object Name="QEB_slime" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Slime" Tile="QEB/Forms/slime_root_0.png" ColorString="&amp;g" DetailColor="G" />
+    <part Name="Body" Anatomy="qeb.body.ooze" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.slime.root" />
+    <stat Name="Strength" Value="12" />
+    <stat Name="Agility" Value="12" />
+    <stat Name="Toughness" Value="20" />
+    <stat Name="Intelligence" Value="12" />
+    <stat Name="Willpower" Value="14" />
+    <stat Name="Ego" Value="14" />
+    <stat Name="Hitpoints" Value="24" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebSlimeCore" Level="1" />
+    <mutation Name="QebSlimeSecondary" Level="1" />
+    <tag Name="Species" Value="slime" />
+    <tag Name="PrimaryLimbType" Value="QEB Surface" />
+  </object>
+  <object Name="QEB_goblin" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Goblin" Tile="QEB/Forms/goblin_root_0.png" ColorString="&amp;g" DetailColor="W" />
+    <part Name="Body" Anatomy="qeb.body.humanoid" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.goblin.root" />
+    <stat Name="Strength" Value="14" />
+    <stat Name="Agility" Value="18" />
+    <stat Name="Toughness" Value="14" />
+    <stat Name="Intelligence" Value="18" />
+    <stat Name="Willpower" Value="12" />
+    <stat Name="Ego" Value="12" />
+    <stat Name="Hitpoints" Value="20" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebGoblinCore" Level="1" />
+    <mutation Name="QebGoblinSecondary" Level="1" />
+    <tag Name="Species" Value="goblin" />
+    <tag Name="PrimaryLimbType" Value="Hand" />
+  </object>
+  <object Name="QEB_kobold" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Kobold" Tile="QEB/Forms/kobold_root_0.png" ColorString="&amp;w" DetailColor="O" />
+    <part Name="Body" Anatomy="qeb.body.humanoid" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.kobold.root" />
+    <stat Name="Strength" Value="14" />
+    <stat Name="Agility" Value="16" />
+    <stat Name="Toughness" Value="16" />
+    <stat Name="Intelligence" Value="14" />
+    <stat Name="Willpower" Value="14" />
+    <stat Name="Ego" Value="14" />
+    <stat Name="Hitpoints" Value="22" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebKoboldCore" Level="1" />
+    <mutation Name="QebKoboldSecondary" Level="1" />
+    <tag Name="Species" Value="kobold" />
+    <tag Name="PrimaryLimbType" Value="Hand" />
+  </object>
+  <object Name="QEB_skeleton" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Skeleton" Tile="QEB/Forms/skeleton_root_0.png" ColorString="&amp;Y" DetailColor="m" />
+    <part Name="Body" Anatomy="qeb.body.humanoid" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.skeleton.root" />
+    <stat Name="Strength" Value="16" />
+    <stat Name="Agility" Value="16" />
+    <stat Name="Toughness" Value="14" />
+    <stat Name="Intelligence" Value="14" />
+    <stat Name="Willpower" Value="16" />
+    <stat Name="Ego" Value="12" />
+    <stat Name="Hitpoints" Value="20" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebSkeletonCore" Level="1" />
+    <mutation Name="QebSkeletonSecondary" Level="1" />
+    <tag Name="Species" Value="skeleton" />
+    <tag Name="PrimaryLimbType" Value="Hand" />
+  </object>
+  <object Name="QEB_snake" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Snake" Tile="QEB/Forms/snake_root_0.png" ColorString="&amp;g" DetailColor="W" />
+    <part Name="Body" Anatomy="qeb.body.serpent" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.snake.root" />
+    <stat Name="Strength" Value="16" />
+    <stat Name="Agility" Value="18" />
+    <stat Name="Toughness" Value="16" />
+    <stat Name="Intelligence" Value="10" />
+    <stat Name="Willpower" Value="16" />
+    <stat Name="Ego" Value="12" />
+    <stat Name="Hitpoints" Value="22" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebSnakeCore" Level="1" />
+    <mutation Name="QebSnakeSecondary" Level="1" />
+    <tag Name="Species" Value="snake" />
+    <tag Name="PrimaryLimbType" Value="Face" />
+  </object>
+  <object Name="QEB_water" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Lesser Water Elemental" Tile="QEB/Forms/water_root_0.png" ColorString="&amp;B" DetailColor="C" />
+    <part Name="Body" Anatomy="qeb.body.fluid-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.water.root" />
+    <stat Name="Strength" Value="12" />
+    <stat Name="Agility" Value="14" />
+    <stat Name="Toughness" Value="18" />
+    <stat Name="Intelligence" Value="14" />
+    <stat Name="Willpower" Value="16" />
+    <stat Name="Ego" Value="16" />
+    <stat Name="Hitpoints" Value="24" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebWaterCore" Level="1" />
+    <mutation Name="QebWaterSecondary" Level="1" />
+    <tag Name="Species" Value="water" />
+    <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
+  </object>
+  <object Name="QEB_wind" Inherits="QEB_MonsterBase">
+    <part Name="QebElementalHover" />
+    <part Name="Render" DisplayName="Lesser Wind Elemental" Tile="QEB/Forms/wind_root_0.png" ColorString="&amp;y" DetailColor="C" />
+    <part Name="Body" Anatomy="qeb.body.air-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.wind.root" />
+    <stat Name="Strength" Value="10" />
+    <stat Name="Agility" Value="20" />
+    <stat Name="Toughness" Value="12" />
+    <stat Name="Intelligence" Value="16" />
+    <stat Name="Willpower" Value="16" />
+    <stat Name="Ego" Value="16" />
+    <stat Name="Hitpoints" Value="18" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebWindCore" Level="1" />
+    <mutation Name="QebWindSecondary" Level="1" />
+    <tag Name="Species" Value="wind" />
+    <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
+  </object>
+  <object Name="QEB_fire" Inherits="QEB_MonsterBase">
+    <part Name="QebElementalThermal" Equilibrium="100" />
+    <part Name="QebFireLight" />
+    <part Name="QebElementalHover" />
+    <part Name="Render" DisplayName="Lesser Fire Elemental" Tile="QEB/Forms/fire_root_0.png" ColorString="&amp;R" DetailColor="W" />
+    <part Name="Body" Anatomy="qeb.body.flame-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.fire.root" />
+    <stat Name="Strength" Value="14" />
+    <stat Name="Agility" Value="16" />
+    <stat Name="Toughness" Value="14" />
+    <stat Name="Intelligence" Value="12" />
+    <stat Name="Willpower" Value="14" />
+    <stat Name="Ego" Value="20" />
+    <stat Name="Hitpoints" Value="20" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebFireCore" Level="1" />
+    <mutation Name="QebFireSecondary" Level="1" />
+    <tag Name="Species" Value="fire" />
+    <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
+  </object>
+  <object Name="QEB_earth" Inherits="QEB_MonsterBase">
+    <part Name="QebEarthBurrow" />
+    <part Name="Render" DisplayName="Lesser Earth Elemental" Tile="QEB/Forms/earth_root_0.png" ColorString="&amp;w" DetailColor="W" />
+    <part Name="Body" Anatomy="qeb.body.stone-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.earth.root" />
+    <stat Name="Strength" Value="20" />
+    <stat Name="Agility" Value="10" />
+    <stat Name="Toughness" Value="20" />
+    <stat Name="Intelligence" Value="12" />
+    <stat Name="Willpower" Value="12" />
+    <stat Name="Ego" Value="10" />
+    <stat Name="Hitpoints" Value="28" />
+    <stat Name="Speed" Value="90" />
+    <mutation Name="QebEarthCore" Level="1" />
+    <mutation Name="QebEarthSecondary" Level="1" />
+    <tag Name="Species" Value="earth" />
+    <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
+  </object>
+  <object Name="QEB_ice" Inherits="QEB_MonsterBase">
+    <part Name="QebElementalThermal" Equilibrium="-100" />
+    <part Name="QebElementalHover" />
+    <part Name="Render" DisplayName="Lesser Ice Elemental" Tile="QEB/Forms/ice_root_0.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Body" Anatomy="qeb.body.crystal-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.ice.root" />
+    <stat Name="Strength" Value="12" />
+    <stat Name="Agility" Value="14" />
+    <stat Name="Toughness" Value="18" />
+    <stat Name="Intelligence" Value="16" />
+    <stat Name="Willpower" Value="16" />
+    <stat Name="Ego" Value="14" />
+    <stat Name="Hitpoints" Value="24" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebIceCore" Level="1" />
+    <mutation Name="QebIceSecondary" Level="1" />
+    <tag Name="Species" Value="ice" />
+    <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
+  </object>
+  <object Name="QEB_gravity" Inherits="QEB_MonsterBase">
+    <part Name="QebElementalHover" />
+    <part Name="Render" DisplayName="Lesser Gravity Elemental" Tile="QEB/Forms/gravity_root_0.png" ColorString="&amp;m" DetailColor="M" />
+    <part Name="Body" Anatomy="qeb.body.orbital-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.gravity.root" />
+    <stat Name="Strength" Value="12" />
+    <stat Name="Agility" Value="12" />
+    <stat Name="Toughness" Value="16" />
+    <stat Name="Intelligence" Value="18" />
+    <stat Name="Willpower" Value="18" />
+    <stat Name="Ego" Value="14" />
+    <stat Name="Hitpoints" Value="22" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebGravityCore" Level="1" />
+    <mutation Name="QebGravitySecondary" Level="1" />
+    <tag Name="Species" Value="gravity" />
+    <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
+  </object>
+  <object Name="QEB_StartingWaterskin" Inherits="Waterskin">
+    <part Name="LiquidVolume" StartVolume="16" />
+  </object>
+  <object Name="QEB_Pseudopod" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="pseudopod" Visible="false" />
+    <part Name="MeleeWeapon" Slot="QEB Surface" BaseDamage="1d3" MaxStrengthBonus="1000" Skill="Cudgel" Stat="Strength" Attributes="" />
+  </object>
+  <object Name="QEB_Bite" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="bite" Visible="false" />
+    <part Name="MeleeWeapon" Slot="Face" BaseDamage="1d4" MaxStrengthBonus="1000" Skill="Axe" Stat="Strength" Attributes="Bite" />
+  </object>
+  <object Name="QEB_ElementalContact" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="elemental contact" Visible="false" />
+    <part Name="MeleeWeapon" Slot="QEB Elemental Core" BaseDamage="1d3" MaxStrengthBonus="1000" Skill="Cudgel" Stat="Strength" Attributes="" />
+  </object>
+  <object Name="QEB_angel" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Angel" Tile="QEB/Forms/V040/angel_root_0.png" ColorString="&amp;y" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.angel" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.angel.root" />
+    <stat Name="Strength" Value="12" />
+    <stat Name="Agility" Value="17" />
+    <stat Name="Toughness" Value="13" />
+    <stat Name="Intelligence" Value="14" />
+    <stat Name="Willpower" Value="18" />
+    <stat Name="Ego" Value="15" />
+    <stat Name="Hitpoints" Value="24" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_angel_core" Level="1" />
+    <mutation Name="QebStarter_angel_secondary" Level="1" />
+    <tag Name="Species" Value="angel" />
+    <tag Name="PrimaryLimbType" Value="Hand" />
+  </object>
+  <object Name="QEB_devil" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Devil" Tile="QEB/Forms/V040/devil_root_0.png" ColorString="&amp;r" DetailColor="W" />
+    <part Name="Body" Anatomy="qeb.body.devil" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.devil.root" />
+    <stat Name="Strength" Value="15" />
+    <stat Name="Agility" Value="15" />
+    <stat Name="Toughness" Value="15" />
+    <stat Name="Intelligence" Value="13" />
+    <stat Name="Willpower" Value="17" />
+    <stat Name="Ego" Value="14" />
+    <stat Name="Hitpoints" Value="27" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_devil_core" Level="1" />
+    <mutation Name="QebStarter_devil_secondary" Level="1" />
+    <tag Name="Species" Value="devil" />
+    <tag Name="PrimaryLimbType" Value="Hand" />
+  </object>
+  <object Name="QEB_taotie" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Taotie" Tile="QEB/Forms/V040/taotie_root_0.png" ColorString="&amp;r" DetailColor="C" />
+    <part Name="Body" Anatomy="qeb.body.taotie" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.taotie.root" />
+    <stat Name="Strength" Value="17" />
+    <stat Name="Agility" Value="12" />
+    <stat Name="Toughness" Value="18" />
+    <stat Name="Intelligence" Value="11" />
+    <stat Name="Willpower" Value="14" />
+    <stat Name="Ego" Value="13" />
+    <stat Name="Hitpoints" Value="31" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_taotie_core" Level="1" />
+    <mutation Name="QebStarter_taotie_secondary" Level="1" />
+    <tag Name="Species" Value="taotie" />
+    <tag Name="PrimaryLimbType" Value="Face" />
+  </object>
+  <object Name="QEB_TaotieMaw" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="maw" Visible="false" />
+    <part Name="MeleeWeapon" Slot="Face" BaseDamage="1d5" MaxStrengthBonus="1000" Skill="Axe" Stat="Strength" Attributes="Bite" />
+  </object>
+  <object Name="QEB_ghost" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Unlaid Shade" Tile="QEB/Forms/V050/ghost_root_0_0.png" ColorString="&amp;y" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.shade" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.ghost.root" />
+    <stat Name="Strength" Value="8" />
+    <stat Name="Agility" Value="18" />
+    <stat Name="Toughness" Value="11" />
+    <stat Name="Intelligence" Value="14" />
+    <stat Name="Willpower" Value="19" />
+    <stat Name="Ego" Value="18" />
+    <stat Name="Hitpoints" Value="20" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_ghost_core" Level="1" />
+    <mutation Name="QebStarter_ghost_unlaid" Level="1" />
+    <mutation Name="QebStarter_ghost_murmur" Level="1" />
+    <tag Name="Species" Value="ghost" />
+    <tag Name="PrimaryLimbType" Value="QEB Spirit Core" />
+  </object>
+  <object Name="QEB_hivemind" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Knotjewel Brood" Tile="QEB/Forms/V050/hivemind_root_0_0.png" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.swarm-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.hivemind.root" />
+    <stat Name="Strength" Value="10" />
+    <stat Name="Agility" Value="15" />
+    <stat Name="Toughness" Value="13" />
+    <stat Name="Intelligence" Value="17" />
+    <stat Name="Willpower" Value="17" />
+    <stat Name="Ego" Value="16" />
+    <stat Name="Hitpoints" Value="20" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_hivemind_core" Level="1" />
+    <mutation Name="QebStarter_hivemind_click" Level="1" />
+    <mutation Name="QebStarter_hivemind_maw" Level="1" />
+    <tag Name="Species" Value="hivemind" />
+    <tag Name="PrimaryLimbType" Value="QEB Swarm Mass" />
+  </object>
+  <object Name="QEB_void" Inherits="QEB_MonsterBase">
+    <part Name="QebElementalHover" />
+    <part Name="Render" DisplayName="Lesser Void Elemental" Tile="QEB/Forms/V050/void_root_0_0.png" ColorString="&amp;M" DetailColor="k" />
+    <part Name="Body" Anatomy="qeb.body.void-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.void.root" />
+    <stat Name="Strength" Value="11" />
+    <stat Name="Agility" Value="14" />
+    <stat Name="Toughness" Value="14" />
+    <stat Name="Intelligence" Value="14" />
+    <stat Name="Willpower" Value="18" />
+    <stat Name="Ego" Value="15" />
+    <stat Name="Hitpoints" Value="20" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_void_core" Level="1" />
+    <mutation Name="QebStarter_void_secondary" Level="1" />
+    <mutation Name="QebStarter_void_tertiary" Level="1" />
+    <tag Name="Species" Value="void" />
+    <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
+  </object>
+  <object Name="QEB_time" Inherits="QEB_MonsterBase">
+    <part Name="QebElementalHover" />
+    <part Name="Render" DisplayName="Lesser Time Elemental" Tile="QEB/Forms/V050/time_root_0_0.png" ColorString="&amp;W" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.clepsydra-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.time.root" />
+    <stat Name="Strength" Value="9" />
+    <stat Name="Agility" Value="16" />
+    <stat Name="Toughness" Value="13" />
+    <stat Name="Intelligence" Value="17" />
+    <stat Name="Willpower" Value="18" />
+    <stat Name="Ego" Value="14" />
+    <stat Name="Hitpoints" Value="20" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_time_core" Level="1" />
+    <mutation Name="QebStarter_time_gnomon" Level="1" />
+    <mutation Name="QebStarter_time_reservoir" Level="1" />
+    <tag Name="Species" Value="time" />
+    <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
+  </object>
+  <object Name="QEB_space" Inherits="QEB_MonsterBase">
+    <part Name="QebElementalHover" />
+    <part Name="Render" DisplayName="Lesser Space Elemental" Tile="QEB/Forms/V050/space_root_0_0.png" ColorString="&amp;B" DetailColor="k" />
+    <part Name="Body" Anatomy="qeb.body.fold-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.space.root" />
+    <stat Name="Strength" Value="10" />
+    <stat Name="Agility" Value="17" />
+    <stat Name="Toughness" Value="14" />
+    <stat Name="Intelligence" Value="18" />
+    <stat Name="Willpower" Value="17" />
+    <stat Name="Ego" Value="14" />
+    <stat Name="Hitpoints" Value="20" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_space_core" Level="1" />
+    <mutation Name="QebStarter_space_secondary" Level="1" />
+    <mutation Name="QebStarter_space_whetted" Level="1" />
+    <tag Name="Species" Value="space" />
+    <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
+  </object>
+  <object Name="QEB_soul" Inherits="QEB_MonsterBase">
+    <part Name="QebElementalHover" />
+    <part Name="Render" DisplayName="Lesser Soul Elemental" Tile="QEB/Forms/V050/soul_root_0_0.png" ColorString="&amp;M" DetailColor="Y" />
+    <part Name="Body" Anatomy="qeb.body.soul-core" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.soul.root" />
+    <stat Name="Strength" Value="11" />
+    <stat Name="Agility" Value="14" />
+    <stat Name="Toughness" Value="14" />
+    <stat Name="Intelligence" Value="15" />
+    <stat Name="Willpower" Value="18" />
+    <stat Name="Ego" Value="17" />
+    <stat Name="Hitpoints" Value="22" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_soul_core" Level="1" />
+    <mutation Name="QebStarter_soul_secondary" Level="1" />
+    <mutation Name="QebStarter_soul_tertiary" Level="1" />
+    <tag Name="Species" Value="soul" />
+    <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
+  </object>
+  <object Name="QEB_kirin" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Kirin Hatchling" Tile="QEB/Forms/V050/kirin_root_0_0.png" ColorString="&amp;O" DetailColor="k" />
+    <part Name="Body" Anatomy="qeb.body.kirin" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.kirin.root" />
+    <stat Name="Strength" Value="14" />
+    <stat Name="Agility" Value="15" />
+    <stat Name="Toughness" Value="14" />
+    <stat Name="Intelligence" Value="13" />
+    <stat Name="Willpower" Value="16" />
+    <stat Name="Ego" Value="14" />
+    <stat Name="Hitpoints" Value="22" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_kirin_core" Level="1" />
+    <mutation Name="QebStarter_kirin_pelt" Level="1" />
+    <mutation Name="QebStarter_kirin_hooves" Level="1" />
+    <tag Name="Species" Value="kirin" />
+    <tag Name="PrimaryLimbType" Value="Face" />
+  </object>
+  <object Name="QEB_draconic" Inherits="QEB_MonsterBase">
+    <part Name="Render" DisplayName="Draconic Hatchling" Tile="QEB/Forms/V050/draconic_root_0_0.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Body" Anatomy="qeb.body.drake" />
+    <part Name="QebEvolutionPart" Starter="qeb.f.draconic.root" />
+    <stat Name="Strength" Value="15" />
+    <stat Name="Agility" Value="13" />
+    <stat Name="Toughness" Value="15" />
+    <stat Name="Intelligence" Value="13" />
+    <stat Name="Willpower" Value="15" />
+    <stat Name="Ego" Value="14" />
+    <stat Name="Hitpoints" Value="22" />
+    <stat Name="Speed" Value="100" />
+    <mutation Name="QebStarter_draconic_core" Level="1" />
+    <mutation Name="QebStarter_draconic_spine" Level="1" />
+    <mutation Name="QebStarter_draconic_scales" Level="1" />
+    <tag Name="Species" Value="draconic" />
+    <tag Name="PrimaryLimbType" Value="Face" />
+  </object>
+  <object Name="QEB_GraveChill" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="grave-chill touch" Visible="false" />
+    <part Name="MeleeWeapon" Slot="QEB Spirit Core" BaseDamage="1d4" PenBonus="1" MaxStrengthBonus="1000" Skill="Cudgel" Stat="Strength" Attributes="" />
+  </object>
+  <object Name="QEB_KnotMandibles" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="knot-mandibles" Visible="false" />
+    <part Name="MeleeWeapon" Slot="QEB Swarm Mass" BaseDamage="1d4" PenBonus="1" MaxStrengthBonus="1000" Skill="Axe" Stat="Strength" Attributes="Bite" />
+  </object>
+  <object Name="QEB_VoidRim" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="erasing rim" Visible="false" />
+    <part Name="MeleeWeapon" Slot="QEB Elemental Core" BaseDamage="1d4" PenBonus="1" MaxStrengthBonus="1000" Skill="Cudgel" Stat="Strength" Attributes="Disintegration" />
+  </object>
+  <object Name="QEB_SweepingGnomon" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="sweeping gnomon" Visible="false" />
+    <part Name="MeleeWeapon" Slot="QEB Elemental Core" BaseDamage="1d4" PenBonus="1" MaxStrengthBonus="1000" Skill="Cudgel" Stat="Strength" Attributes="" />
+  </object>
+  <object Name="QEB_CreaseEdge" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="crease edge" Visible="false" />
+    <part Name="MeleeWeapon" Slot="QEB Elemental Core" BaseDamage="1d4" PenBonus="1" MaxStrengthBonus="1000" Skill="Cudgel" Stat="Strength" Attributes="" />
+  </object>
+  <object Name="QEB_EssenceTouch" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="essence touch" Visible="false" />
+    <part Name="MeleeWeapon" Slot="QEB Elemental Core" BaseDamage="1d4" PenBonus="1" MaxStrengthBonus="1000" Skill="Cudgel" Stat="Strength" Attributes="" />
+  </object>
+  <object Name="QEB_KirinHorn" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="omen-horn" Visible="false" />
+    <part Name="MeleeWeapon" Slot="Face" BaseDamage="1d4" PenBonus="2" MaxStrengthBonus="1000" Skill="ShortBlades" Stat="Strength" Attributes="" />
+  </object>
+  <object Name="QEB_KirinHoof" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="cloven hoof" Visible="false" />
+    <part Name="MeleeWeapon" Slot="Feet" BaseDamage="1d3" PenBonus="0" MaxStrengthBonus="1000" Skill="Cudgel" Stat="Strength" Attributes="" />
+  </object>
+  <object Name="QEB_PearlToothBite" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="pearl-tooth bite" Visible="false" />
+    <part Name="MeleeWeapon" Slot="Face" BaseDamage="1d5" PenBonus="1" MaxStrengthBonus="1000" Skill="Axe" Stat="Strength" Attributes="Bite" />
+  </object>
+  <object Name="QEB_TailLash" Inherits="NaturalWeapon">
+    <part Name="Render" DisplayName="tail lash" Visible="false" />
+    <part Name="MeleeWeapon" Slot="Tail" BaseDamage="1d3" PenBonus="0" MaxStrengthBonus="1000" Skill="Cudgel" Stat="Strength" Attributes="" />
+  </object>
+  <object Name="qeb.spawn.base.creature" Inherits="Creature">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <part Name="Brain" Wanders="false" WandersRandomly="false" Factions="Beasts-100" />
+    <part Name="Corpse" CorpseChance="0" BurntCorpseChance="0" />
+    <removepart Name="RandomLoot" />
+    <stat Name="Strength" Value="12" />
+    <stat Name="Agility" Value="14" />
+    <stat Name="Toughness" Value="12" />
+    <stat Name="Intelligence" Value="6" />
+    <stat Name="Willpower" Value="10" />
+    <stat Name="Ego" Value="6" />
+    <stat Name="Hitpoints" Value="10" />
+    <stat Name="Level" Value="1" />
+    <stat Name="XP" Value="0" />
+    <tag Name="Species" Value="qeb spawn" />
+  </object>
+  <object Name="qeb.spawn.base.marker" Inherits="Object">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <part Name="Render" DisplayName="[qeb marker]" RenderString="," ColorString="&amp;K" RenderLayer="3" RenderIfDark="true" />
+    <part Name="Physics" Takeable="false" Solid="false" Weight="0" Category="Miscellaneous" />
+    <part Name="NoDamage" />
+    <part Name="Description" Short="A passing working." />
+    <tag Name="NoEffects" />
+    <tag Name="Gender" Value="neuter" />
+  </object>
+  <object Name="qeb.spawn.drone.kinmote" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="kin-mote drone" Tile="QEB/Spawns/V050/drone_kinmote_0.png" RenderString="d" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.hive-drone" />
+    <part Name="Description" Short="A knot-jewel drone budded from its brood-core. It bites with hard little mandibles and lives only while its core is near." />
+  </object>
+  <object Name="qeb.spawn.drone.watchbead" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="watch-bead drone" Tile="QEB/Spawns/V050/drone_watchbead_0.png" RenderString="d" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.hive-drone" />
+    <part Name="Description" Short="A knot-jewel drone budded from its brood-core. It bites with hard little mandibles and lives only while its core is near." />
+  </object>
+  <object Name="qeb.spawn.drone.shellknot" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="shell-knot drone" Tile="QEB/Spawns/V050/drone_shellknot_0.png" RenderString="d" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.hive-drone" />
+    <part Name="Description" Short="A knot-jewel drone budded from its brood-core. It bites with hard little mandibles and lives only while its core is near." />
+  </object>
+  <object Name="qeb.spawn.drone.sapspitter" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="sap-spitter drone" Tile="QEB/Spawns/V050/drone_sapspitter_0.png" RenderString="d" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.hive-drone" />
+    <part Name="Description" Short="A knot-jewel drone budded from its brood-core. It bites with hard little mandibles and lives only while its core is near." />
+  </object>
+  <object Name="qeb.spawn.drone.lancer" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="lancer drone" Tile="QEB/Spawns/V050/drone_lancer_0.png" RenderString="d" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.hive-drone" />
+    <part Name="Description" Short="A knot-jewel drone budded from its brood-core. It bites with hard little mandibles and lives only while its core is near." />
+  </object>
+  <object Name="qeb.spawn.drone.warden" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="warden drone" Tile="QEB/Spawns/V050/drone_warden_0.png" RenderString="d" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.hive-drone" />
+    <part Name="Description" Short="A knot-jewel drone budded from its brood-core. It bites with hard little mandibles and lives only while its core is near." />
+  </object>
+  <object Name="qeb.spawn.drone.seer" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="seer drone" Tile="QEB/Spawns/V050/drone_seer_0.png" RenderString="d" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.hive-drone" />
+    <part Name="Description" Short="A knot-jewel drone budded from its brood-core. It bites with hard little mandibles and lives only while its core is near." />
+  </object>
+  <object Name="qeb.spawn.drone.lampmote" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="lamp-mote drone" Tile="QEB/Spawns/V050/drone_lampmote_0.png" RenderString="d" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.hive-drone" />
+    <part Name="Description" Short="A knot-jewel drone budded from its brood-core. It bites with hard little mandibles and lives only while its core is near." />
+  </object>
+  <object Name="qeb.spawn.drone.mawling" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="mawling drone" Tile="QEB/Spawns/V050/drone_mawling_0.png" RenderString="d" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.hive-drone" />
+    <part Name="Description" Short="A knot-jewel drone budded from its brood-core. It bites with hard little mandibles and lives only while its core is near." />
+  </object>
+  <object Name="qeb.spawn.shade" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="shade" Tile="QEB/Spawns/V050/shade_0.png" RenderString="s" ColorString="&amp;K" DetailColor="y" />
+    <part Name="Body" Anatomy="qeb.body.shade" />
+    <part Name="Description" Short="A thin shade called up from the veil. It is bound to its caller and fades when they go." />
+  </object>
+  <object Name="qeb.spawn.shade.bound" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="bound shade" Tile="QEB/Spawns/V050/shade_bound_0.png" RenderString="s" ColorString="&amp;K" DetailColor="y" />
+    <part Name="Body" Anatomy="qeb.body.shade" />
+    <part Name="Description" Short="A thin shade called up from the veil. It is bound to its caller and fades when they go." />
+  </object>
+  <object Name="qeb.spawn.haunt-anchor" Inherits="qeb.spawn.base.marker">
+    <part Name="Render" DisplayName="haunt anchor" Tile="QEB/Spawns/V050/haunt_anchor_0.png" RenderString="+" ColorString="&amp;K" DetailColor="c" RenderLayer="3" RenderIfDark="true" />
+    <part Name="Description" Short="A cold knot in the air where something refuses to leave." />
+  </object>
+  <object Name="qeb.spawn.time-echo" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="echo" Tile="QEB/Spawns/V050/time_echo_0.png" RenderString="e" ColorString="&amp;C" DetailColor="b" />
+    <part Name="Body" Anatomy="qeb.body.clepsydra-core" />
+    <part Name="Description" Short="A moment of someone, played back a little late. It will not last." />
+  </object>
+  <object Name="qeb.spawn.plant" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="sprout" Tile="QEB/Spawns/V050/plant_0.png" RenderString="p" ColorString="&amp;g" DetailColor="G" />
+    <part Name="Body" Anatomy="Bush" />
+    <part Name="Description" Short="A quick green sprout that grew where the kirin stepped." />
+  </object>
+  <object Name="qeb.spawn.shade-tree" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="shade tree" Tile="QEB/Spawns/V050/shade_tree_0.png" RenderString="T" ColorString="&amp;G" DetailColor="g" />
+    <part Name="Body" Anatomy="Tree" />
+    <part Name="Description" Short="A young shade tree, grown in a breath. Wounds close faster beneath it." />
+  </object>
+  <object Name="qeb.spawn.ball-lightning" Inherits="qeb.spawn.base.creature">
+    <part Name="Render" DisplayName="ball lightning" Tile="QEB/Spawns/V050/ball_lightning_0.png" RenderString="*" ColorString="&amp;Y" DetailColor="W" />
+    <part Name="Body" Anatomy="Motes" />
+    <part Name="Description" Short="A crackling ball of lightning that drifts in place until it bursts." />
+  </object>
+  <object Name="qeb.spawn.sinkhole" Inherits="qeb.spawn.base.marker">
+    <part Name="Render" DisplayName="sinkhole" Tile="QEB/Spawns/V050/sinkhole_0.png" RenderString="o" ColorString="&amp;w" DetailColor="K" RenderLayer="3" RenderIfDark="true" />
+    <part Name="Description" Short="Soft, sucking ground that drags at the feet." />
+  </object>
+  <object Name="qeb.spawn.stormcloud" Inherits="qeb.spawn.base.marker">
+    <part Name="Render" DisplayName="stormcloud" Tile="QEB/Spawns/V050/stormcloud_0.png" RenderString="&amp;" ColorString="&amp;B" DetailColor="W" RenderLayer="3" RenderIfDark="true" />
+    <part Name="Description" Short="A low, rumbling stormcloud no bigger than a cart." />
+  </object>
+  <object Name="qeb.spawn.spring" Inherits="qeb.spawn.base.marker">
+    <part Name="Render" DisplayName="spring" Tile="QEB/Spawns/V050/spring_0.png" RenderString="~" ColorString="&amp;C" DetailColor="B" RenderLayer="3" RenderIfDark="true" />
+    <part Name="Description" Short="Water wells up here from nowhere in particular." />
+  </object>
+  <object Name="qeb.spawn.floodwater" Inherits="Water">
+    <part Name="LiquidVolume" MaxVolume="-1" Volume="10" InitialLiquid="water-600,salt-400" />
+    <part Name="Description" Short="Shallow, brackish floodwater." />
+  </object>
+  <object Name="qeb.spawn.spire" Inherits="qeb.spawn.base.marker">
+    <part Name="Render" DisplayName="spire" Tile="QEB/Spawns/V050/spire_0.png" RenderString="^" ColorString="&amp;y" DetailColor="K" RenderLayer="6" RenderIfDark="true" />
+    <part Name="Description" Short="A sudden spire of stone. It will crumble back soon." />
+    <part Name="Physics" Takeable="false" Solid="true" Weight="0" Category="Miscellaneous" />
+  </object>
+  <object Name="qeb.spawn.darkness" Inherits="qeb.spawn.base.marker">
+    <part Name="Render" DisplayName="darkness" Tile="QEB/Spawns/V050/darkness_0.png" RenderString="." ColorString="&amp;k" DetailColor="K" RenderLayer="3" RenderIfDark="true" />
+    <part Name="Description" Short="A hollow in the light." />
+  </object>
+  <object Name="qeb.spawn.fold-gate" Inherits="qeb.spawn.base.marker">
+    <part Name="Render" DisplayName="fold gate" Tile="QEB/Spawns/V050/fold_gate_0.png" RenderString="O" ColorString="&amp;M" DetailColor="m" RenderLayer="3" RenderIfDark="true" />
+    <part Name="Description" Short="A seam in space folded open into a doorway." />
+  </object>
+  <object Name="qeb.spawn.light" Inherits="qeb.spawn.base.marker">
+    <part Name="Render" DisplayName="light" Tile="QEB/Spawns/V050/light_0.png" RenderString="*" ColorString="&amp;W" DetailColor="Y" RenderLayer="3" RenderIfDark="true" />
+    <part Name="Description" Short="A hanging mote of steady light." />
+    <part Name="LightSource" Radius="3" Lit="true" />
+  </object>
+  <object Name="qeb.spawn.hoofprint" Inherits="qeb.spawn.base.marker">
+    <part Name="Render" DisplayName="hoofprint" Tile="QEB/Spawns/V050/hoofprint_0.png" RenderString="," ColorString="&amp;R" DetailColor="r" RenderLayer="3" RenderIfDark="true" />
+    <part Name="Description" Short="A hoofprint that still glows with the heat of the kirin." />
+  </object>
+</objects>

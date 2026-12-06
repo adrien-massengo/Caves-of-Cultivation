@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bodies>
+  <bodyparttypes>
+    <bodyparttype Type="QEB Surface" Integral="true" DefaultBehavior="QEB_Pseudopod" Category="Protoplasmic" />
+    <bodyparttype Type="QEB Elemental Core" Integral="true" DefaultBehavior="QEB_ElementalContact" />
+    <bodyparttype Type="QEB Mineral Base" Integral="true" />
+    <bodyparttype Type="QEB Spirit Core" Integral="true" DefaultBehavior="QEB_GraveChill" Category="Extradimensional" />
+    <bodyparttype Type="QEB Swarm Mass" Integral="true" DefaultBehavior="QEB_KnotMandibles" Category="Arthropod" />
+    <bodyparttype Type="QEB Knot Jewel" Integral="true" Category="Psionic" />
+    <bodyparttype Type="QEB Drone Carapace" Integral="true" DefaultBehavior="QEB_KnotMandibles" Category="Arthropod" />
+    <bodyparttype Type="QEB Pearl Gullet" Integral="true" />
+  </bodyparttypes>
+  <anatomies>
+    <!-- Native Body root and Back accept only compatible wearables. The integral
+         contact surface owns a natural attack, never a conventional hand item. -->
+    <anatomy Name="qeb.body.air-core" BodyMobility="1">
+      <part Type="QEB Elemental Core" />
+      <part Type="Back" />
+    </anatomy>
+    <anatomy Name="qeb.body.fluid-core" BodyMobility="1">
+      <part Type="QEB Elemental Core" />
+      <part Type="Back" />
+    </anatomy>
+    <anatomy Name="qeb.body.flame-core" BodyMobility="1">
+      <part Type="QEB Elemental Core" />
+      <part Type="Back" />
+    </anatomy>
+    <anatomy Name="qeb.body.stone-core" BodyMobility="1">
+      <part Type="QEB Elemental Core" />
+      <part Type="Back" />
+      <part Type="QEB Mineral Base" Mobility="1" />
+    </anatomy>
+    <anatomy Name="qeb.body.crystal-core" BodyMobility="1">
+      <part Type="QEB Elemental Core" />
+      <part Type="Back" />
+      <part Type="QEB Mineral Base" Mobility="1" />
+    </anatomy>
+    <anatomy Name="qeb.body.orbital-core" BodyMobility="1">
+      <part Type="QEB Elemental Core" />
+      <part Type="Back" />
+    </anatomy>
+    <anatomy Name="qeb.body.humanoid" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" />
+      </part>
+      <part Type="Back" />
+      <part Type="Arm" Laterality="Right">
+        <part Type="Hand" Laterality="Right" SupportsDependent="Hands" />
+      </part>
+      <part Type="Missile Weapon" Laterality="Right" />
+      <part Type="Arm" Laterality="Left">
+        <part Type="Hand" Laterality="Left" SupportsDependent="Hands" />
+      </part>
+      <part Type="Missile Weapon" Laterality="Left" />
+      <part Type="Hands" DependsOn="Hands" />
+      <part Type="Feet" />
+    </anatomy>
+    <anatomy Name="qeb.body.ooze" BodyMobility="1">
+      <part Type="QEB Surface" />
+      <part Type="Back" />
+    </anatomy>
+    <anatomy Name="qeb.body.serpent" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" DefaultBehavior="QEB_Bite" />
+      </part>
+      <part Type="Back" />
+      <part Type="Tail" Mobility="1" />
+    </anatomy>
+    <anatomy Name="qeb.body.wisp" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" />
+      </part>
+      <part Type="Back" />
+      <part Type="Arm" Laterality="Right">
+        <part Type="Hand" Laterality="Right" SupportsDependent="Hands" />
+      </part>
+      <part Type="Missile Weapon" Laterality="Right" />
+      <part Type="Arm" Laterality="Left">
+        <part Type="Hand" Laterality="Left" SupportsDependent="Hands" />
+      </part>
+      <part Type="Missile Weapon" Laterality="Left" />
+      <part Type="Hands" DependsOn="Hands" />
+    </anatomy>
+    <anatomy Name="qeb.body.golem" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" />
+      </part>
+      <part Type="Back" />
+      <part Type="Arm" Laterality="Right">
+        <part Type="Hand" Laterality="Right" SupportsDependent="Hands" />
+      </part>
+      <part Type="Missile Weapon" Laterality="Right" />
+      <part Type="Arm" Laterality="Left">
+        <part Type="Hand" Laterality="Left" SupportsDependent="Hands" />
+      </part>
+      <part Type="Missile Weapon" Laterality="Left" />
+      <part Type="Hands" DependsOn="Hands" />
+      <part Type="Feet" />
+    </anatomy>
+    <anatomy Name="qeb.body.angel" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" />
+      </part>
+      <part Type="Back" />
+      <part Type="Arm" Laterality="Right">
+        <part Type="Hand" Laterality="Right" SupportsDependent="Hands" />
+      </part>
+      <part Type="Missile Weapon" Laterality="Right" />
+      <part Type="Arm" Laterality="Left">
+        <part Type="Hand" Laterality="Left" SupportsDependent="Hands" />
+      </part>
+      <part Type="Missile Weapon" Laterality="Left" />
+      <part Type="Hands" DependsOn="Hands" />
+      <part Type="Feet" />
+    </anatomy>
+    <anatomy Name="qeb.body.devil" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" />
+      </part>
+      <part Type="Back" />
+      <part Type="Arm" Laterality="Right">
+        <part Type="Hand" Laterality="Right" SupportsDependent="Hands" />
+      </part>
+      <part Type="Missile Weapon" Laterality="Right" />
+      <part Type="Arm" Laterality="Left">
+        <part Type="Hand" Laterality="Left" SupportsDependent="Hands" />
+      </part>
+      <part Type="Missile Weapon" Laterality="Left" />
+      <part Type="Hands" DependsOn="Hands" />
+      <part Type="Feet" />
+    </anatomy>
+    <anatomy Name="qeb.body.taotie" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" DefaultBehavior="QEB_TaotieMaw" />
+      </part>
+      <part Type="Back" />
+      <part Type="Foot" Laterality="Right Fore" SupportsDependent="Forefeet" />
+      <part Type="Foot" Laterality="Left Fore" SupportsDependent="Forefeet" />
+      <part Type="Foot" Laterality="Right Hind" SupportsDependent="Hindfeet" />
+      <part Type="Foot" Laterality="Left Hind" SupportsDependent="Hindfeet" />
+      <part Type="Feet" Laterality="Fore" DependsOn="Forefeet" Mobility="0" />
+      <part Type="Feet" Laterality="Hind" DependsOn="Hindfeet" Mobility="0" />
+    </anatomy>
+    <anatomy Name="qeb.body.shade" BodyCategory="Extradimensional" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" />
+      </part>
+      <part Type="Back" />
+      <part Type="QEB Spirit Core" />
+    </anatomy>
+    <anatomy Name="qeb.body.hive-drone" BodyCategory="Arthropod" BodyMobility="1">
+      <part Type="QEB Drone Carapace" />
+    </anatomy>
+    <anatomy Name="qeb.body.swarm-core" BodyCategory="Arthropod" BodyMobility="1">
+      <part Type="QEB Swarm Mass" />
+      <part Type="QEB Knot Jewel" />
+      <part Type="Back" />
+    </anatomy>
+    <anatomy Name="qeb.body.void-core" BodyCategory="Extradimensional" BodyMobility="1">
+      <part Type="QEB Elemental Core" DefaultBehavior="QEB_VoidRim" />
+      <part Type="Back" />
+    </anatomy>
+    <anatomy Name="qeb.body.clepsydra-core" BodyMobility="1">
+      <part Type="QEB Elemental Core" DefaultBehavior="QEB_SweepingGnomon" />
+      <part Type="Back" />
+    </anatomy>
+    <anatomy Name="qeb.body.fold-core" BodyCategory="Extradimensional" BodyMobility="1">
+      <part Type="QEB Elemental Core" DefaultBehavior="QEB_CreaseEdge" />
+      <part Type="Back" />
+    </anatomy>
+    <anatomy Name="qeb.body.soul-core" BodyCategory="Psionic" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" />
+      </part>
+      <part Type="Back" />
+      <part Type="QEB Elemental Core" DefaultBehavior="QEB_EssenceTouch" />
+    </anatomy>
+    <anatomy Name="qeb.body.kirin" BodyCategory="Animal" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" DefaultBehavior="QEB_KirinHorn" />
+      </part>
+      <part Type="Back" />
+      <part Type="Foot" Laterality="Right Fore" SupportsDependent="Forefeet" />
+      <part Type="Foot" Laterality="Left Fore" SupportsDependent="Forefeet" />
+      <part Type="Foot" Laterality="Right Hind" SupportsDependent="Hindfeet" />
+      <part Type="Foot" Laterality="Left Hind" SupportsDependent="Hindfeet" />
+      <part Type="Feet" Laterality="Fore" DependsOn="Forefeet" Mobility="0" DefaultBehavior="QEB_KirinHoof" />
+      <part Type="Feet" Laterality="Hind" DependsOn="Hindfeet" Mobility="0" />
+    </anatomy>
+    <anatomy Name="qeb.body.drake" BodyCategory="Animal" BodyMobility="1">
+      <part Type="Head">
+        <part Type="Face" DefaultBehavior="QEB_PearlToothBite">
+          <part Type="QEB Pearl Gullet" />
+        </part>
+      </part>
+      <part Type="Back" />
+      <part Type="Foot" Laterality="Right Fore" SupportsDependent="Forefeet" />
+      <part Type="Foot" Laterality="Left Fore" SupportsDependent="Forefeet" />
+      <part Type="Foot" Laterality="Right Hind" SupportsDependent="Hindfeet" />
+      <part Type="Foot" Laterality="Left Hind" SupportsDependent="Hindfeet" />
+      <part Type="Feet" Laterality="Fore" DependsOn="Forefeet" Mobility="0" />
+      <part Type="Feet" Laterality="Hind" DependsOn="Hindfeet" Mobility="0" />
+      <part Type="Tail" DefaultBehavior="QEB_TailLash" />
+    </anatomy>
+  </anatomies>
+</bodies>

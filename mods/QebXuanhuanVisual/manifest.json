@@ -1,0 +1,15 @@
+{
+  "ID": "qeb.visual.xuanhuan",
+  "Title": "QEB Xuanhuan Visual Overhaul",
+  "Description": "0.5.0 / UNVERIFIED controlled review. Optional companion to Qud Evolution Benchmark: an original Xuanhuan (cultivation-fantasy) visual overhaul. Original 16x24 tiles shadow base-game texture keys by path; connected walls and liquids are assembled from original tile kits; a 32x48 high-resolution layer is shown on the map at 1080p and above and on the tile icons of the interface; the interface frames, main menu and titles are re-skinned at run time. Contains C# (no Harmony), five options under Display, two SIL OFL 1.1 fonts with their licence texts (the map glyph sheet is drawn from one of them, also OFL 1.1). No gameplay changes and no save data: every part can be switched off or the mod removed at any time. Code MIT, original artwork CC0 1.0.",
+  "Version": "0.5.0",
+  "Author": "Qud Evolution Benchmark contributors",
+  "Tags": [
+    "Graphics",
+    "Tiles",
+    "UI"
+  ],
+  "LoadAfter": [
+    "qebmodevolutionbenchmark"
+  ]
+}

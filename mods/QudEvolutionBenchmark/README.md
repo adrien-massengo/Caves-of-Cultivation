@@ -1,0 +1,461 @@
+# Caves of Cultivation 0.5.4
+
+**Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
+Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
+internal ID (`qeb.mod.evolutionbenchmark`), folder name (`QudEvolutionBenchmark`) and save data
+keep their historical "Qud Evolution Benchmark" names so that existing installations and saves
+keep working.
+
+**Status: 0.5.4 PUBLIC PREVIEW / UNVERIFIED.** The changes of 0.5.4 (first evolution at level 5,
+permanent attribute gains, the title screen) passed automated and scripted in-game checks on
+Windows 10, Caves of Qud **2.0.211.58**, Direct3D 11. They have not yet been accepted by a human
+play review. Other game versions and arbitrary mod combinations are unverified.
+
+## Install and launch
+
+Quit Qud. Back up your profile (at least `Saves/`) before changing mods. Extract
+`CavesOfCultivation-0.5.4-UNVERIFIED.zip` into your profile's `Mods` folder so that its single
+root becomes `Mods/QudEvolutionBenchmark/manifest.json` (on Windows the profile is
+`%USERPROFILE%/AppData/LocalLow/Freehold Games/CavesOfQud`). Do not add a second wrapper
+directory and keep only one copy of mod ID `qeb.mod.evolutionbenchmark`. When updating, delete
+the old `Mods/QudEvolutionBenchmark` folder first; never merge old and new files. In the game's
+mod manager enable mods, **Caves of Cultivation**, and C# scripting mods, then restart. No
+external library or compiled DLL is needed. The archive's SHA-256 is in the `.sha256` file and in
+the release's `SHA256SUMS.txt`.
+
+Choose New Game, Monster, then a species. Mutated Human and True Kin remain available and are not
+affected by this mod's progression rules.
+
+### Optional companions
+
+- **QEB Celestial Effects** (`qeb.fx.celestial`, `QebCelestialFx-0.5.3-UNVERIFIED.zip`): shader
+  animations for attacks, techniques, Dao Domains, ultimates and evolutions. It requires the
+  Workshop mod **Qud Shader Library**
+  (https://steamcommunity.com/sharedfiles/filedetails/?id=3822020203), which is not included.
+- **QEB Xuanhuan Visual Overhaul** (`qeb.visual.xuanhuan`, `QebXuanhuanVisual-0.5.0-UNVERIFIED.zip`):
+  original tile art, walls, interface frames, a glyph sheet and two open-licence fonts. Extract it
+  so that `Mods/QebXuanhuanVisual/manifest.json` sits next to, not inside, this mod's folder. It
+  changes no gameplay rule and stores no save data; its five checkboxes are under Options > Display.
+
+Without the companions the game keeps its native art and interface; this mod uses no file of
+either companion.
+
+## What is new in 0.5.4
+
+- **First evolution at character level 5.** All 72 first-tier evolutions (every primary branch of
+  all 22 starters) now require level 5. Before 0.5.4 the two historical branches of the eleven
+  original starters required level 4 and every other first evolution level 9. Every later
+  evolution keeps its level (5/6/7/8 or 10/11/12/13 after the level reset); branches, forms and
+  rewards are unchanged. A level-4 character that has not evolved yet on one of those 22
+  historical branches now needs one more level; a level 5-8 character on any other branch becomes
+  eligible at once.
+- **Permanent attribute gains.** Every successful evolution, from the first transformation to the
+  final ascension, permanently raises all six attributes: the destination form's main attribute
+  by at least +2 and each of the other five by at least +1 (never less than the form's own
+  authored gain). The main attribute is the branch's specialisation (the attribute its evolutions
+  require). Gains go to base values, survive the level and mutation resets and saving and
+  loading, are applied once per evolution, and a cancelled evolution grants nothing. They grant
+  no attribute or mutation points. Existing saves keep their attributes; the rule applies to
+  every evolution made from 0.5.4 on (nothing is awarded retroactively).
+- **Evolution screens.** The preview, the confirmation and the Evolution page show the required
+  character level (met, or how many levels remain), the remaining requirements, the main
+  attribute and every permanent gain, with the main attribute highlighted.
+- **Caves of Cultivation title screen.** Original title art replaces the "Caves of Qud" logo on
+  the main menu while the mod is enabled; the layout and buttons are unchanged. Turn it off with
+  Options > Evolution Benchmark > "Caves of Cultivation: title screen art", or disable the mod.
+
+## What is new in 0.5.3
+
+0.5.3 changes nothing in this mod except this README and the version in `manifest.json`: every file under `Code/`,
+every XML file, every texture and the effect bus `QebFxBus` are byte-identical to 0.5.2, so rules, costs, formulas,
+cooldowns, AI, evolution requirements and save fields are those of 0.5.2. The release is the optional effects mod
+**QEB Celestial Effects 0.5.3** (`QebCelestialFx-0.5.3-UNVERIFIED.zip`), which redraws every effect of the bus with
+one visual identity per element (25 matters, each its own shape, motion, colour ramp and residue), a motif layer for
+signatures, Domains, ultimates and ascensions, status indicators, and a recipe for each of the 936 evolution
+transitions. It reads the evolution lineage of the player through the public method
+`XRL.World.Parts.QebInnateWeapon.Lineage` of this mod (present since 0.5.2; a read, nothing is changed). The visual
+companion `qeb.visual.xuanhuan` stays 0.5.0. Rollback: extract the two 0.5.2 archives in place of the 0.5.3 ones.
+
+## What is new in 0.5.2
+
+0.5.2 adds `Code/QebFxBus.cs`, a small event bus: when an attack lands, a technique resolves, a Dao Domain
+opens, beats and closes, an ultimate gathers and strikes, a passive aura shows, a summon appears or vanishes, or a
+form evolves, the mod announces it as plain data. The optional mod **QEB Celestial Effects**
+(`QebCelestialFx-0.5.2-UNVERIFIED.zip`, mod ID `qeb.fx.celestial`) listens and draws these moments as
+resolution-independent shader effects through the Workshop mod Qud Shader Library. While it draws an event, the
+matching pixel effect of this mod is not drawn; for everything it does not draw, and whenever it is absent,
+disabled or cannot draw, this mod's own effects play exactly as in 0.5.1. The bus changes no rule, consumes no
+random number and stores nothing in saves: a character can be played with or without the effects mod and saves
+load either way. 37 of the 50 code files of 0.5.1 are unchanged; 13 got guarded calls to the bus.
+
+### With the celestial effects (optional)
+
+Subscribe to or install **Qud Shader Library** (Workshop item 3822020203, by realmt; not part of this package and not
+redistributed here), then extract `QebCelestialFx-0.5.3-UNVERIFIED.zip` so that
+`Mods/QebCelestialFx/manifest.json` sits next to this mod's folder, enable all three mods and restart. Options
+under "QEB Celestial Effects": master switch, Full / Reduced / Off, intensity, quality tier, flash limiter, and a
+switch per effect group. See that mod's README.
+
+## What is new in 0.5.1
+
+In 0.5.0 organ training could be reached on the Evolution page only through its list view
+(Ctrl+T), and innate weapon tempering only through Inventory, then Ctrl+E. Both were easy to
+miss. The Evolution page (character sheet, last tab) now has three sections under its header,
+as clickable tabs and as keys:
+
+- **Evolution** (Ctrl+1): the evolution tree and its list view, as in 0.5.0.
+- **Natural Weapons** (Ctrl+2): every innate weapon of your body with its icon, realm and tier
+  (0 to 10), the tier you can reach at your stage (twice the stage), refinement held and the
+  cost of the next tier, current damage, penetration and to-hit, the element rider, a table of
+  the real values of the next tier, the requirements still unmet, how refinement is earned, and
+  the action **Temper**. All innate weapons share one tier and are tempered together. At stage 0
+  the cap is 0, so the section says that the first evolution opens tempering.
+- **Organs** (Ctrl+3): every organ you own with its icon, base rank and effective mastery as two
+  separate bars (evolution returns the base rank to 1; trained strength is kept as mastery),
+  the rank you can train to at your level, OMP held, the cost (1 OMP and one action), the next
+  rank's values, techniques unlocked and upcoming, the requirements still unmet, and the action
+  **Train**. Organs you do not own are never listed.
+
+Select a row, then select again (or click the action button) to act. The header shows OMP and
+the innate weapon tier at all times, and a tab says when something is ready ("N OMP to spend",
+"ready to temper"). Both actions call the 0.5.0 operations unchanged: same costs, same limits,
+same refusals. Key hints follow your keyboard layout (on AZERTY the digit row shows as & é ").
+No gamepad binding is provided for the three sections; the tabs can be clicked. Inventory, then
+Ctrl+E, still offers the same two actions. Saves of 0.5.0 load unchanged; nothing new is stored.
+
+## What is new in 0.5.0
+
+The eleven parts of the 0.5.0 work (A to K), as built. Nothing below has been tried in ordinary
+play by a person; what the automated tests covered is listed at the end.
+
+**A. Natural weapon progression.** Penetrating hits with your own natural weapon earn
+refinement (at most 2 per game turn, at most 40 per visit to a zone; hits on followers earn
+nothing). Inventory, then Ctrl+E, offers "Refine innate weapon". Tempering costs 10 + 10 x the
+tier in refinement and one action. Tiers run 0 to 10, capped at twice your stage, so a starter
+cannot temper. Tiers raise damage die, penetration and hit bonus; from tier 2 fire and devil
+forms add Heat, ice forms Cold and wind forms Electric damage; handless forms gain extra
+damage and penetration. The weapon keeps its tier through evolution and is never created or
+duplicated as an item.
+
+**B. Eight new lineages.** Ghost, Hivemind, Lesser Void, Time, Space and Soul Elemental, Kirin
+Hatchling and Draconic Hatchling bring the starters to 22, each with its own body, fixed
+starting abilities and natural attack. Ghost, Hivemind and the four elementals have three
+primary branches; Kirin seven (Flame, Tide, Loam, Verdant, Aurous, Thunder, Frost); Draconic
+five (Flood Jiao, Torch Dragon, Winged Rain Dragon, Coiled Earthbound Dragon, Abyssal Sea
+Sovereign). Each branch has five transformations and Holy and Demonic ascensions.
+
+**C. Stronger abilities, permanent mastery.** See "Evolution and organs". Cooldowns are
+unchanged, and mental attacks go through the game's psionic contest, so mental armour counts.
+
+**D. Collateral damage, E. extreme temperatures.** Techniques declare whom and what they can
+affect; evolved Fire and Ice forms climb hotter and colder ladders. See "Domains, collateral
+and heat".
+
+**F. One animation per transition.** Each of the 936 transitions has its own sequence, drawn
+from origin, destination, stage, affinity and alignment. It plays after a successful evolution
+only and can be skipped.
+
+**G. Visual overhaul.** Provided by the optional companion mod, not by this mod.
+
+**H. Text.** The 372 historical Holy and Demonic forms (and the primary lanes of Angel, Devil
+and Taotie) have new descriptions of what the creature is like, with no rules in them.
+Technique, organ and Domain texts keep their rule wording; base-game object text is unchanged.
+
+**I. Area previews, J. evolution tree, K. circular Domains.** See the sections below.
+
+## Evolution and organs
+
+The 22 starters are Slime, Goblin, Kobold, Skeleton, Snake, Lesser Water, Wind, Fire, Earth, Ice
+and Gravity Elemental, Angel, Devil, Taotie and (new) Ghost, Hivemind, Lesser Void, Time, Space
+and Soul Elemental, Kirin Hatchling and Draconic Hatchling. Together they have 72 primary
+branches, 144 Holy and Demonic ascension paths, 958 forms and 936 transitions.
+
+Press **Tab**, navigate the native status pages and select **Evolution**. The page shows a
+tree of the lineage. Each form is an icon in a lane: primary ("-"), Holy ("^") or Demonic
+("v"), so colour is never the only cue. States are current (@), completed (+), available (>),
+locked (#) and sealed (x: branches your permanent route has left). A boxed "!" on an edge marks
+an irreversible ascension. With more than three first-rank branches (Kirin 7, Draconic 5) only
+the selected branch is open; the others fold to a head labelled "(+N)" that unfolds on selection.
+
+Arrow keys move between forms and pan; dragging pans; the mouse wheel and the + and - keys zoom
+in steps of 1, 1.5, 2 and 3. **Ctrl+T** toggles tree and list views, **Ctrl+G** fits the whole
+tree, **Ctrl+R** returns to your current form and **Ctrl+B** plays the evolution leading into
+the selected form without changing anything. The detail pane shows requirements, stat and HP
+changes, anatomy change, organs and techniques gained, the Domain and retained mastery.
+Inspection never commits. To evolve, select an available form, choose the action, then "Review
+evolution", then "Become"; a click within half a second of the review opening is ignored. Organ
+training has its own section since 0.5.1 (Ctrl+3) and, with heritage attunement, also stays in
+the list view. Gamepad operation is not verified.
+Inventory (I), then Ctrl+E, still opens the classic recovery menu with the same rules.
+
+Monster starting organs and abilities are fixed. Normal leveling awards organ mutation points
+(**OMP**); native mutation points (**MP**) cannot buy new Monster mutations. OMP trains an
+already owned eligible organ, one point per rank, subject to native caps. Ordinary Mutated Human
+purchasing retains its native behavior. Evolution rechecks live requirements at confirmation.
+Inspection and cancellation are free; evolution is permanent and commits the branch.
+
+**What resets and what is kept.** After evolution the displayed character level is **1**, XP
+**0**, mutation ranks **1**, and unused OMP is forfeited, as before. New in 0.5.0: each organ
+also keeps a recorded retained mastery M, and its power uses effective mastery
+E = min(10 + 2 x stage, M + rank - 1). Evolving never lowers E, and the stage cap bounds it, so
+evolving repeatedly does not farm power. The game limits the working rank of a mutation by
+character level, so right after an evolution (level 1) a newly bought rank does not yet raise
+E; it is not lost, and is added to M at the next evolution. The organ description reads, for
+example, "Rank 1 | Effective mastery 7 (6 retained)". Characters from older versions
+get their mastery credited once, from their evolution history, for organs they already own.
+Identity, skills, possessions, compatible equipment and world state remain. Wounds remain
+proportional. Retained abilities keep their identities; new grants start on cooldown. Lifetime
+reward records prevent repeated HP, SP and AP rewards. Unsupported anatomy is rejected.
+Recovery journal errors block further evolution; preserve the save and log and report it.
+
+**Scaling.** Each ability family has its own curve; there is no global multiplier. Signatures and
+supports grow with stage and mastery; Domains, ultimates and passive auras with mastery; status
+strength, penetration, targets and reach have bounded terms of their own. A stage-5 signature
+does about 3.6 to 3.8 times a stage-1 signature's damage per target at typical mastery. These
+are design targets, not measured balance. Mental attacks roll the game's psionic contest with
+attack bonus max(Ego modifier, min(E, 2 + 2 x stage)) + stage/2 against native mental armour.
+
+## Holy and Demonic ascension
+
+At every Stage-1 form the menu offers **Continue** (the primary branch), **HOLY** or **DEMONIC**
+ascension. Ascension is permanent: later primary forms of that branch become unavailable and
+the review shows an IRREVERSIBLE warning. Your Stage-1 organ is kept but frozen at Stage 1.
+Each ascension grants a **law organ** whose Stage 2 adds a signature and a support technique,
+Stage 3 its Domain, Stage 4 develops the Domain, and Stage 5 adds the ultimate, the Enhanced
+Domain and a passive toggle. Gates: level 5/10/11/12/13 for stages 1-5 (stage 1 was level 9 before 0.5.4), rising core-organ and
+branch-organ ranks, a rising primary stat, and Tactics at stages 2 and 4. **Holy** laws place
+judgment marks that later Domain beats sentence; **Demonic** laws sign debts that later beats
+rupture. Marks, debts and tokens are transient and never saved. Taotie laws turn incoming damage
+into typed tokens (at most one per beat, three held). The 22 historical non-Apex branches offer
+an opt-in **Attune heritage organ** entry at rank 3 or later (one turn, no OMP, no reset).
+
+## Apex cultivation branches
+
+The third branch of the eleven original starters is an Apex cultivation path (for example Snake
+to Floodwyrm Apotheosis), with level 5/10/11/12/13 gates (stage 1 was level 9 before 0.5.4), rising organ ranks and Tactics at
+transformations 2 and 4. It grants a cultivation organ and signature technique (1), a support
+(2), the Dao Domain (3), its development (4), and the ultimate, Enhanced Domain and **Dao Domain
+- Passive** toggle (5). Cancelling a picker is free. An ultimate is telegraphed and resolves
+after your next action; cast inside your own Domain it consumes the Domain once.
+
+## Domains, collateral and heat
+
+**Domains (changed from 0.4.0).** Every Domain is a disc centred on you. The picker only chooses
+the facing of the pattern drawn inside it. The 0.4.0 escape gaps and safe cells are gone: the
+whole disc is Domain ground. Radius by stage: 6 (Stage 3), 8 (4), 10 (5), 13 (Enhanced Stage 5).
+Targets per beat: 32 / 48 / 72 / 96; beats: 6 / 8 / 10 / 12. Pattern cells take full or
+heightened damage; plain Domain ground takes less (75 percent for law Domains, 50 for Apex).
+Each beat strikes a creature once, plus at most one lineage-law consequence. Zones are 25 rows
+high, so the largest discs are clipped. Anchored Domains lie dormant when you are more than max(8, radius + 2)
+cells away; Time, Space, Soul and Gravity Domains follow you. A Domain ends on death, zone
+change or load, and evolution is refused while one is active. The passive toggle is OFF by
+default, saved with the character, shows `[ON]`, `[OFF]` or `[SUSPENDED]`, and follows you as a
+radius-5 aura (base cap 4 targets, rising with mastery). Standalone ultimates reach 9 cells,
+Domain-assisted ones 15. Gamepad operation of the toggle is not verified. All of these are
+design values awaiting balance testing.
+
+**Collateral.** Each technique declares a policy: Indiscriminate (everyone but you),
+Discriminating (not allies), Precise (only what you chose) or Protective (allies), and the
+terrain it may damage (none, plants and furniture, ordinary walls, natural rock). Large
+Domains and heat auras are Indiscriminate by default, so followers, neutrals and owned
+property in range can be hurt; the picker marks them and asks a second time (default No) before
+you strike a friendly or neutral creature. Creatures that are important to the world (quest
+characters and the like), engine objects, zone-edge walls and named heritage structures are
+protected from destructive effects; walls are never deleted, only damaged natively.
+
+**Heat.** Starting Fire and Ice forms still rest at 100T and -100T. Evolved Fire forms follow a
+ladder of effective temperature in kelvin (3,500 K at the end of a primary path, 6,000 K for the
+Holy and 8,000 K for the Demonic ascension, above the surface of the sun at 5,772 K). Ice
+ladders end at 40 K, 2 K and 0 K. Kirin Flame and Frost and the Torch Dragon (day and night)
+have their own ladders. The owner is protected from their own temperature, but opposing attacks
+still push the body back and weaken the aura. Nearby creatures, plants, liquids and ignitable
+objects react by native rules, in steps and within per-turn budgets. The aura reaches 1, 2, 3, 4
+and 6 cells at stages 1 to 5 and falls off steeply with distance: in the test a creature two
+cells from a 6,000 K body burned, while a plant five cells away warmed without catching fire.
+Cold wounds only what stands beside you; farther creatures are chilled and slowed.
+
+From Stage 1 the form has a toggle, **Contain Heat** (Fire) or **Still the Cold** (Ice). While
+it is on the body returns to about 100T or -100T and the aura stops. **Use it in settlements:**
+the aura is Indiscriminate, and in the test an uncontained Stage-1 Fire form burned a village
+warden, who turned hostile at once. Liquid cannot stay on an evolved, uncontained body: blood,
+water and the like boil, burn or freeze off within a turn (the log says so), and deep liquid
+cools or warms it less than it would an ordinary creature. Contained forms and starters get wet
+and are cooled as any creature is.
+
+**Area previews.** The picker marks each cell with a glyph and colour: guaranteed (square),
+secondary risk (bullet), collateral (!), obstructed (#), invalid (x). Keys: arrows or numpad
+move, Tab jumps to the next visible hostile, Enter, Space or F confirm, Esc, NumPad5 or right
+click cancel; the mouse moves the cursor. Previewing and cancelling cost no energy or
+cooldown. With reduced motion nothing blinks. Gamepad operation is not verified.
+
+## Reserves
+
+Auspice and Portent (Kirin, up to 5 each), Pearl (Dragon, up to 10), Brood (Hivemind) and the
+Charge, Drops, Edge, Hoard and Years of particular techniques are reserves. Gains as built: a
+Primary or Holy Kirin gains 1 Auspice at the end of every 8th turn (6th for Holy) in which it
+harmed no creature that is not hostile to it, loses 2 for such harm, and gains 1 per kill of a
+hostile, non-trifling creature; helping an ally with a technique gives Auspice (at most 3 per
+cast). A Demonic Kirin from rank 2 turns held Auspice into Portent, gains it by harming and
+killing, and loses 1 per 6 quiet turns. A Dragon gains 1 Pearl per natural-weapon hit (one per
+turn) and per kill. Hivemind Brood grows from folded corpses and the comb. Loading or evolving
+no longer grants reserves.
+
+Techniques that state a boon bought with a reserve ("Spend 1 Auspice for 2 more cells") pay for
+it when the cast commits, only when you hold enough; a refused cast costs nothing, and the
+message log says what was spent. Of 51 such boons on 49 techniques, 32 are active, 3 are
+partly active and 16 are NOT active: those say so at the end of the technique text and are
+never charged. The option **OptionQebSpendReserves** turns spending off for your character.
+Not built: Auspice loss for destroying plants, the "hunger event", Ravenous, stage-based caps.
+
+## Elemental movement and physiology
+
+Fire, Ice, Wind and Gravity use **Fly (elemental hover)** through native flight, with the native
+surface, underground, landing and shaft restrictions; do not assume unrestricted flight or
+immunity to falling. Water swimming is not general drowning immunity. Elementals have handless
+bodies; use only anatomy-compatible equipment. Slime digestion keeps native food and illness
+risks. Earth Burrow attacks an adjacent visible natural rock wall (Shale, Sandstone, Limestone,
+Marl, Halite, Gypsum, Black Shale, Coral Rag, Basalt, Granite; harder rock may resist) with
+native melee rules and now uses the area picker; cancelling is free. Owned, important, quest
+or indestructible walls, zone boundaries, creatures, doors and vertical passages are rejected.
+
+## Options
+
+The gameplay mod defines three options. The companion has its own five checkboxes under Options >
+Display (high-resolution tiles, smooth tiles, overhauled walls, themed frames, brush titles).
+
+- **OptionQebReducedMotion** ("reduced motion for evolution sequences"; Accessibility; default
+  No): replaces the animated evolution sequence with one still frame and a message-log summary.
+  The game's "Disable most tile-based flashing effects" and "Disable all idle tile-based
+  animations" options have the same effect.
+- **OptionQebSpendReserves** ("techniques spend Auspice, Portent and other reserves for their
+  boons"; category Evolution Benchmark; default Yes): when on, a technique pays for its boon
+  whenever you hold enough. Turn it off to keep your reserves, and on again before the technique
+  you saved them for. Other creatures always spend. The options screen was not inspected.
+
+- **OptionQebTitleScreen** ("Caves of Cultivation: title screen art"; category Evolution
+  Benchmark; default Yes): shows the Caves of Cultivation title on the main menu. Turn it off to
+  see the original Caves of Qud title again; disabling the mod has the same effect.
+
+## Save, backup, rollback and removal
+
+Use **Escape → Save and Quit**, acknowledge the saved message, fully exit Qud, restart with the
+identical savepath and Continue. Before replacement or disabling, close Qud and copy the
+**entire profile** to a new backup folder. Keep the matching mod ZIP and checksum with it. A
+mod-directory backup alone does not back up saves.
+
+Monster saves depend on these C# types and definitions. Disabling or removing the mod does not
+convert a Monster into an ordinary genotype. Missing-mod warnings or load failure are possible.
+Do not force-load and overwrite the only dependent save. Cancel loading, close Qud, restore or
+re-enable the exact matching version and restart; if needed restore the complete profile backup
+to a separate path and launch that. Removing the mod can leave innate-weapon marks on weapons.
+
+For manual replacement, move only the existing `Mods/QudEvolutionBenchmark` folder to a unique
+backup location, install the verified replacement, then verify hashes. For rollback restore that
+entire mod folder while Qud is closed. Never merge old and new files. For uninstall disable this
+mod, close Qud and remove only its mod folder after backing up. Archive dependent saves with
+the exact version or retire that profile. Keep unrelated mods and saves untouched. Steam Workshop
+publication is not part of this release.
+
+**Older saves.** No saved class changed its fields; new state is kept as extra properties and
+new parts, and the design expects 0.4.0 saves to load. Loading a 0.4.0 or older save has NOT
+been tested in 0.5.0. Saves made with 0.5.0 should not be loaded under older versions. By
+design an active Domain, marks and pending time-technique packets are not saved, so a blow held
+back by a time technique is cancelled by saving and loading. No migration from v0.1 or
+pre-OMP v0.2 saves.
+
+## Compatibility, evidence and known limits
+
+New characters on build 2.0.211.58 are the supported target (0.5.0-0.5.3 were prepared on 2.0.211.57). Some status-screen or mutation
+mods may conflict. No future-build or broad third-party guarantee.
+
+**Evidence, all automated.** (1) An engine probe on game objects: 3,215 checks pass, 0 fail,
+including that all 958 forms survive serialization and all 936 transitions are distinct. (2) A
+native sweep of all 205 law profiles in the running game on synthetic arenas, with diagnostic
+setup (evolutions forced, fixtures spawned by the test): 1,973 pass, 1 fail, 101 not run. The
+log of that run has one error line, raised by the game when a dying test creature dropped a
+base-game item that destroys itself on unequip. (3) Trials of natural weapons, retained mastery
+and heat on a real character with test fixtures: tiers 0 to 2 with their costs, the stage cap,
+the element rider, mastery kept through five evolutions, Fire at 1,300 K and 6,000 K, Ice at 0
+K, containment. They found and led to the repair of a pop-up interrupting play and of liquid
+quenching a fire form. (4) Save and reload across two game processes, six runs: four came back
+identical line for line (among them reserves in flight, and a tempered weapon with heat
+contained), one differed in one line by one hit point, and one found reserves growing on every
+load, which was repaired and re-run clean. (5) Interface tours at 800x600, 1280x720 and
+1920x1080. (6) Both release archives started in empty profiles (see `PACKAGING.md` in the review
+documents). None of this is ordinary play, and no human or controller testing has been done.
+
+**Known limits and NOT VERIFIED.**
+- Performance: the sweep failure is one full memory collection of about 890 ms inside a
+  measured Domain beat (target maximum 50 ms). It fell into one of four measured fights in the
+  last run and into all four in the run before; a collection forced with no mod code running
+  takes the same 880 ms in that process. Beats without a collection: 95th percentile 1.2 to
+  4.0 ms, maximum 7.5 ms with 24 hostiles. The pause in an ordinary session is not known; no
+  comparison with 0.4.0 yet. Start-up to the main menu took about 121 s with this mod alone,
+  131 to 158 s with the companion.
+- Not active: 16 reserve boons (above). Still open: some techniques whose text may not match
+  behaviour (the Ghost veil barrier cell count, one Hivemind mother strike, Draconic rain push
+  on open ground, derived heals of two techniques); 101 sweep techniques with no legal target
+  in the arena; several healing, reflection, armour-eating and burning paths never observed.
+- Not tested: natural-weapon tiers 3 to 10 and the pace of earning them; the "Refine innate
+  weapon" menu entry itself (the same rule was run through a test call); heat in water, lava or
+  a crowded zone; plants igniting; the Demonic fire ladder; ordinary play of collateral and
+  Domain fights; the options screen; the file browser; any controller; loading with the mod
+  disabled.
+- Cold wounds only creatures beside the owner, even at 0 K; farther ones are slowed. Whether
+  that is enough is a balance question left open.
+- Gravity Orbit Shield can show an earlier unmitigated damage number before the correct
+  absorption message. Status-root recreation, original-body replacement and mid-transaction
+  crash recovery have incomplete evidence; Inventory/Ctrl+E remains the recovery route. At
+  800x600 form names in the tree are cut with an ellipsis; zoom in.
+- Art not finished: Moon Stair tiles, some glyph cells, fence pieces, Holy-lane polish.
+  Balance of Domains, scaling, reserves and heat was not play-tested.
+
+Report bugs with game build, mod version and ZIP SHA-256, species and form, input device,
+steps, expected and actual behavior and screenshot or log references. Remove private
+information; do not share personal saves without consent.
+
+## License and attribution
+
+Code/data/docs: MIT. Original artwork: CC0 1.0. See LICENSE.md. All runtime art is original
+project work; no proprietary game assemblies, vanilla graphics, personal saves, controllers,
+third-party assets or external dependencies are distributed. The companion's two fonts, and
+its map glyph sheet drawn from one of them, are under the SIL Open Font License 1.1. Title and author attribution remain Qud Evolution Benchmark
+contributors.
+
+## Changes
+
+0.5.4 Caves of Cultivation: first evolution of all 72 primary branches at character level 5
+(later levels unchanged); every evolution permanently raises all six attributes (main attribute at
+least +2, the others at least +1); requirement and gain display on the evolution screens; original
+Caves of Cultivation title screen with an option to turn it off; public name Caves of Cultivation
+(internal IDs unchanged).
+
+0.5.3 Elemental Animation: README and manifest version only; the code and data of this mod are
+those of 0.5.2. The visual overhaul is in the optional effects mod QEB Celestial Effects 0.5.3.
+
+0.5.2 Celestial Shader Effects: effect bus (`QebFxBus`) for the optional effects mod; guarded
+calls in 13 files; no rule, cost, formula or save field changed.
+
+0.5.1 Cultivation Training Interface: sections Evolution, Natural Weapons and Organs on the
+Evolution page; innate weapon tempering and organ training reachable there with full
+information; seven original weapon icons; no rule, cost or formula changed.
+
+0.5.0 Transcendent Evolution: eight new starters (22 in all; 72 primary branches, 144 ascension
+paths, 958 forms, 936 transitions); natural weapon tempering; retained mastery and per-family
+ability scaling; collateral policies; temperature ladders; 936 unique evolution animations;
+icon evolution tree; area-preview picker; circular player-origin Domains; reserve spending and
+the option `OptionQebSpendReserves`; rewritten text for 372 forms; optional companion visual
+mod `qeb.visual.xuanhuan`. Safe cells removed from Domains.
+0.4.0 Celestial and Demonic Ascension: Angel, Devil and Taotie starters (three primary
+branches each); Holy and Demonic Stage-2 forks on all 42 primary branches (84 ascensions,
+560 forms, 546 transitions); law organs with signature, support, player-origin Domain with
+lineage governing laws, Stage-5 ultimate, Enhanced Domain and passive toggle; opt-in
+heritage attunement for the 22 historical non-Apex branches; additive save migration;
+5,909 new original PNGs, all earlier PNGs unchanged.
+0.3.1 Dao Domain Modes: all Dao Domains originate from the player's tile (facing-only
+picker); new Enhanced Domain and enhanced Domain-assisted ultimate at transformation 5;
+new `Dao Domain - Passive` native toggle at transformation 5 (default OFF, saved
+preference, suspended during Domain/ultimate). No catalog, branch, form, transition,
+technique GUID, cooldown or PNG changes.
+0.3.0 Apex Cultivation Expansion: third (Apex) branch per starter with cultivation
+organs, four techniques, Dao Domains and ultimates.

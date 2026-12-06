@@ -1,0 +1,35 @@
+# Build output of tools/build_release.py
+/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Unity (only if you open fx/ in a Unity project inside this folder)
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+*.csproj
+*.sln
+
+# Game and local files that must never be committed
+*.sav
+*.sav.gz
+Player.log
+Player-prev.log
+*.log
+*.dll
+*.exe
+*.pdb
+*.bak
+*.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vs/
+.vscode/
+.idea/

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<commands>
+  <command ID="QebMonsterEvolution" DisplayText="Monster Evolution (inventory)" Category="Menus" Layer="StatusScreens" Auto="DownPass">
+    <keyboardBind Key="e" Modifier="ctrl" />
+  </command>
+  <!-- v0.5.0 Evolution tree (Objective J). Ctrl+T/G/R are bound only in the Adventure layer natively, which is
+       inactive on status screens, so these do not collide with UI, UINav, CategoryNav, Menus or StatusScreens binds. -->
+  <command ID="QebEvolutionTreeToggle" DisplayText="Evolution page: tree / list view" Category="Character Sheet" Layer="StatusScreens" Auto="DownPass">
+    <keyboardBind Key="t" Modifier="ctrl" />
+  </command>
+  <command ID="QebEvolutionTreeFit" DisplayText="Evolution tree: fit whole tree" Category="Character Sheet" Layer="StatusScreens" Auto="DownPass">
+    <keyboardBind Key="g" Modifier="ctrl" />
+  </command>
+  <command ID="QebEvolutionTreeFocus" DisplayText="Evolution tree: focus current form" Category="Character Sheet" Layer="StatusScreens" Auto="DownPass">
+    <keyboardBind Key="r" Modifier="ctrl" />
+  </command>
+  <!-- Ctrl+B: natively bound only in the Adventure layer (CmdAttackSW), like T/G/R above (base Commands.xml,
+       VERIFIED_LOCAL 2026-12-03: StatusScreens uses Ctrl+A/D/P/Q, Menus Ctrl+F/J/K/]/Tab, System Ctrl+Q). -->
+  <command ID="QebEvolutionTreePreview" DisplayText="Evolution tree: preview the evolution animation" Category="Character Sheet" Layer="StatusScreens" Auto="DownPass">
+    <keyboardBind Key="b" Modifier="ctrl" />
+  </command>
+  <!-- v0.5.1 Cultivation Training Interface: the three sections of the Evolution page. Ctrl+1/2/3 are natively
+       bound only in the Adventure layer (CmdAbilityBar1..3; base Commands.xml, VERIFIED_LOCAL 2026-12-03), which is
+       inactive on status screens. The same sections are clickable tabs under the page header. -->
+  <command ID="QebEvolutionSectionEvolution" DisplayText="Evolution page: Evolution section" Category="Character Sheet" Layer="StatusScreens" Auto="DownPass">
+    <keyboardBind Key="1" Modifier="ctrl" />
+  </command>
+  <command ID="QebEvolutionSectionWeapons" DisplayText="Evolution page: Natural Weapons section" Category="Character Sheet" Layer="StatusScreens" Auto="DownPass">
+    <keyboardBind Key="2" Modifier="ctrl" />
+  </command>
+  <command ID="QebEvolutionSectionOrgans" DisplayText="Evolution page: Organs section" Category="Character Sheet" Layer="StatusScreens" Auto="DownPass">
+    <keyboardBind Key="3" Modifier="ctrl" />
+  </command>
+</commands>

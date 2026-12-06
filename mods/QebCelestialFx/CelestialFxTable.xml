@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PLACEHOLDER MAPPING
+
+  Which effect is played for which event of Qud Evolution Benchmark. Every number in this file (seconds, strengths,
+  fades, layers, variants, palettes) is a placeholder that nobody has looked at in the game yet, except the
+  durations of the two evolution effects (5.5 s and 6.0 s, SHADER_CONTRACT.md). The stock effects of Qud Shader
+  Library named here are marked fallbacks: they are used only when this mod's own shader of that row (bundle
+  "qebfx", play names with a leading underscore, docs/post_v051_training_and_shader/SHADER_CONTRACT.md) did not load.
+  Read once per game launch by Code/QcfTable.cs. Editing this file never needs a code change.
+
+  Generated data, read BEFORE this file (root qebCelestialFxData; regenerate with scripts/v052/gen_evolution_fx.py):
+    EvolutionFx.xml   one row per evolution edge (stage, alignment, affinity, spin, variant, seed, six motifs,
+                      palette, the new form's tile) and the id sets Affinity and Motif
+    TechniqueFx.xml   id sets Shape (by ability id) and Primitive (by law profile id)
+    RecipeFx.xml      v0.5.3 identity recipes (scripts/v053/gen_recipes.py): sets by ability, law, lineage, weapon,
+                      spawn kind and status class (StM1, StStyle)
+    EvolutionRecipe.xml  v0.5.3 identity recipes by evolution edge (EvM1 EvM2 EvP1 EvP2 EvMf EvW2)
+  An <id> row of this file overrides a generated row with the same Set and Name.
+
+  <cue> one row per case. The rows of an event are tried from top to bottom; inside a row the <fx> candidates
+        are tried from top to bottom; the first candidate that can be drawn wins. No candidate: the event is
+        not taken and the gameplay mod draws its own tile effect.
+    Event      InnateHit | Strike | Technique | DomainOpen | DomainBeat | UltimateWindup | UltimateFront |
+               PassiveRim | PassivePulse | Evolution | SpawnIn | SpawnOut | Relocated | Tempered | WorldChanged |
+               Status (v0.5.3: a status indicator of this mod's read-only watch, not a bus event; sustained,
+               follows its creature; Type = the effect class name, @index = how many marked statuses it has)
+    Engine, Element, Alignment, Lineage, Law, Ability, Slot, Type
+               optional filters; a comma separated list, compared without case. For Element the first word of the
+               event's element counts ("Heat Cold" is Heat). Left out: any value. Engine is Legacy, Apex, Law,
+               Mech, Starter or MechStarter. What the fields hold for events that are not techniques:
+                 Strike         Element = damage type, Type = packet label
+                 InnateHit      Element, Lineage, Type = weapon blueprint (Tempered: Element, Lineage)
+                 SpawnIn/Out    Type = spawn kind, Law = spawn group, Ability = technique id
+                 Relocated      Ability = technique id       WorldChanged   Element = damage type
+                 Evolution      Element = affinity word of the new form (flame, drop, ...), Ability = new form,
+                                Type = edge id, Law = motifs
+               A beat, a front or a pulse takes Engine, Element, Alignment, Lineage, Law and Ability from the
+               Domain, wind-up or rim it belongs to (and the tags Assisted, Enhanced, Follow).
+    Stage      optional filter: a comma separated list of stages (0..5) of the event.
+    Tags, Not  every tag of Tags must be set, no tag of Not may be set: Player, Enhanced, Assisted, Critical,
+               Killed, Last, Creature, Reduced, Moved, Follow, Pierce, TargetPlayer, Involuntary, LawRule, Silent,
+               DomainCast, UltimateCast, Explosion, Terrain, Hostile (Status: the creature targets the player)
+
+  <fx> one candidate.
+    Shader     the name the effect is played by.
+    Source     own   = a shader of this mod's bundle; usable only when the library really loaded it.
+               stock = one of the 26 effects of Qud Shader Library; any other name makes the candidate unusable.
+    Seconds    how long it lasts, fades included; required and above 0 for every one-shot event except a Stamp.
+               Sustained events (DomainOpen, UltimateWindup, PassiveRim) ignore it: they run until the event that
+               closes them.
+    Amount     strength 0..3, before the intensity option.   FadeIn, FadeOut, Delay: seconds.
+    Refire     seconds between repeats of the effect's own pulse (0 = once).
+    Layer      draw order band; lower is drawn first. The director adds 0..39 so that no two live effects share
+               a layer: keep the bands of different rows at least 40 apart.
+    Anchor     actor | origin | aim | target | anchor | follow. The cell the effect is centred on. A candidate
+               whose cell the event does not carry is skipped. "follow" follows the player's body and is used for
+               the player only. target: the struck or created cell (Strike, InnateHit, SpawnIn/Out), the first
+               struck creature (beats, pulses), the middle of a front's cells (UltimateFront), the aimed cell
+               (UltimateWindup), the destination (Relocated). anchor: the centre of a Domain or of a wind-up.
+    Kind       colour | warp | both: which of the game's two switches (Options, Accessibility: disable full-screen
+               colour effects / warp effects) turns this candidate off.
+    Flash      true: the effect can flash the map; never used while the flash limiter is on.
+    Reduced    no: not used in reduced motion.
+    Legacy     replace (default): the tile effect of the gameplay mod is not drawn for this event.
+               keep: the tile effect stays and this effect is decoration on top of it.
+    Sight      default: nothing is drawn where the player does not see, as in the gameplay mod's own effects.
+               Without Mask the anchor cell must be in sight (a sustained effect: when it opens). With Mask a
+               one-shot needs some cell of its area in sight and the mask holds the seen cells only.
+               no: play wherever the anchor is. Only for an effect that shows no position (no row uses it):
+               on a cell out of sight it would show the player something the game does not.
+               Evolutions are never checked (the player's own cell). Stamps are not checked: they draw nothing
+               themselves and the effect they mark shows the seen cells only.
+    Local      true (v0.5.3): a small local effect (a few cells: a hit, a damage packet, a summon, a pulse, a status
+               mark). Under the flash limiter its fade-in is at least the root's FlashLimitFadeInLocal instead of
+               FlashLimitFadeIn.
+    Mask       true: give the shader the cells the player sees of the event's area as the _QMask data texture
+               (own shaders only). For a Domain, a wind-up and a passive rim the mask follows what the player
+               sees while the effect runs.
+    Variant    0..1, goes to the shader as _QC.w.
+    Shape      a number for _QC.y. Without it _QC.y is the id of the event's Ability, else Type, else Law in the
+               id set ShapeSet (default "Shape": the technique shape ids, generated by ability; "Primitive": the
+               Domain primitive ids, generated by law profile). No row: 0.
+    Readability  0..1, goes to the shader as _QB.y (default: the root attribute).
+    Stamp      a vector uniform of the sustained effect this event belongs to (a Domain beat, a front of a
+               wind-up): (x, y, moment on the effect's clock, w), x y = the candidate's anchor cell, w = StampW or
+               Amount. The candidate starts nothing: it marks the moment on the running effect, and only while
+               that effect is this mod's own shader (otherwise the next candidate is tried). The uniforms are
+               those of SHADER_CONTRACT.md: _Beat (Domain), _Front (wind-up); _Close is stamped by the director.
+    StampW     the w of the stamp: a number or a reference (below). Default: Amount.
+    Hits       true (with Stamp): also stamps _Hit0.._Hit3 = (x, y, moment, 1) for up to four struck creatures
+               of the beat that the player sees, (-1, -1, moment, 0) for the rest.
+    Also       true (with Stamp): the stamp is made and the search goes on with the next row, so the same event
+               can still start an effect (a front stamps the wind-up AND plays its own one-shot). Such a stamp
+               alone does not take the event.
+    Close      seconds (own sustained effects): when the event that closes it arrives, the director stamps
+               _Close = (0, 0, moment, 1) and stops the effect (with its FadeOut) only this many seconds later.
+               An option switched off closes it the same way; a zone change, a load or the end of a game end
+               it at once.
+    children   <float Name="_X" Value="1" />, <vector Name="_X" Value="a,b,c,d" />, <color Name="_X" Value="#rrggbb" />
+               extra values for one of our shaders. A component of a vector, or the value of a float, may be a
+               number or one of: @stage @mastery @tier @power @radius @fronts @index @seed @originX @originY @aimX
+               @aimY @anchorX @anchorY @facing, @tag:Name (1 when the event has that tag, else 0), or
+               @id:Set:Field (the <id> row of that Set whose Name is the event's Field: Element, Alignment,
+               Lineage, Law, Ability, Slot, Type, Engine; no row: 0). @power = mastery / MasteryMax, else
+               tier / TierMax. @index = front index (UltimateFront), beat number (DomainBeat). @seed = _QA.z
+               (0..1000). Stock effects take no values.
+               v0.5.3: every own shader also gets _QR / _QO from the director (QcfRecipe) and _QNoise / _QAtlas;
+               a row's _QR / _QO values replace the director's.
+
+  Own shaders always receive the contract of SHADER_CONTRACT.md section 3: _QA _QB _QC _QD _C1 _C2 _C3 _QMask.
+  Set by the director itself: _QD of a Domain = (anchor x, y, facing unit vector x, y); for an Evolution
+  (own shader) the edge's row of EvolutionFx.xml gives _QA = (stage, stage / 5, seed, quality),
+  _QC = (0, 0, alignment, variant / 2), _QE = (affinity, spin, 0, 0), _QM1 / _QM2 = the six motif ids, the
+  palette, and _Form = the new form's tile, loaded from the gameplay mod's Textures folder.
+
+  Not handled in this version: area previews while aiming (the game's own cell marks are always used).
+-->
+<qebCelestialFx Version="2" MasteryMax="20" TierMax="10" Readability="0.5" StaleMS="500" CoalesceMS="150" BurstPerClass="2" FlashLimitPerSecond="3" FlashLimitFadeIn="0.15" FlashLimitFadeInLocal="0.05" MotifQuality="1">
+
+  <!-- v0.5.3 (docs/v053_elemental_animation/INTEGRATION.md):
+       * every own effect gets the identity recipe _QR = (matter1, matter2, motion, variant1) and _QO = (variant2, motif,
+         importance, weight2) from the director (QcfRecipe: Ability -> Law -> Lineage -> 0, ids of RecipeFx.xml). Rows of a
+         class with a family of its own (natural-weapon hits by lineage + weapon, summons by spawn kind, evolutions by edge,
+         status indicators by effect class) send it here with @id references; a row's values are applied after the
+         director's, so these rows are the authority for their class.
+       * durations follow ART_TECH_CONTRACT.md section 8; technique rows are split by Slot (= importance: starter 0.35,
+         s / p / toggle 0.6, d 0.8, u 1.0 in RecipeFx.xml Im) into 0.9 / 1.1 / 1.25 / 1.4 s.
+       * FlashLimitFadeIn (0.15 s) is the least fade-in of an area effect under the flash limiter; FlashLimitFadeInLocal
+         (0.05 s) the least fade-in of a candidate marked Local="true" (a hit, a packet, a summon, a status mark: a few
+         cells). Reason in INTEGRATION.md section "Fades and the flash limiter". -->
+  <!-- Ids of the uniform contract (Q_EL_* in QebFx.cginc; alignment 0 primary, 1 holy, 2 demonic). -->
+  <id Set="Element" Name="Physical" Value="0" />
+  <id Set="Element" Name="Heat" Value="1" />
+  <id Set="Element" Name="Cold" Value="2" />
+  <id Set="Element" Name="Electric" Value="3" />
+  <id Set="Element" Name="Acid" Value="4" />
+  <id Set="Element" Name="Poison" Value="5" />
+  <id Set="Element" Name="Mental" Value="6" />
+  <id Set="Element" Name="Soul" Value="7" />
+  <id Set="Element" Name="Radiant" Value="8" />
+  <id Set="Element" Name="Disintegration" Value="9" />
+  <id Set="Alignment" Name="Primary" Value="0" />
+  <id Set="Alignment" Name="Holy" Value="1" />
+  <id Set="Alignment" Name="Demonic" Value="2" />
+
+  <!-- Weapon kind ids (_QG.x of _QebStrike) by natural-weapon blueprint, the 14 of effect_catalog.json
+       natural_weapons: 0 generic (no row), 1 bite/maw/mandibles, 2 blunt/contact, 3 horn/edge, 4 elemental contact,
+       5 spectral touch, 6 void/space rim, 7 time gnomon. -->
+  <id Set="Weapon" Name="QEB_Pseudopod" Value="2" />
+  <id Set="Weapon" Name="QEB_Bite" Value="1" />
+  <id Set="Weapon" Name="QEB_ElementalContact" Value="4" />
+  <id Set="Weapon" Name="QEB_TaotieMaw" Value="1" />
+  <id Set="Weapon" Name="QEB_GraveChill" Value="5" />
+  <id Set="Weapon" Name="QEB_KnotMandibles" Value="1" />
+  <id Set="Weapon" Name="QEB_VoidRim" Value="6" />
+  <id Set="Weapon" Name="QEB_SweepingGnomon" Value="7" />
+  <id Set="Weapon" Name="QEB_CreaseEdge" Value="6" />
+  <id Set="Weapon" Name="QEB_EssenceTouch" Value="5" />
+  <id Set="Weapon" Name="QEB_KirinHorn" Value="3" />
+  <id Set="Weapon" Name="QEB_KirinHoof" Value="2" />
+  <id Set="Weapon" Name="QEB_PearlToothBite" Value="1" />
+  <id Set="Weapon" Name="QEB_TailLash" Value="2" />
+
+  <!-- Matter of an elemental contact for Physical lineages (_QS of _QebStrike): 0 by element, 1 stone, 2 water,
+       3 wind, 4 gravity. Matched on the event's Lineage (key or display name). -->
+  <id Set="Matter" Name="earth" Value="1" />
+  <id Set="Matter" Name="Lesser Earth Elemental" Value="1" />
+  <id Set="Matter" Name="water" Value="2" />
+  <id Set="Matter" Name="Lesser Water Elemental" Value="2" />
+  <id Set="Matter" Name="wind" Value="3" />
+  <id Set="Matter" Name="Lesser Wind Elemental" Value="3" />
+  <id Set="Matter" Name="gravity" Value="4" />
+  <id Set="Matter" Name="Lesser Gravity Elemental" Value="4" />
+
+  <!-- Spawn kind ids (_QG.x of _QebSpawn): the order of effect_catalog.json spawn_kinds, by the payload's SpawnKind. -->
+  <id Set="Spawn" Name="drone" Value="0" />
+  <id Set="Spawn" Name="shade" Value="1" />
+  <id Set="Spawn" Name="haunt-anchor" Value="2" />
+  <id Set="Spawn" Name="time-echo" Value="3" />
+  <id Set="Spawn" Name="plant" Value="4" />
+  <id Set="Spawn" Name="shade-tree" Value="5" />
+  <id Set="Spawn" Name="ball-lightning" Value="6" />
+  <id Set="Spawn" Name="sinkhole" Value="7" />
+  <id Set="Spawn" Name="stormcloud" Value="8" />
+  <id Set="Spawn" Name="spring" Value="9" />
+  <id Set="Spawn" Name="floodwater" Value="10" />
+  <id Set="Spawn" Name="spire" Value="11" />
+  <id Set="Spawn" Name="darkness" Value="12" />
+  <id Set="Spawn" Name="fold-gate" Value="13" />
+  <id Set="Spawn" Name="forcefield" Value="14" />
+  <id Set="Spawn" Name="stasisfield" Value="15" />
+  <id Set="Spawn" Name="light" Value="16" />
+  <id Set="Spawn" Name="hoofprint" Value="17" />
+
+  <!-- Set="Shape" (technique _QC.y) and Set="Primitive" (Domain / wind-up _QC.y) come from TechniqueFx.xml. -->
+
+  <!-- Palettes (original values of this project). C1 primary, C2 secondary, C3 accent.
+       An alignment row replaces the accent only. Evolutions take their palette from EvolutionFx.xml. -->
+  <palette Element="Physical" C1="#d9d2c0" C2="#8d8a80" C3="#fff6e0" />
+  <palette Element="Heat" C1="#ff7a1c" C2="#b3200d" C3="#ffd76b" />
+  <palette Element="Cold" C1="#8fd8ff" C2="#2b62c4" C3="#f0fbff" />
+  <palette Element="Electric" C1="#fff04a" C2="#3f7dff" C3="#ffffff" />
+  <palette Element="Acid" C1="#9be33a" C2="#2f7d2b" C3="#eaff8a" />
+  <palette Element="Poison" C1="#55b86a" C2="#6a2f8f" C3="#c8f0a0" />
+  <palette Element="Mental" C1="#c78cff" C2="#4b3aa8" C3="#ffd0f4" />
+  <palette Element="Soul" C1="#7fe6d2" C2="#255c73" C3="#e6fff8" />
+  <palette Element="Radiant" C1="#fff2b0" C2="#e0a02a" C3="#ffffff" />
+  <palette Element="Disintegration" C1="#b06cff" C2="#2a1048" C3="#ff5cd0" />
+  <palette Element="*" C1="#e0e0e0" C2="#808890" C3="#ffffff" />
+  <palette Alignment="Holy" C3="#fff4c0" />
+  <palette Alignment="Demonic" C3="#ff3a5c" />
+
+  <!-- ===== natural-weapon hits (bus event InnateWeaponHit). Decoration: the bus offers nothing to take.
+       _QG = (weapon kind, tier 0..1, killed, critical). -->
+  <cue Event="InnateHit" Tags="Critical">
+    <fx Shader="_QebStrike" Source="own" Seconds="0.7" Amount="1.2" FadeIn="0.02" FadeOut="0.28" Layer="240" Anchor="target" Kind="colour" Variant="1" Local="true">
+      <vector Name="_QG" Value="@id:Weapon:Type,@power,@tag:Killed,@tag:Critical" />
+      <float Name="_QS" Value="@id:Matter:Lineage" />
+      <vector Name="_QR" Value="@id:LM1:Lineage,@id:LM2:Lineage,@id:WMo:Type,@id:LP1:Lineage" />
+      <vector Name="_QO" Value="0,@id:LMf:Lineage,0,@id:LW2:Lineage" />
+    </fx>
+    <!-- fallback (stock): only when _QebStrike did not load -->
+    <fx Shader="Shockwave" Source="stock" Seconds="0.45" Amount="0.45" FadeIn="0.02" FadeOut="0.2" Layer="240" Anchor="target" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="InnateHit">
+    <fx Shader="_QebStrike" Source="own" Seconds="0.5" Amount="1" FadeIn="0.02" FadeOut="0.22" Layer="240" Anchor="target" Kind="colour" Variant="0" Local="true">
+      <vector Name="_QG" Value="@id:Weapon:Type,@power,@tag:Killed,@tag:Critical" />
+      <float Name="_QS" Value="@id:Matter:Lineage" />
+      <vector Name="_QR" Value="@id:LM1:Lineage,@id:LM2:Lineage,@id:WMo:Type,@id:LP1:Lineage" />
+      <vector Name="_QO" Value="0,@id:LMf:Lineage,0,@id:LW2:Lineage" />
+    </fx>
+    <!-- fallback (stock) -->
+    <fx Shader="Shockwave" Source="stock" Seconds="0.35" Amount="0.25" FadeIn="0.02" FadeOut="0.18" Layer="240" Anchor="target" Kind="warp" Reduced="no" />
+  </cue>
+
+  <!-- ===== damage packets of techniques (StrikeLanded). Our shader only: a stock ring per packet would be noise.
+       No weapon: kind 0 generic; no tier. _QR / _QO: the recipe of the same actor's last technique (director). -->
+  <cue Event="Strike">
+    <fx Shader="_QebStrike" Source="own" Seconds="0.4" Amount="0.8" FadeIn="0.02" FadeOut="0.18" Layer="240" Anchor="target" Kind="colour" Variant="0.5" Local="true">
+      <vector Name="_QG" Value="0,@power,@tag:Killed,0" />
+    </fx>
+  </cue>
+
+  <!-- ===== techniques (TechniqueResolved; replaces the technique's particles). The cast that opens a Domain or
+       gathers an ultimate is left to the DomainOpen / UltimateWindup rows. _QC.y = Shape id of the ability. -->
+  <!-- v0.5.3: one row per importance tier (Slot u 1.4 s, d 1.25 s, s / p / toggle 1.1 s, others 0.9 s); the Electric rows
+       differ only by their stock fallback (LightningStrike, then Shockwave). Anticipation (15-25 % of the time) is drawn
+       by the shader on _T; the director's fades stay short. -->
+  <cue Event="Technique" Not="DomainCast,UltimateCast" Element="Electric" Slot="u">
+    <fx Shader="_QebCast" Source="own" Seconds="1.4" Amount="1" FadeIn="0.03" FadeOut="0.45" Layer="160" Anchor="aim" Kind="colour" Mask="true" />
+    <fx Shader="LightningStrike" Source="stock" Seconds="0.7" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="colour" Flash="true" Reduced="no" />
+    <fx Shader="Shockwave" Source="stock" Seconds="0.6" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="Technique" Not="DomainCast,UltimateCast" Element="Electric" Slot="d">
+    <fx Shader="_QebCast" Source="own" Seconds="1.25" Amount="1" FadeIn="0.03" FadeOut="0.42" Layer="160" Anchor="aim" Kind="colour" Mask="true" />
+    <fx Shader="LightningStrike" Source="stock" Seconds="0.7" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="colour" Flash="true" Reduced="no" />
+    <fx Shader="Shockwave" Source="stock" Seconds="0.6" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="Technique" Not="DomainCast,UltimateCast" Element="Electric" Slot="s,p,toggle">
+    <fx Shader="_QebCast" Source="own" Seconds="1.1" Amount="1" FadeIn="0.03" FadeOut="0.38" Layer="160" Anchor="aim" Kind="colour" Mask="true" />
+    <fx Shader="LightningStrike" Source="stock" Seconds="0.7" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="colour" Flash="true" Reduced="no" />
+    <fx Shader="Shockwave" Source="stock" Seconds="0.6" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="Technique" Not="DomainCast,UltimateCast" Element="Electric">
+    <fx Shader="_QebCast" Source="own" Seconds="0.9" Amount="1" FadeIn="0.03" FadeOut="0.32" Layer="160" Anchor="aim" Kind="colour" Mask="true" />
+    <fx Shader="LightningStrike" Source="stock" Seconds="0.7" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="colour" Flash="true" Reduced="no" />
+    <fx Shader="Shockwave" Source="stock" Seconds="0.6" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="Technique" Not="DomainCast,UltimateCast" Slot="u">
+    <fx Shader="_QebCast" Source="own" Seconds="1.4" Amount="1" FadeIn="0.03" FadeOut="0.45" Layer="160" Anchor="aim" Kind="colour" Mask="true" />
+    <fx Shader="Shockwave" Source="stock" Seconds="0.6" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="Technique" Not="DomainCast,UltimateCast" Slot="d">
+    <fx Shader="_QebCast" Source="own" Seconds="1.25" Amount="1" FadeIn="0.03" FadeOut="0.42" Layer="160" Anchor="aim" Kind="colour" Mask="true" />
+    <fx Shader="Shockwave" Source="stock" Seconds="0.6" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="Technique" Not="DomainCast,UltimateCast" Slot="s,p,toggle">
+    <fx Shader="_QebCast" Source="own" Seconds="1.1" Amount="1" FadeIn="0.03" FadeOut="0.38" Layer="160" Anchor="aim" Kind="colour" Mask="true" />
+    <fx Shader="Shockwave" Source="stock" Seconds="0.6" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="Technique" Not="DomainCast,UltimateCast">
+    <fx Shader="_QebCast" Source="own" Seconds="0.9" Amount="1" FadeIn="0.03" FadeOut="0.32" Layer="160" Anchor="aim" Kind="colour" Mask="true" />
+    <fx Shader="Shockwave" Source="stock" Seconds="0.6" Amount="0.5" FadeIn="0.02" FadeOut="0.3" Layer="160" Anchor="aim" Kind="warp" Reduced="no" />
+  </cue>
+  <!-- ===== Dao Domains. Sustained: runs from DomainOpened to DomainClosed and replaces the cell overlay.
+       No stock stand-in: no stock effect can show the true cells of a Domain.
+       _QC.y = primitive id of the law; _QF = (radius, enhanced, follows, 0); _QD.zw = facing (director);
+       closing: _Close stamped, the pass gets 1.2 s before its fade. v0.5.3: the majestic opening (1.4-1.8 s, contract
+       section 8) is the shader's own first 1.6 s on _T; the director's fade-in stays 0.4 s so the true cells of the
+       Domain are readable at once (they replace the gameplay overlay). -->
+  <cue Event="DomainOpen">
+    <fx Shader="_QebDomain" Source="own" Amount="1" FadeIn="0.4" FadeOut="0.6" Close="1.2" Layer="80" Anchor="anchor" Kind="colour" Mask="true" ShapeSet="Primitive">
+      <vector Name="_QF" Value="@radius,@tag:Enhanced,@tag:Follow,0" />
+    </fx>
+  </cue>
+  <!-- A beat (replaces the beat's particles): _Beat = (anchor x, y, moment, strength) and _Hit0.._Hit3 on the
+       running _QebDomain; the stock ring only when the Domain is not drawn by our shader. -->
+  <cue Event="DomainBeat" Tags="Enhanced">
+    <fx Shader="_QebDomain" Source="own" Stamp="_Beat" Hits="true" Amount="1.3" Anchor="anchor" Kind="colour" />
+    <!-- fallback (stock) -->
+    <fx Shader="Shockwave" Source="stock" Seconds="0.5" Amount="0.3" FadeIn="0.02" FadeOut="0.25" Layer="120" Anchor="anchor" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="DomainBeat">
+    <fx Shader="_QebDomain" Source="own" Stamp="_Beat" Hits="true" Amount="1" Anchor="anchor" Kind="colour" />
+    <!-- fallback (stock) -->
+    <fx Shader="Shockwave" Source="stock" Seconds="0.5" Amount="0.3" FadeIn="0.02" FadeOut="0.25" Layer="120" Anchor="anchor" Kind="warp" Reduced="no" />
+  </cue>
+
+  <!-- v0.5.3 pass 2 fades (FAMILY_ULTIMATE.md, FAMILY_COMBAT.md handoff): a front fades out in 0.30 s (the last 0.45 s),
+       a summon in 0.2 s, inside the same total durations (the library's fade-out lies inside Seconds). -->
+  <!-- ===== ultimates. The wind-up is sustained (UltimateGathered to UltimateEnded): variant 0,
+       _QG = (fronts total, 0, 0, assisted). A front: _Front = (middle x, y, moment, front index) stamped on the
+       running wind-up, then its own one-shot: variant 1, _QG = (fronts total, front index, last, assisted). -->
+  <cue Event="UltimateWindup">
+    <fx Shader="_QebUltimate" Source="own" Amount="1" FadeIn="0.5" FadeOut="0.4" Layer="280" Anchor="target" Kind="colour" Mask="true" Variant="0" ShapeSet="Primitive">
+      <vector Name="_QG" Value="@fronts,0,0,@tag:Assisted" />
+    </fx>
+    <!-- fallback (stock), decoration only: the true cells stay marked by the gameplay mod's own overlay -->
+    <fx Shader="GodRays" Source="stock" Amount="0.3" FadeIn="0.8" FadeOut="0.4" Layer="280" Anchor="target" Kind="colour" Flash="true" Legacy="keep" />
+  </cue>
+  <cue Event="UltimateFront">
+    <fx Shader="_QebUltimate" Source="own" Stamp="_Front" StampW="@index" Also="true" Anchor="target" Kind="colour" />
+  </cue>
+  <cue Event="UltimateFront" Tags="Last">
+    <fx Shader="_QebUltimate" Source="own" Seconds="1.5" Amount="1.3" FadeIn="0.03" FadeOut="0.45" Layer="320" Anchor="target" Kind="colour" Mask="true" Variant="1" ShapeSet="Primitive">
+      <vector Name="_QG" Value="@fronts,@index,@tag:Last,@tag:Assisted" />
+    </fx>
+    <!-- fallback (stock) -->
+    <fx Shader="Shockwave" Source="stock" Seconds="0.9" Amount="0.9" FadeIn="0.02" FadeOut="0.4" Layer="320" Anchor="target" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="UltimateFront">
+    <fx Shader="_QebUltimate" Source="own" Seconds="1.0" Amount="1.1" FadeIn="0.03" FadeOut="0.30" Layer="320" Anchor="target" Kind="colour" Mask="true" Variant="1" ShapeSet="Primitive">
+      <vector Name="_QG" Value="@fronts,@index,@tag:Last,@tag:Assisted" />
+    </fx>
+    <!-- fallback (stock) -->
+    <fx Shader="Shockwave" Source="stock" Seconds="0.7" Amount="0.6" FadeIn="0.02" FadeOut="0.3" Layer="320" Anchor="target" Kind="warp" Reduced="no" />
+  </cue>
+
+  <!-- ===== passive auras. The rim is sustained and follows the player; other owners keep the tile rim.
+       _QF.x = radius. -->
+  <cue Event="PassiveRim" Tags="Player">
+    <fx Shader="_QebAura" Source="own" Amount="0.8" FadeIn="0.5" FadeOut="0.5" Layer="0" Anchor="follow" Kind="colour" Mask="true" Variant="0">
+      <vector Name="_QF" Value="@radius,0,@tag:Follow,0" />
+    </fx>
+  </cue>
+  <cue Event="PassivePulse">
+    <fx Shader="_QebAura" Source="own" Seconds="0.5" Amount="0.8" FadeIn="0.03" FadeOut="0.3" Layer="40" Anchor="actor" Kind="colour" Variant="1" Local="true">
+      <vector Name="_QF" Value="@radius,0,0,0" />
+    </fx>
+  </cue>
+
+  <!-- ===== evolutions (replaces the pixel sequence; the message is still written by the gameplay mod).
+       Stage 5: Formation Mandala Ascension (v0.5.3: 8.0 s); stages 1-4: Heavenly Tribulation (v0.5.3: 6.2 s). Values from
+       EvolutionFx.xml (see above); recipe _QR / _QO by edge id from EvolutionRecipe.xml (EvM1 EvM2 EvP1 EvP2 EvMf EvW2).
+       Fades as in the concept renders. -->
+  <cue Event="Evolution" Stage="5">
+    <fx Shader="_QebAscend" Source="own" Seconds="8.0" Amount="1" FadeIn="0" FadeOut="0" Layer="360" Anchor="actor" Kind="colour">
+      <vector Name="_QR" Value="@id:EvM1:Type,@id:EvM2:Type,0,@id:EvP1:Type" />
+      <vector Name="_QO" Value="@id:EvP2:Type,@id:EvMf:Type,1,@id:EvW2:Type" />
+    </fx>
+    <!-- fallback (own): the tribulation when the ascension shader did not load -->
+    <fx Shader="_QebEvolve" Source="own" Seconds="6.2" Amount="1" FadeIn="0.15" FadeOut="0.3" Layer="360" Anchor="actor" Kind="colour">
+      <vector Name="_QR" Value="@id:EvM1:Type,@id:EvM2:Type,0,@id:EvP1:Type" />
+      <vector Name="_QO" Value="@id:EvP2:Type,@id:EvMf:Type,1,@id:EvW2:Type" />
+    </fx>
+    <!-- fallbacks (stock) -->
+    <fx Shader="GodRays" Source="stock" Seconds="2.5" Amount="0.6" FadeIn="0.6" FadeOut="1" Layer="360" Anchor="actor" Kind="colour" Flash="true" Reduced="no" />
+    <fx Shader="Vortex" Source="stock" Seconds="2" Amount="0.35" FadeIn="0.5" FadeOut="0.8" Layer="360" Anchor="actor" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="Evolution">
+    <fx Shader="_QebEvolve" Source="own" Seconds="6.2" Amount="1" FadeIn="0.15" FadeOut="0.3" Layer="360" Anchor="actor" Kind="colour">
+      <vector Name="_QR" Value="@id:EvM1:Type,@id:EvM2:Type,0,@id:EvP1:Type" />
+      <vector Name="_QO" Value="@id:EvP2:Type,@id:EvMf:Type,1,@id:EvW2:Type" />
+    </fx>
+    <!-- fallbacks (stock) -->
+    <fx Shader="GodRays" Source="stock" Seconds="2.5" Amount="0.6" FadeIn="0.6" FadeOut="1" Layer="360" Anchor="actor" Kind="colour" Flash="true" Reduced="no" />
+    <fx Shader="Vortex" Source="stock" Seconds="2" Amount="0.35" FadeIn="0.5" FadeOut="0.8" Layer="360" Anchor="actor" Kind="warp" Reduced="no" />
+  </cue>
+
+  <!-- ===== summons and other created objects. Decoration: the bus offers nothing to take.
+       _QG.x = spawn kind id. -->
+  <cue Event="SpawnIn" Not="Silent">
+    <fx Shader="_QebSpawn" Source="own" Seconds="0.9" Amount="1" FadeIn="0.03" FadeOut="0.2" Layer="200" Anchor="target" Kind="colour" Variant="0" Local="true">
+      <vector Name="_QG" Value="@id:Spawn:Type,0,0,0" />
+      <vector Name="_QR" Value="@id:SpM1:Type,@id:SpM2:Type,@id:SpMo:Type,0" />
+      <vector Name="_QO" Value="0,@id:SpMf:Type,0.35,0.3" />
+    </fx>
+    <!-- fallback (stock) -->
+    <fx Shader="Shockwave" Source="stock" Seconds="0.4" Amount="0.2" FadeIn="0.02" FadeOut="0.2" Layer="200" Anchor="target" Kind="warp" Reduced="no" />
+  </cue>
+  <cue Event="SpawnOut" Not="Silent">
+    <fx Shader="_QebSpawn" Source="own" Seconds="0.7" Amount="0.8" FadeIn="0.03" FadeOut="0.3" Layer="200" Anchor="target" Kind="colour" Variant="1" Local="true">
+      <vector Name="_QG" Value="@id:Spawn:Type,0,0,0" />
+      <vector Name="_QR" Value="@id:SpM1:Type,@id:SpM2:Type,@id:SpMo:Type,0" />
+      <vector Name="_QO" Value="0,@id:SpMf:Type,0.35,0.3" />
+    </fx>
+  </cue>
+  <!-- ===== status indicators (v0.5.3; QcfWatch, once per player turn, read-only). Sustained, follows the creature,
+       its own budget (2 / 4 / 6 by quality), option OptionQcfStatus. Own shader only, no stock stand-in.
+       _QG = (style 1 rim, 2 aura, 3 motes, 4 glyph, 5 ground, 6 tether; marked statuses on the creature; player; hostile).
+       _QR / _QO: matter1 of the status class (StM1), importance 0.6. Spawn rows: SpW2 is not generated, so the weight of
+       a second matter is a constant 0.3 (reported to the identity owner). -->
+  <cue Event="Status">
+    <fx Shader="_QebStatus" Source="own" Amount="0.8" FadeIn="0.3" FadeOut="0.4" Layer="-40" Anchor="follow" Kind="colour" Variant="0" Local="true">
+      <vector Name="_QG" Value="@id:StStyle:Type,@index,@tag:Player,@tag:Hostile" />
+      <vector Name="_QR" Value="@id:StM1:Type,0,0,0" />
+      <vector Name="_QO" Value="0,0,0.6,0" />
+    </fx>
+  </cue>
+
+  <!-- ===== v0.5.3 pass 2: the motif overlay layer (ART_TECH_CONTRACT.md section 7b; INTEGRATION.md section 14).
+  <motif> one row per case, tried from top to bottom inside its Event; the first that matches decides (Class="0": none).
+          When the final recipe of an own effect names a motif (_QO.y 1..20: Mf, LMf, LawMf, SpMf or EvMf of RecipeFx.xml /
+          EvolutionRecipe.xml) and a row matches, the director also plays "_QebMotif_<motif>" (shader path
+          Hidden/Qeb/_QebMotif_<motif>, contract 7d) on the layer just above the effect: same cell or followed body, same Delay, same
+          duration (Seconds), the effect's _QA _QB _QC _QD and final _QR _QO, and _QG = (Class, Size, Appear, Vanish).
+          No motif variant in the loaded bundle: nothing is drawn. Below MotifQuality (root): nothing is drawn.
+    Event, Tags, Not, Stage   filters as in <cue>
+    Motion     a list of motion ids (the final _QR.z of the effect: 1 burst 2 projectile 3 lob 4 beam 5 cone 6 disc
+               7 nova 8 link 9 pattern 10 slash 11 claw 12 bite 13 blunt 14 shockwave 15 eruption 16 implosion
+               17 vortex 18 descend 19 rain 20 front 21 chain 22 orbit); left out: any
+    Class      1 technique, 2 Domain, 3 ultimate, 4 evolution, 5 ascension, 6 strike / critical stamp, 7 summon
+    Size       cells; 0 = the shader's class size (QebMotif.shader)
+    Appear, Vanish  the window in _Prog (0..1 of the effect); Vanish 0 = the shader's class window
+    Seconds    the motif's own duration: required for a sustained effect (a Domain), else the effect's own
+    Amount     before the intensity option (default 1); FadeIn / FadeOut: default the effect's own
+  Windows: FAMILY_COMBAT.md (strike stamp, technique groups by motion), FAMILY_DOMAIN.md section 6 (DomainOpen),
+  FAMILY_ULTIMATE.md (last front 0.06-0.42, summon 0.0-0.46), FAMILY_EVOLUTION.md section 9.1 (evolution 0.85-0.97,
+  ascension 0.24-0.46); coordinator, 2026-12-06. -->
+  <motif Event="InnateHit" Tags="Critical" Class="6" Appear="0.28" Vanish="0.45" />
+  <motif Event="InnateHit" Class="6" Appear="0.28" Vanish="0.40" />
+  <!-- technique damage packets (Strike): no motif (FAMILY_COMBAT.md: the technique already shows it) -->
+  <motif Event="Technique" Tags="DomainCast" Class="0" />
+  <motif Event="Technique" Tags="UltimateCast" Class="0" />
+  <motif Event="Technique" Motion="2,3" Class="1" Appear="0.50" Vanish="0.90" />
+  <motif Event="Technique" Motion="4,8,21" Class="1" Appear="0.25" Vanish="0.65" />
+  <motif Event="Technique" Motion="5" Class="1" Appear="0.30" Vanish="0.70" />
+  <motif Event="Technique" Motion="16" Class="1" Appear="0.54" Vanish="0.85" />
+  <motif Event="Technique" Motion="18,19,20" Class="1" Appear="0.30" Vanish="0.80" />
+  <motif Event="Technique" Class="1" Appear="0.25" Vanish="0.70" />
+  <motif Event="DomainOpen" Tags="Enhanced" Class="2" Size="4" Appear="0.25" Vanish="0.6" Seconds="3.4" Amount="0.5" />
+  <motif Event="DomainOpen" Class="2" Size="4" Appear="0.25" Vanish="0.6" Seconds="3.0" Amount="0.5" />
+  <motif Event="UltimateFront" Tags="Last" Class="3" Appear="0.06" Vanish="0.42" />
+  <motif Event="Evolution" Stage="5" Class="5" Appear="0.24" Vanish="0.46" />
+  <motif Event="Evolution" Class="4" Appear="0.85" Vanish="0.97" />
+  <motif Event="SpawnIn" Not="Silent" Class="7" Appear="0.0" Vanish="0.46" />
+
+  <!-- Relocated, Tempered, WorldChanged: no row yet. -->
+</qebCelestialFx>

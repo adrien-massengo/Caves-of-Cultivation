@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<genotypes>
+  <genotype Name="qeb.genotype.monster" DisplayName="Monster" MutationPoints="0" StatPoints="0" AllowedMutationCategories="" RandomWeight="0" Subtypes="QEBMonsters" Class="" Tile="QEB/Forms/slime_root_0.png" DetailColor="G" BodyObject="QEB_slime" BaseHPGain="2" BaseSPGain="25" BaseMPGain="0" Species="monster" IsMutant="false" IsTrueKin="false" CyberneticsLicensePoints="0">
+    <stat Name="Strength" Minimum="10" Maximum="10" ChargenDescription="Fixed by your starting monster species." />
+    <stat Name="Agility" Minimum="10" Maximum="10" ChargenDescription="Fixed by your starting monster species." />
+    <stat Name="Toughness" Minimum="10" Maximum="10" ChargenDescription="Fixed by your starting monster species." />
+    <stat Name="Intelligence" Minimum="10" Maximum="10" ChargenDescription="Fixed by your starting monster species." />
+    <stat Name="Willpower" Minimum="10" Maximum="10" ChargenDescription="Fixed by your starting monster species." />
+    <stat Name="Ego" Minimum="10" Maximum="10" ChargenDescription="Fixed by your starting monster species." />
+    <skills>
+      <skill Name="Tactics_Run" />
+      <skill Name="Survival_Camp" />
+    </skills>
+    <extrainfo>Twenty-two fixed monster species with fixed starting abilities; choose one permanent primary branch (three for most species, five for the Draconic Hatchling, seven for the Kirin), then at the second transformation Continue, or ascend irreversibly into a Holy or Demonic path. No mutation purchases.</extrainfo>
+  </genotype>
+</genotypes>
