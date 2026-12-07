@@ -13,6 +13,30 @@ buy ordinary mutations** with mutation points; instead, levelling up gives **org
 train organs you already own (one point and one action per rank, within the game's usual caps). Mutated Human and
 True Kin are unchanged.
 
+## Skill points
+
+Monsters gain skill points by the game's own rule: on every level-up,
+**25 + 4 x (base Intelligence - 10)** skill points (Mutated Humans start from 50 and True Kin from 70 in the base game;
+the Monster base is 25). Every point of *base* Intelligence counts, not the attribute modifier; temporary bonuses
+and penalties do not count, as in the base game. Skills that add skill points per level (for example Yis of the
+Tenfold Path, +30) add to this amount.
+
+| Base Intelligence | 10 | 12 | 14 | 16 | 18 | 20 | 24 | 30 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Skill points per level | 25 | 33 | 41 | 49 | 57 | 65 | 81 | 105 |
+
+- Starting species have base Intelligence 10 to 18 (for example Snake 10, Fire Elemental 12, Soul Elemental 15,
+  Goblin 18), so they gain 25 to 57 skill points per level.
+- Every evolution raises Intelligence by at least 1 (at least 2 on branches whose main attribute is Intelligence), and
+  that gain counts from the next level-up. Example: a Soul Elemental (Intelligence 15, 45 per level) evolving into an
+  Intelligence branch has Intelligence 17 and gains 53 per level afterwards.
+- After an evolution your level returns to 1, and **every level you gain again pays skill points** in each
+  cultivation cycle. The evolution itself grants none; your skill points and learned skills are kept.
+- Raising base Intelligence above its highest value so far in another permanent way (for example with an attribute
+  point) follows the base game: it also pays 4 points for each level above 1 already gained in the current cycle.
+- Hit points (+2) and attribute points (every third level) are still awarded only once per lifetime level, and
+  Monsters still receive no ordinary mutation points.
+
 ## Evolving
 
 Open the character sheet (**Tab**) and select the **Evolution** page. It has three sections:

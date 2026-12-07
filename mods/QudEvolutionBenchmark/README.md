@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.5.4
+# Caves of Cultivation 0.5.5
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -6,15 +6,15 @@ internal ID (`qeb.mod.evolutionbenchmark`), folder name (`QudEvolutionBenchmark`
 keep their historical "Qud Evolution Benchmark" names so that existing installations and saves
 keep working.
 
-**Status: 0.5.4 PUBLIC PREVIEW / UNVERIFIED.** The changes of 0.5.4 (first evolution at level 5,
-permanent attribute gains, the title screen) passed automated and scripted in-game checks on
-Windows 10, Caves of Qud **2.0.211.58**, Direct3D 11. They have not yet been accepted by a human
-play review. Other game versions and arbitrary mod combinations are unverified.
+**Status: 0.5.5 release.** 0.5.5 makes Monster skill points follow Intelligence. The change passed
+automated engine checks and scripted in-game checks on Windows 10, Caves of Qud **2.0.211.58**,
+Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
+combinations are not tested.
 
 ## Install and launch
 
 Quit Qud. Back up your profile (at least `Saves/`) before changing mods. Extract
-`CavesOfCultivation-0.5.4-UNVERIFIED.zip` into your profile's `Mods` folder so that its single
+`CavesOfCultivation-0.5.5.zip` into your profile's `Mods` folder so that its single
 root becomes `Mods/QudEvolutionBenchmark/manifest.json` (on Windows the profile is
 `%USERPROFILE%/AppData/LocalLow/Freehold Games/CavesOfQud`). Do not add a second wrapper
 directory and keep only one copy of mod ID `qeb.mod.evolutionbenchmark`. When updating, delete
@@ -28,17 +28,70 @@ affected by this mod's progression rules.
 
 ### Optional companions
 
-- **QEB Celestial Effects** (`qeb.fx.celestial`, `QebCelestialFx-0.5.3-UNVERIFIED.zip`): shader
+- **QEB Celestial Effects** (`qeb.fx.celestial`, version 0.5.4, `QebCelestialFx-0.5.4.zip`): shader
   animations for attacks, techniques, Dao Domains, ultimates and evolutions. It requires the
   Workshop mod **Qud Shader Library**
   (https://steamcommunity.com/sharedfiles/filedetails/?id=3822020203), which is not included.
-- **QEB Xuanhuan Visual Overhaul** (`qeb.visual.xuanhuan`, `QebXuanhuanVisual-0.5.0-UNVERIFIED.zip`):
+- **QEB Xuanhuan Visual Overhaul** (`qeb.visual.xuanhuan`, version 0.5.0, `QebXuanhuanVisual-0.5.0.zip`):
   original tile art, walls, interface frames, a glyph sheet and two open-licence fonts. Extract it
   so that `Mods/QebXuanhuanVisual/manifest.json` sits next to, not inside, this mod's folder. It
   changes no gameplay rule and stores no save data; its five checkboxes are under Options > Display.
 
 Without the companions the game keeps its native art and interface; this mod uses no file of
 either companion.
+
+## What is new in 0.5.5
+
+- **Skill points follow Intelligence.** A Monster now gains the same number of skill points on a
+  level-up as the game itself gives: the Monster base of 25, plus 4 for each point of **base**
+  Intelligence above 10 (minus 4 for each point below 10). Up to 0.5.4 every Monster got a flat
+  25, whatever its Intelligence. See "Skill points" below.
+- **Every cultivation cycle pays skill points.** After an evolution your level returns to 1. In
+  0.5.4, climbing again through levels you had already reached gave no skill points. Now every
+  level you gain gives skill points, in every cycle. Hit points and attribute points still come
+  only once per lifetime level, as before.
+- Nothing else changes: evolution requirements, the level-5 first evolution, the attribute gains
+  (+2 main / +1 other), mutation and organ progression, skill costs, combat, cooldowns and enemies
+  are the same as in 0.5.4. Saves of 0.5.4 load unchanged: your skill points, learned skills and
+  attributes stay as they are, and the new rule applies from your next level-up. Nothing is
+  awarded or taken away for earlier levels. No saved field was added.
+
+## Skill points
+
+Each time a Monster gains a character level it receives
+
+    skill points = 25 + 4 x (base Intelligence - 10)
+
+This is the game's own calculation (`Leveler.RollSP` in build 2.0.211.58) with the Monster base of
+25 (Mutated Humans use 50 and True Kin 70). It counts every point of base Intelligence, not the
+attribute modifier. Temporary bonuses and penalties (effects, equipment) do not count, as in the
+base game. There is no minimum or maximum. A base Intelligence below 4 would cost skill points,
+but no starting Monster has less than 10 and evolutions only raise attributes. Skills that add
+skill points per level (for example the Tenfold Path's Yis, +30) add to this amount.
+
+| Base Intelligence | Modifier | Skill points per level |
+|---:|---:|---:|
+| 10 | -3 | 25 |
+| 12 | -2 | 33 |
+| 14 | -1 | 41 |
+| 16 | 0 | 49 |
+| 18 | +1 | 57 |
+| 20 | +2 | 65 |
+| 24 | +4 | 81 |
+| 30 | +7 | 105 |
+
+- **Evolution raises later rewards.** Every evolution raises Intelligence by at least 1 (by at least 2
+  when Intelligence is the main attribute of the branch). That gain counts from the next level-up:
+  for example a Soul Elemental (Intelligence 15, 45 points per level) on an Intelligence branch has
+  Intelligence 17 after its first evolution and gets 53 points per level after that.
+- **The evolution itself gives no skill points.** Your skill points and learned skills are kept
+  exactly; the level reset grants nothing, and a refused or cancelled evolution changes nothing.
+- **Other permanent Intelligence increases** follow the base game. When base Intelligence rises
+  above its highest value so far (for example by spending an attribute point on it), the game
+  also pays the difference for the levels already gained in the current cycle: 4 x (levels
+  above 1) for each new point.
+- Each level gained gives its reward once, also when one experience award gains several levels.
+  Saving and loading give nothing.
 
 ## What is new in 0.5.4
 
@@ -91,7 +144,7 @@ load either way. 37 of the 50 code files of 0.5.1 are unchanged; 13 got guarded 
 ### With the celestial effects (optional)
 
 Subscribe to or install **Qud Shader Library** (Workshop item 3822020203, by realmt; not part of this package and not
-redistributed here), then extract `QebCelestialFx-0.5.3-UNVERIFIED.zip` so that
+redistributed here), then extract `QebCelestialFx-0.5.4.zip` so that
 `Mods/QebCelestialFx/manifest.json` sits next to this mod's folder, enable all three mods and restart. Options
 under "QEB Celestial Effects": master switch, Full / Reduced / Off, intensity, quality tier, flash limiter, and a
 switch per effect group. See that mod's README.
@@ -205,7 +258,8 @@ example, "Rank 1 | Effective mastery 7 (6 retained)". Characters from older vers
 get their mastery credited once, from their evolution history, for organs they already own.
 Identity, skills, possessions, compatible equipment and world state remain. Wounds remain
 proportional. Retained abilities keep their identities; new grants start on cooldown. Lifetime
-reward records prevent repeated HP, SP and AP rewards. Unsupported anatomy is rejected.
+reward records prevent repeated HP and AP rewards; skill points are
+awarded on every level-up of every cycle (since 0.5.5, see "Skill points"). Unsupported anatomy is rejected.
 Recovery journal errors block further evolution; preserve the save and log and report it.
 
 **Scaling.** Each ability family has its own curve; there is no global multiplier. Signatures and

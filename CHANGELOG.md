@@ -1,12 +1,34 @@
 # Changelog
 
-Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a companion mod is named. This is the
+Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a companion mod is named. 0.5.4 was the
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
-## 0.5.4 "Caves of Cultivation" (2026-12-06, first public release, UNVERIFIED preview)
+## 0.5.5 "Intelligence-Based Skill Point Progression" (2026-12-07)
 
-Gameplay mod (displayed title **Caves of Cultivation**, version 0.5.4):
+Gameplay mod (version 0.5.5):
+
+- **Skill points follow Intelligence.** Up to 0.5.4 the Monster's level-up handler replaced the game's skill point
+  amount with a flat 25 (and with 0 on levels climbed again after an evolution). It now leaves the game's own amount
+  untouched: 25 (the Monster base) + 4 x (base Intelligence - 10), plus per-level bonuses such as the Tenfold Path's
+  Yis. Intelligence gained by evolution counts from the next level-up. Temporary Intelligence does not count, as in
+  the base game.
+- **Every cultivation cycle pays skill points**: after an evolution resets the level to 1, each level gained again
+  awards skill points. The evolution itself awards none. Hit points (+2) and attribute points (every third level)
+  keep their once-per-lifetime-level rule; mutation points stay at zero.
+- Prospective: existing characters keep their skill points, skills and attributes; no saved field was added.
+- Unchanged: evolution requirements (first evolution at level 5), attribute gains, evolution rewards and topology,
+  mutation and organ progression, natural weapons, skill costs, combat, cooldowns, enemies and every animation.
+- Release files no longer carry `-UNVERIFIED` in their names; 0.5.5 is a standard release. It has been tested by
+  automated and scripted in-game checks only, not by a person.
+
+Companion mods: unchanged. **QEB Celestial Effects 0.5.4** and **QEB Xuanhuan Visual Overhaul
+0.5.0** are the same archives as in 0.5.4 (byte-identical), now also offered as `QebCelestialFx-0.5.4.zip`
+and `QebXuanhuanVisual-0.5.0.zip`.
+
+## 0.5.4 "Caves of Cultivation" (2026-12-07, first public release, UNVERIFIED preview)
+
+Gameplay mod (displayed title **Caves of Cultivation**, version 0.5.5):
 
 - Public name **Caves of Cultivation**; internal folder names, mod IDs, namespaces and save identifiers are unchanged,
   so existing characters keep loading.

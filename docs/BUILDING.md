@@ -34,9 +34,11 @@ python tools/build_release.py [--out dist] [--only QudEvolutionBenchmark] [--suf
 Writes one deterministic ZIP per mod folder (`<Folder>-<Version>.zip`, single root folder) and `SHA256SUMS.txt`.
 Unity `.meta` files, `.gitkeep` and Python caches are left out. The archive layout (entries sorted by path, fixed
 1980-01-01 timestamps, mode 0644, DEFLATE level 9, no directory entries) is the one used for the published release
-archives: built from this repository's 0.5.4 files with CPython 3.13 / zlib 1.3.1 on Windows,
-`python tools/build_release.py --suffix=-UNVERIFIED --stem QudEvolutionBenchmark=CavesOfCultivation` produced the three
-0.5.4 release archives byte for byte (the generated `SHA256SUMS.txt` lists them in folder order). Other Python or zlib
+archives: built from this repository's files with CPython 3.13 / zlib 1.3.1 on Windows,
+`python tools/build_release.py --stem QudEvolutionBenchmark=CavesOfCultivation` produces the three 0.5.5 release
+archives (`CavesOfCultivation-0.5.5.zip`, `QebCelestialFx-0.5.4.zip`, `QebXuanhuanVisual-0.5.0.zip`) byte for byte (the
+generated `SHA256SUMS.txt` lists them in folder order). The 0.5.4 preview archives were built the same way with
+`--suffix=-UNVERIFIED`. Other Python or zlib
 versions may compress differently; the extracted files are the same either way. (Write `--suffix=...` with `=` when
 the suffix starts with a dash.)
 

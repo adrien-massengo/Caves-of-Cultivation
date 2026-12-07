@@ -262,10 +262,16 @@ namespace XRL.World.Parts {
   // MP events must remain guarded inside evolution and rollback callbacks too.
   void ZeroMP() { if(clampingMP) return; var mp=ParentObject.GetStat("MP"); if(mp!=null && mp.Value!=0) {clampingMP=true; try {mp.BaseValue=mp.Penalty-mp.Bonus;} finally {clampingMP=false;} } }
   public override bool HandleEvent(StatChangeEvent E) {if(E.Name=="MP") ZeroMP(); return base.HandleEvent(E);}
+  // Monster level-up package. v0.5.5: E.SkillPoints is left exactly as the game computed it (native Leveler.RollSP, build
+  // 2.0.211.58: subtype BaseSPGain "25" + (base Intelligence - 10) * 4, then GetLevelUpSkillPointsEvent), so Intelligence,
+  // including permanent evolution gains, sets the reward of every legitimate level-up in every cultivation cycle. Up to
+  // v0.5.4 this handler overwrote it with a flat 25 (0 on levels below HighestRewardedLevel). The other rewards are
+  // unchanged: no mutation points, attribute bonus or rapid advancement; 2 HP and an attribute point every third level
+  // only on a new lifetime level (HighestRewardedLevel).
   public override bool HandleEvent(GetLevelUpPointsEvent E) {
    E.MutationPoints=0; E.AttributeBonus=0; E.RapidAdvancement=0;
    bool fresh=E.Level>HighestRewardedLevel;
-   E.HitPoints=fresh?2:0; E.SkillPoints=fresh?25:0; E.AttributePoints=fresh&&E.Level%3==0?1:0;
+   E.HitPoints=fresh?2:0; E.AttributePoints=fresh&&E.Level%3==0?1:0;
    return base.HandleEvent(E);
   }
   public override bool HandleEvent(AfterLevelGainedEvent E) {int level=ParentObject.Stat("Level"); if(!busy && Journal=="" && RecoveryError=="" && OrganSchema==1 && level>OrganAwardedThrough) { OrganPoints+=level-OrganAwardedThrough; OrganAwardedThrough=level; } HighestRewardedLevel=Math.Max(HighestRewardedLevel,level); ZeroMP(); return base.HandleEvent(E);}

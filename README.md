@@ -9,7 +9,8 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: public previe.** Version 0.5.4 passed automated and scripted in-game checks on Windows. Back up your saves before installing. 
+> **Status: release 0.5.5.** It passed automated engine checks and scripted in-game checks on Windows.
+> Back up your saves before installing.
 
 ## What it is
 
@@ -24,6 +25,9 @@ stories.
 - **Branching evolution.** Evolution is gated by level, attributes, organ ranks and, on later stages, skills. After
   an evolution your character level and the ranks of your organs return to 1; trained strength is kept as mastery.
   The first evolution of every branch is available from character level 5.
+- **Skill points follow Intelligence.** On every level-up a Monster gains the game's own amount, 25 + 4 per point of
+  base Intelligence above 10 (49 at Intelligence 16, 65 at 20), in every cultivation cycle. Intelligence raised by
+  evolution counts from the next level-up. See [the gameplay guide](docs/GAMEPLAY_GUIDE.md#skill-points).
 - **Permanent attribute gains.** Every evolution raises the destination form's main attribute by at least +2 and
   each of the other five attributes by at least +1 (never less than the form's own authored gain; the main attribute
   always rises the most): 7 points per evolution with the default table. The gains go to base values, survive the
@@ -58,7 +62,7 @@ Screenshots show Caves of Qud (c) Freehold Games running with this mod (see
 
 | Folder | Mod (install folder name) | Required? |
 |---|---|---|
-| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.5.4 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
+| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.5.5 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
 | `mods/QebCelestialFx/` | Celestial Effects, the elemental shader animations, version 0.5.4 (`qeb.fx.celestial`) | optional; needs Qud Shader Library |
 | `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.5.0 (`qeb.visual.xuanhuan`) | optional |
 | `fx/` | shader sources of the effects mod and the Unity editor script that builds its shader bundle | for building only |
@@ -73,9 +77,9 @@ kept so that existing saves keep working. "Caves of Cultivation" is the public n
 Short version (details and troubleshooting in [INSTALL.md](INSTALL.md)):
 
 1. Quit Caves of Qud and **back up your saves**.
-2. Download the release ZIPs from the Releases page (`CavesOfCultivation-<version>-UNVERIFIED.zip` and, if you want
-   them, `QebCelestialFx-<version>-UNVERIFIED.zip` and `QebXuanhuanVisual-<version>-UNVERIFIED.zip`), or build them
-   from this repository with `python tools/build_release.py`.
+2. Download the release ZIPs from the Releases page (`CavesOfCultivation-<version>.zip` and, if you want them,
+   `QebCelestialFx-<version>.zip` and `QebXuanhuanVisual-<version>.zip`), or build them from this repository with
+   `python tools/build_release.py`. (Releases up to 0.5.4 were previews whose file names end in `-UNVERIFIED`.)
 3. Extract the gameplay ZIP into your Caves of Qud `Mods` folder so that the result is
    `Mods/QudEvolutionBenchmark/manifest.json` (the ZIP already contains that folder). Do the same for the optional
    mods you want.
@@ -101,10 +105,11 @@ Effects simply stays idle and the gameplay mod plays its own simpler tile effect
 - On the first launch after installing the shader animations, the first uses of some effects can stall the game
   for up to about a second while the graphics driver compiles shaders; later launches are smooth.
 - Balance values are design targets, not the result of long play-testing.
-- **0.5.4 is an UNVERIFIED preview**: automated engine checks and scripted in-game runs only; no human play review.
-- **Existing characters**: nothing is awarded retroactively. A character that has not evolved yet and is level 4 on
-  one of the eleven original species' two historical branches now needs one more level (first evolution at level 5);
-  characters on the other branches become eligible at level 5 instead of 9.
+- **Testing of 0.5.5**: automated engine checks and scripted in-game runs only; no human play-testing.
+- **Existing characters**: nothing is awarded or taken away retroactively. From 0.5.5 their next level-up pays the
+  Intelligence-based skill points; their skill points, skills and attributes are kept as they are. (From 0.5.4: a
+  character that has not evolved yet and is level 4 on one of the eleven original species' two historical branches
+  needs one more level for its first evolution; on the other branches the first evolution opens at level 5.)
 - **Title screen**: the title's placement is measured for the logo of Caves of Qud 2.0.211.58; a game update that
   changes the main-menu logo can shift it (the option still restores the original). The small subtitle is hard to
   read at 800x600.
@@ -114,7 +119,8 @@ Full list: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 ## Existing saves
 
 - Internal IDs are unchanged, so characters made with earlier versions of the gameplay mod load as before, with the
-  attributes they had. The new attribute rule applies from the next evolution on.
+  attributes, skill points and skills they had. The Intelligence-based skill points apply from the next level-up and
+  the attribute rule of 0.5.4 from the next evolution; no saved field was added.
 - The title screen, Celestial Effects and Xuanhuan Visual Overhaul store nothing in saves.
 
 ## Updating, uninstalling and rolling back
@@ -125,8 +131,8 @@ Full list: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
   mods store nothing in saves and can be removed at any time. **Monster characters need the gameplay mod**: do not
   load a Monster save without it.
 - **Roll back:** quit, restore the save backup you made before installing or updating, delete the mod folders and,
-  if there is one, extract the previous release's ZIPs. 0.5.4 is the first public release, so rolling back from it
-  means going back to the game without the mod (Monster characters need the gameplay mod).
+  extract the previous release's ZIPs (for 0.5.5: the 0.5.4 release). Rolling back to 0.5.4 brings back its flat 25
+  skill points per level; points already earned stay.
 
 ## Reporting bugs
 

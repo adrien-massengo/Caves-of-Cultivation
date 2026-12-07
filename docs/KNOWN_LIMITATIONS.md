@@ -4,7 +4,24 @@ Tested setup: Caves of Qud **2.0.211.58**, Windows 10, the game's Direct3D 11 re
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
-## Version 0.5.4 (public preview)
+## Version 0.5.5
+
+- **Not play-tested by a person.** 0.5.5 is published as a standard release (a distribution status). Its skill point
+  change passed static checks, automated engine checks (all 22 species, an Intelligence sweep from 1 to 50, evolutions,
+  several cultivation cycles, save and reload in a fresh process, non-Monster controls) and scripted in-game runs with
+  the release archives. No person has played it.
+- **Prospective change.** Characters keep the skill points they have; nothing is awarded or removed for levels gained
+  before 0.5.5. Upgrading a real 0.5.4 save of a person was not tested (the tests used disposable characters and saved
+  test objects).
+- **More skill points than 0.5.4.** Most species gain more than the old flat 25 per level (up to 57 at start, more
+  after evolutions), and levels climbed again after an evolution now pay skill points too. The total is still bounded
+  by the five evolutions of a lineage. This is the game's own rule; it has not been balance-tested in long play.
+- **Very low Intelligence.** As in the base game there is no minimum: a base Intelligence below 4 would give a
+  negative amount. No Monster starts below 10 and evolutions only raise attributes.
+- **Companion file names.** `QebCelestialFx-0.5.4.zip` and `QebXuanhuanVisual-0.5.0.zip` are byte-identical copies of the
+  archives published with 0.5.4; their READMEs inside still carry the older status wording (see 0.5.4 below).
+
+## Version 0.5.4 (first public release, preview)
 
 - **UNVERIFIED preview.** The 0.5.4 changes passed static checks, automated engine checks over all 936 evolutions and
   scripted in-game runs (five routes from level 4 to level 5 with save and reload; the title screen at four
