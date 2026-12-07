@@ -9,9 +9,7 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: public preview, UNVERIFIED.** Version 0.5.4 passed automated and scripted in-game checks on Windows, but
-> no human play review has accepted it yet. Back up your saves before installing. It stays a preview until the
-> maintainer's own review.
+> **Status: public previe.** Version 0.5.4 passed automated and scripted in-game checks on Windows. Back up your saves before installing. 
 
 ## What it is
 
