@@ -4,6 +4,22 @@ Tested setup: Caves of Qud **2.0.211.58**, Windows 10, the game's Direct3D 11 re
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.5.7
+
+- **Not play-tested by a person.** Equipment comparison and the quest helper passed scripted in-game checks with the
+  release archives, in a separate test profile with one test character in Joppa (and a Monster body for comparison),
+  at 1280x720, 1920x1080 and 2560x1440, in both interface themes and at UI scale 1.5. Keys were sent as the game's
+  commands, not pressed on a keyboard; **gamepad buttons and mouse clicks were not tested with real devices**.
+- **Equipment comparison compares listed statistics only.** Effects described only in an item's text (special
+  attacks, charges, mods that trigger on hit) are not compared. Missile damage is not compared (accuracy, projectiles
+  and ammunition per shot are). The comparison uses the slot the game itself compares with; when an item fits
+  other slots too (for example two pairs of feet), Look lists them and the averaged "On you" value.
+- **Unidentified items are not compared**, on purpose. Items you are not able to understand show no tag.
+- **The quest helper never gives locations, directions or map markers**, and shows only what the quest log shows. It
+  tracks up to 3 quests. A change made on the Quests page is kept with the game at the next turn.
+- **Gamepad binding overlap.** The quest tracker list uses LT + left stick press, the same button combination as Bright
+  Qud's quest list. While Bright Qud's quest banner is on, the quest helper steps aside and does nothing.
+
 ## Version 0.5.6
 
 - **Not play-tested by a person.** The 0.5.6 features passed automated and scripted in-game checks with the release

@@ -31,4 +31,20 @@
   <command ID="QebEvolutionSectionOrgans" DisplayText="Evolution page: Organs section" Category="Character Sheet" Layer="StatusScreens" Auto="DownPass">
     <keyboardBind Key="3" Modifier="ctrl" />
   </command>
+  <!-- v0.5.7 quest helper (QebQuestHelper.cs). Ctrl+O and Ctrl+I are unbound in every layer of the base game
+       (base Commands.xml, VERIFIED_LOCAL 2026-12-07); Ctrl+Y is CmdAttackNW in Adventure. Gamepad: Alt+left-stick-press
+       is unbound in the base game (left-stick-press alone is CmdMoveToPointOfInterest); right-stick-press is unbound
+       in the StatusScreens, Menus and UINav layers. The same Ctrl+O on the Quests page is a different layer
+       (StatusScreens; Adventure is inactive there, as for Ctrl+T/G/R above). -->
+  <command ID="QebQuestHelperList" DisplayText="Quest tracker: choose quests to track" Category="Adventuring" Layer="Adventure" Auto="Down">
+    <keyboardBind Key="o" Modifier="ctrl" />
+    <gamepadBind Alt="true" Button="leftStickPress" />
+  </command>
+  <command ID="QebQuestHelperView" DisplayText="Quest tracker: compact / all objectives" Category="Adventuring" Layer="Adventure" Auto="Down">
+    <keyboardBind Key="i" Modifier="ctrl" />
+  </command>
+  <command ID="QebQuestHelperTrack" DisplayText="Quests page: track / stop tracking the highlighted quest" Category="Character Sheet" Layer="StatusScreens" Auto="DownPass">
+    <keyboardBind Key="o" Modifier="ctrl" />
+    <gamepadBind Button="rightStickPress" />
+  </command>
 </commands>

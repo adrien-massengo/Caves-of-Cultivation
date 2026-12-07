@@ -25,12 +25,14 @@ namespace QudEvolutionBenchmark
         public const string AbilityHelp = "OptionQebAbilityHelp";
         public const string ExplainPowers = "OptionQebExplainPowers";
         public const string LookStats = "OptionQebLookStats";
+        public const string EquipmentComparison = "OptionQebEquipmentComparison";   // v0.5.7
+        public const string QuestHelper = "OptionQebQuestHelper";                   // v0.5.7
         public const string ReducedMotionId = "OptionQebReducedMotion";
 
         public enum StatsMode { WithScanning, Always, Off }
 
         static int stamp = -1;
-        static bool alwaysXp, xuanhuanTiles, ground, memory, animated, flames, gear, talk, bars, rings, abilityHelp, explain, amber, reduced;
+        static bool alwaysXp, xuanhuanTiles, ground, memory, animated, flames, gear, talk, bars, rings, abilityHelp, explain, amber, reduced, equipCompare, questHelper;
         static StatsMode stats = StatsMode.WithScanning;
 
         [ModSensitiveCacheInit]
@@ -62,6 +64,8 @@ namespace QudEvolutionBenchmark
             rings = Yes(ThreatRings, false);
             abilityHelp = Yes(AbilityHelp, true);
             explain = Yes(ExplainPowers, true);
+            equipCompare = Yes(EquipmentComparison, true);
+            questHelper = Yes(QuestHelper, true);
             string theme = "Game default", mode = "With scanning";
             try { theme = Options.GetOption(InterfaceTheme, "Game default"); mode = Options.GetOption(LookStats, "With scanning"); } catch (Exception) { }
             amber = string.Equals(theme, "Amber", StringComparison.OrdinalIgnoreCase);
@@ -86,6 +90,8 @@ namespace QudEvolutionBenchmark
         public static bool AbilityHelpOn { get { Refresh(); return abilityHelp; } }
         public static bool ExplainPowersOn { get { Refresh(); return explain; } }
         public static StatsMode LookStatsMode { get { Refresh(); return stats; } }
+        public static bool EquipmentComparisonOn { get { Refresh(); return equipCompare; } }
+        public static bool QuestHelperOn { get { Refresh(); return questHelper; } }
         // Reduced motion: the mod's own accessibility option or either of the game's animation options.
         public static bool ReducedMotion { get { Refresh(); return reduced; } }
     }
@@ -110,6 +116,8 @@ namespace QudEvolutionBenchmark
             { QebPresentationOptions.AbilityHelp, "Yes" },
             { QebPresentationOptions.ExplainPowers, "Yes" },
             { QebPresentationOptions.LookStats, "Always" },
+            { QebPresentationOptions.EquipmentComparison, "Yes" },
+            { QebPresentationOptions.QuestHelper, "Yes" },
         };
 
         public static void Apply(string[,] preset)
@@ -124,7 +132,7 @@ namespace QudEvolutionBenchmark
             try
             {
                 Apply(Integrated);
-                await Popup.ShowAsync("{{W|Integrated Xuanhuan Experience}} applied.\n\nXuanhuan tiles, coloured ground, clearer remembered areas, animated tiles, drawn flames, visible NPC equipment, speech bubbles, health bars, threat rings, the Amber interface and the information features are on. Change any of them below as you like. Always Award XP was not changed.",
+                await Popup.ShowAsync("{{W|Integrated Xuanhuan Experience}} applied.\n\nXuanhuan tiles, coloured ground, clearer remembered areas, animated tiles, drawn flames, visible NPC equipment, speech bubbles, health bars, threat rings, the Amber interface and the information features (including equipment comparison and the quest helper) are on. Change any of them below as you like. Always Award XP was not changed.",
                     CopyScrap: false, Capitalize: false, DimBackground: true, LogMessage: false);
             }
             catch (Exception x) { MetricsManager.LogWarning("QEB options: preset failed: " + x.Message); }

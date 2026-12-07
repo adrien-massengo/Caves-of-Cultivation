@@ -64,7 +64,7 @@
 
   <!-- Interface and Information -->
   <option ID="OptionQebSectionInterface" DisplayText="=== Interface and Information ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
-    <helptext>Interface and information: the Amber theme, ability explanations, mutation and skill explanations and key stats when looking.</helptext>
+    <helptext>Interface and information: the Amber theme, ability explanations, mutation and skill explanations, key stats when looking, equipment comparison and the quest helper.</helptext>
   </option>
   <option ID="OptionQebInterfaceTheme" DisplayText="Interface theme" Category="Caves of Cultivation" Type="Combo" Values="Game default,Amber" Default="Game default">
     <helptext>Amber gives menus, panels, headers, selections, buttons and tooltips a warm amber, gold and bronze finish. Warning, health, hostility, item quality and elemental colours keep their meaning. Game default removes every theme change at once.</helptext>
@@ -77,6 +77,12 @@
   </option>
   <option ID="OptionQebLookStats" DisplayText="Key stats on look / hover" Category="Caves of Cultivation" Type="Combo" Values="With scanning,Always,Off" Default="With scanning">
     <helptext>Shows a creature's level, hit points, AV, DV, MA, attributes and resistances when you look at it. With scanning: only for creatures your bio-, tech- or structure-scanning can read, as in the base game. Always: for every creature, as an explicit convenience. Off: never.</helptext>
+  </option>
+  <option ID="OptionQebEquipmentComparison" DisplayText="Equipment comparison" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Display the statistical advantages and disadvantages of equipment compared with currently equipped items. Inventory, pick-up and trade lists show a short tag such as [AV +1 DV -1] after wearable or wieldable items your current body can use; looking at the item shows a fuller comparison. Only identified items are compared, and only with the item's own listed statistics.</helptext>
+  </option>
+  <option ID="OptionQebQuestHelper" DisplayText="Quest helper" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Display tracked quests and their current objectives during gameplay (up to 3 quests). Ctrl+O (gamepad: LT + left stick press) opens the quest tracker list: track, stop tracking or switch quests. Ctrl+I switches between the compact view and all objectives; you can also click the tracker's header, or [list] to open the list. On the Quests page of the character sheet, Ctrl+O (gamepad: right stick press) tracks or stops tracking the highlighted quest, and tracked quests are marked [tracked]. The tracker shows only what your quest log shows. Nothing is shown until you track a quest.</helptext>
   </option>
 
   <!-- Existing Visual Settings. Last, so the Xuanhuan companion's options (it loads after this mod: manifest LoadAfter)

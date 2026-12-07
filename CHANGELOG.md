@@ -4,6 +4,30 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.5.7 "Equipment Comparison and Quest Tracking" (2026-12-07)
+
+Gameplay mod (version 0.5.7). Two independent options under Options → Caves of Cultivation →
+Interface and Information, both on by default and switched on by the "Integrated Xuanhuan Experience" preset. No
+gameplay rule, quest, reward or item changes; no Harmony patch is used; existing option values are kept.
+
+- **Equipment comparison**: short tags after wearable or wieldable items in the inventory, pick-up and trade lists
+  (for example `[AV +2 DV -1 Wt -3#]`, `[Dmg +1 PV +1]`, `[free slot]`, `[same]`), green for better, red for worse,
+  grey for neutral, each entry with its sign and name. Looking at the item adds a fuller comparison. Armour (AV, DV, MA,
+  resistances, attribute bonuses, Quickness, carry capacity, to-hit), shields, melee weapons (average damage, PV,
+  to-hit) and missile weapons (accuracy, projectiles and ammunition per shot) are compared against what the slot holds,
+  for the current body's real slots, including Monster anatomies. Identified items only; natural weapons are labelled
+  as such; nothing is equipped or changed to compute it.
+- **Quest helper**: track up to 3 active quests and see their objectives (open, done, failed) in a small panel on the
+  map. Ctrl+O opens the tracker list, Ctrl+I or a click on the panel header switches between the compact view and all
+  objectives, and Ctrl+O on the Quests page tracks the highlighted quest. It shows only what the quest log shows: no
+  hidden steps, locations or map markers. The tracked list is kept with each game, so characters and saves do not share
+  it.
+- **Compatibility**: with these two, every Bright Qud feature the project set out to replace is built in. If Bright Qud is
+  enabled with its own item comparison or quest banner, the matching helper steps aside.
+
+Companion mods: unchanged. **QEB Xuanhuan Visual Overhaul 0.5.6** and **QEB Celestial Effects
+0.5.4** are the same archives as in 0.5.6.
+
 ## 0.5.6 "Visual Integration and Quality of Life" (2026-12-07)
 
 Gameplay mod (version 0.5.6). Everything new is optional and off (or native) by default; nothing new is
@@ -35,7 +59,7 @@ QEB Celestial Effects: unchanged (**0.5.4**, the same archive as in 0.5.4 and 0.
 
 ## 0.5.5 "Intelligence-Based Skill Point Progression" (2026-12-07)
 
-Gameplay mod (version 0.5.6):
+Gameplay mod (version 0.5.5):
 
 - **Skill points follow Intelligence.** Up to 0.5.4 the Monster's level-up handler replaced the game's skill point
   amount with a flat 25 (and with 0 on levels climbed again after an evolution). It now leaves the game's own amount
@@ -52,12 +76,12 @@ Gameplay mod (version 0.5.6):
   automated and scripted in-game checks only, not by a person.
 
 Companion mods: unchanged. **QEB Celestial Effects 0.5.4** and **QEB Xuanhuan Visual Overhaul
-0.5.6** are the same archives as in 0.5.4 (byte-identical), now also offered as `QebCelestialFx-0.5.4.zip`
+0.5.0** are the same archives as in 0.5.4 (byte-identical), now also offered as `QebCelestialFx-0.5.4.zip`
 and `QebXuanhuanVisual-0.5.0.zip`.
 
 ## 0.5.4 "Caves of Cultivation" (2026-12-07, first public release, UNVERIFIED preview)
 
-Gameplay mod (displayed title **Caves of Cultivation**, version 0.5.6):
+Gameplay mod (displayed title **Caves of Cultivation**, version 0.5.4):
 
 - Public name **Caves of Cultivation**; internal folder names, mod IDs, namespaces and save identifiers are unchanged,
   so existing characters keep loading.
@@ -83,7 +107,7 @@ Companion mods:
 - **QEB Celestial Effects 0.5.4**: renumbered for this release only. README, manifest version and
   description, the start-up log line and one code comment changed; the shader bundle and every other file are
   byte-identical to 0.5.3.
-- **QEB Xuanhuan Visual Overhaul 0.5.6**: unchanged.
+- **QEB Xuanhuan Visual Overhaul 0.5.0**: unchanged.
 
 Repository: public repository with licence notices, install and gameplay guides, a static validator and a ZIP builder.
 

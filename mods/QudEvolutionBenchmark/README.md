@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.5.6
+# Caves of Cultivation 0.5.7
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -6,15 +6,16 @@ internal ID (`qeb.mod.evolutionbenchmark`), folder name (`QudEvolutionBenchmark`
 keep their historical "Qud Evolution Benchmark" names so that existing installations and saves
 keep working.
 
-**Status: 0.5.6 release.** 0.5.6 adds optional presentation and quality-of-life features and the
-"Caves of Cultivation" options section. It passed automated engine checks and scripted in-game
+**Status: 0.5.7 release.** 0.5.7 adds two optional interface helpers, Equipment comparison and the
+Quest helper; 0.5.6 added the presentation and quality-of-life features and the "Caves of Cultivation"
+options section. It passed automated engine checks and scripted in-game
 checks on Windows 10, Caves of Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand
 yet. Other game versions and arbitrary mod combinations are not tested.
 
 ## Install and launch
 
 Quit Qud. Back up your profile (at least `Saves/`) before changing mods. Extract
-`CavesOfCultivation-0.5.6.zip` into your profile's `Mods` folder so that its single
+`CavesOfCultivation-0.5.7.zip` into your profile's `Mods` folder so that its single
 root becomes `Mods/QudEvolutionBenchmark/manifest.json` (on Windows the profile is
 `%USERPROFILE%/AppData/LocalLow/Freehold Games/CavesOfQud`). Do not add a second wrapper
 directory and keep only one copy of mod ID `qeb.mod.evolutionbenchmark`. When updating, delete
@@ -41,11 +42,33 @@ affected by this mod's progression rules.
 Without the companions the game keeps its native art and interface; this mod uses no file of
 either companion.
 
+## What is new in 0.5.7
+
+Two independent options under Options > Caves of Cultivation > **Interface and Information** (both
+default on; the "Integrated Xuanhuan Experience" preset also switches them on). No gameplay rule,
+quest, reward or item changes, and no Harmony patch is used.
+
+- **Equipment comparison**: the inventory, pick-up and trade lists show a short tag after
+  wearable or wieldable items, for example `[AV +2 DV -1 Wt -3#]`, `[Dmg +1 PV +1]`,
+  `[free slot]` or `[same]`: green is better for you, red worse, grey neutral, and every entry
+  keeps its sign and name. Looking at the item adds a fuller comparison. Only identified items are
+  compared, only in a slot your current body can use, and only with statistics the item itself
+  shows. Natural weapons are labelled as such. Nothing is equipped or changed to compute it.
+- **Quest helper**: track up to 3 active quests and see their objectives in a small panel on the
+  map. **Ctrl+O** (gamepad LT + left stick press) opens the tracker list (track, stop tracking,
+  switch); **Ctrl+I** or a click on the panel header switches between the compact view and all
+  objectives; on the Quests page, **Ctrl+O** (gamepad right stick press) tracks the highlighted
+  quest. The panel shows only what your quest log shows: no hidden steps, locations or markers.
+  The list of tracked quests is kept with your game (a small text value in the game's state), so
+  each character and save has its own; removing the mod leaves it harmlessly unused.
+- If Bright Qud is enabled with its own item comparison or quest banner, the matching helper steps
+  aside.
+
 ## What is new in 0.5.6
 
 Everything new is **optional**: after updating, the game looks and plays exactly as in 0.5.5 until
 you switch something on (Options > Caves of Cultivation, or the "Integrated Xuanhuan Experience"
-preset button). Nothing new is stored in saves, and no Harmony patch is used.
+preset button). 0.5.6 stores nothing new in saves, and no Harmony patch is used.
 
 - **Options category "Caves of Cultivation"** (formerly "Evolution Benchmark"), with `=== … ===` heading rows for
   Progression, World and Tile Presentation, Creature Indicators, Interface and Information, and

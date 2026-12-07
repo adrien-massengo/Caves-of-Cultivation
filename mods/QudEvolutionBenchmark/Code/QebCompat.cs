@@ -100,6 +100,12 @@ namespace QudEvolutionBenchmark
                 catch (Exception) { return false; }
             }
         }
+        // v0.5.7: Bright Qud's item comparison (Compare.cs) has no options row; it reads OptionBrightQudCompareItems with
+        // default "Yes", and its quest banner reads OptionBrightQudQuestBanner (Options.xml, default "Yes"). VERIFIED_LOCAL
+        // Bright Qud 0.23.15 BrightQud.cs Settings.Refresh. When it is loaded with these on, ours steps aside so tags and
+        // trackers are never shown twice.
+        public static bool StepAsideEquipmentComparison { get { return BrightOption("OptionBrightQudCompareItems", "Yes"); } }
+        public static bool StepAsideQuestHelper { get { return BrightOption("OptionBrightQudQuestBanner", "Yes"); } }
         public static bool StepAsideTheme
         {
             get
@@ -130,6 +136,7 @@ namespace QudEvolutionBenchmark
                 Line(sb, "animated tiles", StepAsideAnimatedTiles); Line(sb, "NPC equipment", StepAsideNpcEquipment);
                 Line(sb, "ability explanations", StepAsideAbilityHelp); Line(sb, "mutation and skill explanations", StepAsideExplainPowers);
                 Line(sb, "key stats", StepAsideLookStats); Line(sb, "interface theme", StepAsideTheme);
+                Line(sb, "equipment comparison", StepAsideEquipmentComparison); Line(sb, "quest helper", StepAsideQuestHelper);
                 sb.Append("Bright Qud also redraws map tiles itself, so Xuanhuan replacement tiles may be hidden under its art while it is enabled.\n");
             }
             return sb.ToString();

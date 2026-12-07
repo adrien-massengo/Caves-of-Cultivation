@@ -117,6 +117,18 @@ organ's page shows the next rank's values, the techniques it unlocks and what is
 Evolved Fire and Ice forms climb temperature ladders and radiate an aura that is Indiscriminate. Use the **Contain
 Heat** / **Still the Cold** toggle in settlements: an uncontained Fire form can burn villagers and turn them hostile.
 
+## Comparing equipment and tracking quests
+
+- **Equipment comparison** (on by default): wearable and wieldable items in the inventory, pick-up and trade lists get
+  a short tag comparing them with what you have in that slot, for example `[AV +2 DV -1 Wt +5#]` (green better, red
+  worse, grey neutral; the sign and name are always written out), `[free slot]` or `[same]`. Look at the item for the
+  full comparison. As a Monster, the comparison follows your current body: an item your body has no slot for gets no
+  tag. Unidentified items are not compared.
+- **Quest helper** (on by default, shows nothing until you track a quest): Ctrl+O opens the tracker list, where you
+  track up to 3 quests, stop tracking or switch; Ctrl+I (or a click on the panel header) switches between each quest's
+  next objective and all its objectives. On the Quests page of the character sheet, Ctrl+O tracks the highlighted quest.
+  The panel shows only what the quest log shows, without locations or map markers.
+
 ## Options
 
 See [INSTALL.md](../INSTALL.md#6-options).

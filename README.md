@@ -9,7 +9,7 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: release 0.5.6.** It passed automated engine checks and scripted in-game checks on Windows.
+> **Status: release 0.5.7.** It passed automated engine checks and scripted in-game checks on Windows.
 > Back up your saves before installing.
 
 ## What it is
@@ -48,6 +48,9 @@ stories.
   drawn flames on burning things, speech bubbles, health bars, red and green rings, an Amber interface theme, ability,
   mutation and skill explanations, key stats on Look, an optional Always Award XP rule, and an "Integrated Xuanhuan
   Experience" preset. They are under Options → Caves of Cultivation; no other mod is needed.
+- **Equipment comparison and quest helper** (since 0.5.7, each optional): short comparison tags such as
+  `[AV +2 DV -1]` in the inventory, pick-up and trade lists, with a fuller comparison when you look at an item; and a
+  small tracker panel for up to 3 quests and their objectives (Ctrl+O to choose quests, Ctrl+I to switch views).
 - **Title screen**: original Caves of Cultivation title art on the main menu; the option "Title screen art" (Options →
   Caves of Cultivation, section Existing Visual Settings) turns it off and brings back the original title at once.
 
@@ -66,7 +69,7 @@ Screenshots show Caves of Qud (c) Freehold Games running with this mod (see
 
 | Folder | Mod (install folder name) | Required? |
 |---|---|---|
-| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.5.6 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
+| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.5.7 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
 | `mods/QebCelestialFx/` | Celestial Effects, the elemental shader animations, version 0.5.4 (`qeb.fx.celestial`) | optional; needs Qud Shader Library |
 | `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.5.6 (`qeb.visual.xuanhuan`) | optional |
 | `fx/` | shader sources of the effects mod and the Unity editor script that builds its shader bundle | for building only |
@@ -109,7 +112,7 @@ Effects simply stays idle and the gameplay mod plays its own simpler tile effect
 - On the first launch after installing the shader animations, the first uses of some effects can stall the game
   for up to about a second while the graphics driver compiles shaders; later launches are smooth.
 - Balance values are design targets, not the result of long play-testing.
-- **Testing of 0.5.6**: automated engine checks and scripted in-game runs only; no human play-testing.
+- **Testing of 0.5.7**: automated engine checks and scripted in-game runs only; no human play-testing.
 - **Existing characters**: nothing is awarded or taken away retroactively. From 0.5.5 their next level-up pays the
   Intelligence-based skill points; their skill points, skills and attributes are kept as they are. (From 0.5.4: a
   character that has not evolved yet and is level 4 on one of the eleven original species' two historical branches
@@ -119,7 +122,9 @@ Effects simply stays idle and the gameplay mod plays its own simpler tile effect
   read at 800x600.
 
 - **Bright Qud and Always Award XP**: the features of theirs that this release reproduces are built in, so neither
-  is needed for them. Bright Qud's own replacement sprite sets and its other interface tweaks are not reproduced.
+  is needed for them: since 0.5.7 this includes Bright Qud's item comparison and quest banner. Bright Qud's own
+  replacement sprite sets and its other interface tweaks are not reproduced, and the quest helper deliberately gives
+  no location or direction hints.
   If you keep either enabled, Caves of Cultivation's matching features step aside. Bright Qud redraws many map tiles
   itself, so while it is enabled the Xuanhuan tiles can be hidden under its art and the animated tiles do not show.
 
@@ -130,8 +135,9 @@ Full list: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 - Internal IDs are unchanged, so characters made with earlier versions of the gameplay mod load as before, with the
   attributes, skill points and skills they had. The Intelligence-based skill points apply from the next level-up and
   the attribute rule of 0.5.4 from the next evolution; no saved field was added.
-- The title screen, the 0.5.6 presentation and information options, Celestial Effects and Xuanhuan Visual Overhaul
-  store nothing in saves.
+- The title screen, the 0.5.6 presentation and information options, equipment comparison, Celestial Effects and
+  Xuanhuan Visual Overhaul store nothing in saves. The quest helper keeps only the list of quests you track (and its
+  view), as a small text value in the game's own state; a save without the mod simply ignores it.
 
 ## Updating, uninstalling and rolling back
 
@@ -141,7 +147,7 @@ Full list: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
   mods store nothing in saves and can be removed at any time. **Monster characters need the gameplay mod**: do not
   load a Monster save without it.
 - **Roll back:** quit, restore the save backup you made before installing or updating, delete the mod folders and,
-  extract the previous release's ZIPs (for 0.5.6: the 0.5.5 release, with `QebXuanhuanVisual-0.5.0.zip`). Rolling
+  extract the previous release's ZIPs (for 0.5.7: the 0.5.6 release; the companion archives are the same). Rolling
   back to 0.5.4 brings back its flat 25 skill points per level; points already earned stay.
 
 ## Reporting bugs

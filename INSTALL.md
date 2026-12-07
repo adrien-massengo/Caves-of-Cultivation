@@ -26,8 +26,8 @@ python tools/build_release.py      # writes dist/<Folder>-<Version>.zip and dist
 | `QebCelestialFx-<version>.zip` | `QebCelestialFx/` | elemental shader animations (optional) |
 | `QebXuanhuanVisual-<version>.zip` | `QebXuanhuanVisual/` | Xuanhuan visual overhaul (optional) |
 
-For 0.5.6: `CavesOfCultivation-0.5.6.zip`, `QebCelestialFx-0.5.4.zip` and `QebXuanhuanVisual-0.5.6.zip`.
-`QebCelestialFx-0.5.4.zip` is byte for byte the archive published with 0.5.4 and 0.5.5 (same SHA-256).
+For 0.5.7: `CavesOfCultivation-0.5.7.zip`, `QebCelestialFx-0.5.4.zip` and `QebXuanhuanVisual-0.5.6.zip`.
+The two companion archives are byte for byte the ones published with 0.5.6 (same SHA-256).
 
 Each ZIP holds exactly one folder. Check the SHA-256 of a downloaded ZIP against `SHA256SUMS.txt` if you like
 (PowerShell: `Get-FileHash <file> -Algorithm SHA256`).
@@ -61,7 +61,7 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 1. Start Caves of Qud.
 2. **Options → Mods**: tick **Enable mods** and **Allow scripting mods** (the game warns that scripting mods may
    contain code; all three mods of this project are C# mods that the game compiles at start-up). Restart if asked.
-3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.5.6), and
+3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.5.7), and
    if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.5.6).
 4. Restart the game. If a mod shows a compile error, see "Troubleshooting".
 5. **New Game → Monster**, then choose a species.
@@ -75,13 +75,17 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
     tiles, drawn flames on burning things, visible NPC equipment (all off).
   - *Creature Indicators*: speech bubbles, health bars, red and green rings (all off).
   - *Interface and Information*: interface theme (Game default / Amber), ability explanations (on), mutation and skill
-    explanations when looking (on), key stats on Look/hover (With scanning / Always / Off).
+    explanations when looking (on), key stats on Look/hover (With scanning / Always / Off), and since 0.5.7
+    *Equipment comparison* (on) and *Quest helper* (on). Quest helper keys: Ctrl+O opens the tracker list (gamepad
+    LT + left stick press), Ctrl+I switches compact / all objectives, and on the Quests page Ctrl+O (gamepad right stick
+    press) tracks the highlighted quest.
   - *Existing Visual Settings*: title screen art (on) and the Xuanhuan Visual Overhaul's five checkboxes
     (high-resolution tiles, smooth tiles, overhauled walls, themed interface frames, brush titles).
   - Options → Accessibility: *Caves of Cultivation: reduced motion for evolution sequences and map animations* (off).
 - Celestial Effects: Options → *QEB Celestial Effects* (master switch, mode Full / Reduced motion / Off, intensity,
   quality, flash limiter (on by default), one switch per effect group).
-- Bright Qud and Always Award XP are not needed for any of these features. Bright Qud's own replacement sprite sets
+- Bright Qud and Always Award XP are not needed for any of these features (including, since 0.5.7, item comparison
+  and quest tracking). Bright Qud's own replacement sprite sets
   and its other interface tweaks are not reproduced. If you keep either enabled, the matching Caves of Cultivation
   feature steps aside so nothing is drawn or awarded twice. While Bright Qud is enabled, the animated tiles do not
   show.
@@ -91,6 +95,9 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 Quit the game, back up your saves, delete the old `Mods/QudEvolutionBenchmark` folder (and the optional folders
 you update), and extract the new ZIPs. Never merge old and new files. Read the [CHANGELOG](CHANGELOG.md) for save
 notes before loading an existing Monster character.
+
+Updating to 0.5.7: nothing changes in your saves or characters, and your option values are kept. The two new
+options start on (they only add information); switch them off under *Interface and Information* if you prefer.
 
 Updating to 0.5.6: nothing changes in your saves or characters; every new feature is optional and off (or native) by
 default. Your option values are kept (the option IDs did not change; only the category name and the layout did).

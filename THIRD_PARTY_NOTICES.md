@@ -60,6 +60,16 @@ project cache is included. Rebuilding requires your own Unity installation (see 
 
 `tools/*.py` need Python 3.8 or later and use only its standard library.
 
+## Studied for behaviour only (not included, not required)
+
+- **Bright Qud** by mverdide (Steam Workshop item 3825185564) and **Always Award XP** (Steam Workshop item
+  1526211226). Caves of Cultivation 0.5.6 and 0.5.7 offer their own equivalents of some of their features (map
+  indicators, Amber theme, explanations, key stats, an Always Award XP rule, item comparison, quest tracking). Those
+  equivalents are original code and art written for this project after observing how the two mods behave in the game;
+  **no code, text, image, font or other file of either mod is included or adapted**, and neither mod is a dependency.
+  Caves of Cultivation only checks whether they are loaded (by mod ID) so that its matching features can step aside.
+  Bright Qud's own licence terms apply to Bright Qud.
+
 ## Screenshots
 
 Screenshots show Caves of Qud (c) Freehold Games running with this mod.
