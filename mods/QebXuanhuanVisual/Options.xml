@@ -4,7 +4,7 @@
     <helptext>Draws the overhaul's high-resolution tile art on the map when the window is large enough, and on the tile icons of the interface. Turn off to use the 16x24 art everywhere.</helptext>
   </option>
   <option ID="OptionQxvHiResSmooth" Requires="OptionQxvHiRes==Yes" DisplayText="Xuanhuan visuals: smooth high-resolution tiles" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
-    <helptext>Filters high-resolution tiles when they are scaled. Turn off for hard pixel edges.</helptext>
+    <helptext>Smooths high-resolution tiles only where they are drawn smaller than their own size (the map at 1920x1080 and below). Wherever they are drawn at or above their size (zoomed-in map, portraits, character sheet, character creation) the art stays pixel-sharp either way. Turn off for hard pixel edges everywhere.</helptext>
   </option>
   <option ID="OptionQxvWalls" DisplayText="Xuanhuan visuals: overhauled walls" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Draws connected walls with the overhaul's wall art. Turn off to see the original walls.</helptext>

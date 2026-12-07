@@ -16,6 +16,25 @@
 //    sprite is given the HD sprite. Colours, material, flips and layout are the game's.
 //  * Particle effects and every other user of GetUnitySprite keep the 16x24 sprite (they read its pixels).
 // Turning the high-resolution option off, a mod reload or any error puts the 16x24 sprites back.
+//
+// v0.6.0 (Workstream A, sprite sharpness): v0.5.6 drew the twin's own texture with bilinear filtering (default
+// OptionQxvHiResSmooth=Yes); interface tiles are shown 1.5x to 4x the twin's size (conversation portrait, character
+// sheet, chargen icons), so bilinear magnification blurred them (diagnosis: SPRITE_RENDERING_DIAGNOSIS.md). Now each
+// interface image gets a "sharp" copy of the twin, made when the image is first seen: the twin is enlarged by an
+// integer factor k = ceil(on-screen height / twin height) (1..4; the on-screen height is measured through the canvas,
+// so UI scale is included) with nearest-neighbour, then sampled bilinearly, so every source pixel stays a solid block
+// and only block borders get a <= 1 screen-pixel blend at non-integer scales. OptionQxvHiResSmooth=No samples the same
+// copies with point filtering (hard edges; switched in place). Copies are keyed (16x24 sprite, k), bounded (MaxSharp):
+// on overflow the copies no live image shows are freed (their images, if any, get the 16x24 sprite back); a mod reload
+// frees them all. The map layer's texture (shared with QxvHiRes) is never touched here. Only UIThreeColorProperties tile
+// images are changed: fonts, shader effects and interface art keep their own filtering.
+//
+// v0.6.0 - creature artwork switch (OptionQebXuanhuanCreatureArt; effective setting QxvHiRes.ReadCreatureArtOn: tile
+// presentation AND creature art). When off, an interface tile image that shows this companion's 16x24 sprite for a
+// "Creatures/" key is given the base game's own sprite for that key (KoboldDatabase path -> Resources.Load of the
+// base exTextureInfo -> SpriteManager.GetUnitySprite, the game's own public builder; VERIFIED_LOCAL Kobold/SpriteManager.cs
+// GetUnitySprite(exTextureInfo)), so menus (conversation portrait, trade, inventory, look, character sheet) match the
+// map. Terrain, items and the gameplay mod's Monster forms keep their art. Switching back restores the companion sprite.
 // If the private field is ever renamed the feature simply stays off (logged once).
 using System;
 using System.Collections.Generic;
@@ -32,23 +51,36 @@ namespace QebXuanhuanVisual
     {
         const int PairBatch = 400;          // texture-pair lookups per frame while warming up
         const int RescanFrames = 12;        // how often the list of live tile images and the sprite cache are re-read
+        const int MaxSharp = 384;           // bound on sharp interface copies (k <= 4: at most 96 KB each)
 
         static QxvUiTiles instance;
 
         // Diagnostics (read by tests; never saved).
-        public static int Pairs, HdSprites, Swaps, Restores, Faults, LiveImages;
-        public static bool Active, Failed, Ready;
+        public static int Pairs, HdSprites, Swaps, Restores, Faults, LiveImages, SharpSprites, Evicted, SharpBytes;
+        public static int CreatureKeys, BaseSprites, BaseSwaps;
+        public static bool Active, Failed, Ready, CreatureArtOff;
         public static string LastError = "";
 
         readonly Dictionary<exTextureInfo, exTextureInfo> pairs = new Dictionary<exTextureInfo, exTextureInfo>(8192);
-        readonly Dictionary<Sprite, Sprite> hdOf = new Dictionary<Sprite, Sprite>(512);     // cached 16x24 sprite -> HD sprite
-        readonly Dictionary<Sprite, Sprite> ldOf = new Dictionary<Sprite, Sprite>(512);     // HD sprite -> cached 16x24 sprite
+        readonly Dictionary<Sprite, exTextureInfo> hdOf = new Dictionary<Sprite, exTextureInfo>(512);   // cached 16x24 sprite -> its twin
+        readonly Dictionary<long, Sprite> sharp = new Dictionary<long, Sprite>(256);                      // (16x24 sprite id, k) -> sharp copy
+        readonly Dictionary<Sprite, Sprite> ldOf = new Dictionary<Sprite, Sprite>(512);     // sharp copy -> cached 16x24 sprite
+        // Creature artwork switch: companion 16x24 texture of a Creatures/ key -> base resource path; cached companion
+        // sprite -> that texture; companion sprite -> base sprite (null: no usable base asset); base sprite -> companion sprite.
+        readonly Dictionary<exTextureInfo, string> creatureRes = new Dictionary<exTextureInfo, string>(1024);
+        readonly Dictionary<Sprite, exTextureInfo> creatureLd = new Dictionary<Sprite, exTextureInfo>(256);
+        readonly Dictionary<Sprite, Sprite> baseOf = new Dictionary<Sprite, Sprite>(256);
+        readonly Dictionary<Sprite, Sprite> baseLd = new Dictionary<Sprite, Sprite>(256);
+        bool creatureBuilt;
+        readonly Vector3[] corners = new Vector3[4];
         readonly HashSet<exTextureInfo> examined = new HashSet<exTextureInfo>();
+        readonly HashSet<Sprite> inUse = new HashSet<Sprite>();
+        readonly List<long> dropKeys = new List<long>(64);
         UIThreeColorProperties[] live = new UIThreeColorProperties[0];
         List<string> keys; int keyAt;
         FieldInfo cacheField; bool cacheTried;
         int lastCacheCount = -1; object lastCache;
-        int frame; bool optEnabled = true, optSmooth = true;
+        int frame; bool optEnabled = true, optSmooth = true, creatureOff;
 
         public static void Ensure()
         {
@@ -74,10 +106,11 @@ namespace QebXuanhuanVisual
         void ResetForReload()
         {
             RestoreAll();
-            foreach (KeyValuePair<Sprite, Sprite> kv in ldOf) if (kv.Key != null) Destroy(kv.Key);
-            pairs.Clear(); hdOf.Clear(); ldOf.Clear(); examined.Clear();
+            DropSharp();
+            pairs.Clear(); hdOf.Clear(); examined.Clear();
+            creatureRes.Clear(); creatureLd.Clear(); baseOf.Clear(); baseLd.Clear(); creatureBuilt = false;
             keys = null; keyAt = 0; lastCacheCount = -1; lastCache = null;
-            Pairs = 0; HdSprites = 0; Ready = false; Failed = false; Active = false;
+            Pairs = 0; HdSprites = 0; CreatureKeys = 0; BaseSprites = 0; Ready = false; Failed = false; Active = false;
         }
 
         void ListKeys()
@@ -109,6 +142,24 @@ namespace QebXuanhuanVisual
             if (keyAt >= keys.Count) { Ready = true; MetricsManager.LogInfo("QXV UI tiles: " + Pairs + " high-resolution pairs of " + keys.Count + " files."); }
         }
 
+        // Creature artwork off, first time: companion creature keys that have a base asset (one pass, lookups only).
+        void BuildCreatureTable()
+        {
+            creatureBuilt = true;
+            string note;
+            Dictionary<string, string> basePath = QxvMods.BasePaths(out note);
+            foreach (string k in QxvMods.CompanionKeys())
+            {
+                if (!k.StartsWith(QxvHiRes.CreatureFolder, StringComparison.Ordinal)) continue;
+                string res; exTextureInfo ld;
+                if (!basePath.TryGetValue(k, out res) || !SpriteManager.TryGetTextureInfo(k, out ld) || ld == null) continue;
+                creatureRes[ld] = res;
+            }
+            CreatureKeys = creatureRes.Count;
+            examined.Clear(); lastCacheCount = -1;                              // let ReadCache look at every cached sprite again
+            MetricsManager.LogInfo("QXV UI tiles: creature artwork off, " + CreatureKeys + " creature tiles use the base game's art (" + note + ").");
+        }
+
         Dictionary<exTextureInfo, Sprite> Cache()
         {
             if (!cacheTried)
@@ -124,7 +175,7 @@ namespace QebXuanhuanVisual
             return cacheField == null ? null : cacheField.GetValue(null) as Dictionary<exTextureInfo, Sprite>;
         }
 
-        // New entries of the game's sprite cache: make the HD sprite for those that have a twin.
+        // New entries of the game's sprite cache: note the HD twin and/or the creature key of each cached 16x24 sprite.
         void ReadCache()
         {
             Dictionary<exTextureInfo, Sprite> cache = Cache();
@@ -135,16 +186,100 @@ namespace QebXuanhuanVisual
             {
                 if (kv.Key == null || kv.Value == null || !examined.Add(kv.Key)) continue;
                 exTextureInfo hd;
-                if (!pairs.TryGetValue(kv.Key, out hd) || hd == null || hd.texture == null) continue;
-                Texture2D tex = hd.texture;
-                tex.wrapMode = TextureWrapMode.Clamp;
-                tex.filterMode = optSmooth ? FilterMode.Bilinear : FilterMode.Point;
-                Sprite ld = kv.Value;
-                float ppu = ld.pixelsPerUnit * hd.width / Mathf.Max(1f, ld.rect.width);
-                Sprite s = Sprite.Create(tex, new Rect(hd.x, hd.y, hd.width, hd.height), new Vector2(0.5f, 0.5f), ppu);
-                s.name = "QXV HD tile";
-                hdOf[ld] = s; ldOf[s] = ld; HdSprites++;
+                if (pairs.TryGetValue(kv.Key, out hd) && hd != null && hd.texture != null) { hdOf[kv.Value] = hd; HdSprites++; }
+                if (creatureBuilt && creatureRes.ContainsKey(kv.Key)) creatureLd[kv.Value] = kv.Key;
             }
+        }
+
+        // On-screen height in pixels of an interface image (screen-space overlay or camera canvas).
+        float ScreenHeight(Image img)
+        {
+            img.rectTransform.GetWorldCorners(corners);
+            Canvas root = img.canvas != null ? img.canvas.rootCanvas : null;
+            Camera cam = root == null || root.renderMode == RenderMode.ScreenSpaceOverlay ? null : root.worldCamera;
+            return Mathf.Abs(RectTransformUtility.WorldToScreenPoint(cam, corners[1]).y - RectTransformUtility.WorldToScreenPoint(cam, corners[0]).y);
+        }
+
+        // Sharp copy of a twin for one 16x24 sprite at integer factor k (nearest-neighbour enlargement).
+        Sprite Sharp(Sprite ld, exTextureInfo hd, int k)
+        {
+            long key = ((long)ld.GetInstanceID() << 3) | (long)k;
+            Sprite s;
+            if (sharp.TryGetValue(key, out s) && s != null) return s;
+            if (sharp.Count >= MaxSharp) Evict();
+            int w = hd.width, h = hd.height, W = w * k, H = h * k;
+            Color32[] src = hd.texture.GetPixels32();
+            int tw = hd.texture.width;
+            Color32[] dst = new Color32[W * H];
+            for (int y = 0; y < H; y++)
+            {
+                int sy = (hd.y + y / k) * tw + hd.x;
+                for (int x = 0; x < W; x++) dst[y * W + x] = src[sy + x / k];
+            }
+            Texture2D t = new Texture2D(W, H, TextureFormat.RGBA32, false);
+            t.SetPixels32(dst);
+            t.wrapMode = TextureWrapMode.Clamp;
+            t.filterMode = optSmooth ? FilterMode.Bilinear : FilterMode.Point;
+            t.Apply(false, true);                                               // GPU only: no CPU copy kept
+            float ppu = ld.pixelsPerUnit * W / Mathf.Max(1f, ld.rect.width);
+            s = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), ppu);
+            s.name = "QXV HD tile x" + k;
+            sharp[key] = s; ldOf[s] = ld; SharpSprites = sharp.Count; SharpBytes += W * H * 4;
+            return s;
+        }
+
+        // Cache full: free the copies no live image shows (images that still hold one, inactive screens, get their 16x24
+        // sprite back first). If every copy is on screen, start again from the 16x24 sprites.
+        void Evict()
+        {
+            inUse.Clear();
+            for (int i = 0; i < live.Length; i++)
+            {
+                UIThreeColorProperties u = live[i];
+                if (u != null && u.image != null && !ReferenceEquals(u.image.sprite, null)) inUse.Add(u.image.sprite);
+            }
+            dropKeys.Clear();
+            foreach (KeyValuePair<long, Sprite> kv in sharp) if (kv.Value == null || !inUse.Contains(kv.Value)) dropKeys.Add(kv.Key);
+            if (dropKeys.Count == 0) { RestoreAll(); DropSharp(); Evicted++; return; }
+            RestoreAll(inUse);
+            for (int i = 0; i < dropKeys.Count; i++)
+            {
+                Sprite s = sharp[dropKeys[i]];
+                sharp.Remove(dropKeys[i]);
+                if (s == null) continue;
+                ldOf.Remove(s);
+                if (s.texture != null) { SharpBytes -= s.texture.width * s.texture.height * 4; Destroy(s.texture); }
+                Destroy(s);
+                Evicted++;
+            }
+            SharpSprites = sharp.Count;
+        }
+
+        void DropSharp()
+        {
+            foreach (KeyValuePair<long, Sprite> kv in sharp)
+                if (kv.Value != null) { if (kv.Value.texture != null) Destroy(kv.Value.texture); Destroy(kv.Value); }
+            sharp.Clear(); ldOf.Clear(); SharpSprites = 0; SharpBytes = 0;
+        }
+
+        // The base game's own sprite for a companion creature sprite (null when the base asset is unusable).
+        Sprite BaseSprite(Sprite ld, exTextureInfo info)
+        {
+            Sprite b;
+            if (baseOf.TryGetValue(ld, out b)) return b;
+            b = null;
+            string res;
+            if (creatureRes.TryGetValue(info, out res))
+            {
+                exTextureInfo bi = Resources.Load<exTextureInfo>("TextureInfo/" + res);
+                if (bi != null && bi.texture != null && bi.width > 0 && bi.height > 0)
+                {
+                    b = SpriteManager.GetUnitySprite(bi);                     // the game's own builder (cached by it)
+                    if (b != null) { baseLd[b] = ld; BaseSprites++; }
+                }
+            }
+            baseOf[ld] = b;
+            return b;
         }
 
         void LateUpdate()
@@ -154,38 +289,53 @@ namespace QebXuanhuanVisual
             {
                 if ((frame++ % RescanFrames) == 0)
                 {
-                    bool was = optEnabled, smooth = optSmooth;
+                    bool was = optEnabled, smooth = optSmooth, wasOff = creatureOff;
                     try
                     {
                         optEnabled = !string.Equals(XRL.UI.Options.GetOption(QxvHiRes.OptionEnabled, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
                         optSmooth = !string.Equals(XRL.UI.Options.GetOption(QxvHiRes.OptionSmooth, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
                     }
                     catch (Exception) { optEnabled = true; optSmooth = true; }
+                    creatureOff = !QxvHiRes.ReadCreatureArtOn();
+                    CreatureArtOff = creatureOff;
                     if (was && !optEnabled) RestoreAll();
+                    if (wasOff != creatureOff) RestoreAll();                    // every image back to the game's sprite, then re-decide
+                    if (creatureOff && !creatureBuilt) BuildCreatureTable();
                     if (smooth != optSmooth)
-                        foreach (KeyValuePair<Sprite, Sprite> kv in ldOf)
-                            if (kv.Key != null && kv.Key.texture != null) kv.Key.texture.filterMode = optSmooth ? FilterMode.Bilinear : FilterMode.Point;
+                        foreach (KeyValuePair<long, Sprite> kv in sharp)
+                            if (kv.Value != null && kv.Value.texture != null) kv.Value.texture.filterMode = optSmooth ? FilterMode.Bilinear : FilterMode.Point;
                     Active = optEnabled;
-                    if (!optEnabled) return;
-                    if (keys == null) ListKeys();
-                    if (Ready)
+                    if (!optEnabled && !creatureOff) return;
+                    if (optEnabled && keys == null) ListKeys();
+                    if (Ready || creatureOff)
                     {
                         ReadCache();
                         live = UnityEngine.Object.FindObjectsByType<UIThreeColorProperties>(FindObjectsSortMode.None);
                         LiveImages = live.Length;
                     }
                 }
-                if (!optEnabled) return;
-                if (!Ready) { if (keys != null) PairBatchStep(); return; }
-                if (hdOf.Count == 0) return;
+                if (!optEnabled && !creatureOff) return;
+                if (optEnabled && !Ready && keys != null) PairBatchStep();
+                bool hdOn = optEnabled && Ready && hdOf.Count > 0;
+                if (!hdOn && !(creatureOff && creatureLd.Count > 0)) return;
                 for (int i = 0; i < live.Length; i++)
                 {
                     UIThreeColorProperties u = live[i];
                     if (u == null) continue;
                     Image img = u.image;
                     if (img == null) continue;
-                    Sprite s = img.sprite, hd;
-                    if (!ReferenceEquals(s, null) && hdOf.TryGetValue(s, out hd) && hd != null) { img.sprite = hd; Swaps++; }
+                    Sprite s = img.sprite; exTextureInfo hd;
+                    if (ReferenceEquals(s, null)) continue;
+                    if (creatureOff && creatureLd.TryGetValue(s, out hd))
+                    {
+                        Sprite b = BaseSprite(s, hd);
+                        if (b != null) { img.sprite = b; BaseSwaps++; continue; }
+                    }
+                    if (!hdOn || !hdOf.TryGetValue(s, out hd) || hd == null || hd.texture == null) continue;
+                    float sh = ScreenHeight(img);
+                    if (sh < 2f) continue;                      // not laid out yet: decide on a later frame
+                    int k = Mathf.Clamp(Mathf.CeilToInt(sh / Mathf.Max(1, hd.height) - 0.05f), 1, 4);
+                    img.sprite = Sharp(s, hd, k); Swaps++;
                 }
             }
             catch (Exception x)
@@ -196,17 +346,18 @@ namespace QebXuanhuanVisual
             }
         }
 
-        // Put the game's own sprite back on every image that shows one of ours (active or not).
-        void RestoreAll()
+        // Put the game's own sprite back on every image that shows one of ours (active or not), except sprites in keep.
+        void RestoreAll(HashSet<Sprite> keep = null)
         {
-            if (ldOf.Count == 0) return;
+            if (ldOf.Count == 0 && baseLd.Count == 0) return;
             UIThreeColorProperties[] all = Resources.FindObjectsOfTypeAll<UIThreeColorProperties>();
             for (int i = 0; i < all.Length; i++)
             {
                 UIThreeColorProperties u = all[i];
                 if (u == null || u.image == null) continue;
                 Sprite s = u.image.sprite, ld;
-                if (!ReferenceEquals(s, null) && ldOf.TryGetValue(s, out ld)) { u.image.sprite = ld; Restores++; }
+                if (ReferenceEquals(s, null) || (keep != null && keep.Contains(s))) continue;
+                if (ldOf.TryGetValue(s, out ld) || baseLd.TryGetValue(s, out ld)) { u.image.sprite = ld; Restores++; }
             }
         }
 

@@ -1,18 +1,34 @@
-# QEB Xuanhuan Visual Overhaul 0.5.6 (optional companion mod)
+# QEB Xuanhuan Visual Overhaul 0.6.0 (optional companion mod)
 
-**0.5.6**, released with Caves of Cultivation 0.5.6. Tested on Caves of Qud 2.0.211.58 (Windows, Direct3D 11).
+**0.6.0**, released with Caves of Cultivation 0.6.0. Tested on Caves of Qud 2.0.211.58 (Windows, Direct3D 11).
 
 Optional companion to the Caves of Cultivation gameplay mod. It replaces base-game tile art, connected walls, the map glyph sheet and
 interface frames with original Xuanhuan artwork drawn procedurally, adds a high-resolution layer
 for the map and for the tile icons of the interface, and two open-licence typefaces. It adds no blueprints, saves no state and changes no game rules:
 removing it, or turning its options off, restores the base presentation.
 
-New in 0.5.6: a switch between the Xuanhuan tiles and the game's own tiles (no restart), subtle animated tiles and
-visible equipment on human NPCs. The 0.5.6 status is recorded in the Caves of Cultivation 0.5.6 release notes.
+New in 0.6.0 (Xuanhuan Creature Overhaul):
+- **New art for the people and creatures of the base game**: all 556 creature tile keys used by the game's 845
+  creature definitions were redrawn (16x24 tile and 32x48 twin each). People differ by profession (merchant, farmer,
+  guard, scholar, priest, artisan, hunter, alchemist and others: hats, props, cut and pack, not just robe colour) and
+  keep the heads of their peoples; robots and machines keep their mechanical look; animals, reptiles, insects, birds,
+  aquatic creatures, oozes, plants, undead and the unusual beings of Qud each have their own designs.
+- **High-detail twins**: the 32x48 twins of creatures and of the gameplay mod's 958 Monster forms are now drawn at
+  that size (a four-step tone ramp between the creature's two colours) instead of being smoothed enlargements.
+- **Sharp sprites**: interface tile images (portraits, character sheet, menus) are enlarged in whole-pixel steps
+  instead of being blurred, and map twins are point-sampled at full size or larger (they are still filtered while
+  drawn smaller, where that looks better). Fonts, shaders and interface art are unchanged.
+- **Creature art switch**: "Xuanhuan creature and NPC artwork" (gameplay options, World and Tile Presentation) turns
+  this pack's creature and NPC art off while keeping its terrain, plants, items and walls. Monster forms keep theirs.
+- **Visible NPC equipment**: hoods and helms are open-faced so they no longer hide faces, and overlays follow the
+  figure's head and feet.
+
+Since 0.5.6: a switch between the Xuanhuan tiles and the game's own tiles (no restart), subtle animated tiles and
+visible equipment on human NPCs.
 
 ## Install, switch off, remove
 
-Quit Qud. Extract `QebXuanhuanVisual-0.5.6.zip` so that its single root becomes
+Quit Qud. Extract `QebXuanhuanVisual-0.6.0.zip` so that its single root becomes
 `YOUR-PROFILE/Mods/QebXuanhuanVisual/manifest.json`, beside (not inside) the gameplay mod's folder
 `Mods/QudEvolutionBenchmark`. Start the game with the same `-savepath`, and enable the mod and C#
 scripting mods in the native mod manager. Use a separate profile first.
@@ -30,7 +46,7 @@ scripting mods in the native mod manager. Use a separate profile first.
 | Path | Content | How it takes effect |
 |---|---|---|
 | `Textures/<Folder>/…png` | 16x24 three-value tiles at the base game's own texture keys | Loaded by the game's sprite index; no code needed |
-| `Textures/QebHD/…png` | 32x48 anti-aliased twins of those tiles (and of the gameplay mod's form art) | `Code/QxvHiRes.cs` swaps them into map cells when a cell is at least 1.3x its 16x24 size; `Code/QxvUiTiles.cs` gives them to the tile icons of the interface |
+| `Textures/QebHD/…png` | 32x48 twins of those tiles (and of the gameplay mod's form art); creature and form twins are drawn at 32x48 since 0.6.0 (tone ramp, binary alpha) | `Code/QxvHiRes.cs` swaps them into map cells when a cell is at least 1.3x its 16x24 size; `Code/QxvUiTiles.cs` gives them to the tile icons of the interface |
 | `Textures/QebKit/Walls*/…png` | One five-tile kit per connected wall or liquid family (80x24 and 160x48) | `Code/QxvHiRes.cs` assembles the neighbour variants of each family on demand |
 | `UiTheme/Sprites/*.png`, `UiTheme/theme.txt` | Interface frames, borders, icons, main-menu backdrop; tint palette; display-font rules | `Code/QxvUiTheme.cs` writes the pixels into the game's own UI sprites and restores them when switched off |
 | `Fonts/*.ttf` (+ licence texts) | Ma Shan Zheng (brush titles), ZCOOL XiaoWei (Chinese glyph fallback), both SIL OFL 1.1 | `Code/QxvUiTheme.cs` builds TextMeshPro fonts at run time |
@@ -48,7 +64,9 @@ Existing Visual Settings:
 - Themed interface frames; brush titles and Chinese glyph support.
 
 World and Tile Presentation (declared by the gameplay mod; without it the companion uses the defaults):
-- Xuanhuan replacement tiles (default Yes): No shows the game's own tile art on the map, without a restart.
+- Xuanhuan replacement tiles (default Yes): No shows the game's own tile art on the map and, since 0.6.0, in menus, without a restart.
+- Xuanhuan creature and NPC artwork (0.6.0, default Yes): No shows the game's own creature art while the other
+  Xuanhuan tiles stay.
 - Animated tiles (default No): subtle frames on plants, water, flames, glows, crystals and machines in visible, lit
   cells. Off whenever reduced motion or either of the game's animation-reduction options is on.
 - Visible NPC equipment (default No): worn armour and held weapons drawn over human NPCs in visible, lit cells.
@@ -66,7 +84,7 @@ Every option can be changed during play; the native art comes back immediately.
 | Fences, pipes, wires, tents: 443 connected pieces in 13 families | Built, 443/443 pass | STATIC |
 | Template tiles (Moon Stair and mountain world-map pieces, brick trail floor): 20 | Built, 20/20 pass | STATIC |
 | Coverage of the base game's tile keys | 2,846 of 2,849 single keys (3 have no base asset), 117 of 117 variant families | STATIC (`post_benchmark/v050/transcendent_overhaul/visual/coverage_report.md`) |
-| HD twins of the gameplay mod's 2,672 form and spawn sprites (smoothed, not redrawn) | Built | STATIC |
+| HD twins of the gameplay mod's 2,672 form and spawn sprites | Redrawn at 32x48 in 0.6.0 for the 2,648 form frames (the 24 spawn icons keep their 0.5.0 twins) | STATIC; NATIVE in the 0.6.0 acceptance |
 | Interface theme: 117 sprites (8 of them the ending emblems, `scripts/v050/visual/ui_emblems.py`), palette, fonts | Built | NATIVE: the screens from the main menu to the world map, trade, container, save list, death popup and game summary with its seven ending marks (`post_benchmark/v050/transcendent_overhaul/visual/UI_SCREEN_MATRIX.md`); checked at 1920x1080, 1280x720 and 800x600; endings other than death were shown through a test verb only, the file browser is not yet opened |
 | High-resolution tile icons in the interface | Built | NATIVE: inventory list, category filters and ability bar; option off restores the 16x24 icons |
 

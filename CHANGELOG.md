@@ -4,6 +4,34 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.6.0 "Living Cultivation World and Xuanhuan Creature Overhaul" (2026-12-07)
+
+Gameplay mod (version 0.6.0) and QEB Xuanhuan Visual Overhaul (0.6.0). QEB Celestial
+Effects is unchanged (0.5.4, same archive). No Harmony patch is used; no existing option ID, stored value,
+form, evolution or player rule changed.
+
+- **Living cultivation world**: wild cultivation monsters for all 958 forms, generated only when the
+  game builds a new area, through one slot in 38 of the game's own creature lists (wilderness, caves and deep strata,
+  ruins, reef, Lake Hinnom, Moon Stair, crypts; never settlements). Lineage by habitat, evolution stage by the
+  region's tier (never the player's level), branch uniformly, Holy or Demonic from stage 2. Almost all are unevolved;
+  stage 3 to 5 need tier 3 to 5 and are very rare. See [docs/WORLD_SPAWNING.md](docs/WORLD_SPAWNING.md).
+- **Twelve hidden factions** with rivalries and kinships, neutral by default, Holy and Demonic secondary allegiance;
+  added to existing saves when they load. See [docs/FACTIONS.md](docs/FACTIONS.md).
+- **New options** (Options → Caves of Cultivation → Living Cultivation World): *Cultivation monsters in the world*
+  (on) and *Cultivation monster frequency* (Rare / Standard / Abundant); and *Xuanhuan creature and NPC artwork* (on)
+  under World and Tile Presentation. See [docs/OPTIONS.md](docs/OPTIONS.md).
+- **New art for all 958 forms** (2,648 frames and their 32x48 twins): lineage anatomy, growth through
+  the stages, Holy and Demonic variants of the same creature, branch marks. The 936 evolution
+  animations were regenerated from it.
+- **Sharper sprites**: character creation shows each species in its own colours with readable names; the build
+  summary and your Monster on the map keep their colours at full health (damage colours still show). In the Xuanhuan
+  companion, tile images in menus and portraits are enlarged in whole-pixel steps instead of being blurred, and the
+  high-resolution layer is point-sampled at full size and larger.
+- **Xuanhuan companion**: new art for the 556 creature tiles of the base game (professions, peoples, animals, robots,
+  plants and other beings) with 32x48 twins; open-face hoods and helms; equipment overlays follow the figure.
+- **Fix**: the playable Monster bodies and summons could be picked by the game's dynamic encounter tables (a
+  pre-existing issue); they are now excluded.
+
 ## 0.5.7 "Equipment Comparison and Quest Tracking" (2026-12-07)
 
 Gameplay mod (version 0.5.7). Two independent options under Options → Caves of Cultivation →

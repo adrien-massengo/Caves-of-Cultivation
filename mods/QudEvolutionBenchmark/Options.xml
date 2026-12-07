@@ -48,6 +48,19 @@
     <helptext>Humanoid characters you can see show what they actually have equipped: armour, clothing, helmets, cloaks, shields and weapons are drawn over their tile. Monsters and non-humanoid creatures keep their own look. Cosmetic only. Has no effect without the QEB Xuanhuan Visual companion.</helptext>
   </option>
 
+  <option ID="OptionQebXuanhuanCreatureArt" Requires="OptionQebXuanhuanTiles==Yes" DisplayText="Xuanhuan creature and NPC artwork (needs QEB Xuanhuan Visual)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Shows the Xuanhuan Visual Overhaul's original artwork for people, creatures and monsters, on the map and in menus. Turn it off to keep the Xuanhuan terrain, plants and items but see the game's original creature tiles. Caves of Cultivation Monster forms always keep their own art. Applies at once. Has no effect when the QEB Xuanhuan Visual companion is not installed.</helptext>
+  </option>
+  <!-- Living Cultivation World (v0.6.0) -->
+  <option ID="OptionQebSectionLivingWorld" DisplayText="=== Living Cultivation World ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
+    <helptext>Living cultivation world: whether the Monsters of Caves of Cultivation and their evolved forms are encountered as wild creatures in newly generated areas, and how often.</helptext>
+  </option>
+  <option ID="OptionQebWorldMonsters" DisplayText="Cultivation monsters in the world" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Cultivation Monsters (slimes, goblins, kobolds, elementals, dragons, kirin and the other lineages) and, rarely, their evolved forms can be encountered as wild creatures. Almost all of them are unevolved; evolved forms are rarer and appear only in more dangerous regions. Turning this off stops them from being generated in areas created from now on. It does not remove creatures that already exist in your current game.</helptext>
+  </option>
+  <option ID="OptionQebWorldMonsterDensity" Requires="OptionQebWorldMonsters==Yes" DisplayText="Cultivation monster frequency" Category="Caves of Cultivation" Type="Combo" Values="Rare,Standard,Abundant" Default="Standard">
+    <helptext>How often a wild creature encounter is a cultivation Monster in areas created from now on. Standard is the balanced setting. Rare halves it; Abundant roughly doubles it. The share of evolved and legendary forms among them does not change.</helptext>
+  </option>
   <!-- Creature Indicators -->
   <option ID="OptionQebSectionIndicators" DisplayText="=== Creature Indicators ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
     <helptext>Creature indicators: speech bubbles, health bars and red/green rings drawn over creatures you can see.</helptext>

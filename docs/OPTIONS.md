@@ -1,0 +1,50 @@
+# Options
+
+All options of the gameplay mod are under **Options → Caves of Cultivation**, grouped under `=== … ===` headings,
+except reduced motion, which is under Accessibility. Every option can be changed during play. Option IDs are given for
+reference (they are what the game stores); none of them changed in 0.6.0.
+
+## Progression
+
+| Option | ID | Default |
+|---|---|---|
+| Always Award XP | `OptionQebAlwaysAwardXP` | No |
+| Techniques spend Auspice, Portent and other reserves for their boons | `OptionQebSpendReserves` | Yes |
+
+## World and Tile Presentation
+
+| Option | ID | Default |
+|---|---|---|
+| Xuanhuan replacement tiles (needs QEB Xuanhuan Visual) | `OptionQebXuanhuanTiles` | Yes |
+| **Xuanhuan creature and NPC artwork** (new in 0.6.0; needs QEB Xuanhuan Visual and its tiles option) | `OptionQebXuanhuanCreatureArt` | Yes |
+| Coloured ground, clearer remembered areas, animated tiles, drawn flames on burning things, visible NPC equipment | see the options screen | No |
+
+*Xuanhuan creature and NPC artwork* switches only the companion's art for the people and creatures of the base game:
+with it off they show the game's own art, while the companion's terrain, plants, items and walls stay. The Monster
+forms (yours and the wild ones) always keep their own art.
+
+## Living Cultivation World (new in 0.6.0)
+
+| Option | ID | Values | Default |
+|---|---|---|---|
+| Cultivation monsters in the world | `OptionQebWorldMonsters` | Yes / No | Yes |
+| Cultivation monster frequency | `OptionQebWorldMonsterDensity` | Rare / Standard / Abundant | Standard |
+
+- Both act on **areas generated from then on**. Areas that already exist are never changed.
+- **No** stops future areas from getting cultivation monsters; it does **not** remove the ones already in your world.
+- **Rare** halves and **Abundant** doubles the expected number of cultivation monsters. The mix of stages (how many
+  are evolved) and of lineages never changes with the frequency.
+- The frequency option is shown only while the world option is on.
+
+See [WORLD_SPAWNING.md](WORLD_SPAWNING.md).
+
+## Creature Indicators, Interface and Information, Existing Visual Settings
+
+Unchanged in 0.6.0: speech bubbles, health bars, red and green rings; interface theme (Game default / Amber),
+explanations, key stats on Look, equipment comparison, quest helper; title screen art and the Xuanhuan Visual
+Overhaul's five checkboxes. The *Integrated Xuanhuan Experience* preset button now also turns on the creature and NPC
+artwork. See [INSTALL.md](../INSTALL.md#6-options).
+
+## Accessibility
+
+*Caves of Cultivation: reduced motion for evolution sequences and map animations* (`OptionQebReducedMotion`, No).

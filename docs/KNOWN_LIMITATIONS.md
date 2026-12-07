@@ -4,6 +4,31 @@ Tested setup: Caves of Qud **2.0.211.58**, Windows 10, the game's Direct3D 11 re
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.6.0
+
+- **Not play-tested by a person.** The living world and the new art passed static checks, engine checks of the
+  population mechanism and one scripted in-game session (natural areas in several biomes and depths, deliberate test
+  encounters, save and reload, option off), plus the project's full automated regression. Balance of the wild
+  Monsters is a design target, not the result of play.
+- **Only new areas.** Areas generated before installing 0.6.0 (or while the option was off) never get cultivation
+  monsters; turning the option off does not remove those already in the world. This is intended.
+- **Frequency is low overall.** About 2–3 % of all creatures in a generated area are cultivation monsters at Standard
+  (5–8 % of the creatures of the lists they are added to). Many areas have none; Abundant doubles it.
+- **Wild Monsters are simple creatures.** They do not evolve and use no cultivation technique, Domain or ultimate;
+  the game's AI uses only their native mutations. Evolved forms are rare by design and stage 5 appears only in tier 5
+  regions and deeper.
+- **Hidden factions** do not appear on the reputation screen and are not offered in water rituals; reputation still
+  changes by the game's rules.
+- **A save holding wild cultivation monsters needs the gameplay mod.** Rolling back to 0.5.7 means restoring the save
+  backup made before updating.
+- **Art.** The art is procedural pixel art at 16x24 (and 32x48 twins); some small or thin forms read mainly by colour
+  and silhouette. Visible NPC equipment fits seated, robotic and many-legged figures less well. When a 32x48 twin is
+  drawn smaller than its size (small windows), it is still filtered smoothly.
+- **Creature art switch** affects the Xuanhuan companion's creature and NPC tiles only; Monster forms always keep
+  their art, and the companion's terrain, items and walls follow the general Xuanhuan tiles option.
+- **Your Monster stays in its colours at full health** instead of the game's white full-health colour; the game's HP
+  colour returns as soon as you are hurt.
+
 ## Version 0.5.7
 
 - **Not play-tested by a person.** Equipment comparison and the quest helper passed scripted in-game checks with the

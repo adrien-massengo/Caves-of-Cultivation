@@ -129,9 +129,22 @@ Heat** / **Still the Cold** toggle in settlements: an uncontained Fire form can 
   next objective and all its objectives. On the Quests page of the character sheet, Ctrl+O tracks the highlighted quest.
   The panel shows only what the quest log shows, without locations or map markers.
 
+## Wild cultivation monsters
+
+Since 0.6.0 you will meet Monsters in the world: slimes in the salt marsh, water spirits by rivers, fire spirits in
+canyons and salt deserts, skeletons and ghosts in ruins, kobolds and earth spirits in caves, void and time spirits on
+the reef and in the deep strata. Near Joppa almost all are unevolved; evolved forms, and from the second stage Holy or
+Demonic ones, become possible as regions get more dangerous, and the strongest appear only in the deepest or most
+anomalous places, and very rarely. They are ordinary creatures of the world: they fight with their natural weapons
+and a few native mutations, do not evolve, never use your cultivation systems, and give the game's normal experience.
+Each lineage belongs to one of twelve hidden factions (spirit beasts, elemental spirits, flame and frost spirits, the
+restless dead, dragonkin, the celestial and infernal hosts, the hive-knot, monster tribes, the devourers, anomalous
+spirits); some are neutral to you, most are hostile at first, and reputation follows the game's own rules. Details:
+[WORLD_SPAWNING.md](WORLD_SPAWNING.md) and [FACTIONS.md](FACTIONS.md).
+
 ## Options
 
-See [INSTALL.md](../INSTALL.md#6-options).
+See [OPTIONS.md](OPTIONS.md) and [INSTALL.md](../INSTALL.md#6-options).
 
 ## Optional visual mods
 
@@ -142,4 +155,5 @@ See [INSTALL.md](../INSTALL.md#6-options).
   effects" options.
 - **QEB Xuanhuan Visual Overhaul** replaces the base game's tiles, connected walls, the map glyph sheet and the
   interface frames with original cultivation-fantasy artwork, adds a high-resolution tile layer and two open-licence
-  typefaces. It changes no rules and stores nothing in saves.
+  typefaces. Since 0.6.0 it also gives the people and creatures of the base game new art (professions, peoples,
+  animals, machines, plants and the unusual beings of Qud), with a separate switch for that art. It changes no rules and stores nothing in saves.

@@ -26,8 +26,8 @@ python tools/build_release.py      # writes dist/<Folder>-<Version>.zip and dist
 | `QebCelestialFx-<version>.zip` | `QebCelestialFx/` | elemental shader animations (optional) |
 | `QebXuanhuanVisual-<version>.zip` | `QebXuanhuanVisual/` | Xuanhuan visual overhaul (optional) |
 
-For 0.5.7: `CavesOfCultivation-0.5.7.zip`, `QebCelestialFx-0.5.4.zip` and `QebXuanhuanVisual-0.5.6.zip`.
-The two companion archives are byte for byte the ones published with 0.5.6 (same SHA-256).
+For 0.6.0: `CavesOfCultivation-0.6.0.zip`, `QebXuanhuanVisual-0.6.0.zip` and `QebCelestialFx-0.5.4.zip`.
+The Celestial Effects archive is byte for byte the one published with 0.5.4 to 0.5.7 (same SHA-256).
 
 Each ZIP holds exactly one folder. Check the SHA-256 of a downloaded ZIP against `SHA256SUMS.txt` if you like
 (PowerShell: `Get-FileHash <file> -Algorithm SHA256`).
@@ -61,8 +61,8 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 1. Start Caves of Qud.
 2. **Options → Mods**: tick **Enable mods** and **Allow scripting mods** (the game warns that scripting mods may
    contain code; all three mods of this project are C# mods that the game compiles at start-up). Restart if asked.
-3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.5.7), and
-   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.5.6).
+3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.6.0), and
+   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.6.0).
 4. Restart the game. If a mod shows a compile error, see "Troubleshooting".
 5. **New Game → Monster**, then choose a species.
 
@@ -71,8 +71,11 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 - Caves of Cultivation (since 0.5.6; it was *Evolution Benchmark*): Options → *Caves of Cultivation* (preset button
   *Integrated Xuanhuan Experience* and a compatibility status button), then its sections, each under an `=== … ===` heading:
   - *Progression*: Always Award XP (off), techniques spend Auspice, Portent and other reserves (on).
-  - *World and Tile Presentation*: Xuanhuan replacement tiles (on), coloured ground, clearer remembered areas, animated
+  - *World and Tile Presentation*: Xuanhuan replacement tiles (on), Xuanhuan creature and NPC artwork (on, new in
+    0.6.0; needs the Xuanhuan companion), coloured ground, clearer remembered areas, animated
     tiles, drawn flames on burning things, visible NPC equipment (all off).
+  - *Living Cultivation World* (new in 0.6.0): Cultivation monsters in the world (on), Cultivation monster frequency
+    (Rare / Standard / Abundant, default Standard). See [docs/WORLD_SPAWNING.md](docs/WORLD_SPAWNING.md).
   - *Creature Indicators*: speech bubbles, health bars, red and green rings (all off).
   - *Interface and Information*: interface theme (Game default / Amber), ability explanations (on), mutation and skill
     explanations when looking (on), key stats on Look/hover (With scanning / Always / Off), and since 0.5.7
@@ -95,6 +98,13 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 Quit the game, back up your saves, delete the old `Mods/QudEvolutionBenchmark` folder (and the optional folders
 you update), and extract the new ZIPs. Never merge old and new files. Read the [CHANGELOG](CHANGELOG.md) for save
 notes before loading an existing Monster character.
+
+Updating to 0.6.0: replace both `Mods/QudEvolutionBenchmark` and `Mods/QebXuanhuanVisual` (if you use it) with the
+0.6.0 folders; Celestial Effects stays as it is. Your option values are kept. The world option starts on (Standard):
+from then on, newly generated areas can hold wild cultivation monsters, and the twelve new factions are added to an
+existing save when it is loaded. Areas you have already visited do not change. Once a save holds wild cultivation
+monsters it needs the gameplay mod; to go back to 0.5.7, restore the save backup made before updating. A full
+options reference is in [docs/OPTIONS.md](docs/OPTIONS.md).
 
 Updating to 0.5.7: nothing changes in your saves or characters, and your option values are kept. The two new
 options start on (they only add information); switch them off under *Interface and Information* if you prefer.

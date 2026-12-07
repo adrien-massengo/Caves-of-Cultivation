@@ -11,7 +11,7 @@ creatures/sw/crystal3	650	0102	2	glint
 creatures/sw/crystal4	650	0102	2	glint
 creatures/sw/firefrond	190	0102	2	flame
 creatures/sw/flower	1500	0102	2	sway
-creatures/sw/glowpad	800	010	1	glow
+creatures/sw/glowpad	800	0102	2	glow
 creatures/sw/plant	1500	0102	2	sway
 creatures/sw/plant3	1500	0102	2	sway
 creatures/sw/qudzu	1500	0102	2	sway

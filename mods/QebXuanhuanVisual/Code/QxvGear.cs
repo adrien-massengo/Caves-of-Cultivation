@@ -31,6 +31,11 @@
 //    "qeb.genotype.monster", tiles under "QEB/"); no reference to the gameplay assembly.
 //  * Bright Qud: steps aside when "BrightQud" is active with OptionBrightQudNpcDoll and OptionBrightQudSpritesCreatures
 //    both Yes (its doll only works with the creature sprite set on).
+// v0.6.0 (Workstream A): the HD overlay atlas follows the map layer's sampling rule (QxvHiRes.HdBilinear: bilinear only
+// while HD is shown below its own size, point from 1x upward), so zoomed-in overlays stay as crisp as the tiles under
+// them. Anchor regions (SPRITE_TECH_SPEC.md section 5) are checked against the creature art statically by
+// scripts/v060/render/gear_fit.py; overlays are unchanged and still drawn only for humanoid NPCs, never for tiles under
+// "QEB/" (Monster forms and the living-world Monsters).
 using System;
 using System.Collections.Generic;
 using ConsoleLib.Console;
@@ -454,6 +459,12 @@ namespace QebXuanhuanVisual
 
                 bool hd = atlasHd != null && QxvHiRes.Active;      // HD gear exactly when the map shows HD tiles
                 UseAtlas(hd ? atlasHd : atlasLd);
+                if (hd)
+                {
+                    // v0.6.0: same sampling rule as the map's HD layer (QxvHiRes.HdBilinear: bilinear only while minified).
+                    UnityEngine.FilterMode fm = QxvHiRes.HdBilinear ? UnityEngine.FilterMode.Bilinear : UnityEngine.FilterMode.Point;
+                    if (atlasHd.filterMode != fm) atlasHd.filterMode = fm;
+                }
                 verts.Clear(); uvs.Clear(); cols.Clear(); tans.Clear(); nors.Clear(); tris.Clear();
                 int quads = 0;
                 float minX = float.MaxValue, minY = float.MaxValue, minZ = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue, maxZ = float.MinValue;
@@ -466,8 +477,9 @@ namespace QebXuanhuanVisual
                     if (ReferenceEquals(s, null)) continue;
                     Vector3 c = s.transform.position;
                     float z = c.z - ZOffset;
+                    Vector2 fit = Fit(s.textureInfo);
                     if (c.x - 8f < minX) minX = c.x - 8f; if (c.x + 8f > maxX) maxX = c.x + 8f;
-                    if (c.y - 12f < minY) minY = c.y - 12f; if (c.y + 12f > maxY) maxY = c.y + 12f;
+                    if (c.y - 18f < minY) minY = c.y - 18f; if (c.y + 18f > maxY) maxY = c.y + 18f;
                     if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
                     for (int j = 0; j < f.N[i]; j++)
                     {
@@ -476,11 +488,13 @@ namespace QebXuanhuanVisual
                         if (k >= u0.Length) continue;
                         bool mir = f.Mir[at] ^ f.Flip[i];
                         float a = mir ? u1[k] : u0[k], b = mir ? u0[k] : u1[k];
+                        // v0.6.0: head pieces follow a lower head, boots follow raised feet (Fit; 0 for figures on the anchors)
+                        float cy = c.y + (k == KMask || k == KHood || k == KHelm ? -fit.x : k == KBoots ? fit.y : 0f);
                         int v = verts.Count;
-                        verts.Add(new Vector3(c.x - 8f, c.y - 12f, z)); uvs.Add(new Vector2(a, v0));
-                        verts.Add(new Vector3(c.x - 8f, c.y + 12f, z)); uvs.Add(new Vector2(a, v1));
-                        verts.Add(new Vector3(c.x + 8f, c.y + 12f, z)); uvs.Add(new Vector2(b, v1));
-                        verts.Add(new Vector3(c.x + 8f, c.y - 12f, z)); uvs.Add(new Vector2(b, v0));
+                        verts.Add(new Vector3(c.x - 8f, cy - 12f, z)); uvs.Add(new Vector2(a, v0));
+                        verts.Add(new Vector3(c.x - 8f, cy + 12f, z)); uvs.Add(new Vector2(a, v1));
+                        verts.Add(new Vector3(c.x + 8f, cy + 12f, z)); uvs.Add(new Vector2(b, v1));
+                        verts.Add(new Vector3(c.x + 8f, cy - 12f, z)); uvs.Add(new Vector2(b, v0));
                         Color32 tint = f.Tint[at];
                         for (int q = 0; q < 4; q++) { cols.Add(tint); tans.Add(Vector4.zero); nors.Add(Vector3.one); }
                         tris.Add(v); tris.Add(v + 1); tris.Add(v + 2); tris.Add(v); tris.Add(v + 2); tris.Add(v + 3);
@@ -510,6 +524,51 @@ namespace QebXuanhuanVisual
                 Hide();
                 MetricsManager.LogInfo("QXV gear: overlay disabled for this session after an error: " + x);
             }
+        }
+
+        // v0.6.0 (Workstream A): vertical fit of the overlays to the figure actually drawn in the cell (any art set: the
+        // companion's 16x24 or HD twin, or base art with the creature artwork switch off). The anchors of the overlay art
+        // (SPRITE_TECH_SPEC.md section 5) assume a head top at row ~1 and feet on rows 20-23 of the 24-row cell. Measured
+        // once per displayed texture (its opaque rows, in 24-row cell units): x = rows the head pieces (mask, hood, helm)
+        // move down when the head top lies below row 4.5 (round(top - 2.9), at most 6: the hood's lower edge, row 4.4,
+        // then sits about 1.5 rows below the head top); y = rows the boots move up when the feet end above row 21.5 (at
+        // most 6). Both 0 for figures near the anchors (head top rows 0-4, feet ending on rows 22-24: 162 of the 206
+        // current companion NPC tiles, scripts/v060/render/gear_fit.py), i.e. the v0.5.6 placement. Bounded cache.
+        const int KBoots = 3, KMask = 4, KHood = 5, KHelm = 6;
+        readonly Dictionary<exTextureInfo, Vector2> fitOf = new Dictionary<exTextureInfo, Vector2>(256);
+        public static int FitShifted, FitMeasured;
+
+        Vector2 Fit(exTextureInfo t)
+        {
+            Vector2 r;
+            if (ReferenceEquals(t, null)) return Vector2.zero;
+            if (fitOf.TryGetValue(t, out r)) return r;
+            r = Vector2.zero;
+            try
+            {
+                Texture2D tex = t.texture;
+                if (tex != null && tex.isReadable && !t.rotated && t.width > 0 && t.height > 0 && t.width <= 64 && t.height <= 96)
+                {
+                    Color[] px = tex.GetPixels(t.x, t.y, t.width, t.height);     // rows bottom-up
+                    int w = t.width, h = t.height, top = -1, bottom = -1;
+                    for (int row = h - 1; row >= 0 && top < 0; row--)
+                        for (int col = 0; col < w; col++) if (px[row * w + col].a > 0.5f) { top = h - 1 - row; break; }
+                    for (int row = 0; row < h && bottom < 0; row++)
+                        for (int col = 0; col < w; col++) if (px[row * w + col].a > 0.5f) { bottom = h - row; break; }
+                    if (top >= 0 && bottom > 0)
+                    {
+                        float u = 24f / h, topRow = top * u, bottomEdge = bottom * u;
+                        r.x = topRow > 4.5f ? Mathf.Min(6f, Mathf.Round(topRow - 2.9f)) : 0f;
+                        r.y = bottomEdge < 21.5f ? Mathf.Min(6f, Mathf.Round(23f - bottomEdge)) : 0f;
+                        FitMeasured++;
+                        if (r.x != 0f || r.y != 0f) FitShifted++;
+                    }
+                }
+            }
+            catch (Exception) { r = Vector2.zero; }
+            if (fitOf.Count >= 2048) fitOf.Clear();
+            fitOf[t] = r;
+            return r;
         }
 
         void UseAtlas(Texture2D t)

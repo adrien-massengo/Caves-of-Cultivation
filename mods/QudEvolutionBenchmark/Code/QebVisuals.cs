@@ -53,6 +53,12 @@ namespace QudEvolutionBenchmark {
    frames=s.Frames;color=s.Color;detail=s.Detail;return true;
   }
   public static void Animate(GameObject actor,string form,RenderEvent e){
+   // v0.6.0 (Workstream A): the game's "Color your character's glyph based on health status" (Option@HPColor, default
+   // Yes; GameObject.ComponentRender, VERIFIED_LOCAL) paints the player &Y white at FULL health with priority 5, after part
+   // Render handlers. Monster art is mostly foreground, so a healthy Monster became a white silhouette. Holding the form's
+   // own ColorString at priority 6 keeps its colours at full health only; every damage colour (priority 75-400), the
+   // "always" variant (10000) and effect recolours still win. Player-controlled Monsters only; nothing is saved.
+   if(e!=null&&!string.IsNullOrEmpty(e.ColorString)&&Options.HPColor&&!Options.AlwaysHPColor&&GameObject.Validate(actor)&&actor.IsPlayerControlled())e.ApplyColors(e.ColorString,6);
    // IsAlive is an organic-category query in this game build, not a death test.
    if(Options.DisableAllIdleTileAnimations||!GameObject.Validate(actor)||actor.IsInGraveyard()||actor.CurrentCell==null||!actor.CurrentCell.InActiveZone||!actor.IsVisible()||string.IsNullOrEmpty(form))return;
    var hp=actor.GetStat("Hitpoints");if(hp==null||hp.Value<=0||!Load())return;

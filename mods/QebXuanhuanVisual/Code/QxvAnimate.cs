@@ -55,6 +55,7 @@ namespace QebXuanhuanVisual
             public string[] Frames;     // index 1..n: texture path of frame n; [0] unused (base tile)
             public uint Period;
             public byte[] Seq;
+            public bool Creature;       // v0.6.0: key under Creatures/ (not animated while the creature artwork option is off)
         }
 
         static readonly object Token = new object();
@@ -64,7 +65,7 @@ namespace QebXuanhuanVisual
         static readonly string[,] lastTile = new string[W, H];       // per-cell memo (reference compare)
         static readonly Anim[,] lastAnim = new Anim[W, H];
         static int nextRead;
-        static bool optOn, bqStep, bqKnown, bqActive;
+        static bool optOn, bqStep, bqKnown, bqActive, noCreature;
 
         [ModSensitiveCacheInit]
         public static void Init()
@@ -98,6 +99,7 @@ namespace QebXuanhuanVisual
                         && !IsNo(XRL.UI.Options.GetOption(QxvHiRes.OptionPresentation, "Yes"))
                         && !IsYes(XRL.UI.Options.GetOption(OptionReduced, "No"));
                 bqStep = bqActive && IsYes(XRL.UI.Options.GetOption(OptionBrightQudAnim, "No"));
+                noCreature = IsNo(XRL.UI.Options.GetOption(QxvHiRes.OptionCreatureArt, "Yes"));
             }
             catch (Exception) { optOn = false; }
         }
@@ -136,7 +138,7 @@ namespace QebXuanhuanVisual
                         Anim a;
                         if (ReferenceEquals(tile, lastTile[x, y])) a = lastAnim[x, y];
                         else { a = Lookup(tile, keys, tiles); lastTile[x, y] = tile; lastAnim[x, y] = a; }
-                        if (a == null) continue;
+                        if (a == null || (noCreature && a.Creature)) continue;   // v0.6.0: base creature art is not animated
                         if (!z.GetExplored(x, y) || !z.GetVisibility(x, y) || (int)z.GetLight(x, y) <= 1) continue;
                         // per-cell phase so neighbouring cells do not move in lockstep
                         uint phase = (uint)((x * 73 + y * 151) % 97) * a.Period * (uint)a.Seq.Length / 97u;
@@ -191,7 +193,7 @@ namespace QebXuanhuanVisual
                     int period, n;
                     if (c.Length < 4 || !int.TryParse(c[1], out period) || !int.TryParse(c[3], out n) || period < 100 || n < 1 || n > 3) { dropped++; continue; }
                     string key = c[0];
-                    Anim a = new Anim { Frames = new string[n + 1], Period = (uint)period, Seq = new byte[c[2].Length] };
+                    Anim a = new Anim { Frames = new string[n + 1], Period = (uint)period, Seq = new byte[c[2].Length], Creature = QxvHiRes.NormKey(key).StartsWith(QxvHiRes.CreatureFolder, StringComparison.Ordinal) };
                     bool ok = a.Seq.Length >= 2;
                     for (int i = 0; ok && i < a.Seq.Length; i++)
                     {

@@ -2,6 +2,8 @@
 <objects>
   <object Name="QEB_MonsterBase" Inherits="Creature">
     <tag Name="BaseObject" Value="*noinherit" />
+    <!-- v0.6.0: player bodies and summons never enter the native dynamic encounter tables (EncountersAPI.IsEligibleForDynamicEncounters). -->
+    <tag Name="ExcludeFromDynamicEncounters" />
     <part Name="Brain" Factions="Humanoids-100" />
     <part Name="Render" RenderString="@" ColorString="&amp;g" />
     <intproperty Name="Bleeds" Value="1" />
@@ -468,6 +470,8 @@
   </object>
   <object Name="qeb.spawn.base.creature" Inherits="Creature">
     <tag Name="BaseObject" Value="*noinherit" />
+    <!-- v0.6.0: player bodies and summons never enter the native dynamic encounter tables (EncountersAPI.IsEligibleForDynamicEncounters). -->
+    <tag Name="ExcludeFromDynamicEncounters" />
     <part Name="Brain" Wanders="false" WandersRandomly="false" Factions="Beasts-100" />
     <part Name="Corpse" CorpseChance="0" BurntCorpseChance="0" />
     <removepart Name="RandomLoot" />

@@ -70,6 +70,15 @@ project cache is included. Rebuilding requires your own Unity installation (see 
   Caves of Cultivation only checks whether they are loaded (by mod ID) so that its matching features can step aside.
   Bright Qud's own licence terms apply to Bright Qud.
 
+## Artwork of 0.6.0
+
+The 0.6.0 art (the 958 Monster forms, their high-resolution twins and evolution animations, and the companion's
+creature and NPC tiles and open-face equipment overlays) is original project work drawn by the project's own
+procedural generators from geometric primitives and the project's palette. No pixel of the game's art, of another mod
+(including Bright Qud's sprite sets) or of any other third-party image was copied, traced or used as input, and no
+image-generation model or service was used. It is released under CC0 1.0 like the earlier artwork. The creature tile
+*names* are the game's texture keys, which the art must use for the game to show it; they carry no artwork.
+
 ## Screenshots
 
 Screenshots show Caves of Qud (c) Freehold Games running with this mod.

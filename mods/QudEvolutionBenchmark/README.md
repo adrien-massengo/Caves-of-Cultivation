@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.5.7
+# Caves of Cultivation 0.6.0
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -6,16 +6,18 @@ internal ID (`qeb.mod.evolutionbenchmark`), folder name (`QudEvolutionBenchmark`
 keep their historical "Qud Evolution Benchmark" names so that existing installations and saves
 keep working.
 
-**Status: 0.5.7 release.** 0.5.7 adds two optional interface helpers, Equipment comparison and the
-Quest helper; 0.5.6 added the presentation and quality-of-life features and the "Caves of Cultivation"
-options section. It passed automated engine checks and scripted in-game
-checks on Windows 10, Caves of Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand
-yet. Other game versions and arbitrary mod combinations are not tested.
+**Status: 0.6.0 release — Living Cultivation World and Xuanhuan Creature Overhaul.** 0.6.0 makes the
+Monsters and their evolved forms wild inhabitants of the world, with their own factions, gives all 958 forms new
+original art and makes the sprites sharp in character creation, menus and on the map; 0.5.7 added Equipment
+comparison and the Quest helper; 0.5.6 added the presentation and quality-of-life features and the "Caves of
+Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
+Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
+combinations are not tested.
 
 ## Install and launch
 
 Quit Qud. Back up your profile (at least `Saves/`) before changing mods. Extract
-`CavesOfCultivation-0.5.7.zip` into your profile's `Mods` folder so that its single
+`CavesOfCultivation-0.6.0.zip` into your profile's `Mods` folder so that its single
 root becomes `Mods/QudEvolutionBenchmark/manifest.json` (on Windows the profile is
 `%USERPROFILE%/AppData/LocalLow/Freehold Games/CavesOfQud`). Do not add a second wrapper
 directory and keep only one copy of mod ID `qeb.mod.evolutionbenchmark`. When updating, delete
@@ -33,14 +35,75 @@ affected by this mod's progression rules.
   animations for attacks, techniques, Dao Domains, ultimates and evolutions. It requires the
   Workshop mod **Qud Shader Library**
   (https://steamcommunity.com/sharedfiles/filedetails/?id=3822020203), which is not included.
-- **QEB Xuanhuan Visual Overhaul** (`qeb.visual.xuanhuan`, version 0.5.6, `QebXuanhuanVisual-0.5.6.zip`):
-  original tile art, walls, interface frames, a glyph sheet, two open-licence fonts and, new in
-  0.5.6, animated tiles and visible NPC equipment. Extract it so that
+- **QEB Xuanhuan Visual Overhaul** (`qeb.visual.xuanhuan`, version 0.6.0, `QebXuanhuanVisual-0.6.0.zip`):
+  original tile art for the people and creatures of the base game (redrawn in 0.6.0), walls, interface
+  frames, a glyph sheet, two open-licence fonts, the high-resolution layer, animated tiles and visible
+  NPC equipment. Extract it so that
   `Mods/QebXuanhuanVisual/manifest.json` sits next to, not inside, this mod's folder. It changes no
   gameplay rule and stores no save data; its settings are under Options > Caves of Cultivation.
 
 Without the companions the game keeps its native art and interface; this mod uses no file of
 either companion.
+
+## What is new in 0.6.0
+
+### Living cultivation world
+
+Options > Caves of Cultivation > **Living Cultivation World**: *Cultivation monsters in the world*
+(`OptionQebWorldMonsters`, default Yes) and *Cultivation monster frequency* (`OptionQebWorldMonsterDensity`,
+Rare / **Standard** / Abundant).
+
+- **Wild Monsters.** Every one of the 958 forms has its own wild creature (`QEB_Wild_<form>`, for example
+  `QEB_Wild_slime_root`), generated from the evolution catalogue. Your own Monster, its evolution catalogue, the
+  936 evolutions and every player rule are unchanged.
+- **How they appear.** Only when the game generates a new area: one invisible slot is added to 38 of the game's own
+  creature lists (wilderness of every biome, caves and deep strata, ruins, Palladium Reef, Lake Hinnom, the Moon
+  Stair, crypts), and the area builder replaces it with a cultivation monster. No native creature is removed.
+  Settlements, lairs and story locations get none; Joppa is untouched. Areas already generated are never changed or
+  repopulated, and nothing is spawned per turn.
+- **Which one.** Lineage by habitat (water elementals by rivers and marshes, fire elementals in canyons and salt
+  deserts, ice and earth in the mountains, skeletons and ghosts in ruins and crypts, kobolds and earth spirits in
+  caves, void, time, space and soul spirits on the reef, the Moon Stair and in the deep strata, and so on; all 22
+  lineages have homes), then the **evolution stage by the region's own difficulty tier** (never your level), then the
+  branch (each branch equally likely, so lineages with more branches are not more common), then, from stage 2, Holy or
+  Demonic. In the starting regions 97 % are unevolved and the rest stage 1; stage 3 appears from tier 3, stage 4
+  from tier 4 and stage 5 only from tier 5 (deep strata or late-game regions), where it is about 1 in 5,000.
+- **How many.** At Standard about 5–8 % of the creatures from the merged lists; because areas also hold lairs, set
+  pieces and other lists, about 2–3 % of all creatures in a generated area (roughly one cultivation monster every
+  two areas near Joppa). Rare halves and Abundant doubles this; the stage mix never changes.
+- **Factions.** Twelve hidden factions: spirit beasts, elemental spirits, flame spirits, frost spirits, the restless
+  dead, dragonkin, the celestial host, the infernal host, the hive-knot, monster tribes, the devourers and anomalous
+  spirits. Their default feeling toward everyone is neutral (no faction wars, no attacks on settlements); specific
+  rivalries and kinships exist (flame and frost spirits are hostile, slimes and water spirits allied, monster tribes
+  dislike snapjaws, ...). Holy forms also lean toward the celestial host and Demonic forms toward the infernal host,
+  through the game's own weighted allegiance: Holy does not mean friendly and Demonic does not mean hostile. Your
+  starting reputation: most are hostile (like wild beasts), elemental spirits, anomalous spirits and dragonkin are
+  neutral, the celestial host is neutral. Reputation rises and falls by the game's normal rules; evolving does not
+  change it.
+- **As enemies.** Wild Monsters fight with a natural weapon and native mutations their AI can use (for example
+  pyrokinesis or slime spit); higher stages are clearly stronger. They do not evolve, never use the evolution screen,
+  organs, Dao Domains, laws or any player system, carry no random loot and leave no corpse, and give the game's normal
+  experience (Always Award XP applies to them as to any creature).
+- **Saves.** Existing saves work: areas generated from now on can hold cultivation monsters, and the new factions are
+  added with their starting reputation when the save loads. Turning the option off stops new ones from being
+  generated but does not remove existing ones. **A save that contains wild cultivation monsters needs this mod to
+  stay installed.**
+
+### Xuanhuan creature overhaul and sharper sprites
+
+- **New art for all 958 forms** (2,648 frames, keys unchanged): each lineage has its own anatomy and grows through
+  stages 0–5 by silhouette, markings, ornaments and elemental features (stage 4–5 crowns and rings); Holy forms add
+  halo, cloud and pearl, Demonic forms horns, tatters and spikes, on the same creature; branches carry their own
+  marks. The 936 evolution animations were regenerated from the new art with the unchanged generator.
+- **Sharper sprites.** Character creation shows every species in its own colours with readable names (the dim,
+  grey presentation was the game drawing every species in one grey; fixed here); the build summary icon and your
+  Monster on the map keep their form colours at full health instead of turning white (the game's "HP colour"
+  repaints the player white at full health; damage colours still show). With the Xuanhuan companion, tile images in
+  menus and portraits are enlarged with nearest-neighbour steps instead of being blurred, and the high-resolution
+  layer is point-sampled when shown at full size or larger.
+- The companion's new creature and NPC art (556 creature tiles) is described in its own README; the new option
+  *Xuanhuan creature and NPC artwork* (`OptionQebXuanhuanCreatureArt`, default Yes, in World and Tile Presentation)
+  switches only that art. No Harmony patch is used; no existing option ID or value changed.
 
 ## What is new in 0.5.7
 
@@ -424,7 +487,7 @@ or indestructible walls, zone boundaries, creatures, doors and vertical passages
 ## Options
 
 Since 0.5.6 every option is under Options > **Caves of Cultivation** (sections Progression, World and
-Tile Presentation, Creature Indicators, Interface and Information, Existing Visual Settings), except
+Tile Presentation, Living Cultivation World (0.6.0), Creature Indicators, Interface and Information, Existing Visual Settings), except
 reduced motion, which stays under Accessibility. The companion's five checkboxes (high-resolution
 tiles, smooth tiles, overhauled walls, themed frames, brush titles) are in Existing Visual Settings.
 QEB Celestial Effects 0.5.4 keeps its own category. The full list with defaults is in the 0.5.6
@@ -439,6 +502,12 @@ release's OPTIONS_CATALOGUE.
   whenever you hold enough. Turn it off to keep your reserves, and on again before the technique
   you saved them for. Other creatures always spend. The options screen was not inspected.
 
+- **OptionQebWorldMonsters** ("Cultivation monsters in the world"; section Living Cultivation World; default Yes)
+  and **OptionQebWorldMonsterDensity** ("Cultivation monster frequency"; Rare / Standard / Abundant; default
+  Standard): see "What is new in 0.6.0". Both act on areas generated from then on.
+- **OptionQebXuanhuanCreatureArt** ("Xuanhuan creature and NPC artwork"; section World and Tile Presentation;
+  default Yes; needs the Xuanhuan companion and its tiles option): the companion's art for people and creatures.
+
 - **OptionQebTitleScreen** ("Title screen art"; section Existing Visual Settings; default Yes): shows the Caves of Cultivation title on the main menu. Turn it off to
   see the original Caves of Qud title again; disabling the mod has the same effect.
 
@@ -449,7 +518,8 @@ identical savepath and Continue. Before replacement or disabling, close Qud and 
 **entire profile** to a new backup folder. Keep the matching mod ZIP and checksum with it. A
 mod-directory backup alone does not back up saves.
 
-Monster saves depend on these C# types and definitions. Disabling or removing the mod does not
+Monster saves, and since 0.6.0 any save that contains wild cultivation monsters or the new factions, depend
+on these C# types and definitions. Disabling or removing the mod does not
 convert a Monster into an ordinary genotype. Missing-mod warnings or load failure are possible.
 Do not force-load and overwrite the only dependent save. Cancel loading, close Qud, restore or
 re-enable the exact matching version and restart; if needed restore the complete profile backup
@@ -529,6 +599,19 @@ its map glyph sheet drawn from one of them, are under the SIL Open Font License 
 contributors.
 
 ## Changes
+
+0.6.0 Living Cultivation World and Xuanhuan Creature Overhaul: wild cultivation monsters for all 958 forms
+through native population tables, with habitat, stage-by-region-tier, branch and alignment selection, twelve hidden
+factions and two options; new art for all 958 forms and regenerated evolution animations; species colours and
+readable names in character creation; the player Monster keeps its colours at full health; player and summon
+blueprints excluded from the game's dynamic encounter tables.
+
+0.5.7 Equipment Comparison and Quest Tracking: equipment comparison tags and Look block; quest helper.
+
+0.5.6 Visual Integration and Quality of Life: Caves of Cultivation options section, presentation features, Always
+Award XP option, Amber theme.
+
+0.5.5 Intelligence-based skill points.
 
 0.5.4 Caves of Cultivation: first evolution of all 72 primary branches at character level 5
 (later levels unchanged); every evolution permanently raises all six attributes (main attribute at
