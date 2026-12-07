@@ -17,6 +17,26 @@
 //    walls are shown at every zoom level (16x24 below the HD threshold); other consumers keep the native wall.
 //  * No Harmony, no base-file change, no saved state. If C# mods are disabled or anything here throws, the map
 //    simply keeps the 16x24 textures.
+//
+// v0.5.6 - Xuanhuan tile presentation toggle (option OptionQebXuanhuanTiles, default Yes; the option is declared by
+// the gameplay mod's Options.xml and read here by ID only). All symbols VERIFIED_LOCAL, game 2.0.211.58 decompile
+// (<private build cache> and .../xuanhuan/dec):
+//  * Kobold.SpriteManager.Load: Resources.Load<KoboldDatabaseScriptable>("KoboldDatabase").koboldTextureInfos is the
+//    list of the base game's texture paths; each base key is then loaded on demand with
+//    Resources.Load<exTextureInfo>("TextureInfo/" + path) (SpriteManager.LoadTextureInfo). Mod PNGs replace the
+//    InfoMap entry of the same key (ModManager.ActiveMods in order, ModFile.Type == ModFileType.Sprite,
+//    ModFile.RelativeName below a "textures" folder), so the base exTextureInfo of a shadowed key is never loaded by
+//    the game. KoboldDatabaseScriptable (global namespace) has one field: string[] koboldTextureInfos.
+//  * GameManager.Update draws a tile cell only when CurrentTile[x,y] changes (then textureInfo =
+//    SpriteManager.GetTextureInfo(tile) and the shader is switched through CurrentShadermode[x,y] and
+//    SpriteManager.GetShaderMode(textureInfo.ShaderMode)); glyph cells use CharInfos[c] and are reassigned on every
+//    buffer update. LateUpdate runs after that, on the Unity main thread.
+//  * When the option is No: every map cell whose key is last provided by this companion (and exists in the base
+//    list) is given the base game's own exTextureInfo for that key, cached per key, with the sprite's shader kept in
+//    step with the info's ShaderMode (CurrentShadermode updated too, so the game's own bookkeeping stays coherent).
+//    The HD layer and composed walls are off in that mode. Keys of other mods (gameplay forms etc.) are left alone.
+//    Only the map is affected: interface icons and other SpriteManager consumers keep the 16x24 companion file.
+//  * When Yes everything behaves as in v0.5.0. Switching applies on the next LateUpdate block (<= 32 frames).
 using System;
 using System.Collections.Generic;
 using Kobold;
@@ -49,6 +69,7 @@ namespace QebXuanhuanVisual
         public const string OptionEnabled = "OptionQxvHiRes";
         public const string OptionSmooth = "OptionQxvHiResSmooth";
         public const string OptionWalls = "OptionQxvWalls";
+        public const string OptionPresentation = "OptionQebXuanhuanTiles";
         public const string KitLd = "QebKit/Walls/", KitHd = "QebKit/WallsHD/";
         const int W = 80, H = 25;
         const float CellW = 16f, CellH = 24f;
@@ -63,6 +84,61 @@ namespace QebXuanhuanVisual
         public static int Swaps, Restores, Faults, ActiveCells, PairCount, HdPairs, WallKits, WallVariants, WallPairs;
         public static bool Active, Failed, WallsOn;
         public static float CellPixels;
+        // Presentation toggle diagnostics: PresentationOn mirrors OptionQebXuanhuanTiles; VanillaOn is the applied state;
+        // VanillaSwaps counts cells given base art; VanillaKeys / VanillaMissing count keys resolved to base art / keys of
+        // this companion without a base asset; OwnKeys = keys last provided by this companion.
+        public static bool PresentationOn = true, VanillaOn;
+        public static int VanillaSwaps, VanillaKeys, VanillaMissing, OwnKeys;
+        public static string VanillaNote = "";
+
+        // Which source each displayed key resolved to: 'v' base game art, 'c' companion (no base asset or toggle on),
+        // 'h' companion HD twin, 'w' composed wall, 'o' another mod / not a companion key. Read via SourceOf.
+        static readonly Dictionary<string, char> sourceOf = new Dictionary<string, char>(1024, StringComparer.Ordinal);
+
+        public static string SourceOf(string tileOrKey)
+        {
+            if (tileOrKey == null) return "unseen";
+            string k = NormKey(tileOrKey);
+            char c;
+            lock (sourceOf) { if (!sourceOf.TryGetValue(k, out c)) return "unseen"; }
+            switch (c)
+            {
+                case 'v': return "vanilla";
+                case 'c': return "companion";
+                case 'h': return "companion-hd";
+                case 'w': return "composed-wall";
+                default: return "other";
+            }
+        }
+
+        public static int SourceCount { get { lock (sourceOf) return sourceOf.Count; } }
+
+        static void NoteSource(string key, char c)
+        {
+            if (key == null) return;
+            lock (sourceOf) { if (sourceOf.Count > 8192) sourceOf.Clear(); sourceOf[key] = c; }
+        }
+
+        // SpriteManager.GetKey re-implemented (VERIFIED_LOCAL Kobold.SpriteManager.GetKey): ASCII lower case, '\\' and
+        // '_' become '/', cut at the first '.', "assets/content/textures/" prefix removed. Own buffer: the game's
+        // KeyBuffer is shared and not safe to use from another thread.
+        public static string NormKey(string path)
+        {
+            if (path == null) return null;
+            char[] buf = new char[path.Length];
+            int n = 0;
+            for (int i = 0; i < path.Length; i++)
+            {
+                char c = path[i];
+                if (c == '.') break;
+                if (c == '\\' || c == '_') c = '/';
+                else if (c >= 'A' && c <= 'Z') c = (char)(c + 32);
+                buf[n++] = c;
+            }
+            string k = new string(buf, 0, n);
+            const string P = "assets/content/textures/";
+            return k.StartsWith(P, StringComparison.Ordinal) ? k.Substring(P.Length) : k;
+        }
 
         readonly exTextureInfo[,] seen = new exTextureInfo[W, H];   // texture last left on the sprite (ours or native)
         readonly exTextureInfo[,] ldOf = new exTextureInfo[W, H];   // native texture of a cell currently showing HD
@@ -70,7 +146,14 @@ namespace QebXuanhuanVisual
         readonly Dictionary<exTextureInfo, exTextureInfo> pair = new Dictionary<exTextureInfo, exTextureInfo>(512);
         Dictionary<exTextureInfo, int> charIndex;
         int frame;
-        bool optEnabled = true, optSmooth = true, optWalls = true, optRead;
+        bool optEnabled = true, optSmooth = true, optWalls = true, optPresentation = true, optRead;
+
+        // Presentation toggle state (built lazily, only once the option is No).
+        Dictionary<string, string> basePath;                       // base key -> resource path (KoboldDatabase)
+        HashSet<string> ownKeys;                                   // keys whose last provider is this companion
+        readonly Dictionary<string, exTextureInfo> baseInfo = new Dictionary<string, exTextureInfo>(256, StringComparer.Ordinal);
+        readonly HashSet<exTextureInfo> baseInfos = new HashSet<exTextureInfo>();
+        static bool bqLogged;
 
         sealed class WallKit
         {
@@ -93,6 +176,11 @@ namespace QebXuanhuanVisual
                     MetricsManager.LogInfo("QXV HD: high-resolution tile layer attached.");
                 }
                 else instance.ResetForReload();
+                if (!bqLogged && QxvMods.IsActive(QxvMods.BrightQudId))
+                {
+                    bqLogged = true;
+                    MetricsManager.LogInfo("QXV tiles: Bright Qud is active; it may redraw map cells over the Xuanhuan companion's art (its own sprite sets decide).");
+                }
             }
             catch (Exception x)
             {
@@ -108,6 +196,9 @@ namespace QebXuanhuanVisual
             pair.Clear(); charIndex = null; PairCount = 0; HdPairs = 0; WallPairs = 0;
             Array.Clear(seen, 0, seen.Length);
             DropKits();
+            basePath = null; ownKeys = null; baseInfo.Clear(); baseInfos.Clear();
+            VanillaKeys = 0; VanillaMissing = 0; OwnKeys = 0;
+            lock (sourceOf) sourceOf.Clear();
             optRead = false; Failed = false;
         }
 
@@ -119,8 +210,10 @@ namespace QebXuanhuanVisual
                 optEnabled = !string.Equals(XRL.UI.Options.GetOption(OptionEnabled, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
                 optSmooth = !string.Equals(XRL.UI.Options.GetOption(OptionSmooth, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
                 optWalls = !string.Equals(XRL.UI.Options.GetOption(OptionWalls, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
+                optPresentation = !string.Equals(XRL.UI.Options.GetOption(OptionPresentation, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
             }
-            catch (Exception) { optEnabled = true; optSmooth = true; optWalls = true; }
+            catch (Exception) { optEnabled = true; optSmooth = true; optWalls = true; optPresentation = true; }
+            PresentationOn = optPresentation;
         }
 
         static float MeasureCellPixels()
@@ -146,17 +239,21 @@ namespace QebXuanhuanVisual
                     if (before != optSmooth) ApplyFilterToAll();
                     CellPixels = MeasureCellPixels();
                     float scale = CellPixels / CellH;
-                    bool want = optEnabled && (Active ? scale >= ScaleOff : scale >= ScaleOn);
-                    if (want != Active || optWalls != WallsOn)
+                    // Presentation off: base-game art on the map, no HD layer, no composed walls.
+                    bool van = !optPresentation;
+                    bool want = optEnabled && !van && (Active ? scale >= ScaleOff : scale >= ScaleOn);
+                    bool walls = optWalls && !van;
+                    if (want != Active || walls != WallsOn || van != VanillaOn)
                     {
-                        // The replacement of a cell depends on both switches: start again from the native state.
+                        // The replacement of a cell depends on all switches: start again from the native state.
                         RestoreAll();
-                        Active = want; WallsOn = optWalls;
+                        Active = want; WallsOn = walls; VanillaOn = van;
                         pair.Clear(); PairCount = 0; HdPairs = 0; WallPairs = 0;
                         Array.Clear(seen, 0, seen.Length);
+                        lock (sourceOf) sourceOf.Clear();
                     }
                 }
-                if (!Active && !WallsOn) return;
+                if (!Active && !WallsOn && !VanillaOn) return;
                 string[,] tiles = gm.CurrentTile;
                 for (int x = 0; x < W; x++)
                 {
@@ -169,8 +266,9 @@ namespace QebXuanhuanVisual
                         if (!ReferenceEquals(hd, null))
                         {
                             ldOf[x, y] = info;
-                            s.textureInfo = hd;
-                            s.width = CellW; s.height = CellH; s.customSize = true;
+                            Assign(gm, s, x, y, hd);
+                            if (baseInfos.Contains(hd)) { s.customSize = false; VanillaSwaps++; }   // native size, as the game would draw it
+                            else { s.width = CellW; s.height = CellH; s.customSize = true; }
                             if (!hdOn[x, y]) { hdOn[x, y] = true; ActiveCells++; }
                             seen[x, y] = hd;
                             Swaps++;
@@ -196,6 +294,18 @@ namespace QebXuanhuanVisual
             exTextureInfo hd;
             if (pair.TryGetValue(info, out hd)) return hd;
             hd = null;
+            if (VanillaOn)
+            {
+                string key = tile != null ? NormKey(tile) : null;
+                if (key == null)
+                {
+                    int g = CharOf(gm, info);
+                    if (g >= 0) key = "text/" + g;
+                }
+                hd = key != null ? BaseArt(key) : null;
+                pair[info] = hd; PairCount++;
+                return hd;
+            }
             string path = null;
             if (tile != null) { if (Active) path = Prefix + Strip(tile); }
             else if (Active)
@@ -213,13 +323,95 @@ namespace QebXuanhuanVisual
                     hd = t; HdPairs++;
                 }
             }
+            char src = ReferenceEquals(hd, null) ? '\0' : 'h';
             if (ReferenceEquals(hd, null) && WallsOn && tile != null)
             {
                 hd = ComposeWall(tile);
-                if (!ReferenceEquals(hd, null)) WallPairs++;
+                if (!ReferenceEquals(hd, null)) { WallPairs++; src = 'w'; }
             }
+            if (tile != null) NoteSource(NormKey(tile), src != '\0' ? src : 'c');
             pair[info] = hd; PairCount++;
             return hd;
+        }
+
+        // ---- presentation off: the base game's own texture for a key this companion shadows -----------------------
+        exTextureInfo BaseArt(string key)
+        {
+            exTextureInfo t;
+            if (baseInfo.TryGetValue(key, out t)) return t;
+            t = null;
+            char src = 'o';
+            if (ownKeys == null) BuildOwnKeys();
+            if (basePath == null) BuildBasePaths();
+            string res;
+            if (ownKeys.Contains(key))
+            {
+                src = 'c';
+                if (basePath.TryGetValue(key, out res))
+                {
+                    exTextureInfo b = Resources.Load<exTextureInfo>("TextureInfo/" + res);
+                    if (b != null && b.texture != null && (b.ShaderMode == 0 || b.ShaderMode == 1))
+                    {
+                        t = b; baseInfos.Add(b); VanillaKeys++; src = 'v';
+                    }
+                    else VanillaMissing++;
+                }
+                else VanillaMissing++;
+            }
+            baseInfo[key] = t;
+            NoteSource(key, src);
+            return t;
+        }
+
+        void BuildBasePaths()
+        {
+            basePath = new Dictionary<string, string>(16384, StringComparer.Ordinal);
+            KoboldDatabaseScriptable db = Resources.Load<KoboldDatabaseScriptable>("KoboldDatabase");
+            string[] list = db != null ? db.koboldTextureInfos : null;
+            if (list == null) { VanillaNote = "KoboldDatabase not found: base art unavailable, companion art kept"; return; }
+            for (int i = 0; i < list.Length; i++)
+            {
+                string p = list[i];
+                if (string.IsNullOrEmpty(p)) continue;
+                string k = NormKey(p);
+                if (!basePath.ContainsKey(k)) basePath[k] = p;     // the game keeps the first (KoboldMap.TryAdd)
+            }
+            VanillaNote = "base list " + basePath.Count + " keys";
+        }
+
+        // Keys whose last provider (ModManager.ActiveMods order, later mods win) is this companion.
+        void BuildOwnKeys()
+        {
+            ownKeys = new HashSet<string>(StringComparer.Ordinal);
+            Dictionary<string, bool> last = new Dictionary<string, bool>(16384, StringComparer.Ordinal);
+            foreach (ModInfo m in ModManager.ActiveMods)
+            {
+                if (m == null) continue;
+                bool own = QxvMods.IsCompanion(m);
+                foreach (ModFile f in m.Files)
+                {
+                    if (f == null || f.Type != ModFileType.Sprite || f.RelativeName == null) continue;
+                    string k = QxvMods.TextureKey(f.RelativeName);
+                    if (k != null) last[k] = own;
+                }
+            }
+            foreach (KeyValuePair<string, bool> kv in last) if (kv.Value) ownKeys.Add(kv.Key);
+            OwnKeys = ownKeys.Count;
+        }
+
+        // Assigns a texture to a map sprite and keeps the sprite's shader and GameManager.CurrentShadermode in step
+        // with the texture's ShaderMode (the same bookkeeping GameManager.Update does when it assigns a tile).
+        static void Assign(GameManager gm, ex3DSprite2 s, int x, int y, exTextureInfo t)
+        {
+            s.textureInfo = t;
+            int[,] modes = gm.CurrentShadermode;
+            if (t == null || modes == null) return;
+            int m = t.ShaderMode;
+            if ((m == 0 || m == 1) && modes[x, y] != m)
+            {
+                s.shader = SpriteManager.GetShaderMode(m);
+                modes[x, y] = m;
+            }
         }
 
         // ---- painted walls: "<family>-<8 x 0/1>[.ext]" -> a variant assembled from the family's kit ----------------
@@ -360,7 +552,7 @@ namespace QebXuanhuanVisual
                     ex3DSprite2 s = cells[x, y];
                     if (ReferenceEquals(s, null)) continue;
                     // Only undo our own swap: if the game has already assigned something else, leave it.
-                    if (ReferenceEquals(s.textureInfo, seen[x, y]) && !ReferenceEquals(ld, null)) s.textureInfo = ld;
+                    if (ReferenceEquals(s.textureInfo, seen[x, y]) && !ReferenceEquals(ld, null)) Assign(gm, s, x, y, ld);
                     s.customSize = false;
                     seen[x, y] = s.textureInfo;
                     Restores++;
@@ -373,6 +565,61 @@ namespace QebXuanhuanVisual
         {
             try { RestoreAll(); DropKits(); } catch (Exception) { }
             if (ReferenceEquals(instance, this)) instance = null;
+        }
+    }
+
+    // Mod identity helpers shared by the companion's components (no reference to any other mod's types).
+    // VERIFIED_LOCAL: XRL.ModManager.ActiveMods (Rack<ModInfo>), ModInfo.ID / Active / Files (Rack<ModFile>),
+    // ModFile.RelativeName (path relative to the mod folder, lower case) / Type (ModFileType.Sprite for .png).
+    internal static class QxvMods
+    {
+        public const string CompanionId = "qeb.visual.xuanhuan";
+        public const string BrightQudId = "BrightQud";
+
+        public static bool IsActive(string id)
+        {
+            try
+            {
+                foreach (ModInfo m in ModManager.ActiveMods)
+                    if (m != null && m.Active && string.Equals(m.ID, id, StringComparison.OrdinalIgnoreCase)) return true;
+            }
+            catch (Exception) { }
+            return false;
+        }
+
+        // This companion: by manifest ID, or (renamed/repackaged copy) by carrying this component's source file.
+        public static bool IsCompanion(ModInfo m)
+        {
+            if (m == null) return false;
+            if (string.Equals(m.ID, CompanionId, StringComparison.OrdinalIgnoreCase)) return true;
+            foreach (ModFile f in m.Files)
+                if (f != null && f.Name != null && f.Name == "qxvhires.cs") return true;
+            return false;
+        }
+
+        public static ModInfo Companion()
+        {
+            try
+            {
+                foreach (ModInfo m in ModManager.ActiveMods)
+                    if (IsCompanion(m)) return m;
+            }
+            catch (Exception) { }
+            return null;
+        }
+
+        // Texture key of a mod file, as SpriteManager.Load derives it: the part of the relative path after the last
+        // "textures" folder, normalised with GetKey. Returns null for files outside a textures folder.
+        public static string TextureKey(string rel)
+        {
+            int at = -1;
+            for (int i = rel.Length - 9; i >= 0; i--)
+            {
+                if (string.CompareOrdinal(rel, i, "textures", 0, 8) != 0) continue;
+                char after = rel[i + 8];
+                if ((after == '\\' || after == '/') && (i == 0 || rel[i - 1] == '\\' || rel[i - 1] == '/')) { at = i; break; }
+            }
+            return at < 0 ? null : QxvHiRes.NormKey(rel.Substring(at + 9));
         }
     }
 }

@@ -5,6 +5,12 @@ Qud Evolution Benchmark) may be used,
 modified and redistributed under the MIT License below. Original artwork is
 dedicated under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/legalcode
 
+Since 0.5.6 the original artwork also includes the animation frames (`Textures/QebAnim/` and
+`Textures/QebHD/QebAnim/`, derived by the project's own generator from this package's own tile art) and
+the NPC equipment overlays (`Textures/QebGear/` and `Textures/QebHD/QebGear/`, drawn by the project's own
+generator). Both are CC0 1.0 like the rest of the original artwork; neither uses any pixel of the game's own
+art or of another mod.
+
 Copyright (c) 2026 Qud Evolution Benchmark contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

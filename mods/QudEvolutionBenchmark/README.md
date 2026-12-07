@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.5.5
+# Caves of Cultivation 0.5.6
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -6,15 +6,15 @@ internal ID (`qeb.mod.evolutionbenchmark`), folder name (`QudEvolutionBenchmark`
 keep their historical "Qud Evolution Benchmark" names so that existing installations and saves
 keep working.
 
-**Status: 0.5.5 release.** 0.5.5 makes Monster skill points follow Intelligence. The change passed
-automated engine checks and scripted in-game checks on Windows 10, Caves of Qud **2.0.211.58**,
-Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
-combinations are not tested.
+**Status: 0.5.6 release.** 0.5.6 adds optional presentation and quality-of-life features and the
+"Caves of Cultivation" options section. It passed automated engine checks and scripted in-game
+checks on Windows 10, Caves of Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand
+yet. Other game versions and arbitrary mod combinations are not tested.
 
 ## Install and launch
 
 Quit Qud. Back up your profile (at least `Saves/`) before changing mods. Extract
-`CavesOfCultivation-0.5.5.zip` into your profile's `Mods` folder so that its single
+`CavesOfCultivation-0.5.6.zip` into your profile's `Mods` folder so that its single
 root becomes `Mods/QudEvolutionBenchmark/manifest.json` (on Windows the profile is
 `%USERPROFILE%/AppData/LocalLow/Freehold Games/CavesOfQud`). Do not add a second wrapper
 directory and keep only one copy of mod ID `qeb.mod.evolutionbenchmark`. When updating, delete
@@ -32,13 +32,39 @@ affected by this mod's progression rules.
   animations for attacks, techniques, Dao Domains, ultimates and evolutions. It requires the
   Workshop mod **Qud Shader Library**
   (https://steamcommunity.com/sharedfiles/filedetails/?id=3822020203), which is not included.
-- **QEB Xuanhuan Visual Overhaul** (`qeb.visual.xuanhuan`, version 0.5.0, `QebXuanhuanVisual-0.5.0.zip`):
-  original tile art, walls, interface frames, a glyph sheet and two open-licence fonts. Extract it
-  so that `Mods/QebXuanhuanVisual/manifest.json` sits next to, not inside, this mod's folder. It
-  changes no gameplay rule and stores no save data; its five checkboxes are under Options > Display.
+- **QEB Xuanhuan Visual Overhaul** (`qeb.visual.xuanhuan`, version 0.5.6, `QebXuanhuanVisual-0.5.6.zip`):
+  original tile art, walls, interface frames, a glyph sheet, two open-licence fonts and, new in
+  0.5.6, animated tiles and visible NPC equipment. Extract it so that
+  `Mods/QebXuanhuanVisual/manifest.json` sits next to, not inside, this mod's folder. It changes no
+  gameplay rule and stores no save data; its settings are under Options > Caves of Cultivation.
 
 Without the companions the game keeps its native art and interface; this mod uses no file of
 either companion.
+
+## What is new in 0.5.6
+
+Everything new is **optional**: after updating, the game looks and plays exactly as in 0.5.5 until
+you switch something on (Options > Caves of Cultivation, or the "Integrated Xuanhuan Experience"
+preset button). Nothing new is stored in saves, and no Harmony patch is used.
+
+- **Options category "Caves of Cultivation"** (formerly "Evolution Benchmark"), with `=== … ===` heading rows for
+  Progression, World and Tile Presentation, Creature Indicators, Interface and Information, and
+  Existing Visual Settings. Option IDs and your stored values are unchanged.
+- **Always Award XP** (Progression, default off): a positive kill award that the game's tier
+  scaling would round down to 0 gives 1 XP instead, for you and your companions. No other award
+  changes, nothing is doubled, and level thresholds, skill points and evolution are unchanged.
+- **World and Tile Presentation**: coloured ground instead of black, clearer remembered areas,
+  drawn flames on burning things, and (with the Xuanhuan companion) a switch between the Xuanhuan
+  tiles and the game's own tiles, animated tiles and visible NPC equipment. Caves and unlit areas
+  stay dark; unexplored cells are never revealed.
+- **Creature Indicators**: speech bubbles on merchants and named characters, health bars over hurt
+  creatures, red and green rings under enemies and allies. Shown only for creatures you can see.
+- **Interface and Information**: an Amber interface theme, explanations of abilities when pointed
+  at or selected, mutation and skill explanations when looking, and key stats on Look/hover
+  (With scanning / Always / Off).
+- **Compatibility**: if Bright Qud or Always Award XP is also enabled, the matching Caves of
+  Cultivation feature steps aside so nothing is drawn or awarded twice ("Show compatibility status"
+  button). Neither mod is needed.
 
 ## What is new in 0.5.5
 
@@ -115,7 +141,7 @@ skill points per level (for example the Tenfold Path's Yis, +30) add to this amo
   attribute and every permanent gain, with the main attribute highlighted.
 - **Caves of Cultivation title screen.** Original title art replaces the "Caves of Qud" logo on
   the main menu while the mod is enabled; the layout and buttons are unchanged. Turn it off with
-  Options > Evolution Benchmark > "Caves of Cultivation: title screen art", or disable the mod.
+  Options > Caves of Cultivation, section Existing Visual Settings > "Title screen art", or disable the mod.
 
 ## What is new in 0.5.3
 
@@ -374,20 +400,23 @@ or indestructible walls, zone boundaries, creatures, doors and vertical passages
 
 ## Options
 
-The gameplay mod defines three options. The companion has its own five checkboxes under Options >
-Display (high-resolution tiles, smooth tiles, overhauled walls, themed frames, brush titles).
+Since 0.5.6 every option is under Options > **Caves of Cultivation** (sections Progression, World and
+Tile Presentation, Creature Indicators, Interface and Information, Existing Visual Settings), except
+reduced motion, which stays under Accessibility. The companion's five checkboxes (high-resolution
+tiles, smooth tiles, overhauled walls, themed frames, brush titles) are in Existing Visual Settings.
+QEB Celestial Effects 0.5.4 keeps its own category. The full list with defaults is in the 0.5.6
+release's OPTIONS_CATALOGUE.
 
 - **OptionQebReducedMotion** ("reduced motion for evolution sequences"; Accessibility; default
   No): replaces the animated evolution sequence with one still frame and a message-log summary.
   The game's "Disable most tile-based flashing effects" and "Disable all idle tile-based
   animations" options have the same effect.
 - **OptionQebSpendReserves** ("techniques spend Auspice, Portent and other reserves for their
-  boons"; category Evolution Benchmark; default Yes): when on, a technique pays for its boon
+  boons"; section Progression; default Yes): when on, a technique pays for its boon
   whenever you hold enough. Turn it off to keep your reserves, and on again before the technique
   you saved them for. Other creatures always spend. The options screen was not inspected.
 
-- **OptionQebTitleScreen** ("Caves of Cultivation: title screen art"; category Evolution
-  Benchmark; default Yes): shows the Caves of Cultivation title on the main menu. Turn it off to
+- **OptionQebTitleScreen** ("Title screen art"; section Existing Visual Settings; default Yes): shows the Caves of Cultivation title on the main menu. Turn it off to
   see the original Caves of Qud title again; disabling the mod has the same effect.
 
 ## Save, backup, rollback and removal

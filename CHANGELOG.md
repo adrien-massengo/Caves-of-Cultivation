@@ -4,9 +4,38 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.5.6 "Visual Integration and Quality of Life" (2026-12-07)
+
+Gameplay mod (version 0.5.6). Everything new is optional and off (or native) by default; nothing new is
+stored in saves; no Harmony patch is used.
+
+- **Options section "Caves of Cultivation"** (was "Evolution Benchmark"): Progression, World and Tile Presentation,
+  Creature Indicators, Interface and Information, Existing Visual Settings; an "Integrated Xuanhuan Experience" preset
+  button and a compatibility status button. Option IDs and stored values are unchanged.
+- **Always Award XP** (optional): a positive kill award that tier scaling would round to 0 gives 1 XP, for you and your
+  companions. Positive awards are never reduced, nothing is doubled, quest and exploration XP, level thresholds,
+  Intelligence-based skill points and evolution are unchanged.
+- **Map presentation**: coloured ground instead of black, clearer remembered areas, calm drawn flames on burning things;
+  caves and unlit areas stay dark and unexplored cells are never revealed.
+- **Creature indicators**: speech bubbles on merchants and named characters, health bars over hurt creatures, red and
+  green rings under enemies and allies; only for creatures you can see; one batched overlay.
+- **Interface and information**: Amber interface theme, ability explanations on hover or selection, mutation and skill
+  explanations when looking, key stats on Look/hover (With scanning / Always / Off).
+- **Compatibility**:
+  - Always Award XP's rule and eleven Bright Qud features have built-in equivalents.
+  - Bright Qud's other features (its replacement sprite sets and other interface tweaks) are not reproduced.
+  - If either mod stays enabled, the overlapping feature steps aside so nothing is drawn or awarded twice.
+  - While Bright Qud is enabled, the animated tiles do not show (see Known limitations).
+
+QEB Xuanhuan Visual Overhaul **0.5.6**: a switch between the Xuanhuan tiles and the game's own tiles
+without a restart, subtle animated tiles (plants, water, flames, glows; respects reduced motion) and visible equipment on
+human NPCs, with new original CC0 art; its options moved to the Caves of Cultivation section.
+
+QEB Celestial Effects: unchanged (**0.5.4**, the same archive as in 0.5.4 and 0.5.5).
+
 ## 0.5.5 "Intelligence-Based Skill Point Progression" (2026-12-07)
 
-Gameplay mod (version 0.5.5):
+Gameplay mod (version 0.5.6):
 
 - **Skill points follow Intelligence.** Up to 0.5.4 the Monster's level-up handler replaced the game's skill point
   amount with a flat 25 (and with 0 on levels climbed again after an evolution). It now leaves the game's own amount
@@ -23,12 +52,12 @@ Gameplay mod (version 0.5.5):
   automated and scripted in-game checks only, not by a person.
 
 Companion mods: unchanged. **QEB Celestial Effects 0.5.4** and **QEB Xuanhuan Visual Overhaul
-0.5.0** are the same archives as in 0.5.4 (byte-identical), now also offered as `QebCelestialFx-0.5.4.zip`
+0.5.6** are the same archives as in 0.5.4 (byte-identical), now also offered as `QebCelestialFx-0.5.4.zip`
 and `QebXuanhuanVisual-0.5.0.zip`.
 
 ## 0.5.4 "Caves of Cultivation" (2026-12-07, first public release, UNVERIFIED preview)
 
-Gameplay mod (displayed title **Caves of Cultivation**, version 0.5.5):
+Gameplay mod (displayed title **Caves of Cultivation**, version 0.5.6):
 
 - Public name **Caves of Cultivation**; internal folder names, mod IDs, namespaces and save identifiers are unchanged,
   so existing characters keep loading.
@@ -54,7 +83,7 @@ Companion mods:
 - **QEB Celestial Effects 0.5.4**: renumbered for this release only. README, manifest version and
   description, the start-up log line and one code comment changed; the shader bundle and every other file are
   byte-identical to 0.5.3.
-- **QEB Xuanhuan Visual Overhaul 0.5.0**: unchanged.
+- **QEB Xuanhuan Visual Overhaul 0.5.6**: unchanged.
 
 Repository: public repository with licence notices, install and gameplay guides, a static validator and a ZIP builder.
 

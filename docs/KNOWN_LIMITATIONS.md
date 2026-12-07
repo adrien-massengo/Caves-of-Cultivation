@@ -4,6 +4,24 @@ Tested setup: Caves of Qud **2.0.211.58**, Windows 10, the game's Direct3D 11 re
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.5.6
+
+- **Not play-tested by a person.** The 0.5.6 features passed automated and scripted in-game checks with the release
+  archives, in a separate test profile and one test character in Joppa. Each feature was checked on, off and after a
+  restart, and the map overlays, animated tiles, NPC equipment and theme were also compared on screenshots. No person
+  has played it.
+- **One screen setup.** The overlays and the theme were checked at 1920x1080, UI scale 1 only.
+- **With Bright Qud enabled**, the animated tiles do not show: Bright Qud redraws the cells itself. The Xuanhuan tiles
+  can also be hidden under its art.
+- **Bright Qud is not fully reproduced.** Its replacement sprite sets and its other interface tweaks are not part of
+  Caves of Cultivation. Disabling Bright Qud removes them.
+- **Key stats "With scanning"** was checked without a scanner (companions shown, others not). With actual bio, tech
+  or structure scanning it has not been checked in game.
+- **Amber theme.** It recolours the game's teal interface chrome. Interface parts of other mods drawn with their own
+  shaders, and tile icons, keep their colours. Some rarely opened screens were not inspected.
+- **Animated tiles and NPC equipment** need QEB Xuanhuan Visual Overhaul. NPC equipment is drawn on human NPCs only.
+- **Options headings.** The `=== … ===` rows in the options list are headings; they can be selected but do nothing.
+
 ## Version 0.5.5
 
 - **Not play-tested by a person.** 0.5.5 is published as a standard release (a distribution status). Its skill point

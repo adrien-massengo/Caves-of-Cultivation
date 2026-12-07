@@ -1,0 +1,143 @@
+using System;
+using System.Threading.Tasks;
+using XRL;
+using XRL.UI;
+
+// v0.5.6 options reader shared by the presentation and information features (Options.xml, categories
+// "Caves of Cultivation: ..."). Values are re-read at most every 250 ms, so a change made in the Options screen
+// applies at once without a restart, and a feature that is off costs one integer comparison.
+namespace QudEvolutionBenchmark
+{
+    [HasModSensitiveStaticCache]
+    public static class QebPresentationOptions
+    {
+        public const string AlwaysAwardXP = "OptionQebAlwaysAwardXP";
+        public const string XuanhuanTiles = "OptionQebXuanhuanTiles";
+        public const string ColouredGround = "OptionQebColouredGround";
+        public const string ClearMemory = "OptionQebClearMemory";
+        public const string AnimatedTiles = "OptionQebAnimatedTiles";
+        public const string BurningFlames = "OptionQebBurningFlames";
+        public const string NpcEquipment = "OptionQebNpcEquipment";
+        public const string TalkMarkers = "OptionQebTalkMarkers";
+        public const string HealthBars = "OptionQebHealthBars";
+        public const string ThreatRings = "OptionQebThreatRings";
+        public const string InterfaceTheme = "OptionQebInterfaceTheme";
+        public const string AbilityHelp = "OptionQebAbilityHelp";
+        public const string ExplainPowers = "OptionQebExplainPowers";
+        public const string LookStats = "OptionQebLookStats";
+        public const string ReducedMotionId = "OptionQebReducedMotion";
+
+        public enum StatsMode { WithScanning, Always, Off }
+
+        static int stamp = -1;
+        static bool alwaysXp, xuanhuanTiles, ground, memory, animated, flames, gear, talk, bars, rings, abilityHelp, explain, amber, reduced;
+        static StatsMode stats = StatsMode.WithScanning;
+
+        [ModSensitiveCacheInit]
+        public static void Reset() { stamp = -1; }
+
+        // Forces the next read to fetch fresh values (after the preset or a programmatic change).
+        public static void Invalidate() { stamp = -1; }
+
+        static bool Yes(string id, bool def)
+        {
+            try { return string.Equals(Options.GetOption(id, def ? "Yes" : "No"), "Yes", StringComparison.OrdinalIgnoreCase); }
+            catch (Exception) { return def; }
+        }
+
+        static void Refresh()
+        {
+            int now = Environment.TickCount;
+            if (stamp != -1 && unchecked(now - stamp) < 250) return;
+            stamp = now;
+            alwaysXp = Yes(AlwaysAwardXP, false);
+            xuanhuanTiles = Yes(XuanhuanTiles, true);
+            ground = Yes(ColouredGround, false);
+            memory = Yes(ClearMemory, false);
+            animated = Yes(AnimatedTiles, false);
+            flames = Yes(BurningFlames, false);
+            gear = Yes(NpcEquipment, false);
+            talk = Yes(TalkMarkers, false);
+            bars = Yes(HealthBars, false);
+            rings = Yes(ThreatRings, false);
+            abilityHelp = Yes(AbilityHelp, true);
+            explain = Yes(ExplainPowers, true);
+            string theme = "Game default", mode = "With scanning";
+            try { theme = Options.GetOption(InterfaceTheme, "Game default"); mode = Options.GetOption(LookStats, "With scanning"); } catch (Exception) { }
+            amber = string.Equals(theme, "Amber", StringComparison.OrdinalIgnoreCase);
+            stats = string.Equals(mode, "Always", StringComparison.OrdinalIgnoreCase) ? StatsMode.Always
+                : string.Equals(mode, "Off", StringComparison.OrdinalIgnoreCase) ? StatsMode.Off : StatsMode.WithScanning;
+            bool own = false;
+            try { own = Yes(ReducedMotionId, false); } catch (Exception) { }
+            reduced = own || Options.DisableTextAnimationEffects || Options.DisableAllIdleTileAnimations;
+        }
+
+        public static bool AlwaysAwardXPOn { get { Refresh(); return alwaysXp; } }
+        public static bool XuanhuanTilesOn { get { Refresh(); return xuanhuanTiles; } }
+        public static bool ColouredGroundOn { get { Refresh(); return ground; } }
+        public static bool ClearMemoryOn { get { Refresh(); return memory; } }
+        public static bool AnimatedTilesOn { get { Refresh(); return animated; } }
+        public static bool BurningFlamesOn { get { Refresh(); return flames; } }
+        public static bool NpcEquipmentOn { get { Refresh(); return gear; } }
+        public static bool TalkMarkersOn { get { Refresh(); return talk; } }
+        public static bool HealthBarsOn { get { Refresh(); return bars; } }
+        public static bool ThreatRingsOn { get { Refresh(); return rings; } }
+        public static bool AmberTheme { get { Refresh(); return amber; } }
+        public static bool AbilityHelpOn { get { Refresh(); return abilityHelp; } }
+        public static bool ExplainPowersOn { get { Refresh(); return explain; } }
+        public static StatsMode LookStatsMode { get { Refresh(); return stats; } }
+        // Reduced motion: the mod's own accessibility option or either of the game's animation options.
+        public static bool ReducedMotion { get { Refresh(); return reduced; } }
+    }
+
+    // "Apply preset: Integrated Xuanhuan Experience" (Options.xml OnClick, UI thread). Sets the recommended
+    // presentation and information options; every one stays individually editable afterwards. Always Award XP is a
+    // gameplay rule and is deliberately not touched by the preset.
+    public static class QebPresets
+    {
+        public static readonly string[,] Integrated =
+        {
+            { QebPresentationOptions.XuanhuanTiles, "Yes" },
+            { QebPresentationOptions.ColouredGround, "Yes" },
+            { QebPresentationOptions.ClearMemory, "Yes" },
+            { QebPresentationOptions.AnimatedTiles, "Yes" },
+            { QebPresentationOptions.BurningFlames, "Yes" },
+            { QebPresentationOptions.NpcEquipment, "Yes" },
+            { QebPresentationOptions.TalkMarkers, "Yes" },
+            { QebPresentationOptions.HealthBars, "Yes" },
+            { QebPresentationOptions.ThreatRings, "Yes" },
+            { QebPresentationOptions.InterfaceTheme, "Amber" },
+            { QebPresentationOptions.AbilityHelp, "Yes" },
+            { QebPresentationOptions.ExplainPowers, "Yes" },
+            { QebPresentationOptions.LookStats, "Always" },
+        };
+
+        public static void Apply(string[,] preset)
+        {
+            for (int i = 0; i < preset.GetLength(0); i++) Options.SetOption(preset[i, 0], preset[i, 1]);
+            QebPresentationOptions.Invalidate();
+            MetricsManager.LogInfo("QEB options: preset applied (" + preset.GetLength(0) + " options).");
+        }
+
+        public static async Task<bool> ApplyIntegrated()
+        {
+            try
+            {
+                Apply(Integrated);
+                await Popup.ShowAsync("{{W|Integrated Xuanhuan Experience}} applied.\n\nXuanhuan tiles, coloured ground, clearer remembered areas, animated tiles, drawn flames, visible NPC equipment, speech bubbles, health bars, threat rings, the Amber interface and the information features are on. Change any of them below as you like. Always Award XP was not changed.",
+                    CopyScrap: false, Capitalize: false, DimBackground: true, LogMessage: false);
+            }
+            catch (Exception x) { MetricsManager.LogWarning("QEB options: preset failed: " + x.Message); }
+            return false;
+        }
+    }
+
+    // Section headings of the "Caves of Cultivation" options category (Options.xml "=== Section ===" rows). The game has
+    // no heading row type, so each heading is a Button (Qud.UI.OptionsMenuButtonRow; OnClick is required for buttons,
+    // XRL.UI.Options:1630) whose OnClick does nothing; OptionsScreen.HandleSelect awaits the returned Task<bool> and
+    // re-shows the list. Its help text (shown when highlighted) describes the section. VERIFIED_LOCAL, 2.0.211.58.
+    public static class QebOptionSections
+    {
+        public static Task<bool> Heading() { return Task.FromResult(false); }
+    }
+}

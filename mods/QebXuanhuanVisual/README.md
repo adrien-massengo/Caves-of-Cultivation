@@ -1,19 +1,18 @@
-# QEB Xuanhuan Visual Overhaul 0.5.0 (optional companion mod)
+# QEB Xuanhuan Visual Overhaul 0.5.6 (optional companion mod)
 
-**0.5.0 / UNVERIFIED CONTROLLED REVIEW - pending examiner acceptance.** Caves of Qud 2.0.211.57.
+**0.5.6**, released with Caves of Cultivation 0.5.6. Tested on Caves of Qud 2.0.211.58 (Windows, Direct3D 11).
 
-Optional companion to the Qud Evolution Benchmark gameplay mod (Objective G, ARCHITECTURE 2.10,
-DL-01, DL-15 to DL-19). It replaces base-game tile art, connected walls, the map glyph sheet and
+Optional companion to the Caves of Cultivation gameplay mod. It replaces base-game tile art, connected walls, the map glyph sheet and
 interface frames with original Xuanhuan artwork drawn procedurally, adds a high-resolution layer
 for the map and for the tile icons of the interface, and two open-licence typefaces. It adds no blueprints, saves no state and changes no game rules:
 removing it, or turning its options off, restores the base presentation.
 
-This build is not released. It has only been run in disposable test profiles; nobody has reviewed
-it by hand, and it has not been published anywhere.
+New in 0.5.6: a switch between the Xuanhuan tiles and the game's own tiles (no restart), subtle animated tiles and
+visible equipment on human NPCs. The 0.5.6 status is recorded in the Caves of Cultivation 0.5.6 release notes.
 
 ## Install, switch off, remove
 
-Quit Qud. Extract `QebXuanhuanVisual-0.5.0-UNVERIFIED.zip` so that its single root becomes
+Quit Qud. Extract `QebXuanhuanVisual-0.5.6.zip` so that its single root becomes
 `YOUR-PROFILE/Mods/QebXuanhuanVisual/manifest.json`, beside (not inside) the gameplay mod's folder
 `Mods/QudEvolutionBenchmark`. Start the game with the same `-savepath`, and enable the mod and C#
 scripting mods in the native mod manager. Use a separate profile first.
@@ -21,7 +20,8 @@ scripting mods in the native mod manager. Use a separate profile first.
 - The companion has its own mod ID, `qeb.visual.xuanhuan`. The gameplay mod
   (`qeb.mod.evolutionbenchmark`) does not need it and works identically without it.
 - It can also run without the gameplay mod: it then only re-skins the base game.
-- To switch it off without removing it, untick its five options (Options > Display) or disable the
+- To switch it off without removing it, untick its options (Options > Caves of Cultivation, section Existing Visual Settings, and
+  "Xuanhuan replacement tiles" under World and Tile Presentation) or disable the
   mod in the mod manager. To remove it, quit Qud and delete only the `Mods/QebXuanhuanVisual`
   folder. Saves are not affected either way: the mod stores nothing in them.
 
@@ -34,19 +34,28 @@ scripting mods in the native mod manager. Use a separate profile first.
 | `Textures/QebKit/Walls*/…png` | One five-tile kit per connected wall or liquid family (80x24 and 160x48) | `Code/QxvHiRes.cs` assembles the neighbour variants of each family on demand |
 | `UiTheme/Sprites/*.png`, `UiTheme/theme.txt` | Interface frames, borders, icons, main-menu backdrop; tint palette; display-font rules | `Code/QxvUiTheme.cs` writes the pixels into the game's own UI sprites and restores them when switched off |
 | `Fonts/*.ttf` (+ licence texts) | Ma Shan Zheng (brush titles), ZCOOL XiaoWei (Chinese glyph fallback), both SIL OFL 1.1 | `Code/QxvUiTheme.cs` builds TextMeshPro fonts at run time |
-| `Options.xml` | Five checkboxes under Display, all default Yes | See below |
+| `Options.xml` | Five checkboxes under Caves of Cultivation, section Existing Visual Settings, all default Yes | See below |
+| `Textures/QebAnim/…png`, `Textures/QebHD/QebAnim/…png`, `Textures/QebAnim/anim_index.txt` | 366 animation frames (and HD twins) for 189 tiles, derived only from this pack's own tiles | `Code/QxvAnimate.cs` (option "Animated tiles") |
+| `Textures/QebGear/…png`, `Textures/QebHD/QebGear/…png` | 15 original equipment overlays (cloak, robe, lamellar, boots, mask, hood, helm, shield, blade, dagger, axe, blunt, polearm, bow, gun) | `Code/QxvGear.cs` (option "Visible NPC equipment") |
 | `Textures/Text/<n>.png` | 256-glyph sheet for the map console (code page 437): letters rasterised from ZCOOL XiaoWei (OFL 1.1), box and symbol glyphs drawn by code | Loaded by the game's sprite index |
-| `Code/*.cs` | Three components, no Harmony, no patches, no saved data | Compiled by the game's mod loader |
+| `Code/*.cs` | Five components, no Harmony, no patches, no saved data | Compiled by the game's mod loader |
 
-## Options (Options > Display)
+## Options (Options > Caves of Cultivation)
 
+Existing Visual Settings:
 - High-resolution tiles (map and interface icons); smooth high-resolution tiles.
 - Overhauled walls (the run-time wall composer).
 - Themed interface frames; brush titles and Chinese glyph support.
 
+World and Tile Presentation (declared by the gameplay mod; without it the companion uses the defaults):
+- Xuanhuan replacement tiles (default Yes): No shows the game's own tile art on the map, without a restart.
+- Animated tiles (default No): subtle frames on plants, water, flames, glows, crystals and machines in visible, lit
+  cells. Off whenever reduced motion or either of the game's animation-reduction options is on.
+- Visible NPC equipment (default No): worn armour and held weapons drawn over human NPCs in visible, lit cells.
+
 Every option can be changed during play; the native art comes back immediately.
 
-## Status (2026-12-03)
+## Status of the 0.5.0 content (2026-12-03)
 
 | Part | State | Evidence |
 |---|---|---|
@@ -91,7 +100,8 @@ dependency.
 (The scripts and reports named in this section and in the status table belong to the development
 tree; they are not part of this package.)
 
-Everything under `Textures/` and `UiTheme/` is generated by scripts in `scripts/v050/visual/`
+Everything under `Textures/` and `UiTheme/` is generated by scripts in `scripts/v050/visual/` (and, for 0.5.6,
+`scripts/v056/art/anim_frames.py` and `gear_art.py`)
 (`build_visual.py` with the `cat_*.py` recipes, `wall_kit.py`, `fence_kit.py`, `liquid_singles.py`,
 `template_singles.py`, `glyph_sheet.py`, `hd_upscale.py`, `ui_menu.py`, `ui_chrome.py`, `ui_theme_cfg.py`); each has a `--check` mode that fails on any drift. Provenance
 per file is recorded under `post_benchmark/v050/transcendent_overhaul/visual/`.

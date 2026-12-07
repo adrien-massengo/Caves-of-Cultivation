@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <options>
-  <option ID="OptionQxvHiRes" DisplayText="Xuanhuan visuals: high-resolution tiles" Category="Display" Type="Checkbox" Default="Yes">
+  <option ID="OptionQxvHiRes" DisplayText="Xuanhuan visuals: high-resolution tiles" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Draws the overhaul's high-resolution tile art on the map when the window is large enough, and on the tile icons of the interface. Turn off to use the 16x24 art everywhere.</helptext>
   </option>
-  <option ID="OptionQxvHiResSmooth" Requires="OptionQxvHiRes==Yes" DisplayText="Xuanhuan visuals: smooth high-resolution tiles" Category="Display" Type="Checkbox" Default="Yes">
+  <option ID="OptionQxvHiResSmooth" Requires="OptionQxvHiRes==Yes" DisplayText="Xuanhuan visuals: smooth high-resolution tiles" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Filters high-resolution tiles when they are scaled. Turn off for hard pixel edges.</helptext>
   </option>
-  <option ID="OptionQxvWalls" DisplayText="Xuanhuan visuals: overhauled walls" Category="Display" Type="Checkbox" Default="Yes">
+  <option ID="OptionQxvWalls" DisplayText="Xuanhuan visuals: overhauled walls" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Draws connected walls with the overhaul's wall art. Turn off to see the original walls.</helptext>
   </option>
-  <option ID="OptionQxvUiTheme" DisplayText="Xuanhuan visuals: themed interface frames" Category="Display" Type="Checkbox" Default="Yes">
+  <option ID="OptionQxvUiTheme" DisplayText="Xuanhuan visuals: themed interface frames" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Replaces the interface frames, borders and dividers with the overhaul's art. Turning it off restores the original interface art immediately.</helptext>
   </option>
-  <option ID="OptionQxvUiFonts" DisplayText="Xuanhuan visuals: brush titles and Chinese glyph support" Category="Display" Type="Checkbox" Default="Yes">
+  <option ID="OptionQxvUiFonts" DisplayText="Xuanhuan visuals: brush titles and Chinese glyph support" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Uses a brush typeface for large titles and adds a fallback typeface so Chinese terms can be displayed. Body text keeps the game's own typeface.</helptext>
   </option>
 </options>

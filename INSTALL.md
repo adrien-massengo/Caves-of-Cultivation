@@ -26,9 +26,8 @@ python tools/build_release.py      # writes dist/<Folder>-<Version>.zip and dist
 | `QebCelestialFx-<version>.zip` | `QebCelestialFx/` | elemental shader animations (optional) |
 | `QebXuanhuanVisual-<version>.zip` | `QebXuanhuanVisual/` | Xuanhuan visual overhaul (optional) |
 
-For 0.5.5: `CavesOfCultivation-0.5.5.zip`, `QebCelestialFx-0.5.4.zip` and `QebXuanhuanVisual-0.5.0.zip`. The two
-companion ZIPs are byte for byte the archives published with 0.5.4 under the names `QebCelestialFx-0.5.4-UNVERIFIED.zip`
-and `QebXuanhuanVisual-0.5.0-UNVERIFIED.zip` (same SHA-256); only the file name is new.
+For 0.5.6: `CavesOfCultivation-0.5.6.zip`, `QebCelestialFx-0.5.4.zip` and `QebXuanhuanVisual-0.5.6.zip`.
+`QebCelestialFx-0.5.4.zip` is byte for byte the archive published with 0.5.4 and 0.5.5 (same SHA-256).
 
 Each ZIP holds exactly one folder. Check the SHA-256 of a downloaded ZIP against `SHA256SUMS.txt` if you like
 (PowerShell: `Get-FileHash <file> -Algorithm SHA256`).
@@ -62,29 +61,39 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 1. Start Caves of Qud.
 2. **Options → Mods**: tick **Enable mods** and **Allow scripting mods** (the game warns that scripting mods may
    contain code; all three mods of this project are C# mods that the game compiles at start-up). Restart if asked.
-3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.5.5), and
-   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.5.0).
+3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.5.6), and
+   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.5.6).
 4. Restart the game. If a mod shows a compile error, see "Troubleshooting".
 5. **New Game → Monster**, then choose a species.
 
 ## 6. Options
 
-- Gameplay mod: Options → category *Evolution Benchmark* (the gameplay mod's option category keeps its internal
-  name):
-  - **Caves of Cultivation: title screen art** (on by default): shows the Caves of Cultivation title on the main
-    menu; turn it off to bring back the original title at once. Disabling the mod also restores the original.
-  - *Evolution Benchmark: techniques spend Auspice, Portent and other reserves for their boons* (on by default).
-  - Options → Accessibility: *Evolution Benchmark: reduced motion for evolution sequences* (off by default).
+- Caves of Cultivation (since 0.5.6; it was *Evolution Benchmark*): Options → *Caves of Cultivation* (preset button
+  *Integrated Xuanhuan Experience* and a compatibility status button), then its sections, each under an `=== … ===` heading:
+  - *Progression*: Always Award XP (off), techniques spend Auspice, Portent and other reserves (on).
+  - *World and Tile Presentation*: Xuanhuan replacement tiles (on), coloured ground, clearer remembered areas, animated
+    tiles, drawn flames on burning things, visible NPC equipment (all off).
+  - *Creature Indicators*: speech bubbles, health bars, red and green rings (all off).
+  - *Interface and Information*: interface theme (Game default / Amber), ability explanations (on), mutation and skill
+    explanations when looking (on), key stats on Look/hover (With scanning / Always / Off).
+  - *Existing Visual Settings*: title screen art (on) and the Xuanhuan Visual Overhaul's five checkboxes
+    (high-resolution tiles, smooth tiles, overhauled walls, themed interface frames, brush titles).
+  - Options → Accessibility: *Caves of Cultivation: reduced motion for evolution sequences and map animations* (off).
 - Celestial Effects: Options → *QEB Celestial Effects* (master switch, mode Full / Reduced motion / Off, intensity,
   quality, flash limiter (on by default), one switch per effect group).
-- Xuanhuan Visual Overhaul: Options → Display (five checkboxes: high-resolution tiles, smooth tiles, overhauled walls,
-  themed interface frames, brush titles and Chinese glyph support).
+- Bright Qud and Always Award XP are not needed for any of these features. Bright Qud's own replacement sprite sets
+  and its other interface tweaks are not reproduced. If you keep either enabled, the matching Caves of Cultivation
+  feature steps aside so nothing is drawn or awarded twice. While Bright Qud is enabled, the animated tiles do not
+  show.
 
 ## 7. Updating
 
 Quit the game, back up your saves, delete the old `Mods/QudEvolutionBenchmark` folder (and the optional folders
 you update), and extract the new ZIPs. Never merge old and new files. Read the [CHANGELOG](CHANGELOG.md) for save
 notes before loading an existing Monster character.
+
+Updating to 0.5.6: nothing changes in your saves or characters; every new feature is optional and off (or native) by
+default. Your option values are kept (the option IDs did not change; only the category name and the layout did).
 
 Updating to 0.5.5: existing characters keep their skill points, learned skills and attributes; from their next
 level-up they gain the Intelligence-based skill points (25 + 4 per point of base Intelligence above 10). Nothing is

@@ -1,12 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <options>
-  <option ID="OptionQebReducedMotion" DisplayText="Evolution Benchmark: reduced motion for evolution sequences" Category="Accessibility" Type="Checkbox" Default="No">
-    <helptext>Replaces the animated evolution sequence with a single still frame and the message-log summary. The game's own options "Disable most tile-based flashing effects" and "Disable all idle tile-based animations" have the same effect.</helptext>
+  <option ID="OptionQebReducedMotion" DisplayText="Caves of Cultivation: reduced motion for evolution sequences and map animations" Category="Accessibility" Type="Checkbox" Default="No">
+    <helptext>Replaces the animated evolution sequence with a single still frame and the message-log summary, and keeps the Caves of Cultivation map presentation still (no animated tiles, flickering flames or pulsing markers). The game's own options "Disable most tile-based flashing effects" and "Disable all idle tile-based animations" have the same effect.</helptext>
   </option>
-  <option ID="OptionQebSpendReserves" DisplayText="Evolution Benchmark: techniques spend Auspice, Portent and other reserves for their boons" Category="Evolution Benchmark" Type="Checkbox" Default="Yes">
+
+  <!-- Caves of Cultivation. Category renamed from "Evolution Benchmark" in 0.5.6; option IDs and stored values are unchanged.
+       One category; each section starts with an inert "=== Section ===" heading row (a Button whose OnClick does nothing),
+       so the game's narrow category list shows one entry instead of six wrapped names. -->
+  <option ID="OptionQebPresetIntegrated" DisplayText="Apply preset: Integrated Xuanhuan Experience" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebPresets.ApplyIntegrated">
+    <helptext>Turns on the recommended presentation in one step: Xuanhuan tiles, coloured ground, clearer remembered areas, animated tiles, drawn flames, visible NPC equipment, creature indicators, the Amber interface and the information features. Every option can still be changed one by one afterwards. It does not change Always Award XP, which stays your own choice.</helptext>
+  </option>
+  <option ID="OptionQebCompatibility" DisplayText="Show compatibility status (Bright Qud, Always Award XP, companions)" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebCompat.ShowReport">
+    <helptext>Lists which optional companions and which overlapping Workshop mods are active, and which Caves of Cultivation features step aside to avoid doing the same thing twice.</helptext>
+  </option>
+  <option ID="OptionQebSectionProgression" DisplayText="=== Progression ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
+    <helptext>Progression: how techniques spend gathered reserves, and the optional Always Award XP rule. Evolution, levels and skill points are not changed by any option here.</helptext>
+  </option>
+  <option ID="OptionQebSpendReserves" DisplayText="Techniques spend Auspice, Portent and other reserves for their boons" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Some techniques state a boon bought with a reserve the creature gathers ("Spend 1 Auspice for 2 more cells", "Spend all Portent for +5% damage per point"). When this is on, a technique pays for its boon whenever you hold enough. Turn it off to keep your reserves; turn it on again before the technique you saved them for.</helptext>
   </option>
-  <option ID="OptionQebTitleScreen" DisplayText="Caves of Cultivation: title screen art" Category="Evolution Benchmark" Type="Checkbox" Default="Yes">
+
+  <!-- Progression -->
+  <option ID="OptionQebAlwaysAwardXP" DisplayText="Always Award XP" Category="Caves of Cultivation" Type="Checkbox" Default="No">
+    <helptext>Eligible creature kills always provide a minimum experience reward of 1 XP, including kills that would otherwise award zero experience because of the level difference. Rewards that are already positive are never reduced, nothing is awarded twice, and quest, exploration and other experience is unchanged. Applies to you and to your companions. Off restores the game's own rule at once.</helptext>
+  </option>
+
+  <!-- World and Tiles -->
+  <option ID="OptionQebSectionWorld" DisplayText="=== World and Tile Presentation ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
+    <helptext>World and tile presentation: which tiles the map uses and how ground, remembered areas, burning things, animated tiles and NPC equipment are drawn. Darkness and unexplored areas are always kept.</helptext>
+  </option>
+  <option ID="OptionQebXuanhuanTiles" DisplayText="Xuanhuan replacement tiles (needs QEB Xuanhuan Visual)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Shows the Xuanhuan Visual Overhaul's replacement art for creatures, plants, items, walls, furniture, terrain and liquids on the map. Turn it off to see the game's original tiles on the map at once. Has no effect when the QEB Xuanhuan Visual companion is not installed.</helptext>
+  </option>
+  <option ID="OptionQebColouredGround" DisplayText="Coloured ground instead of black" Category="Caves of Cultivation" Type="Checkbox" Default="No">
+    <helptext>Explored ground gets a subdued colour taken from its terrain and region (soil, sand, grass, stone, floors) instead of plain black, so the map reads as a landscape. Caves, remembered areas and unlit places stay dark; unexplored cells stay black. Purely cosmetic: light, sight and terrain are unchanged. Applies at once.</helptext>
+  </option>
+  <option ID="OptionQebClearMemory" DisplayText="Clearer remembered areas" Category="Caves of Cultivation" Type="Checkbox" Default="No">
+    <helptext>Places you have seen but cannot see now are drawn in dim, desaturated versions of their real colours instead of near-black grey, so remembered walls, plants and floors stay readable while still looking clearly out of sight. Shows only what the game itself shows there; creatures and new changes are never revealed. Applies at once.</helptext>
+  </option>
+  <option ID="OptionQebAnimatedTiles" DisplayText="Animated tiles (needs QEB Xuanhuan Visual)" Category="Caves of Cultivation" Type="Checkbox" Default="No">
+    <helptext>Gentle ambient motion on suitable tiles: swaying plants, flickering flames, shimmering crystals and water, pulsing supernatural objects. Cosmetic only; game turns and objects are unchanged. Reduced-motion settings keep everything still. Has no effect without the QEB Xuanhuan Visual companion.</helptext>
+  </option>
+  <option ID="OptionQebBurningFlames" DisplayText="Draw flames on burning things" Category="Caves of Cultivation" Type="Checkbox" Default="No">
+    <helptext>Creatures, objects and plants that are actually on fire show small animated flames over their tile instead of a flashing square. Naturally hot things that are not burning are not marked. Cosmetic only: fire, damage and temperature are unchanged. With reduced motion the flames are drawn still.</helptext>
+  </option>
+  <option ID="OptionQebNpcEquipment" DisplayText="Visible NPC equipment (needs QEB Xuanhuan Visual)" Category="Caves of Cultivation" Type="Checkbox" Default="No">
+    <helptext>Humanoid characters you can see show what they actually have equipped: armour, clothing, helmets, cloaks, shields and weapons are drawn over their tile. Monsters and non-humanoid creatures keep their own look. Cosmetic only. Has no effect without the QEB Xuanhuan Visual companion.</helptext>
+  </option>
+
+  <!-- Creature Indicators -->
+  <option ID="OptionQebSectionIndicators" DisplayText="=== Creature Indicators ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
+    <helptext>Creature indicators: speech bubbles, health bars and red/green rings drawn over creatures you can see.</helptext>
+  </option>
+  <option ID="OptionQebTalkMarkers" DisplayText="Speech bubbles on merchants and named characters" Category="Caves of Cultivation" Type="Checkbox" Default="No">
+    <helptext>A small speech bubble marks visible merchants and named characters you can talk to. Markers appear only on characters you can currently see. Conversations and trade are unchanged.</helptext>
+  </option>
+  <option ID="OptionQebHealthBars" DisplayText="Health bars over hurt creatures" Category="Caves of Cultivation" Type="Checkbox" Default="No">
+    <helptext>A compact bar over each visible creature that is below full health, from green to red as it is hurt. Hidden at full health. Uses the creature's real hit points; nothing about health or damage changes.</helptext>
+  </option>
+  <option ID="OptionQebThreatRings" DisplayText="Red and green rings under enemies and allies" Category="Caves of Cultivation" Type="Checkbox" Default="No">
+    <helptext>A red ring under visible creatures that are hostile to you right now and a green ring under your allies and companions. Neutral creatures get no ring. Follows changes in attitude at once; factions and AI are unchanged.</helptext>
+  </option>
+
+  <!-- Interface and Information -->
+  <option ID="OptionQebSectionInterface" DisplayText="=== Interface and Information ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
+    <helptext>Interface and information: the Amber theme, ability explanations, mutation and skill explanations and key stats when looking.</helptext>
+  </option>
+  <option ID="OptionQebInterfaceTheme" DisplayText="Interface theme" Category="Caves of Cultivation" Type="Combo" Values="Game default,Amber" Default="Game default">
+    <helptext>Amber gives menus, panels, headers, selections, buttons and tooltips a warm amber, gold and bronze finish. Warning, health, hostility, item quality and elemental colours keep their meaning. Game default removes every theme change at once.</helptext>
+  </option>
+  <option ID="OptionQebAbilityHelp" DisplayText="Explain abilities when pointed at or selected" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Pointing at an ability on the ability bar, or selecting it with the keyboard or a gamepad, shows its description, cooldown, targeting and the other facts the game provides for it, for base-game and Caves of Cultivation abilities alike.</helptext>
+  </option>
+  <option ID="OptionQebExplainPowers" DisplayText="Explain mutations and skills when looking" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Looking at a creature lists its mutations and skills with their levels and the game's own descriptions, separated into mutations and skills.</helptext>
+  </option>
+  <option ID="OptionQebLookStats" DisplayText="Key stats on look / hover" Category="Caves of Cultivation" Type="Combo" Values="With scanning,Always,Off" Default="With scanning">
+    <helptext>Shows a creature's level, hit points, AV, DV, MA, attributes and resistances when you look at it. With scanning: only for creatures your bio-, tech- or structure-scanning can read, as in the base game. Always: for every creature, as an explicit convenience. Off: never.</helptext>
+  </option>
+
+  <!-- Existing Visual Settings. Last, so the Xuanhuan companion's options (it loads after this mod: manifest LoadAfter)
+       follow this heading. -->
+  <option ID="OptionQebSectionVisual" DisplayText="=== Existing Visual Settings ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
+    <helptext>Existing visual settings: the title screen and, when QEB Xuanhuan Visual is installed, its high-resolution tiles, walls, interface frames and fonts.</helptext>
+  </option>
+  <option ID="OptionQebTitleScreen" DisplayText="Title screen art" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Shows the Caves of Cultivation title on the main menu in place of the Caves of Qud logo. Turn it off to see the original title again at once; nothing else in the menu changes. Disabling the mod also restores the original title.</helptext>
   </option>
 </options>
