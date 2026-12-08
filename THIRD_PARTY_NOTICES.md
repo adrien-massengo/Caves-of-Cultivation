@@ -79,6 +79,21 @@ procedural generators from geometric primitives and the project's palette. No pi
 image-generation model or service was used. It is released under CC0 1.0 like the earlier artwork. The creature tile
 *names* are the game's texture keys, which the art must use for the game to show it; they carry no artwork.
 
+## Artwork of 0.6.1
+
+The 0.6.1 art (609 item sprites with their high-resolution twins and animation frames, and 27 new equipment overlays)
+is original project work in the same way: drawn by the project's procedural generators from geometric primitives and
+the project's palette, deterministic and reproducible. Shapes of Chinese swords, polearms, armour, ritual jades,
+talismans, crossbows and gourds were studied in public encyclopaedia and museum collection text for proportions only;
+no image was downloaded or kept, and no pixel of the game's art, of another mod or of any other image was copied,
+traced or used as input. No image-generation model or service was used. It is released under CC0 1.0. The item tile
+*names* are the game's texture keys, which the art must use for the game to show it; they carry no artwork.
+
+The Xuanhuan item and creature names and the rewritten item descriptions (`XuanhuanNames.xml`) are original text written
+for this project and released under the repository's licence like the rest of the mod text. They are shown in place
+of the game's own names only while the game runs; the game's text is not redistributed beyond the original names
+needed to key the replacements.
+
 ## Screenshots
 
 Screenshots show Caves of Qud (c) Freehold Games running with this mod.

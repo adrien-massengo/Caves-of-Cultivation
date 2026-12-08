@@ -9,7 +9,7 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: release 0.6.0.** It passed automated engine checks and scripted in-game checks on Windows.
+> **Status: release 0.6.1.** It passed automated engine checks and scripted in-game checks on Windows.
 > Back up your saves before installing.
 
 ## What it is
@@ -43,7 +43,8 @@ stories.
 - **Elemental shader animations** (optional mod): 25 elemental "matters" with their own shapes, motion and colours,
   drawn as full-map effects for attacks, techniques, Domains, ultimates, auras, summons and evolutions.
 - **Xuanhuan visual overhaul** (optional mod): original tiles for the base game, connected walls, a high-resolution
-  tile layer, a themed interface, and (optional) animated tiles and visible equipment on human NPCs.
+  tile layer, a themed interface, original item art (0.6.1), and (optional) animated tiles and visible equipment on
+  NPCs, humanoid Monster forms and your own character.
 - **Presentation and information options** (since 0.5.6, all optional): coloured ground, clearer remembered areas,
   drawn flames on burning things, speech bubbles, health bars, red and green rings, an Amber interface theme, ability,
   mutation and skill explanations, key stats on Look, an optional Always Award XP rule, and an "Integrated Xuanhuan
@@ -62,6 +63,11 @@ stories.
   Holy / Demonic variants, evolution animations regenerated, and, in the Xuanhuan companion, new art for the people and
   creatures of the base game. Sprites are now sharp in character creation, menus and portraits, and the species list
   of character creation shows each species in its own colours.
+- **Xuanhuan arsenal and world identity** (new in 0.6.1, optional, on by default): the items of the base game get
+  cultivation-world names and descriptions and its creatures thematic names, shown only (saves keep the original
+  names); with the Xuanhuan companion, original art for the items and visible equipment on NPCs, humanoid Monster forms
+  and (option *Player equipment*) your own character. Glossaries: [items](docs/GLOSSARY_ITEMS.md),
+  [creatures](docs/GLOSSARY_CREATURES.md).
 - **Title screen**: original Caves of Cultivation title art on the main menu; the option "Title screen art" (Options →
   Caves of Cultivation, section Existing Visual Settings) turns it off and brings back the original title at once.
 
@@ -80,9 +86,9 @@ Screenshots show Caves of Qud (c) Freehold Games running with this mod (see
 
 | Folder | Mod (install folder name) | Required? |
 |---|---|---|
-| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.6.0 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
+| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.6.1 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
 | `mods/QebCelestialFx/` | Celestial Effects, the elemental shader animations, version 0.5.4 (`qeb.fx.celestial`) | optional; needs Qud Shader Library |
-| `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.6.0 (`qeb.visual.xuanhuan`) | optional |
+| `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.6.1 (`qeb.visual.xuanhuan`) | optional |
 | `fx/` | shader sources of the effects mod and the Unity editor script that builds its shader bundle | for building only |
 | `tools/` | `validate_mods.py` (static checks) and `build_release.py` (builds the install ZIPs) | for building only |
 | `docs/` | gameplay guide, world spawning, factions, options, building notes, known limitations | |
@@ -123,7 +129,7 @@ Effects simply stays idle and the gameplay mod plays its own simpler tile effect
 - On the first launch after installing the shader animations, the first uses of some effects can stall the game
   for up to about a second while the graphics driver compiles shaders; later launches are smooth.
 - Balance values are design targets, not the result of long play-testing.
-- **Testing of 0.6.0**: automated engine checks and scripted in-game runs only; no human play-testing.
+- **Testing of 0.6.1**: automated engine checks and scripted in-game runs only; no human play-testing.
 - **Existing characters**: nothing is awarded or taken away retroactively. From 0.5.5 their next level-up pays the
   Intelligence-based skill points; their skill points, skills and attributes are kept as they are. (From 0.5.4: a
   character that has not evolved yet and is level 4 on one of the eleven original species' two historical branches
@@ -150,6 +156,8 @@ Full list: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 - Internal IDs are unchanged, so characters made with earlier versions of the gameplay mod load as before, with the
   attributes, skill points and skills they had. The Intelligence-based skill points apply from the next level-up and
   the attribute rule of 0.5.4 from the next evolution; no saved field was added.
+- **0.6.1**: nothing is added to saves; item and creature names are only shown, so a save keeps its original names
+  and loads without 0.6.1.
 - **0.6.0**: existing saves load; areas generated from then on can hold wild cultivation monsters, and the twelve
   new factions are added to the save with their starting reputation when it is loaded. **A save that contains wild
   cultivation monsters needs the gameplay mod**, like a Monster save.
@@ -165,8 +173,8 @@ Full list: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
   mods store nothing in saves and can be removed at any time. **Monster characters, and since 0.6.0 any save that
   contains wild cultivation monsters, need the gameplay mod**: do not load such a save without it.
 - **Roll back:** quit, restore the save backup you made before installing or updating, delete the mod folders and
-  extract the previous release's ZIPs (for 0.6.0: the 0.5.7 gameplay ZIP and the Xuanhuan 0.5.6 ZIP; Celestial
-  Effects is unchanged). A save made with 0.6.0 that already holds wild cultivation monsters should not be loaded under
+  extract the previous release's ZIPs (for 0.6.1: the 0.6.0 gameplay and Xuanhuan ZIPs; for 0.6.0: the 0.5.7
+  gameplay ZIP and the Xuanhuan 0.5.6 ZIP; Celestial Effects is unchanged). A save made with 0.6.0 that already holds wild cultivation monsters should not be loaded under
   0.5.7: restore the save backup instead. Rolling
   back to 0.5.4 brings back its flat 25 skill points per level; points already earned stay.
 

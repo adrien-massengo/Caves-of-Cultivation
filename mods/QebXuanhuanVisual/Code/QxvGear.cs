@@ -36,6 +36,31 @@
 // them. Anchor regions (SPRITE_TECH_SPEC.md section 5) are checked against the creature art statically by
 // scripts/v060/render/gear_fit.py; overlays are unchanged and still drawn only for humanoid NPCs, never for tiles under
 // "QEB/" (Monster forms and the living-world Monsters).
+//
+// v0.6.1 (Workstream B, Xuanhuan Arsenal) - extended, same architecture (after-render snapshot, triple buffer, one
+// batched mesh, per-blueprint cache, <= 33 scans per second, visible lit cells only, MaxNpc):
+//  * 42 overlay sprites: the 15 above (names, indices and meanings unchanged, open-face hood/helm kept) + 27 new ones
+//    so that every catalogue overlay class has its own sprite (scripts/v061/gear/gear_art.py; Sprites below = atlas
+//    order = gear_index.txt "S" row). Slots: back, body, feet, bracers, gloves, face, head, shield, off hand, main hand,
+//    floating relic (MaxLayer 11).
+//  * Overlay class per blueprint from Textures/QebGear/gear_index.txt (QxvGearData; catalogue "overlay" field +
+//    B's overrides; '-' = never drawn). Blueprints outside the index (other mods) use the part-based fallback below
+//    (Classify), which keeps the v0.5.6 rules. Cached per blueprint (spriteOf), cleared on Init.
+//  * The player is dressed under OptionQebPlayerEquipment (default No), independently of OptionQebNpcEquipment.
+//    The player's own cell is exempt from the light test (Cell.Render draws the player in the dark too).
+//  * Monster forms (tiles under "QEB/", the player's forms and the living-world QEB_Wild_* NPCs) are dressed only
+//    where the form's body-plan row allows (QxvGearData.FormOf: drawn slot groups + anchor offsets measured from the
+//    form art by scripts/v061/gear/gear_data.py). Unknown QEB/ tiles are never dressed. Other figures: the v0.5.6
+//    humanoid test, now also accepting the five base humanoid anatomies by name, so that a humanoid who lost both
+//    arms keeps hat and boots (body-part loss itself needs no code: a lost part drops its equipment).
+//  * Natural weapons and natural gear (IsNatural, DefaultBehavior) are never drawn; items in the "Thrown Weapon"
+//    slot are not drawn; weapons are drawn only from Hand and Missile Weapon parts (the actually equipped item).
+//    Dual wielding: main + mirrored off hand; more than two hands: the primary and the first other hand only;
+//    two-handed weapons (UsesTwoSlots or held by 2+ hands) suppress the off-hand weapon.
+//  * Unidentified items (Examiner.EpistemicStatus != 2, read only, never computed here) of the energy gun classes are
+//    drawn as their mundane class, so an overlay never reveals more than the unknown item's category.
+//  * Vertical fit for figures outside QEB/ (QxvGearView.Fit) also moves torso pieces and hand-held items between the
+//    head and feet offsets (0 for figures on the anchors, i.e. the v0.6.0 placement for 162 of 206 NPC tiles).
 using System;
 using System.Collections.Generic;
 using ConsoleLib.Console;
@@ -54,17 +79,54 @@ namespace QebXuanhuanVisual
     public static class QxvGear
     {
         public const string OptionGear = "OptionQebNpcEquipment";
+        public const string OptionPlayerGear = "OptionQebPlayerEquipment";
         internal const string OwnerKey = "QXV.Gear.Owner";
-        internal const int MaxNpc = 64, MaxLayer = 8;
-        // Sprite order = scripts/v056/art/gear_art.py NAMES.
-        internal static readonly string[] Sprites = { "cloak", "robe", "lamellar", "boots", "mask", "hood", "helm", "shield",
-                                                      "blade", "dagger", "axe", "blunt", "polearm", "bow", "gun" };
+        internal const int MaxNpc = 64, MaxLayer = 11;
+        // Sprite order = atlas order = scripts/v061/gear/gearlib.py SPRITES (first 15: scripts/v056/art/gear_art.py NAMES).
+        internal static readonly string[] Sprites = {
+            "cloak", "robe", "lamellar", "boots", "mask", "hood", "helm", "shield", "blade", "dagger", "axe", "blunt", "polearm", "bow", "gun",
+            "blade_curved", "blade_great", "axe_great", "hammer", "hammer_great", "mace", "club", "staff", "spear", "whip", "fist", "crossbow",
+            "gun_pistol", "gun_pistol_energy", "gun_long", "gun_long_energy", "gun_heavy", "shield_heavy", "armor_light", "armor_medium",
+            "armor_heavy", "back", "circlet", "eyewear", "gloves", "bracer", "floating" };
         const byte SCloak = 0, SRobe = 1, SLamellar = 2, SBoots = 3, SMask = 4, SHood = 5, SHelm = 6, SShield = 7,
-                   SBlade = 8, SDagger = 9, SAxe = 10, SBlunt = 11, SPolearm = 12, SBow = 13, SGun = 14, SNone = 255;
+                   SBlade = 8, SDagger = 9, SAxe = 10, SBlunt = 11, SPolearm = 12, SBow = 13, SGun = 14,
+                   SBladeGreat = 16, SAxeGreat = 17, SHammerGreat = 19, SWhip = 24, SGunPistol = 27, SGunPistolEnergy = 28,
+                   SGunLong = 29, SGunLongEnergy = 30, SGunHeavy = 31, SShieldHeavy = 32, SGloves = 39, SBracer = 40,
+                   SFloating = 41, SNone = 255;
+        // Draw ranks, back to front.
+        const int RBack = 0, RBody = 1, RFeet = 2, RBracer = 3, RGloves = 4, RFace = 5, RHead = 6, RShield = 7, ROff = 8, RMain = 9, RFloat = 10;
+        // Anchors (which offset moves a sprite): head, body, hand, feet, floating.
+        internal const byte AHead = 0, ABody = 1, AHand = 2, AFeet = 3, AFloat = 4;
+        internal static readonly int[] GroupOf = new int[Sprites.Length];
+        internal static readonly byte[] AnchorOf = new byte[Sprites.Length];
+        static readonly int[] RankOf = new int[Sprites.Length];
+
+        static QxvGear()
+        {
+            for (int i = 0; i < Sprites.Length; i++)
+            {
+                string s = Sprites[i];
+                int g; byte a; int r;
+                switch (s)
+                {
+                    case "hood": case "helm": case "circlet": g = QxvGearData.GHead; a = AHead; r = RHead; break;
+                    case "mask": case "eyewear": g = QxvGearData.GFace; a = AHead; r = RFace; break;
+                    case "robe": case "lamellar": case "armor_light": case "armor_medium": case "armor_heavy": g = QxvGearData.GBody; a = ABody; r = RBody; break;
+                    case "cloak": case "back": g = QxvGearData.GBack; a = ABody; r = RBack; break;
+                    case "boots": g = QxvGearData.GFeet; a = AFeet; r = RFeet; break;
+                    case "gloves": g = QxvGearData.GArms; a = AHand; r = RGloves; break;
+                    case "bracer": g = QxvGearData.GArms; a = ABody; r = RBracer; break;
+                    case "shield": case "shield_heavy": g = QxvGearData.GOff; a = AHand; r = RShield; break;
+                    case "floating": g = QxvGearData.GFloat; a = AFloat; r = RFloat; break;
+                    default: g = QxvGearData.GMain; a = AHand; r = RMain; break;          // weapons
+                }
+                GroupOf[i] = g; AnchorOf[i] = a; RankOf[i] = r;
+            }
+        }
 
         // Diagnostics (read by tests; never saved).
-        public static int Dressed, Layers, Candidates, Faults;
-        public static bool Running, Failed;
+        public static int Dressed, Layers, Candidates, Faults, FormsDressed, Fallbacks;
+        public static bool Running, Failed, PlayerDressed, NpcOn, PlayerOn;
         public static string Note = "";
 
         internal static readonly object Token = new object();
@@ -73,12 +135,18 @@ namespace QebXuanhuanVisual
         {
             public int Count, LayerCount;
             public readonly int[] X = new int[MaxNpc], Y = new int[MaxNpc], First = new int[MaxNpc], N = new int[MaxNpc];
-            public readonly string[] Tile = new string[MaxNpc];
-            public readonly bool[] Flip = new bool[MaxNpc];
+            public readonly string[] Tile = new string[MaxNpc], Form = new string[MaxNpc], Who = new string[MaxNpc];
+            public readonly bool[] Flip = new bool[MaxNpc], UseFit = new bool[MaxNpc], Player = new bool[MaxNpc];
+            public readonly sbyte[] OHead = new sbyte[MaxNpc], OHeadX = new sbyte[MaxNpc], OBody = new sbyte[MaxNpc],
+                                    OHand = new sbyte[MaxNpc], OFeet = new sbyte[MaxNpc];
             public readonly byte[] Spr = new byte[MaxNpc * MaxLayer];
             public readonly bool[] Mir = new bool[MaxNpc * MaxLayer];
             public readonly Color32[] Tint = new Color32[MaxNpc * MaxLayer];
-            public void Clear() { Count = 0; LayerCount = 0; Array.Clear(Tile, 0, Tile.Length); }
+            public void Clear()
+            {
+                Count = 0; LayerCount = 0;
+                Array.Clear(Tile, 0, Tile.Length); Array.Clear(Form, 0, Form.Length); Array.Clear(Who, 0, Who.Length);
+            }
         }
 
         // Triple buffer: the game thread fills `work`, Publish swaps it with `ready`; the UI thread swaps `ready` into `front`.
@@ -102,23 +170,26 @@ namespace QebXuanhuanVisual
 
         static bool registered, registeredUi;
         static int nextRead, nextScan;
-        static bool optOn, bqStep, bqKnown, bqActive;
+        static bool optNpc, optPlayer, bqStep, bqKnown, bqActive;
         static string lastZone;
         static readonly List<BodyPart> parts = new List<BodyPart>(32);
         static readonly GameObject[] seenItem = new GameObject[24];
         static readonly int[] seenHands = new int[24];
-        static readonly Dictionary<string, int> kindOf = new Dictionary<string, int>(256, StringComparer.Ordinal);
-        // per-NPC scratch, indexed by draw rank: 0 cloak, 1 body, 2 boots, 3 mask, 4 head, 5 shield, 6 off hand, 7 main hand
+        static readonly Dictionary<string, byte> spriteOf = new Dictionary<string, byte>(512, StringComparer.Ordinal);
+        // per-figure scratch, indexed by draw rank
         static readonly byte[] rankSpr = new byte[MaxLayer];
         static readonly Color32[] rankTint = new Color32[MaxLayer];
+        static readonly HashSet<string> humanoidAnatomies = new HashSet<string>(StringComparer.Ordinal)
+            { "Humanoid", "TailedBiped", "HumanoidRobot", "WoodenHumanoid", "HumanoidWithHandsFace" };   // Base/Bodies.xml
 
         [ModSensitiveCacheInit]
         public static void Init()
         {
             try
             {
-                Failed = false; Dressed = 0; Layers = 0; Candidates = 0; Note = "";
-                nextRead = 0; nextScan = 0; bqKnown = false; lastZone = null; kindOf.Clear();
+                Failed = false; Dressed = 0; Layers = 0; Candidates = 0; FormsDressed = 0; Fallbacks = 0; PlayerDressed = false; Note = "";
+                nextRead = 0; nextScan = 0; bqKnown = false; lastZone = null; spriteOf.Clear();
+                QxvGearData.Reset();
                 lock (Gate) { work.Clear(); ready.Clear(); front.Clear(); fresh = true; publishedNonEmpty = false; }
                 AppDomain.CurrentDomain.SetData(OwnerKey, Token);
                 if (!registered) { registered = true; XRLCore.RegisterAfterRenderCallback(AfterRender); }
@@ -128,20 +199,28 @@ namespace QebXuanhuanVisual
             catch (Exception x)
             {
                 Failed = true;
-                MetricsManager.LogInfo("QXV gear: init failed, NPC equipment overlay off: " + x.Message);
+                MetricsManager.LogInfo("QXV gear: init failed, equipment overlay off: " + x.Message);
             }
         }
 
         static bool IsYes(string v) { return string.Equals(v, "Yes", StringComparison.OrdinalIgnoreCase); }
 
+        // Either overlay option on (the view's switch).
         internal static bool ReadOption()
         {
-            try { return IsYes(XRL.UI.Options.GetOption(OptionGear, "No")); } catch (Exception) { return false; }
+            try { return IsYes(XRL.UI.Options.GetOption(OptionGear, "No")) || IsYes(XRL.UI.Options.GetOption(OptionPlayerGear, "No")); }
+            catch (Exception) { return false; }
         }
 
         static void ReadOptions()
         {
-            optOn = ReadOption();
+            try
+            {
+                optNpc = IsYes(XRL.UI.Options.GetOption(OptionGear, "No"));
+                optPlayer = IsYes(XRL.UI.Options.GetOption(OptionPlayerGear, "No"));
+            }
+            catch (Exception) { optNpc = false; optPlayer = false; }
+            NpcOn = optNpc; PlayerOn = optPlayer;
             try
             {
                 if (!bqKnown) { bqActive = QxvMods.IsActive(QxvMods.BrightQudId); bqKnown = true; }
@@ -156,7 +235,7 @@ namespace QebXuanhuanVisual
         static void PublishEmpty()
         {
             if (!publishedNonEmpty) return;
-            work.Clear(); Publish(); publishedNonEmpty = false; Dressed = 0; Layers = 0;
+            work.Clear(); Publish(); publishedNonEmpty = false; Dressed = 0; Layers = 0; PlayerDressed = false;
         }
 
         // Game thread, after Zone.Render and before the buffer is drawn.
@@ -167,7 +246,7 @@ namespace QebXuanhuanVisual
             {
                 int now = Environment.TickCount;
                 if (unchecked(now - nextRead) >= 0) { ReadOptions(); nextRead = unchecked(now + 250); }
-                if (!optOn || bqStep) { Running = false; PublishEmpty(); return; }
+                if ((!optNpc && !optPlayer) || bqStep) { Running = false; PublishEmpty(); return; }
                 if (!registeredUi && GameManager.Instance != null) { registeredUi = true; GameManager.Instance.uiQueue.queueTask(QxvGearView.Ensure); }
                 Zone z = core?.Game?.ZoneManager?.ActiveZone;
                 ConsoleChar[,] b = buf?.Buffer;
@@ -176,6 +255,7 @@ namespace QebXuanhuanVisual
                 bool zoneChanged = !string.Equals(zid, lastZone, StringComparison.Ordinal);
                 if (!zoneChanged && unchecked(now - nextScan) < 0) return;       // at most ~33 scans per second
                 nextScan = unchecked(now + 30); lastZone = zid;
+                QxvGearData.EnsureLoaded();                                      // once (file read on the first scan)
                 Running = true;
                 Scan(z, b, work);
                 publishedNonEmpty = work.Count > 0;
@@ -192,81 +272,131 @@ namespace QebXuanhuanVisual
         static void Scan(Zone z, ConsoleChar[,] b, Frame f)
         {
             f.Clear();
-            int dressed = 0, cand = 0;
+            int dressed = 0, cand = 0, forms = 0;
+            bool playerDressed = false;
             if (!z.IsWorldMap())
             {
                 int w = Math.Min(Math.Min(80, z.Width), b.GetLength(0)), h = Math.Min(Math.Min(25, z.Height), b.GetLength(1));
-                for (int x = 0; x < w && f.Count < MaxNpc; x++)
+                GameObject pl = The.Player;
+                Cell pc = pl?.CurrentCell;
+                int px = -1, py = -1;
+                if (pc != null && ReferenceEquals(pc.ParentZone, z)) { px = pc.X; py = pc.Y; }
+                // The player first, so MaxNpc never crowds the player out.
+                if (optPlayer && px >= 0 && px < w && py >= 0 && py < h)
                 {
-                    for (int y = 0; y < h && f.Count < MaxNpc; y++)
+                    int r = Consider(z, b, px, py, f, true);
+                    if (r > 0) { cand++; if (r > 1) { dressed++; playerDressed = true; if (f.Form[f.Count - 1] != null) forms++; } }
+                }
+                if (optNpc)
+                {
+                    for (int x = 0; x < w && f.Count < MaxNpc; x++)
                     {
-                        if (!z.GetExplored(x, y) || !z.GetVisibility(x, y) || (int)z.GetLight(x, y) <= 1) continue;
-                        ConsoleChar ch = b[x, y];
-                        if (ch == null || ch._Char != '\0' || ch._Tile == null) continue;
-                        Cell c = z.GetCell(x, y);
-                        if (c == null) continue;
-                        int n = c.Objects.Count;
-                        if (n == 0) continue;
-                        GameObject[] arr = c.Objects.GetArray();
-                        GameObject top = null;
-                        int best = int.MinValue;
-                        for (int i = 0; i < n; i++)
+                        for (int y = 0; y < h && f.Count < MaxNpc; y++)
                         {
-                            GameObject o = arr[i];
-                            Render r = o?.Render;
-                            if (r == null || r.Never || !r.Visible) continue;
-                            if (r.RenderLayer >= best) { best = r.RenderLayer; top = o; }
+                            if (x == px && y == py) continue;
+                            int r = Consider(z, b, x, y, f, false);
+                            if (r > 0) { cand++; if (r > 1) { dressed++; if (f.Form[f.Count - 1] != null) forms++; } }
                         }
-                        if (top == null || top.Brain == null || top.Body == null || top.IsPlayer()) continue;
-                        cand++;
-                        if (Dress(top, ch, x, y, f)) dressed++;
                     }
                 }
             }
-            Dressed = dressed; Layers = f.LayerCount; Candidates = cand;
+            Dressed = dressed; Layers = f.LayerCount; Candidates = cand; FormsDressed = forms; PlayerDressed = playerDressed;
         }
 
-        const int KShield = 1, KMissile = 2, KBow = 4, KMelee = 8, KArmor = 16, KHeavyBody = 32, KHeavyHead = 64,
-                  KBlade = 128, KDagger = 256, KAxe = 512;
+        // 0 = no candidate, 1 = candidate not dressed, 2 = dressed (one entry appended to f).
+        static int Consider(Zone z, ConsoleChar[,] b, int x, int y, Frame f, bool playerCell)
+        {
+            if (!z.GetExplored(x, y) || !z.GetVisibility(x, y)) return 0;
+            if (!playerCell && (int)z.GetLight(x, y) <= 1) return 0;
+            ConsoleChar ch = b[x, y];
+            if (ch == null || ch._Char != '\0' || ch._Tile == null) return 0;
+            Cell c = z.GetCell(x, y);
+            if (c == null) return 0;
+            int n = c.Objects.Count;
+            if (n == 0) return 0;
+            GameObject[] arr = c.Objects.GetArray();
+            GameObject top = null;
+            int best = int.MinValue;
+            for (int i = 0; i < n; i++)
+            {
+                GameObject o = arr[i];
+                Render r = o?.Render;
+                if (r == null || r.Never || !(r.Visible || (playerCell && o.IsPlayer()))) continue;
+                if (r.RenderLayer >= best) { best = r.RenderLayer; top = o; }
+            }
+            if (top == null || top.Brain == null || top.Body == null) return 0;
+            if (top.IsPlayer() != playerCell) return 0;
+            return Dress(top, ch, x, y, f, playerCell) ? 2 : 1;
+        }
 
-        static int Kind(GameObject e)
+        // ---- overlay class of an item ---------------------------------------------------------------------------
+        static byte SpriteOfItem(GameObject e)
         {
             string bp = e.Blueprint ?? "";
-            int k;
-            if (kindOf.TryGetValue(bp, out k)) return k;
-            k = 0;
-            if (e.HasPart("Shield")) k |= KShield;
-            if (e.GetPart<MissileWeapon>() != null) { k |= KMissile; if (e.HasTag("Bow")) k |= KBow; }
-            MeleeWeapon mw = e.GetPart<MeleeWeapon>();
-            if (mw != null)
-            {
-                k |= KMelee;
-                string s = mw.Skill ?? "";
-                if (s == "LongBlades") k |= KBlade;
-                else if (s == "ShortBlades") k |= KDagger;
-                else if (s == "Axe") k |= KAxe;
-            }
+            byte s;
+            if (spriteOf.TryGetValue(bp, out s)) return s;
+            s = QxvGearData.ClassOf(bp);
+            if (s == QxvGearData.NotDrawn) s = SNone;
+            else if (s == QxvGearData.Unknown) { s = Classify(e); Fallbacks++; }
+            if (spriteOf.Count >= 2048) spriteOf.Clear();
+            spriteOf[bp] = s;
+            return s;
+        }
+
+        // Part-based fallback for blueprints outside the index (other mods): the v0.5.6 rules, refined by slot.
+        static byte Classify(GameObject e)
+        {
+            Shield sh = e.GetPart<Shield>();
+            if (sh != null) return sh.AV >= 3 ? SShieldHeavy : SShield;
             Armor ar = e.GetPart<Armor>();
             if (ar != null)
             {
-                k |= KArmor;
                 int av = ar.AV, dv = ar.DV;
-                if (av >= 4 || (av >= 3 && dv < 0)) k |= KHeavyBody;
-                if (av >= 2 || dv < 0) k |= KHeavyHead;
+                switch (ar.WornOn)
+                {
+                    case "Body": return (av >= 4 || (av >= 3 && dv < 0)) ? SLamellar : SRobe;
+                    case "Head": return (av >= 2 || dv < 0) ? SHelm : SHood;
+                    case "Face": return SMask;
+                    case "Back": return SCloak;
+                    case "Feet": return SBoots;
+                    case "Hands": return SGloves;
+                    case "Arm": return SBracer;
+                    case "Floating Nearby": return SFloating;
+                }
             }
-            if (kindOf.Count >= 2048) kindOf.Clear();
-            kindOf[bp] = k;
-            return k;
+            MissileWeapon mw = e.GetPart<MissileWeapon>();
+            if (mw != null)
+            {
+                if (e.HasTag("Bow")) return SBow;
+                string sk = mw.Skill ?? "";
+                if (sk == "Pistol") return SGunPistol;
+                if (sk == "HeavyWeapons") return SGunHeavy;
+                return SGun;
+            }
+            MeleeWeapon me = e.GetPart<MeleeWeapon>();
+            if (me != null)
+            {
+                bool two = e.UsesTwoSlots;
+                switch (me.Skill ?? "")
+                {
+                    case "LongBlades": return two ? SBladeGreat : SBlade;
+                    case "ShortBlades": return SDagger;
+                    case "Axe": return two ? SAxeGreat : SAxe;
+                    case "Cudgel": return two ? SHammerGreat : SBlunt;
+                    case "Whip": case "Chain": return SWhip;
+                }
+                return two ? SPolearm : SBlunt;
+            }
+            return SNone;
         }
 
-        static byte WeaponSprite(int k, bool twoHanded)
+        // An item the player does not understand shows only its general class (energy guns look like mundane ones).
+        static byte Disguise(byte s, GameObject e)
         {
-            if ((k & KMissile) != 0) return (k & KBow) != 0 ? SBow : SGun;
-            if ((k & KBlade) != 0) return SBlade;
-            if (twoHanded) return SPolearm;
-            if ((k & KDagger) != 0) return SDagger;
-            if ((k & KAxe) != 0) return SAxe;
-            return SBlunt;
+            if (s != SGunLongEnergy && s != SGunPistolEnergy) return s;
+            Examiner ex = e.GetPart<Examiner>();
+            if (ex == null || ex.EpistemicStatus == 2) return s;
+            return s == SGunLongEnergy ? SGunLong : SGunPistol;
         }
 
         // Item tint: the item's own foreground colour, half way from white; greys and black keep the art's own tones.
@@ -292,29 +422,46 @@ namespace QebXuanhuanVisual
             rankTint[rank] = TintOf(e);
         }
 
-        static bool Dress(GameObject o, ConsoleChar ch, int x, int y, Frame f)
+        static bool Dress(GameObject o, ConsoleChar ch, int x, int y, Frame f, bool isPlayer)
         {
             string tile = ch._Tile;
-            if (tile.StartsWith("QEB/", StringComparison.OrdinalIgnoreCase)) return false;
-            if (o.HasPart("QebEvolutionPart")) return false;
-            string geno = o.GetGenotype();
-            if (geno != null && (string.Equals(geno, "Monster", StringComparison.OrdinalIgnoreCase)
-                                 || string.Equals(geno, "qeb.genotype.monster", StringComparison.OrdinalIgnoreCase))) return false;
+            QxvFormPlan plan = null;
+            int mask;
+            if (tile.StartsWith("QEB/", StringComparison.OrdinalIgnoreCase))
+            {
+                // Monster forms and the living-world Monsters: only what the form's body plan allows.
+                plan = QxvGearData.FormOf(tile);
+                if (plan == null || plan.Mask == 0) return false;
+                mask = plan.Mask;
+            }
+            else
+            {
+                if (o.HasPart("QebEvolutionPart")) return false;
+                string geno = o.GetGenotype();
+                if (geno != null && (string.Equals(geno, "Monster", StringComparison.OrdinalIgnoreCase)
+                                     || string.Equals(geno, "qeb.genotype.monster", StringComparison.OrdinalIgnoreCase))) return false;
+                mask = QxvGearData.GAll;
+            }
             Body body = o.Body;
             if (body.GetBody() == null) return false;
             parts.Clear();
             body.GetParts(parts);
-            int heads = 0, arms = 0, hands = 0, feet = 0, foot = 0;
-            for (int i = 0; i < parts.Count; i++)
+            if (plan == null)
             {
-                string t = parts[i]?.Type;
-                if (t == "Head") heads++;
-                else if (t == "Arm") arms++;
-                else if (t == "Hand") hands++;
-                else if (t == "Feet") feet++;
-                else if (t == "Foot") foot++;
+                int heads = 0, arms = 0, hands = 0, feet = 0, foot = 0;
+                for (int i = 0; i < parts.Count; i++)
+                {
+                    string t = parts[i]?.Type;
+                    if (t == "Head") heads++;
+                    else if (t == "Arm") arms++;
+                    else if (t == "Hand") hands++;
+                    else if (t == "Feet") feet++;
+                    else if (t == "Foot") foot++;
+                }
+                bool humanoid = foot == 0 && ((heads > 0 && arms > 0 && hands > 0 && feet > 0)
+                                              || (humanoidAnatomies.Contains(body.Anatomy ?? "") && (heads > 0 || feet > 0)));
+                if (!humanoid) return false;                                    // humanoid figures only
             }
-            if (heads == 0 || arms == 0 || hands == 0 || feet == 0 || foot > 0) return false;   // humanoid only
 
             for (int r = 0; r < MaxLayer; r++) rankSpr[r] = SNone;
             int seen = 0;
@@ -325,41 +472,38 @@ namespace QebXuanhuanVisual
                 GameObject e = p?.Equipped;
                 if (e == null || ReferenceEquals(e, p.DefaultBehavior) || e.IsNatural()) continue;
                 string t = p.Type;
+                if (t == "Thrown Weapon") continue;                             // carried for throwing, not shown
                 int dup = -1;
                 for (int j = 0; j < seen; j++) if (ReferenceEquals(seenItem[j], e)) { dup = j; break; }
                 if (dup >= 0) { if (t == "Hand") seenHands[dup]++; continue; }
                 if (seen < seenItem.Length) { seenItem[seen] = e; seenHands[seen] = t == "Hand" ? 1 : 0; seen++; }
-                int k = Kind(e);
-                switch (t)
+                byte s = SpriteOfItem(e);
+                if (s == SNone) continue;
+                int g = GroupOf[s];
+                if (g == QxvGearData.GMain)
                 {
-                    case "Body": if ((k & KArmor) != 0) Put(1, (k & KHeavyBody) != 0 ? SLamellar : SRobe, e); break;
-                    case "Head": if ((k & KArmor) != 0) Put(4, (k & KHeavyHead) != 0 ? SHelm : SHood, e); break;
-                    case "Back": if ((k & KArmor) != 0) Put(0, SCloak, e); break;
-                    case "Face": if ((k & KArmor) != 0) Put(3, SMask, e); break;
-                    case "Feet": if ((k & KArmor) != 0) Put(2, SBoots, e); break;
-                    case "Arm": if ((k & KShield) != 0) Put(5, SShield, e); break;
-                    case "Hand":
-                        if ((k & KShield) != 0) Put(5, SShield, e);
-                        else if ((k & KMelee) != 0 || (k & KMissile) != 0)
-                        {
-                            if (p.Primary && main == null) main = e;
-                            else if (off == null) off = e;
-                            else if (main == null) main = e;
-                        }
-                        break;
-                    case "Missile Weapon": if ((k & KMissile) != 0 && ranged == null) ranged = e; break;
+                    if (t == "Hand")
+                    {
+                        if (p.Primary && main == null) main = e;
+                        else if (off == null) off = e;
+                        else if (main == null) main = e;
+                    }
+                    else if (t == "Missile Weapon" && ranged == null) ranged = e;
+                    continue;                                                   // weapons on other parts are not drawn
                 }
+                if ((mask & g) == 0) continue;                                  // the body plan does not show this slot
+                Put(RankOf[s], Disguise(s, e), e);
             }
             for (int j = 0; j < seen; j++) seenItem[j] = null;
             bool mainTwo = main != null && (main.UsesTwoSlots || HandsOf(main) >= 2);
             if (main == null && off != null) { main = off; off = null; mainTwo = main.UsesTwoSlots; }
             if (ReferenceEquals(off, main)) off = null;
             if (main == null && ranged != null) { main = ranged; ranged = null; }
-            if (main != null) Put(7, WeaponSprite(Kind(main), mainTwo), main);
-            if (rankSpr[5] == SNone && !mainTwo)
+            if (main != null && (mask & QxvGearData.GMain) != 0) Put(RMain, Disguise(SpriteOfItem(main), main), main);
+            if (rankSpr[RShield] == SNone && !mainTwo && (mask & QxvGearData.GOff) != 0)
             {
                 GameObject second = off ?? ranged;
-                if (second != null) Put(6, WeaponSprite(Kind(second), false), second);
+                if (second != null) Put(ROff, Disguise(SpriteOfItem(second), second), second);
             }
 
             int first = f.LayerCount, nLayers = 0;
@@ -368,13 +512,24 @@ namespace QebXuanhuanVisual
                 if (rankSpr[r] == SNone) continue;
                 int at = first + nLayers;
                 f.Spr[at] = rankSpr[r];
-                f.Mir[at] = r == 6;                      // off-hand weapon: the main-hand sprite mirrored
+                f.Mir[at] = r == ROff;                   // off-hand weapon: the main-hand sprite mirrored
                 f.Tint[at] = rankTint[r];
                 nLayers++;
             }
             if (nLayers == 0) return false;
             int i2 = f.Count++;
             f.X[i2] = x; f.Y[i2] = y; f.Tile[i2] = tile; f.Flip[i2] = ch.HFlip; f.First[i2] = first; f.N[i2] = nLayers;
+            f.Player[i2] = isPlayer; f.Who[i2] = o.Blueprint;
+            if (plan != null)
+            {
+                f.UseFit[i2] = false; f.Form[i2] = plan.Form;
+                f.OHead[i2] = plan.Head; f.OHeadX[i2] = plan.HeadX; f.OBody[i2] = plan.Body; f.OHand[i2] = plan.Hand; f.OFeet[i2] = plan.Feet;
+            }
+            else
+            {
+                f.UseFit[i2] = true; f.Form[i2] = null;
+                f.OHead[i2] = 0; f.OHeadX[i2] = 0; f.OBody[i2] = 0; f.OHand[i2] = 0; f.OFeet[i2] = 0;
+            }
             f.LayerCount += nLayers;
             return true;
         }
@@ -389,6 +544,44 @@ namespace QebXuanhuanVisual
                 if (p != null && p.Type == "Hand" && ReferenceEquals(p.Equipped, e)) n++;
             }
             return n;
+        }
+
+        // TEST/diagnostics: the overlay layers last published for map cell (x, y) ("" when none). Any thread.
+        public static string Describe(int x, int y)
+        {
+            lock (Gate)
+            {
+                Frame f = fresh ? ready : front;
+                for (int i = 0; i < f.Count; i++)
+                {
+                    if (f.X[i] != x || f.Y[i] != y) continue;
+                    System.Text.StringBuilder sb = new System.Text.StringBuilder(160);
+                    sb.Append(f.Player[i] ? "player " : "npc ").Append(f.Who[i]).Append(" tile=").Append(f.Tile[i])
+                      .Append(" form=").Append(f.Form[i] ?? "-").Append(" flip=").Append(f.Flip[i])
+                      .Append(f.UseFit[i] ? " offsets=fit" : " offsets=" + f.OHead[i] + "/" + f.OHeadX[i] + "/" + f.OBody[i] + "/" + f.OHand[i] + "/" + f.OFeet[i])
+                      .Append(" layers=");
+                    for (int j = 0; j < f.N[i]; j++)
+                    {
+                        int at = f.First[i] + j;
+                        int s = f.Spr[at];
+                        if (j > 0) sb.Append(',');
+                        sb.Append(s < Sprites.Length ? Sprites[s] : "?" + s);
+                        if (f.Mir[at]) sb.Append("(off)");
+                    }
+                    return sb.ToString();
+                }
+            }
+            return "";
+        }
+
+        // TEST/diagnostics: overlay class that a blueprint resolves to (index, fallback or "-"); game thread for live objects.
+        public static string ClassName(string blueprint)
+        {
+            QxvGearData.EnsureLoaded();
+            byte s = QxvGearData.ClassOf(blueprint);
+            if (s == QxvGearData.NotDrawn) return "-";
+            if (s == QxvGearData.Unknown) return "fallback";
+            return s < Sprites.Length ? Sprites[s] : "?";
         }
     }
 
@@ -472,13 +665,17 @@ namespace QebXuanhuanVisual
                 {
                     int x = f.X[i], y = f.Y[i];
                     string t = cur[x, y];
-                    if (!ReferenceEquals(t, f.Tile[i]) && !string.Equals(t, f.Tile[i], StringComparison.Ordinal)) continue;   // NPC no longer drawn there
+                    if (!ReferenceEquals(t, f.Tile[i]) && !string.Equals(t, f.Tile[i], StringComparison.Ordinal)) continue;   // figure no longer drawn there
                     ex3DSprite2 s = cells[x, y];
                     if (ReferenceEquals(s, null)) continue;
                     Vector3 c = s.transform.position;
                     float z = c.z - ZOffset;
-                    Vector2 fit = Fit(s.textureInfo);
-                    if (c.x - 8f < minX) minX = c.x - 8f; if (c.x + 8f > maxX) maxX = c.x + 8f;
+                    // Offsets in 24-row units = world units (a cell is 16x24 world units): measured on the displayed
+                    // texture (Fit) for ordinary figures, from the form's body-plan row for Monster forms.
+                    float oHead, oHeadX, oBody, oHand, oFeet;
+                    if (f.UseFit[i]) { Vector4 fit = Fit(s.textureInfo); oHead = fit.x; oFeet = fit.y; oBody = fit.z; oHand = fit.w; oHeadX = 0f; }
+                    else { oHead = f.OHead[i]; oHeadX = f.Flip[i] ? -f.OHeadX[i] : f.OHeadX[i]; oBody = f.OBody[i]; oHand = f.OHand[i]; oFeet = f.OFeet[i]; }
+                    if (c.x - 11f < minX) minX = c.x - 11f; if (c.x + 11f > maxX) maxX = c.x + 11f;
                     if (c.y - 18f < minY) minY = c.y - 18f; if (c.y + 18f > maxY) maxY = c.y + 18f;
                     if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
                     for (int j = 0; j < f.N[i]; j++)
@@ -488,13 +685,20 @@ namespace QebXuanhuanVisual
                         if (k >= u0.Length) continue;
                         bool mir = f.Mir[at] ^ f.Flip[i];
                         float a = mir ? u1[k] : u0[k], b = mir ? u0[k] : u1[k];
-                        // v0.6.0: head pieces follow a lower head, boots follow raised feet (Fit; 0 for figures on the anchors)
-                        float cy = c.y + (k == KMask || k == KHood || k == KHelm ? -fit.x : k == KBoots ? fit.y : 0f);
+                        float cx = c.x, cy = c.y;
+                        switch (QxvGear.AnchorOf[k])
+                        {
+                            case QxvGear.AHead: cy -= oHead; cx += oHeadX; break;     // head pieces follow a lower/offset head
+                            case QxvGear.AFloat: cy -= oHead; break;
+                            case QxvGear.ABody: cy -= oBody; break;
+                            case QxvGear.AHand: cy -= oHand; break;
+                            case QxvGear.AFeet: cy += oFeet; break;                   // boots follow raised feet
+                        }
                         int v = verts.Count;
-                        verts.Add(new Vector3(c.x - 8f, cy - 12f, z)); uvs.Add(new Vector2(a, v0));
-                        verts.Add(new Vector3(c.x - 8f, cy + 12f, z)); uvs.Add(new Vector2(a, v1));
-                        verts.Add(new Vector3(c.x + 8f, cy + 12f, z)); uvs.Add(new Vector2(b, v1));
-                        verts.Add(new Vector3(c.x + 8f, cy - 12f, z)); uvs.Add(new Vector2(b, v0));
+                        verts.Add(new Vector3(cx - 8f, cy - 12f, z)); uvs.Add(new Vector2(a, v0));
+                        verts.Add(new Vector3(cx - 8f, cy + 12f, z)); uvs.Add(new Vector2(a, v1));
+                        verts.Add(new Vector3(cx + 8f, cy + 12f, z)); uvs.Add(new Vector2(b, v1));
+                        verts.Add(new Vector3(cx + 8f, cy - 12f, z)); uvs.Add(new Vector2(b, v0));
                         Color32 tint = f.Tint[at];
                         for (int q = 0; q < 4; q++) { cols.Add(tint); tans.Add(Vector4.zero); nors.Add(Vector3.one); }
                         tris.Add(v); tris.Add(v + 1); tris.Add(v + 2); tris.Add(v); tris.Add(v + 2); tris.Add(v + 3);
@@ -534,16 +738,17 @@ namespace QebXuanhuanVisual
         // then sits about 1.5 rows below the head top); y = rows the boots move up when the feet end above row 21.5 (at
         // most 6). Both 0 for figures near the anchors (head top rows 0-4, feet ending on rows 22-24: 162 of the 206
         // current companion NPC tiles, scripts/v060/render/gear_fit.py), i.e. the v0.5.6 placement. Bounded cache.
-        const int KBoots = 3, KMask = 4, KHood = 5, KHelm = 6;
-        readonly Dictionary<exTextureInfo, Vector2> fitOf = new Dictionary<exTextureInfo, Vector2>(256);
+        // v0.6.1: z = torso pieces (row 12), w = hand-held items and gloves (row 16.5), interpolated linearly between the
+        // head offset (row 4) and the feet offset (row 21.5); 0 whenever x and y are 0 (scripts/v061/gear/gearlib.py fit_rows).
+        readonly Dictionary<exTextureInfo, Vector4> fitOf = new Dictionary<exTextureInfo, Vector4>(256);
         public static int FitShifted, FitMeasured;
 
-        Vector2 Fit(exTextureInfo t)
+        Vector4 Fit(exTextureInfo t)
         {
-            Vector2 r;
-            if (ReferenceEquals(t, null)) return Vector2.zero;
+            Vector4 r;
+            if (ReferenceEquals(t, null)) return Vector4.zero;
             if (fitOf.TryGetValue(t, out r)) return r;
-            r = Vector2.zero;
+            r = Vector4.zero;
             try
             {
                 Texture2D tex = t.texture;
@@ -560,12 +765,18 @@ namespace QebXuanhuanVisual
                         float u = 24f / h, topRow = top * u, bottomEdge = bottom * u;
                         r.x = topRow > 4.5f ? Mathf.Min(6f, Mathf.Round(topRow - 2.9f)) : 0f;
                         r.y = bottomEdge < 21.5f ? Mathf.Min(6f, Mathf.Round(23f - bottomEdge)) : 0f;
+                        if (r.x != 0f || r.y != 0f)
+                        {
+                            float lo = -r.y;
+                            r.z = Mathf.Round(r.x + (lo - r.x) * (8f / 17.5f));
+                            r.w = Mathf.Round(r.x + (lo - r.x) * (12.5f / 17.5f));
+                        }
                         FitMeasured++;
                         if (r.x != 0f || r.y != 0f) FitShifted++;
                     }
                 }
             }
-            catch (Exception) { r = Vector2.zero; }
+            catch (Exception) { r = Vector4.zero; }
             if (fitOf.Count >= 2048) fitOf.Clear();
             fitOf[t] = r;
             return r;
@@ -602,7 +813,7 @@ namespace QebXuanhuanVisual
             mr.sharedMaterial = mat;
             mr.enabled = false;
             ready = true;
-            MetricsManager.LogInfo("QXV gear: NPC equipment overlay on (" + Shader + ", queue " + mat.renderQueue + (atlasHd != null ? ", HD" : "") + ").");
+            MetricsManager.LogInfo("QXV gear: equipment overlay on (" + Shader + ", queue " + mat.renderQueue + ", " + QxvGear.Sprites.Length + " sprites" + (atlasHd != null ? ", HD" : "") + ").");
             return true;
         }
 

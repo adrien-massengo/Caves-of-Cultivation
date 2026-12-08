@@ -40,13 +40,11 @@ furniture/star-carousel-star-chart-r	1400	010	1	slowglow
 furniture/starship-1-power-core	800	0102	2	glow
 furniture/starship-1-viewer	1400	0102	2	slowglow
 furniture/techlamp6	800	0102	2	glow
-items/gear/great/machine	260	012	2	machine
 items/light/circle	800	0102	2	glow
 items/sw/art/hologram/1	800	010	1	glow
 items/sw/art/hologram/2	800	0102	2	glow
 items/sw/campfire	190	0102	2	flame
 items/sw/clockthing	260	012	2	machine
-items/sw/eve/crystal	650	0102	2	glint
 items/sw/firepan	190	0102	2	flame
 items/sw/forge	190	0102	2	flame
 items/sw/fusion/pumping/station	260	012	2	machine
@@ -73,7 +71,7 @@ items/sw/orb	800	0102	2	glow
 items/sw/pottedplant/ornate/1	1500	0102	2	sway
 items/sw/pottedplant/ornate/2	1500	0102	2	sway
 items/sw/pottedplant/ornate/3	1500	0102	2	sway
-items/sw/pump	260	01	1	machine
+items/sw/pump	260	012	2	machine
 items/sw/rough/gemstone	650	0102	2	glint
 items/sw/shekhinah/hologram	800	010	1	glow
 items/sw/solar/pumping/station	260	012	2	machine

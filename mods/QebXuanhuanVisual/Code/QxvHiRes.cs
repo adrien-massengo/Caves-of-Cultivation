@@ -52,6 +52,14 @@
 // forms "QEB/...", which also serve the living-world NPCs) are never touched. Creature keys without a base asset keep the
 // companion art. "Creatures/" is the base game's own folder for creature and NPC tiles (812 creature blueprints use it;
 // static census in evidence/v060/render/NOTES.md, A2); the interface side is QxvUiTiles.
+//
+// v0.6.1 (Workstream B) - item artwork switch (option OptionQebXuanhuanItemArt, default Yes, declared by the gameplay
+// mod's Options.xml with Requires OptionQebXuanhuanTiles==Yes; read here by ID only, as a string). The creature switch
+// is generalised to a folder mask (ReadBaseArtMask: FolderCreatures for "Creatures/", FolderItems for "Items/"): with
+// the item option No, every map cell whose key lies under "Items/" and is last provided by this companion shows the
+// base game's own texture for that key (BaseArt, no HD twin), exactly like the creature switch; QxvUiTiles does the
+// same for interface tiles and QxvAnimate does not animate those keys. Applies within one option read (<= 32 frames);
+// Yes restores the companion art and its HD twin. Keys without a base asset keep the companion art.
 using System;
 using System.Collections.Generic;
 using Kobold;
@@ -87,6 +95,9 @@ namespace QebXuanhuanVisual
         public const string OptionPresentation = "OptionQebXuanhuanTiles";
         public const string OptionCreatureArt = "OptionQebXuanhuanCreatureArt";
         public const string CreatureFolder = "creatures/";        // normalised key prefix of creature and NPC tiles
+        public const string OptionItemArt = "OptionQebXuanhuanItemArt";
+        public const string ItemFolder = "items/";                // normalised key prefix of item tiles (v0.6.1)
+        public const int FolderCreatures = 1, FolderItems = 2;     // base-art folder mask bits
         public const string KitLd = "QebKit/Walls/", KitHd = "QebKit/WallsHD/";
         const int W = 80, H = 25;
         const float CellW = 16f, CellH = 24f;
@@ -111,17 +122,42 @@ namespace QebXuanhuanVisual
         // creature textures resolved to base art. HdBilinear = HD textures are sampled bilinearly (minified + smooth).
         public static bool CreatureArtOff, HdBilinear = true;
         public static int CreatureBase;
+        // Item artwork switch (v0.6.1): ItemArtOff = applied state (presentation on, item art off); ItemBase = item
+        // textures resolved to base art.
+        public static bool ItemArtOff;
+        public static int ItemBase;
 
         // Effective creature-art setting shared with QxvUiTiles: the companion's creature art is shown only while both the
         // tile presentation and the creature artwork options are Yes.
         public static bool ReadCreatureArtOn()
         {
+            return (ReadBaseArtMask() & FolderCreatures) == 0;
+        }
+
+        // v0.6.1: folders whose companion keys show the base game's own art: the folder's artwork option is No, or the
+        // tile presentation is No (then both folders, so the interface tiles of QxvUiTiles match the map, which shows
+        // only base art through VanillaOn, as in v0.6.0; integration review fix). QxvHiRes itself reads the options
+        // separately; QxvAnimate is already off while the presentation is No.
+        public static int ReadBaseArtMask()
+        {
             try
             {
-                return !string.Equals(XRL.UI.Options.GetOption(OptionPresentation, "Yes"), "No", StringComparison.OrdinalIgnoreCase)
-                    && !string.Equals(XRL.UI.Options.GetOption(OptionCreatureArt, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
+                if (string.Equals(XRL.UI.Options.GetOption(OptionPresentation, "Yes"), "No", StringComparison.OrdinalIgnoreCase)) return FolderCreatures | FolderItems;
+                int m = 0;
+                if (string.Equals(XRL.UI.Options.GetOption(OptionCreatureArt, "Yes"), "No", StringComparison.OrdinalIgnoreCase)) m |= FolderCreatures;
+                if (string.Equals(XRL.UI.Options.GetOption(OptionItemArt, "Yes"), "No", StringComparison.OrdinalIgnoreCase)) m |= FolderItems;
+                return m;
             }
-            catch (Exception) { return true; }
+            catch (Exception) { return 0; }
+        }
+
+        // Base-art folder of a normalised key (0: not switchable).
+        public static int FolderOf(string normKey)
+        {
+            if (normKey == null) return 0;
+            if (normKey.StartsWith(CreatureFolder, StringComparison.Ordinal)) return FolderCreatures;
+            if (normKey.StartsWith(ItemFolder, StringComparison.Ordinal)) return FolderItems;
+            return 0;
         }
 
         // Which source each displayed key resolved to: 'v' base game art, 'c' companion (no base asset or toggle on),
@@ -179,7 +215,7 @@ namespace QebXuanhuanVisual
         readonly Dictionary<exTextureInfo, exTextureInfo> pair = new Dictionary<exTextureInfo, exTextureInfo>(512);
         Dictionary<exTextureInfo, int> charIndex;
         int frame;
-        bool optEnabled = true, optSmooth = true, optWalls = true, optPresentation = true, optCreature = true, optRead;
+        bool optEnabled = true, optSmooth = true, optWalls = true, optPresentation = true, optCreature = true, optItem = true, optRead;
         bool minify = true;                                        // twin drawn below its own size: bilinear allowed
 
         // Presentation toggle state (built lazily, only once the option is No).
@@ -246,8 +282,9 @@ namespace QebXuanhuanVisual
                 optWalls = !string.Equals(XRL.UI.Options.GetOption(OptionWalls, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
                 optPresentation = !string.Equals(XRL.UI.Options.GetOption(OptionPresentation, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
                 optCreature = !string.Equals(XRL.UI.Options.GetOption(OptionCreatureArt, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
+                optItem = !string.Equals(XRL.UI.Options.GetOption(OptionItemArt, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
             }
-            catch (Exception) { optEnabled = true; optSmooth = true; optWalls = true; optPresentation = true; optCreature = true; }
+            catch (Exception) { optEnabled = true; optSmooth = true; optWalls = true; optPresentation = true; optCreature = true; optItem = true; }
             PresentationOn = optPresentation;
         }
 
@@ -281,17 +318,19 @@ namespace QebXuanhuanVisual
                     bool want = optEnabled && !van && (Active ? scale >= ScaleOff : scale >= ScaleOn);
                     bool walls = optWalls && !van;
                     bool crOff = !van && !optCreature;
-                    if (want != Active || walls != WallsOn || van != VanillaOn || crOff != CreatureArtOff)
+                    bool itOff = !van && !optItem;
+                    if (want != Active || walls != WallsOn || van != VanillaOn || crOff != CreatureArtOff || itOff != ItemArtOff)
                     {
                         // The replacement of a cell depends on all switches: start again from the native state.
                         RestoreAll();
                         Active = want; WallsOn = walls; VanillaOn = van; CreatureArtOff = crOff; CreatureBase = 0;
+                        ItemArtOff = itOff; ItemBase = 0;
                         pair.Clear(); PairCount = 0; HdPairs = 0; WallPairs = 0;
                         Array.Clear(seen, 0, seen.Length);
                         lock (sourceOf) sourceOf.Clear();
                     }
                 }
-                if (!Active && !WallsOn && !VanillaOn && !CreatureArtOff) return;
+                if (!Active && !WallsOn && !VanillaOn && !CreatureArtOff && !ItemArtOff) return;
                 string[,] tiles = gm.CurrentTile;
                 for (int x = 0; x < W; x++)
                 {
@@ -344,14 +383,21 @@ namespace QebXuanhuanVisual
                 pair[info] = hd; PairCount++;
                 return hd;
             }
-            if (CreatureArtOff && tile != null)
+            if ((CreatureArtOff || ItemArtOff) && tile != null)
             {
-                // Creature artwork off: the base game's own creature/NPC texture (no HD twin) for companion creature keys.
+                // Creature / item artwork off: the base game's own texture (no HD twin) for companion keys of that folder.
                 string ck = NormKey(tile);
-                if (ck.StartsWith(CreatureFolder, StringComparison.Ordinal))
+                int fo = FolderOf(ck);
+                if ((fo == FolderCreatures && CreatureArtOff) || (fo == FolderItems && ItemArtOff))
                 {
                     hd = BaseArt(ck);
-                    if (!ReferenceEquals(hd, null)) { pair[info] = hd; PairCount++; CreatureBase++; return hd; }
+                    if (!ReferenceEquals(hd, null))
+                    {
+                        NoteSource(ck, 'v');          // also on a BaseArt cache hit (census after repeated switches)
+                        pair[info] = hd; PairCount++;
+                        if (fo == FolderCreatures) CreatureBase++; else ItemBase++;
+                        return hd;
+                    }
                 }
             }
             string path = null;

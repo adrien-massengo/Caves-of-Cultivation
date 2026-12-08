@@ -14,6 +14,10 @@ namespace QudEvolutionBenchmark
         public const string AlwaysAwardXP = "OptionQebAlwaysAwardXP";
         public const string XuanhuanTiles = "OptionQebXuanhuanTiles";
         public const string XuanhuanCreatureArt = "OptionQebXuanhuanCreatureArt";   // v0.6.0, read by the Xuanhuan companion
+        public const string XuanhuanItemArt = "OptionQebXuanhuanItemArt";           // v0.6.1, read by the Xuanhuan companion
+        public const string XuanhuanItemNames = "OptionQebXuanhuanItemNames";       // v0.6.1, item names and descriptions
+        public const string XuanhuanCreatureNames = "OptionQebXuanhuanCreatureNames"; // v0.6.1, base-game creature names
+        public const string PlayerEquipment = "OptionQebPlayerEquipment";           // v0.6.1, read by the Xuanhuan companion
         public const string ColouredGround = "OptionQebColouredGround";
         public const string ClearMemory = "OptionQebClearMemory";
         public const string AnimatedTiles = "OptionQebAnimatedTiles";
@@ -106,11 +110,15 @@ namespace QudEvolutionBenchmark
         {
             { QebPresentationOptions.XuanhuanTiles, "Yes" },
             { QebPresentationOptions.XuanhuanCreatureArt, "Yes" },   // v0.6.0; the world options are gameplay rules and are not touched
+            { QebPresentationOptions.XuanhuanItemArt, "Yes" },       // v0.6.1
+            { QebPresentationOptions.XuanhuanItemNames, "Yes" },     // v0.6.1
+            { QebPresentationOptions.XuanhuanCreatureNames, "Yes" }, // v0.6.1
             { QebPresentationOptions.ColouredGround, "Yes" },
             { QebPresentationOptions.ClearMemory, "Yes" },
             { QebPresentationOptions.AnimatedTiles, "Yes" },
             { QebPresentationOptions.BurningFlames, "Yes" },
             { QebPresentationOptions.NpcEquipment, "Yes" },
+            { QebPresentationOptions.PlayerEquipment, "Yes" },       // v0.6.1
             { QebPresentationOptions.TalkMarkers, "Yes" },
             { QebPresentationOptions.HealthBars, "Yes" },
             { QebPresentationOptions.ThreatRings, "Yes" },
@@ -134,7 +142,7 @@ namespace QudEvolutionBenchmark
             try
             {
                 Apply(Integrated);
-                await Popup.ShowAsync("{{W|Integrated Xuanhuan Experience}} applied.\n\nXuanhuan tiles and creature artwork, coloured ground, clearer remembered areas, animated tiles, drawn flames, visible NPC equipment, speech bubbles, health bars, threat rings, the Amber interface and the information features (including equipment comparison and the quest helper) are on. Change any of them below as you like. Always Award XP and the living-world options were not changed.",
+                await Popup.ShowAsync("{{W|Integrated Xuanhuan Experience}} applied.\n\nXuanhuan tiles, creature and item artwork, cultivation-world item and creature names, coloured ground, clearer remembered areas, animated tiles, drawn flames, visible NPC and player equipment, speech bubbles, health bars, threat rings, the Amber interface and the information features (including equipment comparison and the quest helper) are on. Change any of them below as you like. Always Award XP and the living-world options were not changed.",
                     CopyScrap: false, Capitalize: false, DimBackground: true, LogMessage: false);
             }
             catch (Exception x) { MetricsManager.LogWarning("QEB options: preset failed: " + x.Message); }

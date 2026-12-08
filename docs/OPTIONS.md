@@ -2,7 +2,7 @@
 
 All options of the gameplay mod are under **Options → Caves of Cultivation**, grouped under `=== … ===` headings,
 except reduced motion, which is under Accessibility. Every option can be changed during play. Option IDs are given for
-reference (they are what the game stores); none of them changed in 0.6.0.
+reference (they are what the game stores); none of them changed in 0.6.1.
 
 ## Progression
 
@@ -17,11 +17,30 @@ reference (they are what the game stores); none of them changed in 0.6.0.
 |---|---|---|
 | Xuanhuan replacement tiles (needs QEB Xuanhuan Visual) | `OptionQebXuanhuanTiles` | Yes |
 | **Xuanhuan creature and NPC artwork** (new in 0.6.0; needs QEB Xuanhuan Visual and its tiles option) | `OptionQebXuanhuanCreatureArt` | Yes |
-| Coloured ground, clearer remembered areas, animated tiles, drawn flames on burning things, visible NPC equipment | see the options screen | No |
+| **Xuanhuan item artwork** (new in 0.6.1; needs QEB Xuanhuan Visual and its tiles option) | `OptionQebXuanhuanItemArt` | Yes |
+| Visible NPC equipment (needs QEB Xuanhuan Visual) | `OptionQebNpcEquipment` | No |
+| **Player equipment** (new in 0.6.1; needs QEB Xuanhuan Visual) | `OptionQebPlayerEquipment` | No |
+| Coloured ground, clearer remembered areas, animated tiles, drawn flames on burning things | see the options screen | No |
 
 *Xuanhuan creature and NPC artwork* switches only the companion's art for the people and creatures of the base game:
 with it off they show the game's own art, while the companion's terrain, plants, items and walls stay. The Monster
 forms (yours and the wild ones) always keep their own art.
+
+*Xuanhuan item artwork* does the same for the companion's item art (the `Items/` tiles), on the map and in menus.
+*Visible NPC equipment* draws worn armour and held weapons on humans, humanoid NPCs and the humanoid Monster forms
+(other forms show a small floating relic); *Player equipment* does it for your own character.
+
+## Xuanhuan World Identity (new in 0.6.1)
+
+| Option | ID | Default |
+|---|---|---|
+| Xuanhuan item names and descriptions | `OptionQebXuanhuanItemNames` | Yes |
+| Xuanhuan creature names | `OptionQebXuanhuanCreatureNames` | Yes |
+
+No companion is needed. The names and descriptions are applied when the game shows an object and are never written
+into a save: switched off, the original names come back within one turn. See the glossaries
+([items](GLOSSARY_ITEMS.md), [creatures](GLOSSARY_CREATURES.md)). The *Integrated Xuanhuan Experience* preset turns on
+both, the item art and the player and NPC equipment.
 
 ## Living Cultivation World (new in 0.6.0)
 

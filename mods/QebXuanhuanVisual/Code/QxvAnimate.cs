@@ -25,6 +25,10 @@
 //    with it on it blocks on KeyEvent.WaitOne() until input, so nothing would animate anyway.
 //  * Bright Qud: steps aside when the mod "BrightQud" is active and its OptionBrightQudTileAnimation is Yes.
 //  * Off (or presentation toggle OptionQebXuanhuanTiles = No): the callback returns after one cached option check.
+//  * v0.6.1 (Workstream B): the v0.6.0 creature flag is generalised to a folder (QxvHiRes.FolderOf): keys under
+//    "Creatures/" are not animated while OptionQebXuanhuanCreatureArt is No and keys under "Items/" are not animated
+//    while OptionQebXuanhuanItemArt is No (QxvHiRes.ReadBaseArtMask), so a switched-off folder never shows companion
+//    animation frames over the base game's art.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -55,7 +59,7 @@ namespace QebXuanhuanVisual
             public string[] Frames;     // index 1..n: texture path of frame n; [0] unused (base tile)
             public uint Period;
             public byte[] Seq;
-            public bool Creature;       // v0.6.0: key under Creatures/ (not animated while the creature artwork option is off)
+            public int Folder;          // v0.6.1: QxvHiRes.FolderOf(key) (not animated while that folder's artwork option is off)
         }
 
         static readonly object Token = new object();
@@ -65,7 +69,8 @@ namespace QebXuanhuanVisual
         static readonly string[,] lastTile = new string[W, H];       // per-cell memo (reference compare)
         static readonly Anim[,] lastAnim = new Anim[W, H];
         static int nextRead;
-        static bool optOn, bqStep, bqKnown, bqActive, noCreature;
+        static bool optOn, bqStep, bqKnown, bqActive;
+        static int offMask;
 
         [ModSensitiveCacheInit]
         public static void Init()
@@ -99,7 +104,7 @@ namespace QebXuanhuanVisual
                         && !IsNo(XRL.UI.Options.GetOption(QxvHiRes.OptionPresentation, "Yes"))
                         && !IsYes(XRL.UI.Options.GetOption(OptionReduced, "No"));
                 bqStep = bqActive && IsYes(XRL.UI.Options.GetOption(OptionBrightQudAnim, "No"));
-                noCreature = IsNo(XRL.UI.Options.GetOption(QxvHiRes.OptionCreatureArt, "Yes"));
+                offMask = QxvHiRes.ReadBaseArtMask();
             }
             catch (Exception) { optOn = false; }
         }
@@ -138,7 +143,7 @@ namespace QebXuanhuanVisual
                         Anim a;
                         if (ReferenceEquals(tile, lastTile[x, y])) a = lastAnim[x, y];
                         else { a = Lookup(tile, keys, tiles); lastTile[x, y] = tile; lastAnim[x, y] = a; }
-                        if (a == null || (noCreature && a.Creature)) continue;   // v0.6.0: base creature art is not animated
+                        if (a == null || (a.Folder & offMask) != 0) continue;   // base creature/item art is not animated
                         if (!z.GetExplored(x, y) || !z.GetVisibility(x, y) || (int)z.GetLight(x, y) <= 1) continue;
                         // per-cell phase so neighbouring cells do not move in lockstep
                         uint phase = (uint)((x * 73 + y * 151) % 97) * a.Period * (uint)a.Seq.Length / 97u;
@@ -193,7 +198,7 @@ namespace QebXuanhuanVisual
                     int period, n;
                     if (c.Length < 4 || !int.TryParse(c[1], out period) || !int.TryParse(c[3], out n) || period < 100 || n < 1 || n > 3) { dropped++; continue; }
                     string key = c[0];
-                    Anim a = new Anim { Frames = new string[n + 1], Period = (uint)period, Seq = new byte[c[2].Length], Creature = QxvHiRes.NormKey(key).StartsWith(QxvHiRes.CreatureFolder, StringComparison.Ordinal) };
+                    Anim a = new Anim { Frames = new string[n + 1], Period = (uint)period, Seq = new byte[c[2].Length], Folder = QxvHiRes.FolderOf(QxvHiRes.NormKey(key)) };
                     bool ok = a.Seq.Length >= 2;
                     for (int i = 0; ok && i < a.Seq.Length; i++)
                     {

@@ -4,6 +4,24 @@ Tested setup: Caves of Qud **2.0.211.58**, Windows 10, the game's Direct3D 11 re
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.6.1
+
+- **Not play-tested by a person.** Names, descriptions, item art and equipment passed static checks (catalogue
+  coverage, markup and number preservation, art and overlay validators, structural proof that no gameplay data
+  changed) and scripted in-game sessions (a scene of items, NPCs and Monster forms; option switches; restart; the
+  packaged release).
+- **Same-turn gap.** An object created during a turn (a split stack, a laid mine, a deployed turret, a butchered part)
+  shows its original name until the next turn begins.
+- **Screens that build names themselves** keep the original word: deployed turrets (named from their weapon), the
+  cybernetics terminal's 'already installed' line, cooking recipes and the tinkering screen and data slips. Items named
+  there carry a *Formerly known as* line in their description.
+- **Kept names.** Proper names, names generated when an object is created (figurines, books, cookbooks,
+  jewel-encrusted items), furniture, signs and chests, the peoples and village and sect roles keep their names.
+- **Item art.** Five item tiles that the game also uses for world objects keep their 0.5.0 art, and items drawn with
+  creature, terrain or furniture tiles keep that art; the item art switch covers the `Items/` tiles only.
+- **Equipment overlays** are drawn on the map only (not on conversation portraits), in visible, lit cells; they fit
+  seated, robotic and many-legged figures less well, and non-humanoid Monster forms show only a floating relic.
+
 ## Version 0.6.0
 
 - **Not play-tested by a person.** The living world and the new art passed static checks, engine checks of the

@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.6.0
+# Caves of Cultivation 0.6.1
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -6,7 +6,10 @@ internal ID (`qeb.mod.evolutionbenchmark`), folder name (`QudEvolutionBenchmark`
 keep their historical "Qud Evolution Benchmark" names so that existing installations and saves
 keep working.
 
-**Status: 0.6.0 release — Living Cultivation World and Xuanhuan Creature Overhaul.** 0.6.0 makes the
+**Status: 0.6.1 release — Xuanhuan Arsenal and World Identity.** 0.6.1 gives the items of the base game
+cultivation-world names and descriptions, the creatures of the base game cultivation-world names, and (with the
+Xuanhuan companion) original item art and visible equipment on the player, NPCs and humanoid Monster forms, each with
+its own switch; game mechanics, quests and saves are unchanged. 0.6.0 made the
 Monsters and their evolved forms wild inhabitants of the world, with their own factions, gives all 958 forms new
 original art and makes the sprites sharp in character creation, menus and on the map; 0.5.7 added Equipment
 comparison and the Quest helper; 0.5.6 added the presentation and quality-of-life features and the "Caves of
@@ -35,15 +38,49 @@ affected by this mod's progression rules.
   animations for attacks, techniques, Dao Domains, ultimates and evolutions. It requires the
   Workshop mod **Qud Shader Library**
   (https://steamcommunity.com/sharedfiles/filedetails/?id=3822020203), which is not included.
-- **QEB Xuanhuan Visual Overhaul** (`qeb.visual.xuanhuan`, version 0.6.0, `QebXuanhuanVisual-0.6.0.zip`):
-  original tile art for the people and creatures of the base game (redrawn in 0.6.0), walls, interface
-  frames, a glyph sheet, two open-licence fonts, the high-resolution layer, animated tiles and visible
-  NPC equipment. Extract it so that
+- **QEB Xuanhuan Visual Overhaul** (`qeb.visual.xuanhuan`, version 0.6.1, `QebXuanhuanVisual-0.6.1.zip`):
+  original tile art for the items (redrawn in 0.6.1), people and creatures (0.6.0) of the base game, walls,
+  interface frames, a glyph sheet, two open-licence fonts, the high-resolution layer, animated tiles and visible
+  equipment on the player, NPCs and humanoid Monster forms. Extract it so that
   `Mods/QebXuanhuanVisual/manifest.json` sits next to, not inside, this mod's folder. It changes no
   gameplay rule and stores no save data; its settings are under Options > Caves of Cultivation.
 
 Without the companions the game keeps its native art and interface; this mod uses no file of
 either companion.
+
+## What is new in 0.6.1
+
+### Xuanhuan world identity (this mod; no companion needed)
+
+- **Item names and descriptions.** 1,056 of the 1,179 items you can obtain get a cultivation-world name in a
+  consistent scheme (material grade + family noun: a *bronze jian*, a *steel crescent axe*, a *high explosive
+  array-bomb mk I*, a *stamped jade slip*, a *water flask*), and 834 new description texts
+  (used by 1,164 items) are written in the same spirit. Every number, dice roll, colour, warning and requirement word of a description is kept. Proper names
+  (uniques, relics, books, named weapons), names the game builds when it creates an object, and furniture, signs and
+  chests keep their names. Where quest, cooking or tinkering text still uses the old word, the description ends with a
+  dim line *Formerly known as: …*.
+- **Creature names.** 454 creatures of the base game get a thematic name (a *snapjaw* is a *hyena-kin*, a golem a
+  *war-puppet*, a cherub a *guardian*); proper names, generated names, the peoples and the roles of villages and sects
+  keep theirs.
+- **Nothing is stored.** Names and descriptions are shown, not written: every object keeps its own name in the save,
+  so switching an option off (Options > Caves of Cultivation > *Xuanhuan World Identity*: **Xuanhuan item names and
+  descriptions**, **Xuanhuan creature names**; both default Yes) brings the original names back within one turn, and
+  removing the mod leaves the save as it was. Unidentified items keep their generic names. The *Integrated Xuanhuan
+  Experience* preset turns both on.
+- **Limits.** An object created during a turn (a split stack, a laid mine, a deployed turret) shows its original name
+  until the next turn begins; a few screens build names from blueprints (deployed turrets, the cybernetics terminal's
+  'already installed' line, cooking recipes, tinkering) and show the original word.
+
+### With QEB Xuanhuan Visual 0.6.1
+
+- **Item art.** Original 16x24 tiles and 32x48 high-resolution twins for 609 item texture keys (every weapon,
+  armour, shield, ammunition, tool, vessel, food, book, device, implant and curio family, and generic art for
+  unidentified artifacts), shown in the inventory, equipment, trade, Look, pick-up lists and on the ground. Switch:
+  **Xuanhuan item artwork** (default Yes).
+- **Visible equipment.** Worn armour and held weapons are drawn on humans, humanoid NPCs and the 200 humanoid
+  Monster forms (39 overlay classes, 11 drawing layers); other forms show a small floating relic. New switch
+  **Player equipment** (default No) dresses your own character; **NPC equipment** (default No) as before. The
+  *Integrated Xuanhuan Experience* preset turns both on.
 
 ## What is new in 0.6.0
 
@@ -487,7 +524,7 @@ or indestructible walls, zone boundaries, creatures, doors and vertical passages
 ## Options
 
 Since 0.5.6 every option is under Options > **Caves of Cultivation** (sections Progression, World and
-Tile Presentation, Living Cultivation World (0.6.0), Creature Indicators, Interface and Information, Existing Visual Settings), except
+Tile Presentation, Xuanhuan World Identity (0.6.1), Living Cultivation World (0.6.0), Creature Indicators, Interface and Information, Existing Visual Settings), except
 reduced motion, which stays under Accessibility. The companion's five checkboxes (high-resolution
 tiles, smooth tiles, overhauled walls, themed frames, brush titles) are in Existing Visual Settings.
 QEB Celestial Effects 0.5.4 keeps its own category. The full list with defaults is in the 0.5.6
@@ -507,6 +544,11 @@ release's OPTIONS_CATALOGUE.
   Standard): see "What is new in 0.6.0". Both act on areas generated from then on.
 - **OptionQebXuanhuanCreatureArt** ("Xuanhuan creature and NPC artwork"; section World and Tile Presentation;
   default Yes; needs the Xuanhuan companion and its tiles option): the companion's art for people and creatures.
+- **OptionQebXuanhuanItemArt** ("Xuanhuan item artwork"; 0.6.1; section World and Tile Presentation; default Yes;
+  needs the Xuanhuan companion and its tiles option): the companion's art for items. **OptionQebPlayerEquipment**
+  ("Player equipment"; 0.6.1; default No): your own worn armour and held weapons drawn on your character.
+- **OptionQebXuanhuanItemNames** and **OptionQebXuanhuanCreatureNames** (0.6.1; section Xuanhuan World Identity;
+  default Yes): see "What is new in 0.6.1"; they take effect within one turn and are never saved with a game.
 
 - **OptionQebTitleScreen** ("Title screen art"; section Existing Visual Settings; default Yes): shows the Caves of Cultivation title on the main menu. Turn it off to
   see the original Caves of Qud title again; disabling the mod has the same effect.
@@ -599,6 +641,11 @@ its map glyph sheet drawn from one of them, are under the SIL Open Font License 
 contributors.
 
 ## Changes
+
+0.6.1 Xuanhuan Arsenal and World Identity: cultivation-world names for 1,056 items and 454 creatures and 834
+rewritten item descriptions (shown only, never saved; two options); with the companion, original art for 609 item
+texture keys and visible equipment on the player, NPCs and humanoid Monster forms; four new options in the Integrated
+preset. No blueprint, population, faction or catalogue file changed.
 
 0.6.0 Living Cultivation World and Xuanhuan Creature Overhaul: wild cultivation monsters for all 958 forms
 through native population tables, with habitat, stage-by-region-tier, branch and alignment selection, twelve hidden

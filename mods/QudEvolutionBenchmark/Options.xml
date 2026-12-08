@@ -8,7 +8,7 @@
        One category; each section starts with an inert "=== Section ===" heading row (a Button whose OnClick does nothing),
        so the game's narrow category list shows one entry instead of six wrapped names. -->
   <option ID="OptionQebPresetIntegrated" DisplayText="Apply preset: Integrated Xuanhuan Experience" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebPresets.ApplyIntegrated">
-    <helptext>Turns on the recommended presentation in one step: Xuanhuan tiles, coloured ground, clearer remembered areas, animated tiles, drawn flames, visible NPC equipment, creature indicators, the Amber interface and the information features. Every option can still be changed one by one afterwards. It does not change Always Award XP, which stays your own choice.</helptext>
+    <helptext>Turns on the recommended presentation in one step: Xuanhuan tiles, creature and item artwork, cultivation-world item and creature names, coloured ground, clearer remembered areas, animated tiles, drawn flames, visible NPC and player equipment, creature indicators, the Amber interface and the information features. Every option can still be changed one by one afterwards. It does not change Always Award XP, which stays your own choice.</helptext>
   </option>
   <option ID="OptionQebCompatibility" DisplayText="Show compatibility status (Bright Qud, Always Award XP, companions)" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebCompat.ShowReport">
     <helptext>Lists which optional companions and which overlapping Workshop mods are active, and which Caves of Cultivation features step aside to avoid doing the same thing twice.</helptext>
@@ -47,9 +47,25 @@
   <option ID="OptionQebNpcEquipment" DisplayText="Visible NPC equipment (needs QEB Xuanhuan Visual)" Category="Caves of Cultivation" Type="Checkbox" Default="No">
     <helptext>Humanoid characters you can see show what they actually have equipped: armour, clothing, helmets, cloaks, shields and weapons are drawn over their tile. Monsters and non-humanoid creatures keep their own look. Cosmetic only. Has no effect without the QEB Xuanhuan Visual companion.</helptext>
   </option>
+  <option ID="OptionQebPlayerEquipment" DisplayText="Visible player equipment (needs QEB Xuanhuan Visual)" Category="Caves of Cultivation" Type="Checkbox" Default="No">
+    <helptext>Your own character shows the weapons, armour and clothing it actually has equipped, drawn over its tile on the map, when its body can wear them (humanoid bodies and Monster forms with a suitable anatomy). Natural weapons and the form's own anatomy keep their look. Inventory icons are not affected. Cosmetic only. Applies at once. Has no effect without the QEB Xuanhuan Visual companion.</helptext>
+  </option>
 
   <option ID="OptionQebXuanhuanCreatureArt" Requires="OptionQebXuanhuanTiles==Yes" DisplayText="Xuanhuan creature and NPC artwork (needs QEB Xuanhuan Visual)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Shows the Xuanhuan Visual Overhaul's original artwork for people, creatures and monsters, on the map and in menus. Turn it off to keep the Xuanhuan terrain, plants and items but see the game's original creature tiles. Caves of Cultivation Monster forms always keep their own art. Applies at once. Has no effect when the QEB Xuanhuan Visual companion is not installed.</helptext>
+  </option>
+  <option ID="OptionQebXuanhuanItemArt" Requires="OptionQebXuanhuanTiles==Yes" DisplayText="Xuanhuan item and equipment artwork (needs QEB Xuanhuan Visual)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Shows the Xuanhuan Visual Overhaul's original artwork for weapons, armour, clothing, tools, consumables and other items in the inventory, equipment, trade and Look screens and on the ground. Turn it off to keep the other Xuanhuan art but see the game's original item tiles. Applies at once. Has no effect when the QEB Xuanhuan Visual companion is not installed.</helptext>
+  </option>
+  <!-- Xuanhuan World Identity (v0.6.1) -->
+  <option ID="OptionQebSectionIdentity" DisplayText="=== Xuanhuan World Identity ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
+    <helptext>Xuanhuan world identity: cultivation-world names and descriptions for the items and the creatures of the base game. Names only: every item and creature keeps its identity, statistics and behaviour, and quests are unchanged.</helptext>
+  </option>
+  <option ID="OptionQebXuanhuanItemNames" DisplayText="Xuanhuan item names and descriptions" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Items of the base game are named and described as things of a cultivation world (for example jade slips, spirit stones and sect blades). Statistics, requirements, warnings and the item's real function are still shown, and unidentified items stay unidentified. Renamed items that quests or recipes still mention by their old name show a dim 'Formerly known as' line when you look at them. Turn it off to see the game's original item names and descriptions. Applies to items as they are next shown (within one turn).</helptext>
+  </option>
+  <option ID="OptionQebXuanhuanCreatureNames" DisplayText="Xuanhuan creature names" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>The creatures and monsters of the base game are called by cultivation-world names (spirit beasts, demonic beasts, ancient constructs and so on). Named characters keep their own names; factions, behaviour and quests are unchanged. Turn it off to see the game's original creature names. Applies to creatures as they are next shown (within one turn).</helptext>
   </option>
   <!-- Living Cultivation World (v0.6.0) -->
   <option ID="OptionQebSectionLivingWorld" DisplayText="=== Living Cultivation World ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">

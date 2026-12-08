@@ -156,4 +156,16 @@ See [OPTIONS.md](OPTIONS.md) and [INSTALL.md](../INSTALL.md#6-options).
 - **QEB Xuanhuan Visual Overhaul** replaces the base game's tiles, connected walls, the map glyph sheet and the
   interface frames with original cultivation-fantasy artwork, adds a high-resolution tile layer and two open-licence
   typefaces. Since 0.6.0 it also gives the people and creatures of the base game new art (professions, peoples,
-  animals, machines, plants and the unusual beings of Qud), with a separate switch for that art. It changes no rules and stores nothing in saves.
+  animals, machines, plants and the unusual beings of Qud), with a separate switch for that art. Since 0.6.1 it also
+  redraws the items of the base game (weapons as jian, dao and polearms, lamellar armour and robes, pills, elixirs,
+  jade slips and spirit stones) and can draw the equipment a character wears and wields on the player, on NPCs and on
+  the Monster forms whose body can hold it. It changes no rules and stores nothing in saves.
+
+### Xuanhuan world identity (0.6.1)
+
+With the gameplay mod alone, the items and creatures of the base game can carry cultivation-world names, and items get
+rewritten descriptions: a long sword becomes a *jian*, a snapjaw becomes *hyena-kin*. The names are shown, not stored:
+internal names, quests, trade, crafting and saves are untouched, numbers and statistics stay exact, and proper names of
+characters, peoples' own names and sect and settlement titles keep their original form. Unidentified artifacts stay
+unidentified. Both switches are in *Options > Xuanhuan World Identity*; see the item and creature glossaries
+([GLOSSARY_ITEMS.md](GLOSSARY_ITEMS.md), [GLOSSARY_CREATURES.md](GLOSSARY_CREATURES.md)).

@@ -26,8 +26,8 @@ python tools/build_release.py      # writes dist/<Folder>-<Version>.zip and dist
 | `QebCelestialFx-<version>.zip` | `QebCelestialFx/` | elemental shader animations (optional) |
 | `QebXuanhuanVisual-<version>.zip` | `QebXuanhuanVisual/` | Xuanhuan visual overhaul (optional) |
 
-For 0.6.0: `CavesOfCultivation-0.6.0.zip`, `QebXuanhuanVisual-0.6.0.zip` and `QebCelestialFx-0.5.4.zip`.
-The Celestial Effects archive is byte for byte the one published with 0.5.4 to 0.5.7 (same SHA-256).
+For 0.6.1: `CavesOfCultivation-0.6.1.zip`, `QebXuanhuanVisual-0.6.1.zip` and `QebCelestialFx-0.5.4.zip`.
+The Celestial Effects archive is byte for byte the one published with 0.5.4 to 0.6.0 (same SHA-256).
 
 Each ZIP holds exactly one folder. Check the SHA-256 of a downloaded ZIP against `SHA256SUMS.txt` if you like
 (PowerShell: `Get-FileHash <file> -Algorithm SHA256`).
@@ -61,8 +61,8 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 1. Start Caves of Qud.
 2. **Options → Mods**: tick **Enable mods** and **Allow scripting mods** (the game warns that scripting mods may
    contain code; all three mods of this project are C# mods that the game compiles at start-up). Restart if asked.
-3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.6.0), and
-   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.6.0).
+3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.6.1), and
+   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.6.1).
 4. Restart the game. If a mod shows a compile error, see "Troubleshooting".
 5. **New Game → Monster**, then choose a species.
 
@@ -98,6 +98,11 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 Quit the game, back up your saves, delete the old `Mods/QudEvolutionBenchmark` folder (and the optional folders
 you update), and extract the new ZIPs. Never merge old and new files. Read the [CHANGELOG](CHANGELOG.md) for save
 notes before loading an existing Monster character.
+
+Updating to 0.6.1: replace both `Mods/QudEvolutionBenchmark` and `Mods/QebXuanhuanVisual` (if you use it) with the
+0.6.1 folders; Celestial Effects stays as it is. Your option values are kept; the item and creature names (and, with
+the companion, the item art) start on, player equipment starts off. Nothing changes in your saves: names are only
+shown, and going back to 0.6.0 needs no save backup.
 
 Updating to 0.6.0: replace both `Mods/QudEvolutionBenchmark` and `Mods/QebXuanhuanVisual` (if you use it) with the
 0.6.0 folders; Celestial Effects stays as it is. Your option values are kept. The world option starts on (Standard):

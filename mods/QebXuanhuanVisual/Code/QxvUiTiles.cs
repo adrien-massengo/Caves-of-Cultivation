@@ -36,6 +36,13 @@
 // GetUnitySprite(exTextureInfo)), so menus (conversation portrait, trade, inventory, look, character sheet) match the
 // map. Terrain, items and the gameplay mod's Monster forms keep their art. Switching back restores the companion sprite.
 // If the private field is ever renamed the feature simply stays off (logged once).
+//
+// v0.6.1 (Workstream B) - the creature switch generalised to a folder mask (QxvHiRes.ReadBaseArtMask): the table of
+// companion keys with a base asset now covers "Creatures/" and "Items/" keys (each tagged with its folder), and an
+// interface image of a companion sprite is given the base game's sprite while that folder's artwork option is No
+// (OptionQebXuanhuanCreatureArt, OptionQebXuanhuanItemArt). Inventory, equipment, trade, pick-up, look and container
+// rows therefore show the base item icon with the item option No; Yes restores the companion sprite (and its sharp HD
+// copy). UiSourceOf(key) reports what an interface image of a key would show (diagnostics).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -57,17 +64,19 @@ namespace QebXuanhuanVisual
 
         // Diagnostics (read by tests; never saved).
         public static int Pairs, HdSprites, Swaps, Restores, Faults, LiveImages, SharpSprites, Evicted, SharpBytes;
-        public static int CreatureKeys, BaseSprites, BaseSwaps;
-        public static bool Active, Failed, Ready, CreatureArtOff;
+        public static int CreatureKeys, ItemKeys, BaseSprites, BaseSwaps;
+        public static bool Active, Failed, Ready, CreatureArtOff, ItemArtOff;
         public static string LastError = "";
 
         readonly Dictionary<exTextureInfo, exTextureInfo> pairs = new Dictionary<exTextureInfo, exTextureInfo>(8192);
         readonly Dictionary<Sprite, exTextureInfo> hdOf = new Dictionary<Sprite, exTextureInfo>(512);   // cached 16x24 sprite -> its twin
         readonly Dictionary<long, Sprite> sharp = new Dictionary<long, Sprite>(256);                      // (16x24 sprite id, k) -> sharp copy
         readonly Dictionary<Sprite, Sprite> ldOf = new Dictionary<Sprite, Sprite>(512);     // sharp copy -> cached 16x24 sprite
-        // Creature artwork switch: companion 16x24 texture of a Creatures/ key -> base resource path; cached companion
-        // sprite -> that texture; companion sprite -> base sprite (null: no usable base asset); base sprite -> companion sprite.
-        readonly Dictionary<exTextureInfo, string> creatureRes = new Dictionary<exTextureInfo, string>(1024);
+        // Creature/item artwork switch: companion 16x24 texture of a Creatures/ or Items/ key -> base resource path (and
+        // its folder bit); cached companion sprite -> that texture; companion sprite -> base sprite (null: no usable base
+        // asset); base sprite -> companion sprite.
+        readonly Dictionary<exTextureInfo, string> creatureRes = new Dictionary<exTextureInfo, string>(2048);
+        readonly Dictionary<exTextureInfo, int> folderOf = new Dictionary<exTextureInfo, int>(2048);
         readonly Dictionary<Sprite, exTextureInfo> creatureLd = new Dictionary<Sprite, exTextureInfo>(256);
         readonly Dictionary<Sprite, Sprite> baseOf = new Dictionary<Sprite, Sprite>(256);
         readonly Dictionary<Sprite, Sprite> baseLd = new Dictionary<Sprite, Sprite>(256);
@@ -80,7 +89,7 @@ namespace QebXuanhuanVisual
         List<string> keys; int keyAt;
         FieldInfo cacheField; bool cacheTried;
         int lastCacheCount = -1; object lastCache;
-        int frame; bool optEnabled = true, optSmooth = true, creatureOff;
+        int frame; bool optEnabled = true, optSmooth = true; int offMask;
 
         public static void Ensure()
         {
@@ -108,9 +117,9 @@ namespace QebXuanhuanVisual
             RestoreAll();
             DropSharp();
             pairs.Clear(); hdOf.Clear(); examined.Clear();
-            creatureRes.Clear(); creatureLd.Clear(); baseOf.Clear(); baseLd.Clear(); creatureBuilt = false;
+            creatureRes.Clear(); folderOf.Clear(); creatureLd.Clear(); baseOf.Clear(); baseLd.Clear(); creatureBuilt = false;
             keys = null; keyAt = 0; lastCacheCount = -1; lastCache = null;
-            Pairs = 0; HdSprites = 0; CreatureKeys = 0; BaseSprites = 0; Ready = false; Failed = false; Active = false;
+            Pairs = 0; HdSprites = 0; CreatureKeys = 0; ItemKeys = 0; BaseSprites = 0; Ready = false; Failed = false; Active = false;
         }
 
         void ListKeys()
@@ -142,22 +151,42 @@ namespace QebXuanhuanVisual
             if (keyAt >= keys.Count) { Ready = true; MetricsManager.LogInfo("QXV UI tiles: " + Pairs + " high-resolution pairs of " + keys.Count + " files."); }
         }
 
-        // Creature artwork off, first time: companion creature keys that have a base asset (one pass, lookups only).
+        // Creature or item artwork off, first time: companion creature and item keys that have a base asset (one pass,
+        // lookups only; both folders at once, each entry tagged with its folder).
         void BuildCreatureTable()
         {
             creatureBuilt = true;
             string note;
             Dictionary<string, string> basePath = QxvMods.BasePaths(out note);
+            int cr = 0, it = 0;
             foreach (string k in QxvMods.CompanionKeys())
             {
-                if (!k.StartsWith(QxvHiRes.CreatureFolder, StringComparison.Ordinal)) continue;
+                int fo = QxvHiRes.FolderOf(k);
+                if (fo == 0) continue;
                 string res; exTextureInfo ld;
                 if (!basePath.TryGetValue(k, out res) || !SpriteManager.TryGetTextureInfo(k, out ld) || ld == null) continue;
-                creatureRes[ld] = res;
+                creatureRes[ld] = res; folderOf[ld] = fo;
+                if (fo == QxvHiRes.FolderCreatures) cr++; else it++;
             }
-            CreatureKeys = creatureRes.Count;
+            CreatureKeys = cr; ItemKeys = it;
             examined.Clear(); lastCacheCount = -1;                              // let ReadCache look at every cached sprite again
-            MetricsManager.LogInfo("QXV UI tiles: creature artwork off, " + CreatureKeys + " creature tiles use the base game's art (" + note + ").");
+            MetricsManager.LogInfo("QXV UI tiles: base-art table built, " + CreatureKeys + " creature and " + ItemKeys + " item tiles can use the base game's art (" + note + ").");
+        }
+
+        // TEST/diagnostics (UI thread): what an interface tile image of this key shows now: "base:<resource>" (the
+        // base game's sprite, artwork switch off), "companion-hd" (sharp HD copy), "companion" or "unknown-key".
+        public static string UiSourceOf(string key)
+        {
+            QxvUiTiles u = instance;
+            if (u == null) return "no-component";
+            exTextureInfo ld;
+            if (key == null || !SpriteManager.TryGetTextureInfo(key, out ld) || ld == null) return "unknown-key";
+            string res; int fo;
+            if (u.offMask != 0 && u.creatureRes.TryGetValue(ld, out res) && u.folderOf.TryGetValue(ld, out fo) && (fo & u.offMask) != 0)
+                return "base:" + res;
+            exTextureInfo hd;
+            if (u.optEnabled && Ready && u.pairs.TryGetValue(ld, out hd) && hd != null) return "companion-hd";
+            return "companion";
         }
 
         Dictionary<exTextureInfo, Sprite> Cache()
@@ -289,35 +318,36 @@ namespace QebXuanhuanVisual
             {
                 if ((frame++ % RescanFrames) == 0)
                 {
-                    bool was = optEnabled, smooth = optSmooth, wasOff = creatureOff;
+                    bool was = optEnabled, smooth = optSmooth; int wasOff = offMask;
                     try
                     {
                         optEnabled = !string.Equals(XRL.UI.Options.GetOption(QxvHiRes.OptionEnabled, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
                         optSmooth = !string.Equals(XRL.UI.Options.GetOption(QxvHiRes.OptionSmooth, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
                     }
                     catch (Exception) { optEnabled = true; optSmooth = true; }
-                    creatureOff = !QxvHiRes.ReadCreatureArtOn();
-                    CreatureArtOff = creatureOff;
+                    offMask = QxvHiRes.ReadBaseArtMask();
+                    CreatureArtOff = (offMask & QxvHiRes.FolderCreatures) != 0;
+                    ItemArtOff = (offMask & QxvHiRes.FolderItems) != 0;
                     if (was && !optEnabled) RestoreAll();
-                    if (wasOff != creatureOff) RestoreAll();                    // every image back to the game's sprite, then re-decide
-                    if (creatureOff && !creatureBuilt) BuildCreatureTable();
+                    if (wasOff != offMask) RestoreAll();                        // every image back to the game's sprite, then re-decide
+                    if (offMask != 0 && !creatureBuilt) BuildCreatureTable();
                     if (smooth != optSmooth)
                         foreach (KeyValuePair<long, Sprite> kv in sharp)
                             if (kv.Value != null && kv.Value.texture != null) kv.Value.texture.filterMode = optSmooth ? FilterMode.Bilinear : FilterMode.Point;
                     Active = optEnabled;
-                    if (!optEnabled && !creatureOff) return;
+                    if (!optEnabled && offMask == 0) return;
                     if (optEnabled && keys == null) ListKeys();
-                    if (Ready || creatureOff)
+                    if (Ready || offMask != 0)
                     {
                         ReadCache();
                         live = UnityEngine.Object.FindObjectsByType<UIThreeColorProperties>(FindObjectsSortMode.None);
                         LiveImages = live.Length;
                     }
                 }
-                if (!optEnabled && !creatureOff) return;
+                if (!optEnabled && offMask == 0) return;
                 if (optEnabled && !Ready && keys != null) PairBatchStep();
                 bool hdOn = optEnabled && Ready && hdOf.Count > 0;
-                if (!hdOn && !(creatureOff && creatureLd.Count > 0)) return;
+                if (!hdOn && !(offMask != 0 && creatureLd.Count > 0)) return;
                 for (int i = 0; i < live.Length; i++)
                 {
                     UIThreeColorProperties u = live[i];
@@ -326,7 +356,8 @@ namespace QebXuanhuanVisual
                     if (img == null) continue;
                     Sprite s = img.sprite; exTextureInfo hd;
                     if (ReferenceEquals(s, null)) continue;
-                    if (creatureOff && creatureLd.TryGetValue(s, out hd))
+                    int fo;
+                    if (offMask != 0 && creatureLd.TryGetValue(s, out hd) && folderOf.TryGetValue(hd, out fo) && (fo & offMask) != 0)
                     {
                         Sprite b = BaseSprite(s, hd);
                         if (b != null) { img.sprite = b; BaseSwaps++; continue; }

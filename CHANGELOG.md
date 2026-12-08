@@ -4,9 +4,33 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
-## 0.6.0 "Living Cultivation World and Xuanhuan Creature Overhaul" (2026-12-07)
+## 0.6.1 "Xuanhuan Arsenal and World Identity" (2026-12-08)
 
-Gameplay mod (version 0.6.0) and QEB Xuanhuan Visual Overhaul (0.6.0). QEB Celestial
+Gameplay mod (version 0.6.1) and QEB Xuanhuan Visual Overhaul (0.6.1). QEB Celestial
+Effects is unchanged (0.5.4, same archive). No Harmony patch; no blueprint, population, faction,
+catalogue or existing option changed; game mechanics, quests and saves are unchanged.
+
+- **Item names and descriptions**: 1,056 of the 1,179 obtainable items get a cultivation-world name (material grade
+  + family noun: *bronze jian*, *steel crescent axe*, *high explosive array-bomb mk I*, *stamped jade slip*), and 834
+  new description texts (used by 1,164 items) replace the originals, keeping every number, colour, warning and requirement. Proper names, generated
+  names, furniture and signs keep theirs; where quest, cooking or tinkering text still uses the old word, the
+  description ends with a dim *Formerly known as* line. See [docs/GLOSSARY_ITEMS.md](docs/GLOSSARY_ITEMS.md).
+- **Creature names**: 454 creatures of the base game get a thematic name (*hyena-kin*, *war-puppet*, *guardian*);
+  proper names, generated names, the peoples and village and sect roles keep theirs. See
+  [docs/GLOSSARY_CREATURES.md](docs/GLOSSARY_CREATURES.md).
+- **Shown, never saved**: names and descriptions are applied when the game displays an object; saves keep the
+  original names, and switching the options off brings them back within one turn.
+- **Xuanhuan companion: item art** for 609 item texture keys (16x24 and 32x48 each), in the inventory, equipment,
+  trade, Look and on the ground, with its own switch; generic art for unidentified artifacts.
+- **Xuanhuan companion: visible equipment** in 39 overlay classes and 11 drawing layers on NPCs, the 200 humanoid
+  Monster forms (others show a floating relic) and, with the new *Player equipment* option, your own character.
+- **New options**: *Xuanhuan item artwork*, *Player equipment* (World and Tile Presentation) and a new section
+  *Xuanhuan World Identity* with *Xuanhuan item names and descriptions* and *Xuanhuan creature names*; the Integrated
+  Xuanhuan Experience preset turns them on. See [docs/OPTIONS.md](docs/OPTIONS.md).
+
+## 0.6.0 "Living Cultivation World and Xuanhuan Creature Overhaul"
+
+Gameplay mod (version 0.6.1) and QEB Xuanhuan Visual Overhaul (0.6.1). QEB Celestial
 Effects is unchanged (0.5.4, same archive). No Harmony patch is used; no existing option ID, stored value,
 form, evolution or player rule changed.
 

@@ -1,11 +1,25 @@
-# QEB Xuanhuan Visual Overhaul 0.6.0 (optional companion mod)
+# QEB Xuanhuan Visual Overhaul 0.6.1 (optional companion mod)
 
-**0.6.0**, released with Caves of Cultivation 0.6.0. Tested on Caves of Qud 2.0.211.58 (Windows, Direct3D 11).
+**0.6.1**, released with Caves of Cultivation 0.6.1. Tested on Caves of Qud 2.0.211.58 (Windows, Direct3D 11).
 
 Optional companion to the Caves of Cultivation gameplay mod. It replaces base-game tile art, connected walls, the map glyph sheet and
 interface frames with original Xuanhuan artwork drawn procedurally, adds a high-resolution layer
 for the map and for the tile icons of the interface, and two open-licence typefaces. It adds no blueprints, saves no state and changes no game rules:
 removing it, or turning its options off, restores the base presentation.
+
+New in 0.6.1 (Xuanhuan Arsenal):
+- **New art for the items of the base game**: 609 item texture keys redrawn (16x24 tile and 32x48 twin each):
+  straight jian and curved dao, axes, maces and hammers, polearms, bows and crossbows, firearms and energy weapons as
+  fire-lances and hand-cannons, grenades as array-bombs, robes, lamellar and plate, hoods and helms, masks, boots,
+  gloves, shields, jewellery, ammunition, tools, vessels, food, books and jade slips, devices, implants and curios,
+  and generic art for unidentified artifacts that reveals nothing. Items keep the game's colours (material and rarity
+  stay readable); the art shows in the inventory, equipment, trade, Look, pick-up lists and on the ground.
+- **Item art switch**: "Xuanhuan item artwork" (gameplay options, World and Tile Presentation) turns this pack's item
+  art off on the map and in menus while the other Xuanhuan tiles stay.
+- **Visible equipment for everyone**: 42 overlay sprites in 39 classes (jian, dao, axes, maces, spears, staves,
+  bows, crossbows, guns, shields, robes, lamellar, plate, cloaks, hoods, helms, masks, boots, gloves, bracers and
+  more), drawn in 11 layers from back to front; the 200 humanoid Monster forms wear and wield them too, other forms show a small
+  floating relic. New option "Player equipment" (default No) dresses your own character.
 
 New in 0.6.0 (Xuanhuan Creature Overhaul):
 - **New art for the people and creatures of the base game**: all 556 creature tile keys used by the game's 845
@@ -52,9 +66,9 @@ scripting mods in the native mod manager. Use a separate profile first.
 | `Fonts/*.ttf` (+ licence texts) | Ma Shan Zheng (brush titles), ZCOOL XiaoWei (Chinese glyph fallback), both SIL OFL 1.1 | `Code/QxvUiTheme.cs` builds TextMeshPro fonts at run time |
 | `Options.xml` | Five checkboxes under Caves of Cultivation, section Existing Visual Settings, all default Yes | See below |
 | `Textures/QebAnim/…png`, `Textures/QebHD/QebAnim/…png`, `Textures/QebAnim/anim_index.txt` | 366 animation frames (and HD twins) for 189 tiles, derived only from this pack's own tiles | `Code/QxvAnimate.cs` (option "Animated tiles") |
-| `Textures/QebGear/…png`, `Textures/QebHD/QebGear/…png` | 15 original equipment overlays (cloak, robe, lamellar, boots, mask, hood, helm, shield, blade, dagger, axe, blunt, polearm, bow, gun) | `Code/QxvGear.cs` (option "Visible NPC equipment") |
+| `Textures/QebGear/…png`, `Textures/QebHD/QebGear/…png`, `Textures/QebGear/gear_index.txt` | 42 original equipment overlays (39 classes, 0.6.1) and the index of item blueprint classes and Monster form body plans | `Code/QxvGear.cs`, `Code/QxvGearData.cs` (options "NPC equipment", "Player equipment") |
 | `Textures/Text/<n>.png` | 256-glyph sheet for the map console (code page 437): letters rasterised from ZCOOL XiaoWei (OFL 1.1), box and symbol glyphs drawn by code | Loaded by the game's sprite index |
-| `Code/*.cs` | Five components, no Harmony, no patches, no saved data | Compiled by the game's mod loader |
+| `Code/*.cs` | Six components, no Harmony, no patches, no saved data | Compiled by the game's mod loader |
 
 ## Options (Options > Caves of Cultivation)
 
@@ -67,9 +81,13 @@ World and Tile Presentation (declared by the gameplay mod; without it the compan
 - Xuanhuan replacement tiles (default Yes): No shows the game's own tile art on the map and, since 0.6.0, in menus, without a restart.
 - Xuanhuan creature and NPC artwork (0.6.0, default Yes): No shows the game's own creature art while the other
   Xuanhuan tiles stay.
+- Xuanhuan item artwork (0.6.1, default Yes): No shows the game's own item art on the map and in menus while the
+  other Xuanhuan tiles stay.
 - Animated tiles (default No): subtle frames on plants, water, flames, glows, crystals and machines in visible, lit
   cells. Off whenever reduced motion or either of the game's animation-reduction options is on.
-- Visible NPC equipment (default No): worn armour and held weapons drawn over human NPCs in visible, lit cells.
+- Visible NPC equipment (default No): worn armour and held weapons drawn over human and humanoid NPCs and humanoid
+  Monster forms in visible, lit cells (other forms: a floating relic).
+- Player equipment (0.6.1, default No): the same for your own character.
 
 Every option can be changed during play; the native art comes back immediately.
 
@@ -101,6 +119,10 @@ Every option can be changed during play; the native art comes back immediately.
   which get the brush face through an overlay label.
 - Body text keeps the game's own typeface; only large titles use the brush face.
 - The glyph sheet has no high-resolution twin.
+- Item art: five item keys that the game also uses for world objects (`sw_ammo`, `sw_mannequin`, `sw_orrery`,
+  `sw_mushroom`, `sw_scanningmodule`) keep their 0.5.0 art; corpses and items drawn with creature, terrain or furniture
+  keys keep that art. The item switch covers the `Items/` keys only.
+- Equipment overlays are drawn on the map only (not on conversation portraits) and only in visible, lit cells.
 
 ## How the tile keys work
 
