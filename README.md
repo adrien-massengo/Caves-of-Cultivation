@@ -82,6 +82,26 @@ A longer introduction is in [docs/GAMEPLAY_GUIDE.md](docs/GAMEPLAY_GUIDE.md).
 Screenshots show Caves of Qud (c) Freehold Games running with this mod (see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md#screenshots)).
 
+## Development Roadmap
+
+Caves of Cultivation is being developed into a comprehensive Xuanhuan cultivation experience. The next planned
+releases:
+
+| Version | Release | Principal planned features | Status |
+|---|---|---|---|
+| 0.6.2 | Spiritual Hunting | remains, beast cores and lineage materials from wild cultivation monsters; richer rewards from more evolved prey | Planned |
+| 0.6.3 | Cultivation Combat AI | wild monsters use lineage techniques, elemental abilities, Dao Domains and ultimates, with Celestial Effects animations | Planned |
+| 0.6.4 | Cultivation Societies | discoverable cultivation factions, reputation, water rituals, dialogue, Holy and Demonic relations | Planned |
+| 0.6.5 | Xuanhuan World Identity | Xuanhuan names for regions and settlements, new world-map art and descriptions, with an option to keep the original | Planned |
+| 0.7.0 | Cultivation Economy | spiritual herbs, alchemy and pill refinement, elixirs, treasures, artifact refinement and trade | Planned |
+| 0.8.0 | Cultivation Sects | orthodox, demonic and independent sects with territories, ranks and services; hidden realms and legendary encounters | Planned |
+
+The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
+
+> The roadmap describes planned development. Individual features may change while they are implemented, and no
+> release dates are promised. Released versions are on the
+> [Releases page](../../releases).
+
 ## What is in this repository
 
 | Folder | Mod (install folder name) | Required? |
