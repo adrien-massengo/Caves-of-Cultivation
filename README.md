@@ -148,26 +148,12 @@ Effects simply stays idle and the gameplay mod plays its own simpler tile effect
   genotypes, mutations, the character sheet or the main menu may conflict.
 - On the first launch after installing the shader animations, the first uses of some effects can stall the game
   for up to about a second while the graphics driver compiles shaders; later launches are smooth.
-- Balance values are design targets, not the result of long play-testing.
-- **Testing of 0.6.1**: automated engine checks and scripted in-game runs only; no human play-testing.
-- **Existing characters**: nothing is awarded or taken away retroactively. From 0.5.5 their next level-up pays the
-  Intelligence-based skill points; their skill points, skills and attributes are kept as they are. (From 0.5.4: a
-  character that has not evolved yet and is level 4 on one of the eleven original species' two historical branches
-  needs one more level for its first evolution; on the other branches the first evolution opens at level 5.)
 - **Wild cultivation monsters** appear only in areas generated after the mod is installed (or after the option is
   turned on); areas you have already visited are never changed. Turning the option off stops new ones but does not
-  remove existing ones. They are ordinary creatures: they do not evolve and use none of the player's cultivation
+  remove existing ones. They are ordinary creatures for now: they do not evolve and use none of the player's cultivation
   systems.
 - **Title screen**: the title's placement is measured for the logo of Caves of Qud 2.0.211.58; a game update that
-  changes the main-menu logo can shift it (the option still restores the original). The small subtitle is hard to
-  read at 800x600.
-
-- **Bright Qud and Always Award XP**: the features of theirs that this release reproduces are built in, so neither
-  is needed for them: since 0.5.7 this includes Bright Qud's item comparison and quest banner. Bright Qud's own
-  replacement sprite sets and its other interface tweaks are not reproduced, and the quest helper deliberately gives
-  no location or direction hints.
-  If you keep either enabled, Caves of Cultivation's matching features step aside. Bright Qud redraws many map tiles
-  itself, so while it is enabled the Xuanhuan tiles can be hidden under its art and the animated tiles do not show.
+  changes the main-menu logo can shift it (the option still restores the original). 
 
 Full list: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
