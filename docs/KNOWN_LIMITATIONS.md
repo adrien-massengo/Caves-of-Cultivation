@@ -6,10 +6,6 @@ human play-through has been done. Please report what you find (see the README).
 
 ## Version 0.6.1
 
-- **Not play-tested by a person.** Names, descriptions, item art and equipment passed static checks (catalogue
-  coverage, markup and number preservation, art and overlay validators, structural proof that no gameplay data
-  changed) and scripted in-game sessions (a scene of items, NPCs and Monster forms; option switches; restart; the
-  packaged release).
 - **Same-turn gap.** An object created during a turn (a split stack, a laid mine, a deployed turret, a butchered part)
   shows its original name until the next turn begins.
 - **Screens that build names themselves** keep the original word: deployed turrets (named from their weapon), the
@@ -24,10 +20,6 @@ human play-through has been done. Please report what you find (see the README).
 
 ## Version 0.6.0
 
-- **Not play-tested by a person.** The living world and the new art passed static checks, engine checks of the
-  population mechanism and one scripted in-game session (natural areas in several biomes and depths, deliberate test
-  encounters, save and reload, option off), plus the project's full automated regression. Balance of the wild
-  Monsters is a design target, not the result of play.
 - **Only new areas.** Areas generated before installing 0.6.0 (or while the option was off) never get cultivation
   monsters; turning the option off does not remove those already in the world. This is intended.
 - **Frequency is low overall.** About 2–3 % of all creatures in a generated area are cultivation monsters at Standard
@@ -49,10 +41,6 @@ human play-through has been done. Please report what you find (see the README).
 
 ## Version 0.5.7
 
-- **Not play-tested by a person.** Equipment comparison and the quest helper passed scripted in-game checks with the
-  release archives, in a separate test profile with one test character in Joppa (and a Monster body for comparison),
-  at 1280x720, 1920x1080 and 2560x1440, in both interface themes and at UI scale 1.5. Keys were sent as the game's
-  commands, not pressed on a keyboard; **gamepad buttons and mouse clicks were not tested with real devices**.
 - **Equipment comparison compares listed statistics only.** Effects described only in an item's text (special
   attacks, charges, mods that trigger on hit) are not compared. Missile damage is not compared (accuracy, projectiles
   and ammunition per shot are). The comparison uses the slot the game itself compares with; when an item fits
@@ -65,10 +53,6 @@ human play-through has been done. Please report what you find (see the README).
 
 ## Version 0.5.6
 
-- **Not play-tested by a person.** The 0.5.6 features passed automated and scripted in-game checks with the release
-  archives, in a separate test profile and one test character in Joppa. Each feature was checked on, off and after a
-  restart, and the map overlays, animated tiles, NPC equipment and theme were also compared on screenshots. No person
-  has played it.
 - **One screen setup.** The overlays and the theme were checked at 1920x1080, UI scale 1 only.
 - **With Bright Qud enabled**, the animated tiles do not show: Bright Qud redraws the cells itself. The Xuanhuan tiles
   can also be hidden under its art.
@@ -83,10 +67,6 @@ human play-through has been done. Please report what you find (see the README).
 
 ## Version 0.5.5
 
-- **Not play-tested by a person.** 0.5.5 is published as a standard release (a distribution status). Its skill point
-  change passed static checks, automated engine checks (all 22 species, an Intelligence sweep from 1 to 50, evolutions,
-  several cultivation cycles, save and reload in a fresh process, non-Monster controls) and scripted in-game runs with
-  the release archives. No person has played it.
 - **Prospective change.** Characters keep the skill points they have; nothing is awarded or removed for levels gained
   before 0.5.5. Upgrading a real 0.5.4 save of a person was not tested (the tests used disposable characters and saved
   test objects).
