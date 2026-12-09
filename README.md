@@ -25,12 +25,8 @@ stories.
 - **Branching evolution.** Evolution is gated by level, attributes, organ ranks and, on later stages, skills. After
   an evolution your character level and the ranks of your organs return to 1; trained strength is kept as mastery.
   The first evolution of every branch is available from character level 5.
-- **Skill points follow Intelligence.** On every level-up a Monster gains the game's own amount, 25 + 4 per point of
-  base Intelligence above 10 (49 at Intelligence 16, 65 at 20), in every cultivation cycle. Intelligence raised by
-  evolution counts from the next level-up. See [the gameplay guide](docs/GAMEPLAY_GUIDE.md#skill-points).
 - **Permanent attribute gains.** Every evolution raises the destination form's main attribute by at least +2 and
-  each of the other five attributes by at least +1 (never less than the form's own authored gain; the main attribute
-  always rises the most): 7 points per evolution with the default table. The gains go to base values, survive the
+  each of the other five attributes by at least +1: 7 points per evolution with the default table. The gains go to base values, survive the
   level and mutation resets and saving and loading, and grant no attribute or mutation points.
 - **Natural weapons.** Claws, fangs, horns, tails and other innate weapons that you temper as you evolve.
 - **Organs.** Fixed starting organs (the Monster genotype cannot buy ordinary mutations); organ mutation points train
