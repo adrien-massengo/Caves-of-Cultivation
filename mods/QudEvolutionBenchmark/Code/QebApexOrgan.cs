@@ -125,6 +125,21 @@ namespace XRL.World.Parts.Mutation
         HashSet<GameObject> ChargedBy { get { return chargedBy ?? (chargedBy = new HashSet<GameObject>()); } }
 
         public ApexLineage Lineage { get { return QebApexData.Lineage(LineageKey); } }
+#if !VERSION_1_0
+        // v0.6.1.5 (game 2.0.213): BaseMutation.SetDisplayName was removed; display names now come from the
+        // MutationEntry or an override of GetDisplayName(DisplayNameRequest). The name set in Mutate is cached
+        // (never saved) and recomputed from the organ's own data after a load.
+        [NonSerialized] string qebDisplayName;
+        protected void SetDisplayName(string name) { qebDisplayName = name; }
+        protected string QebDynamicDisplayName() { return Lineage.OrganName; }
+        protected override void GetDisplayName(DisplayNameRequest Request)
+        {
+            string name = qebDisplayName;
+            if (string.IsNullOrEmpty(name)) { try { name = qebDisplayName = QebDynamicDisplayName(); } catch (Exception) { name = null; } }
+            if (Request.Base && !string.IsNullOrEmpty(name)) { Request.Builder.Append(name); Request.Base = false; }
+            base.GetDisplayName(Request);
+        }
+#endif
         public ApexLaw Law { get { return ApexLaw.For(LineageKey); } }
         // v0.4.0: current-owner/profile validation. On the Apex path the stage is the form
         // rank; after a Holy/Demonic fork from Apex Stage 1 the organ stays frozen at Stage 1

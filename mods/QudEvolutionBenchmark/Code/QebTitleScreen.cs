@@ -136,11 +136,19 @@ namespace QudEvolutionBenchmark
         {
             if (overlay != null && native != null)
             {
+#if !VERSION_1_0
+                // 2.0.213: the logo art can be switched (OptionMainMenuLogo2); never stay over a logo that is no longer
+                // the shown Classic/Modern one (the Diaspora logo always stays native).
+                if (!native.gameObject.activeInHierarchy || OtherLogoShown(menu)) { Restore("native logo changed"); return; }
+#endif
                 // Already shown: keep the native logo hidden (a rebuild never resets CanvasRenderer alpha, but be safe).
                 if (native.canvasRenderer.GetAlpha() != 0f) native.canvasRenderer.SetAlpha(0f);
                 return;
             }
             if (overlay != null || Applied) Restore("target lost");
+#if !VERSION_1_0
+            if (OtherLogoShown(menu)) { misses = 0; return; }              // Diaspora logo art shown: native title
+#endif
             Image logo = FindLogo(menu);
             if (logo == null)
             {
@@ -221,12 +229,43 @@ namespace QudEvolutionBenchmark
             foreach (Image i in menu.logoFader.GetComponentsInChildren<Image>(true))
             {
                 if (i == null || i.sprite == null || i.gameObject.name == OverlayName) continue;
+#if !VERSION_1_0
+                // 2.0.213: only the logo actually shown, never one under the Diaspora logo art, and only a square sprite
+                // (the wordmark band constants above are measured on the square 2.0.211 logo sprite).
+                if (!i.gameObject.activeInHierarchy || UnderOtherLogo(menu, i.transform)) continue;
+                if (Mathf.Abs(i.sprite.rect.width - i.sprite.rect.height) > 0.01f * Mathf.Max(1f, i.sprite.rect.width)) continue;
+#endif
                 Rect r = i.rectTransform.rect;
                 float a = Mathf.Abs(r.width * r.height);
                 if (a > area) { area = a; best = i; }
             }
             return best;
         }
+
+#if !VERSION_1_0
+        // v0.6.1.5 (game 2.0.213, VERIFIED_LOCAL Qud.UI.MainMenu.Show): MainMenu.logos[0] is shown for
+        // OptionMainMenuLogo2 "Modern", logos[1] for "Diaspora" (Base/Options.xml: values Classic,Diaspora, default
+        // Diaspora); MainMenu.diasporaCard is the DLC store/notice card. The title art is placed only over the
+        // Classic/Modern logo; while any other entry of MainMenu.logos is shown the native title stays untouched.
+        static bool OtherLogoShown(MainMenu menu)
+        {
+            GameObject[] logos = menu.logos;
+            if (logos == null) return false;
+            for (int k = 1; k < logos.Length; k++)
+                if (logos[k] != null && logos[k].activeInHierarchy) return true;
+            return false;
+        }
+
+        static bool UnderOtherLogo(MainMenu menu, Transform t)
+        {
+            GameObject[] logos = menu.logos;
+            if (logos == null) return false;
+            for (int k = 1; k < logos.Length; k++)
+                if (logos[k] != null && t.IsChildOf(logos[k].transform)) return true;
+            if (menu.diasporaCard != null && t.IsChildOf(menu.diasporaCard.transform)) return true;
+            return false;
+        }
+#endif
 
         bool LoadArt()
         {

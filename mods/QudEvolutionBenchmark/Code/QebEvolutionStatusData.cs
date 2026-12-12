@@ -91,6 +91,9 @@ namespace QudEvolutionBenchmark
 
 namespace XRL.World.Parts
 {
+    // v0.6.1.5: game 2.0.213 added XRL.Catalog, which name lookup from this namespace finds before the imported
+    // QudEvolutionBenchmark.Catalog; the alias keeps the mod's catalogue (valid on 2.0.211 too).
+    using Catalog = QudEvolutionBenchmark.Catalog;
     public partial class QebEvolutionPart
     {
         IEnumerable<XElement> NextEdges() { return Catalog.EdgesFrom(FormId); }

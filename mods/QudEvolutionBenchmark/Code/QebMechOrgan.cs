@@ -49,6 +49,10 @@ namespace XRL.World.Parts.Mutation
         static readonly List<Guid> strays = new List<Guid>(4);
 
         public bool LawMode { get { return !string.IsNullOrEmpty(ProfileId); } }
+#if !VERSION_1_0
+        // v0.6.1.5: same precedence as Mutate (law profile name, else the mechanic organ's own name).
+        protected override string QebDynamicDisplayName() { string law = base.QebDynamicDisplayName(); return law ?? (!LawMode ? QebAbilityData.Mutation(OrganId).GetAttribute("Name") : null); }
+#endif
         protected override int ProfileFreeStage(GameObject owner) { return owner == null ? 0 : Math.Max(0, Math.Min(5, owner.GetIntProperty("QebRank"))); }
 
         // ---------------- catalog ----------------

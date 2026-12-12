@@ -1,8 +1,8 @@
 {
   "ID": "qeb.fx.celestial",
   "Title": "QEB Celestial Effects",
-  "Description": "0.5.4 / UNVERIFIED public preview. Optional shader effects layer for Caves of Cultivation (mod ID qeb.mod.evolutionbenchmark). Requires both Caves of Cultivation and Qud Shader Library (Workshop, by realmt); when either is missing or disabled the game skips this mod only. Draws attacks, techniques, Dao Domains, ultimates and evolutions as map effects through the library. Whenever an effect cannot be drawn (library unavailable, option off, effect budget full, platform without shaders) the gameplay mod's own pixel effect plays instead. No gameplay changes and no save data: it can be switched off or removed at any time. Options under \"QEB Celestial Effects\". Code MIT.",
-  "Version": "0.5.4",
+  "Description": "0.5.4.1 / UNVERIFIED public preview (compatibility update for Caves of Qud 2.0.213, 'diaspora' branch: one game API change adapted, no new effects; the shader bundle is unchanged). Optional shader effects layer for Caves of Cultivation (mod ID qeb.mod.evolutionbenchmark). Requires both Caves of Cultivation and Qud Shader Library (Workshop, by realmt); when either is missing or disabled the game skips this mod only. Draws attacks, techniques, Dao Domains, ultimates and evolutions as map effects through the library. Whenever an effect cannot be drawn (library unavailable, option off, effect budget full, platform without shaders) the gameplay mod's own pixel effect plays instead. No gameplay changes and no save data: it can be switched off or removed at any time. Options under \"QEB Celestial Effects\". Code MIT.",
+  "Version": "0.5.4.1",
   "Author": "Qud Evolution Benchmark contributors",
   "Tags": [
     "Graphics",

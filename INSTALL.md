@@ -1,7 +1,8 @@
 # Installing Caves of Cultivation
 
 Caves of Cultivation is an unofficial fan mod. You need your own copy of Caves of Qud (tested build
-**2.0.211.58**, Windows). Nothing here replaces or patches a game file.
+**2.0.213.22** on the opt-in `diaspora` Steam branch, with or without the Diaspora DLC; the default branch runs
+the unchanged 0.6.1 code; Windows). Nothing here replaces or patches a game file.
 
 ## 1. Before you start
 
@@ -61,8 +62,8 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 1. Start Caves of Qud.
 2. **Options → Mods**: tick **Enable mods** and **Allow scripting mods** (the game warns that scripting mods may
    contain code; all three mods of this project are C# mods that the game compiles at start-up). Restart if asked.
-3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.6.1), and
-   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.6.1).
+3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.6.1.5), and
+   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.6.1.5).
 4. Restart the game. If a mod shows a compile error, see "Troubleshooting".
 5. **New Game → Monster**, then choose a species.
 
@@ -98,6 +99,12 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 Quit the game, back up your saves, delete the old `Mods/QudEvolutionBenchmark` folder (and the optional folders
 you update), and extract the new ZIPs. Never merge old and new files. Read the [CHANGELOG](CHANGELOG.md) for save
 notes before loading an existing Monster character.
+
+Updating to 0.6.1.5: replace all three folders (`Mods/QudEvolutionBenchmark`, `Mods/QebXuanhuanVisual`,
+`Mods/QebCelestialFx`) with the new ones. Option values and mod enablement are kept; nothing is added to saves. On
+the `diaspora` branch start new Monster characters: the game's upgrade of a pre-Diaspora save loses the data of every
+mutation in it, including a Monster's organs (see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md#saves)). On the
+default branch nothing changes.
 
 Updating to 0.6.1: replace both `Mods/QudEvolutionBenchmark` and `Mods/QebXuanhuanVisual` (if you use it) with the
 0.6.1 folders; Celestial Effects stays as it is. Your option values are kept; the item and creature names (and, with

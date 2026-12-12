@@ -402,11 +402,21 @@ namespace QudEvolutionBenchmark
             if (a.Armor && a.ArmorShown && b.ArmorShown && a.ArmorPart != null && (a.ArmorPart.WornOn == type || a.ArmorPart.WornOn == "*"))
             {
                 bool noAveraging = false;
+#if VERSION_1_0
                 try { noAveraging = part.VariantTypeModel().NoArmorAveraging == true; } catch (Exception) { }
+#else
+                // v0.6.1.5 (game 2.0.213): BodyPartType.NoArmorAveraging was replaced by the part's AveragingGroup
+                // (XRL.World.Anatomy.AveragingGroups; None = no averaging), the key Armor.RecalculateArmor now uses.
+                noAveraging = part.AveragingGroup == AveragingGroups.None;
+#endif
                 if (!noAveraging)
                 {
                     XRL.World.GameObject first = null; int count = 0, av = 0, dv = 0;
+#if VERSION_1_0
                     body.GetTypeArmorInfo(type, ref first, ref count, ref av, ref dv);
+#else
+                    body.GetTypeArmorInfo(part.AveragingGroup, ref first, ref count, ref av, ref dv);
+#endif
                     if (count > 1)
                     {
                         Armor oldArmor = other != null ? other.GetPart<Armor>() : null;

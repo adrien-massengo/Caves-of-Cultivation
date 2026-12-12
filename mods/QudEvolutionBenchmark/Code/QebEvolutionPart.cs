@@ -268,10 +268,23 @@ namespace XRL.World.Parts {
   // v0.5.4 this handler overwrote it with a flat 25 (0 on levels below HighestRewardedLevel). The other rewards are
   // unchanged: no mutation points, attribute bonus or rapid advancement; 2 HP and an attribute point every third level
   // only on a new lifetime level (HighestRewardedLevel).
+  // v0.6.1.5 (game 2.0.213): rewards are now Progression units collected into E.Stats/Mutations/Commands/IntProperties
+  // (Leveler.LevelUp); the old fields are shims (AttributeBonus writes "All" while units use "Attributes",
+  // RapidAdvancement is a no-op), and a Monster without its own progression falls back to True Kin's (SP 70,
+  // +1 attributes every 6 levels). The package below restates the 2.0.211 result exactly: SP = roll of the
+  // subtype/genotype BaseSPGain + (base Intelligence - 10) * 4 through GetLevelUpSkillPointsEvent; nothing else.
   public override bool HandleEvent(GetLevelUpPointsEvent E) {
-   E.MutationPoints=0; E.AttributeBonus=0; E.RapidAdvancement=0;
    bool fresh=E.Level>HighestRewardedLevel;
+#if VERSION_1_0
+   E.MutationPoints=0; E.AttributeBonus=0; E.RapidAdvancement=0;
    E.HitPoints=fresh?2:0; E.AttributePoints=fresh&&E.Level%3==0?1:0;
+#else
+   int sp=E.GetStatValue("SP");
+   var leveler=ParentObject.GetPart<Leveler>();
+   if(leveler!=null) {leveler.GetEntryDice(out _,out string spDice,out _); sp=GetLevelUpSkillPointsEvent.GetFor(ParentObject,XRL.Rules.Stat.RollLevelupChoice(spDice)+(ParentObject.BaseStat("Intelligence")-10)*4);}
+   E.Stats.Clear(); E.Mutations.Clear(); E.Commands.Clear(); E.IntProperties.Clear();
+   E.SetStatValue("Hitpoints",fresh?2:0); E.SetStatValue("SP",sp); E.SetStatValue("AP",fresh&&E.Level%3==0?1:0); E.SetStatValue("MP",0);
+#endif
    return base.HandleEvent(E);
   }
   public override bool HandleEvent(AfterLevelGainedEvent E) {int level=ParentObject.Stat("Level"); if(!busy && Journal=="" && RecoveryError=="" && OrganSchema==1 && level>OrganAwardedThrough) { OrganPoints+=level-OrganAwardedThrough; OrganAwardedThrough=level; } HighestRewardedLevel=Math.Max(HighestRewardedLevel,level); ZeroMP(); return base.HandleEvent(E);}
@@ -419,7 +432,7 @@ namespace XRL.World.Parts {
    int level=p.Stat("Level"),xp=p.Stat("XP"),omp=OrganPoints;var before=ms.MutationList.ToDictionary(m=>m,m=>m.BaseLevel);
    busy=true;
    try {
-    ms.AddMutation(cls,1);var added=ms.GetMutationByName(cls);
+    ms.QebAddMutationByClass(cls,1);var added=ms.GetMutationByName(cls);
     if(added==null)throw new InvalidOperationException("Heritage organ was not granted.");
     if(p.Stat("Level")!=level||p.Stat("XP")!=xp||OrganPoints!=omp||before.Any(kv=>!ms.MutationList.Contains(kv.Key)||kv.Key.BaseLevel!=kv.Value))
      {ms.RemoveMutation(added,false);throw new InvalidOperationException("Heritage attunement postcondition failed.");}
@@ -492,7 +505,7 @@ namespace XRL.World.Parts {
     var hp=p.GetStat("Hitpoints");int beforeMax=stats["Hitpoints"][0]+stats["Hitpoints"][1];int beforeCurrent=beforeMax-stats["Hitpoints"][2];
     hp.BaseValue=stats["Hitpoints"][0]+HealthDelta(old,target);
     p.GetStat("XP").BaseValue=0;p.GetStat("Level").BaseValue=1;
-    foreach(var id in target.Elements("mutation").Select(x=>Catalog.S(x,"Id"))) {string cls=Catalog.S(Catalog.Mutation(id),"Class");if(ms.GetMutationByName(cls)==null) {ms.AddMutation(cls,1);added.Add(ms.GetMutationByName(cls));}}
+    foreach(var id in target.Elements("mutation").Select(x=>Catalog.S(x,"Id"))) {string cls=Catalog.S(Catalog.Mutation(id),"Class");if(ms.GetMutationByName(cls)==null) {ms.QebAddMutationByClass(cls,1);added.Add(ms.GetMutationByName(cls));}}
     foreach(var m in ms.MutationList) {m.SetRapidLevelAmount(0,false);ms.LevelMutation(m,1);m.SyncLevel();if(m.BaseLevel!=1||m.Level!=1)throw new InvalidOperationException("Effective mutation reset rejected: "+m.Name);}
     hp.Penalty=Math.Max(0,hp.BaseValue+hp.Bonus-Math.Max(1,Math.Min(beforeCurrent,(int)((long)beforeCurrent*(hp.BaseValue+hp.Bonus)/Math.Max(1,beforeMax)))));
     p.GetPart<Render>().Tile=Catalog.S(target,"Tile");if(!p.HasProperName)p.GetPart<Render>().DisplayName=Catalog.S(target,"Name");p.SetStringProperty("Species",Catalog.S(target,"Name"));

@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.6.1
+# Caves of Cultivation 0.6.1.5
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -6,7 +6,13 @@ internal ID (`qeb.mod.evolutionbenchmark`), folder name (`QudEvolutionBenchmark`
 keep their historical "Qud Evolution Benchmark" names so that existing installations and saves
 keep working.
 
-**Status: 0.6.1 release — Xuanhuan Arsenal and World Identity.** 0.6.1 gives the items of the base game
+**Status: 0.6.1.5 compatibility release (Diaspora).** 0.6.1.5 makes Caves of Cultivation work on Caves of Qud 2.0.213
+(the 'diaspora' Steam branch), with or without the Diaspora DLC, and adds no content. The DLC is left as it is: its
+genotypes, creatures, items, art and spawn tables stay native, and Monster rules apply only to the Monster genotype,
+which now appears as its own entry on the game's genotype screen. On the 1.0 game (2.0.211) the mod behaves exactly as
+0.6.1. Saves of 0.6.1 and earlier load; see INSTALL / KNOWN_LIMITATIONS of the release for upgrade and rollback notes.
+
+**0.6.1 release — Xuanhuan Arsenal and World Identity.** 0.6.1 gives the items of the base game
 cultivation-world names and descriptions, the creatures of the base game cultivation-world names, and (with the
 Xuanhuan companion) original item art and visible equipment on the player, NPCs and humanoid Monster forms, each with
 its own switch; game mechanics, quests and saves are unchanged. 0.6.0 made the

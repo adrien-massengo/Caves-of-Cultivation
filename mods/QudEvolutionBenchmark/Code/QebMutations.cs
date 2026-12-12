@@ -56,6 +56,21 @@ namespace XRL.World.Parts.Mutation
         [NonSerialized] bool digesting;
         public abstract string DescriptorID { get; }
         XmlElement Descriptor { get { return QebAbilityData.Mutation(DescriptorID); } }
+#if !VERSION_1_0
+        // v0.6.1.5 (game 2.0.213): BaseMutation.SetDisplayName was removed; display names now come from the
+        // MutationEntry or an override of GetDisplayName(DisplayNameRequest). The name set in Mutate is cached
+        // (never saved) and recomputed from the organ's own data after a load.
+        [NonSerialized] string qebDisplayName;
+        protected void SetDisplayName(string name) { qebDisplayName = name; }
+        protected string QebDynamicDisplayName() { return Descriptor.GetAttribute("Name"); }
+        protected override void GetDisplayName(DisplayNameRequest Request)
+        {
+            string name = qebDisplayName;
+            if (string.IsNullOrEmpty(name)) { try { name = qebDisplayName = QebDynamicDisplayName(); } catch (Exception) { name = null; } }
+            if (Request.Base && !string.IsNullOrEmpty(name)) { Request.Builder.Append(name); Request.Base = false; }
+            base.GetDisplayName(Request);
+        }
+#endif
         XmlElement Ability { get { var id = Descriptor.GetAttribute("Ability"); return id == "none" || id == "" ? null : QebAbilityData.Ability(id); } }
         string Command { get { return "qeb.cmd." + Ability.GetAttribute("Id").Substring(6); } }
         bool IsSecondary { get { return DescriptorID.EndsWith(".secondary", StringComparison.Ordinal); } }
@@ -179,12 +194,27 @@ namespace XRL.World.Parts.Mutation
             if (DescriptorID == "qeb.m.snake.core") Registrar.Register("BeforeApplyDamage");
             if (ElementalMetabolism)
             {
+#if VERSION_1_0
                 Registrar.Register("CalculatingThirst");
                 Registrar.Register("BecameHungry");
                 Registrar.Register("BecameFamished");
+#else
+                // v0.6.1.5 (game 2.0.213): Stomach became Nutrition + Hydration (SustenancePart); thirst no longer raises
+                // CalculatingThirst and BecameFamished is gone. Decay is asked through GetSustenanceDecayEvent.
+                Registrar.Register(PooledEvent<GetSustenanceDecayEvent>.ID);
+                Registrar.Register("BecameHungry");
+#endif
             }
             base.Register(Object, Registrar);
         }
+#if !VERSION_1_0
+        // v0.6.1.5: the 2.0.211 effect (no thirst, hunger cleared) as zero Nutrition and Hydration decay.
+        public override bool HandleEvent(GetSustenanceDecayEvent E)
+        {
+            if (ElementalMetabolism && E.Statistic != null && (E.Statistic.Name == "Nutrition" || E.Statistic.Name == "Hydration")) E.Multiplier = 0;
+            return base.HandleEvent(E);
+        }
+#endif
         public bool ElementalMetabolism
         {
             get
@@ -277,8 +307,13 @@ namespace XRL.World.Parts.Mutation
                 if (E.ID == "CalculatingThirst") E.SetParameter("Amount", 0);
                 // ClearHunger resets this actor's native counter. UpdateHunger(0)
                 // emits neither event, so this boundary callback cannot recurse.
+#if VERSION_1_0
                 else if (E.ID == "BecameHungry" || E.ID == "BecameFamished")
                     ParentObject.GetPart<XRL.World.Parts.Stomach>()?.ClearHunger();
+#else
+                else if (E.ID == "BecameHungry")
+                    XRL.World.Parts.Nutrition.Sated.Raise(ParentObject);
+#endif
             }
             if (DescriptorID == "qeb.m.snake.core" && E.ID == "BeforeApplyDamage")
             {
@@ -299,7 +334,11 @@ namespace XRL.World.Parts.Mutation
                 if (GO.GetIntProperty("QebRank") > 0) CooldownMyActivatedAbility(ActivatedAbilityID, AbilityCooldown);
             }
             ApplyPassive();
+#if VERSION_1_0
             if (ElementalMetabolism) GO.GetPart<XRL.World.Parts.Stomach>()?.ClearHunger();
+#else
+            if (ElementalMetabolism) XRL.World.Parts.Nutrition.Sated.Raise(GO);
+#endif
             return base.Mutate(GO, Level);
         }
         void ApplyPassive()

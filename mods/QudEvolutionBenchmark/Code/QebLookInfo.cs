@@ -173,7 +173,13 @@ namespace QudEvolutionBenchmark
                     if (m == null || Hidden(m)) continue;
                     if (shown >= MaxMutations) { more++; continue; }
                     string name = null, text = null; int lvl = 0; bool showLevel = false;
+#if VERSION_1_0
                     try { name = m.GetDisplayName(true); lvl = m.GetUIDisplayLevel(); showLevel = m.ShouldShowLevel(); } catch (Exception) { }
+#else
+                    // v0.6.1.5 (game 2.0.213): GetUIDisplayLevel was removed; the native status screen and mutation
+                    // tooltip (XRL.UI.StatusScreen, BaseMutation tooltip data) print BaseMutation.Level.
+                    try { name = m.GetDisplayName(true); lvl = m.Level; showLevel = m.ShouldShowLevel(); } catch (Exception) { }
+#endif
                     if (string.IsNullOrEmpty(name)) continue;
                     try { text = Sentence(m.GetDescription()); } catch (Exception) { }
                     if (shown == 0) block.Append("{{K|Mutations}}\n");

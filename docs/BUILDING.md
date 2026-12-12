@@ -7,7 +7,7 @@ install ZIPs, or rebuild the shader bundle.
 
 | Tool | Version | Needed for |
 |---|---|---|
-| Caves of Qud | 2.0.211.58 (tested) | playing; the game compiles the mods' C# itself |
+| Caves of Qud | 2.0.213.22 (tested) | playing; the game compiles the mods' C# itself |
 | Python | 3.8 or later, standard library only | `tools/validate_mods.py`, `tools/build_release.py` |
 | Unity Editor | the version in `fx/BUNDLE_PROVENANCE.json` (`unity`), Windows build support | rebuilding the shader bundle only |
 | Qud Shader Library | Steam Workshop 3822020203 (tested 1.2.0) | running the effects mod; not needed to build |

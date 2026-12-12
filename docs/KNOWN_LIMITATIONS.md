@@ -1,8 +1,21 @@
 # Known limitations
 
-Tested setup: Caves of Qud **2.0.211.58**, Windows 10, the game's Direct3D 11 renderer, mods installed in a
+Tested setup: Caves of Qud **2.0.213.22** (`diaspora` branch, Diaspora DLC on and off), Windows 10, the game's Direct3D 11 renderer, mods installed in a
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
+
+## Version 0.6.1.5
+
+- **Pre-Diaspora saves.** Loading a save from 2.0.211 on 2.0.213 shows the game's own upgrade prompt and then its
+  "There were N errors while loading this save" message: the game's upgrade misreads every saved mutation (native and
+  modded alike). A Monster's organs lose their data, their names are empty and evolution refuses with an error (the
+  character is not changed). Keep such saves on the default branch or start a new character. Such characters also lack
+  the genotype entry that 2.0.213 adds at character creation.
+- **Art that moved in 2.0.213.** 32 base items and natural weapons now use new tile names, so they show the game's art
+  instead of the Xuanhuan art; shrunken figures (new in 2.0.213) keep the Xuanhuan art even with the art options off;
+  34 base-game icons that DLC objects reuse keep the Xuanhuan art.
+- **Celestial Effects** remains an unverified public preview: its shader path was observed working on 2.0.213, with
+  less coverage than the gameplay mod.
 
 ## Version 0.6.1
 

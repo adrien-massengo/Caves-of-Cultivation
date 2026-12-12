@@ -8,6 +8,9 @@ using XRL.World.Anatomy;
 
 namespace XRL.World.Parts
 {
+    // v0.6.1.5: game 2.0.213 added XRL.Catalog, which name lookup from this namespace finds before the imported
+    // QudEvolutionBenchmark.Catalog; the alias keeps the mod's catalogue (valid on 2.0.211 too).
+    using Catalog = QudEvolutionBenchmark.Catalog;
     // v0.5.0 Objective A (ARCHITECTURE 2.7, DL-09, R2 3). Innate-weapon progression lives on the ACTOR
     // (new part, own schema, no GameObject fields). The anatomy's default natural weapons are disposable
     // projections: Apply() edits them in place (dice, penetration, to-hit, Slot, optional ElementalDamage

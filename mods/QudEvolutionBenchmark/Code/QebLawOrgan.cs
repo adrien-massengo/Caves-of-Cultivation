@@ -69,6 +69,9 @@ namespace QudEvolutionBenchmark
 
 namespace XRL.World.Parts.Mutation
 {
+    // v0.6.1.5: game 2.0.213 added XRL.Catalog, which name lookup from this namespace finds before the imported
+    // QudEvolutionBenchmark.Catalog; the alias keeps the mod's catalogue (valid on 2.0.211 too).
+    using Catalog = QudEvolutionBenchmark.Catalog;
     // v0.4.0 law organ: one data-driven class for every new ascension, new-primary and
     // heritage organ. Five native handles (signature, support, Domain, ultimate, passive
     // toggle) unlock by the catalog ladder. Stage is resolved from the CURRENT form, not
@@ -111,6 +114,21 @@ namespace XRL.World.Parts.Mutation
         public List<string> Tokens { get { return tokens ?? (tokens = new List<string>()); } }
 
         public LawProfile Profile { get { return profile ?? (profile = LawData.Profile(ProfileKey)); } }
+#if !VERSION_1_0
+        // v0.6.1.5 (game 2.0.213): BaseMutation.SetDisplayName was removed; display names now come from the
+        // MutationEntry or an override of GetDisplayName(DisplayNameRequest). The name set in Mutate is cached
+        // (never saved) and recomputed from the organ's own data after a load.
+        [NonSerialized] string qebDisplayName;
+        protected void SetDisplayName(string name) { qebDisplayName = name; }
+        protected virtual string QebDynamicDisplayName() { var p = Profile; return p != null ? QebAbilityData.Mutation(p.Organ).GetAttribute("Name") : null; }
+        protected override void GetDisplayName(DisplayNameRequest Request)
+        {
+            string name = qebDisplayName;
+            if (string.IsNullOrEmpty(name)) { try { name = qebDisplayName = QebDynamicDisplayName(); } catch (Exception) { name = null; } }
+            if (Request.Base && !string.IsNullOrEmpty(name)) { Request.Builder.Append(name); Request.Base = false; }
+            base.GetDisplayName(Request);
+        }
+#endif
         public bool Taotie { get { var p = Profile; return p != null && p.Lineage == "taotie"; } }
         // Current-owner/profile validation. Ascension and heritage organs act only on their
         // own path; a new-primary organ whose owner forked into Holy/Demonic keeps its
@@ -1268,6 +1286,21 @@ namespace XRL.World.Parts.Mutation
         public const string AppetiteProperty = "QebTaotieAppetite";
         public const int AppetiteCap = 2;
         System.Xml.XmlElement Descriptor { get { return QebAbilityData.Mutation(DescriptorID); } }
+#if !VERSION_1_0
+        // v0.6.1.5 (game 2.0.213): BaseMutation.SetDisplayName was removed; display names now come from the
+        // MutationEntry or an override of GetDisplayName(DisplayNameRequest). The name set in Mutate is cached
+        // (never saved) and recomputed from the organ's own data after a load.
+        [NonSerialized] string qebDisplayName;
+        protected void SetDisplayName(string name) { qebDisplayName = name; }
+        protected string QebDynamicDisplayName() { return Descriptor.GetAttribute("Name"); }
+        protected override void GetDisplayName(DisplayNameRequest Request)
+        {
+            string name = qebDisplayName;
+            if (string.IsNullOrEmpty(name)) { try { name = qebDisplayName = QebDynamicDisplayName(); } catch (Exception) { name = null; } }
+            if (Request.Base && !string.IsNullOrEmpty(name)) { Request.Builder.Append(name); Request.Base = false; }
+            base.GetDisplayName(Request);
+        }
+#endif
         System.Xml.XmlElement Ability { get { return QebAbilityData.Ability(Descriptor.GetAttribute("Ability")); } }
         string Command { get { return "qeb.cmd." + Ability.GetAttribute("Id").Substring(6); } }
         string Kind { get { return Ability.GetAttribute("Type"); } }

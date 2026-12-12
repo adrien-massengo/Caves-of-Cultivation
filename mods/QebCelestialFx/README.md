@@ -1,4 +1,9 @@
-# QEB Celestial Effects 0.5.4 (optional effects mod of Caves of Cultivation)
+# QEB Celestial Effects 0.5.4.1 (optional effects mod of Caves of Cultivation)
+
+**0.5.4.1 / UNVERIFIED public preview** (released with Caves of Cultivation 0.6.1.5): compatibility update for Caves of
+Qud 2.0.213 (the 'diaspora' branch). One game API change (the creature goal list) is adapted; there are no new effects
+and the shader bundle is byte for byte the one of 0.5.4. What was verified on 2.0.213 is listed in the release's
+KNOWN_LIMITATIONS; without a working shader path the gameplay mod's own pixel effects play as before.
 
 **0.5.4 / UNVERIFIED public preview.** Tested on Caves of Qud 2.0.211.58, Windows, Direct3D 11. Unofficial
 fan-made mod; not a Freehold Games product.

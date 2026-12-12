@@ -242,6 +242,7 @@ namespace QebCelestialFx
         {
             if (player == null) return false;
             XRL.World.Parts.Brain b = o.Brain;
+#if VERSION_1_0
             if (b == null || b.Goals == null || b.Goals.Items == null) return false;
             List<XRL.World.AI.GoalHandler> items = b.Goals.Items;
             for (int i = items.Count - 1; i >= 0; i--)
@@ -250,6 +251,18 @@ namespace QebCelestialFx
                 if (k != null && ReferenceEquals(k._Target, player)) return true;
             }
             return false;
+#else
+            // v0.6.1.5 (game 2.0.213): Brain.Goals is an XRL.World.AI.GoalStack (a Container<GoalHandler>: public Count
+            // and indexer; Items is now the stack itself), no longer a List<GoalHandler>.
+            if (b == null || b.Goals == null) return false;
+            XRL.World.AI.GoalStack items = b.Goals;
+            for (int i = items.Count - 1; i >= 0; i--)
+            {
+                var k = items[i] as Kill;
+                if (k != null && ReferenceEquals(k._Target, player)) return true;
+            }
+            return false;
+#endif
         }
 
         // ------------------------------------------------------------------------------ summon dispersal

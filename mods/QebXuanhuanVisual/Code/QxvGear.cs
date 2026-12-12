@@ -190,6 +190,7 @@ namespace QebXuanhuanVisual
                 Failed = false; Dressed = 0; Layers = 0; Candidates = 0; FormsDressed = 0; Fallbacks = 0; PlayerDressed = false; Note = "";
                 nextRead = 0; nextScan = 0; bqKnown = false; lastZone = null; spriteOf.Clear();
                 QxvGearData.Reset();
+                QxvDlc.Reset();
                 lock (Gate) { work.Clear(); ready.Clear(); front.Clear(); fresh = true; publishedNonEmpty = false; }
                 AppDomain.CurrentDomain.SetData(OwnerKey, Token);
                 if (!registered) { registered = true; XRLCore.RegisterAfterRenderCallback(AfterRender); }
@@ -336,7 +337,8 @@ namespace QebXuanhuanVisual
             byte s;
             if (spriteOf.TryGetValue(bp, out s)) return s;
             s = QxvGearData.ClassOf(bp);
-            if (s == QxvGearData.NotDrawn) s = SNone;
+            if (s == QxvGearData.Unknown && QxvDlc.Owns(bp, e.Render?.Tile)) s = SNone;   // DLC items: never drawn
+            else if (s == QxvGearData.NotDrawn) s = SNone;
             else if (s == QxvGearData.Unknown) { s = Classify(e); Fallbacks++; }
             if (spriteOf.Count >= 2048) spriteOf.Clear();
             spriteOf[bp] = s;
@@ -436,6 +438,7 @@ namespace QebXuanhuanVisual
             }
             else
             {
+                if (QxvDlc.Owns(o.Blueprint, tile)) return false;              // DLC figures keep their native look
                 if (o.HasPart("QebEvolutionPart")) return false;
                 string geno = o.GetGenotype();
                 if (geno != null && (string.Equals(geno, "Monster", StringComparison.OrdinalIgnoreCase)
