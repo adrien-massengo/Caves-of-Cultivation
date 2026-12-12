@@ -62,8 +62,8 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 1. Start Caves of Qud.
 2. **Options → Mods**: tick **Enable mods** and **Allow scripting mods** (the game warns that scripting mods may
    contain code; all three mods of this project are C# mods that the game compiles at start-up). Restart if asked.
-3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.6.1.6), and
-   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.6.1.5).
+3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.6.2), and
+   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.6.2).
 4. Restart the game. If a mod shows a compile error, see "Troubleshooting".
 5. **New Game → Monster**, then choose a species.
 

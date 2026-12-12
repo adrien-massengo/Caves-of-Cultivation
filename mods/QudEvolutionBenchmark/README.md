@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.6.1.6
+# Caves of Cultivation 0.6.2
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,22 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.6.2 - Spiritual Hunting
+
+Wild cultivation Monsters (the 22 lineages, 958 forms) now leave something behind when they die:
+
+- **Spiritual remains** (66 kinds, by lineage and stage). They are native corpse-type items: inert and not food. The
+  vanilla Butchery skill turns them into a lineage remnant material.
+- **Cores** (72 kinds: 12 families x 6 grades, mortal to sovereign), plus lineage signature materials, affinity
+  essences (19 affinities) and, for Holy and Demonic forms, alignment residues.
+- Higher stages drop more, better and more reliably; stage-5 forms always leave a sovereign-grade core (when the kill is eligible: creatures generated before 0.6.2, summons, clones and controlled creatures give nothing).
+- 287 new items with original art (16x24 native, 32x48 in the Xuanhuan companion). They stack, can be carried, looked at
+  and traded.
+- The option **Spiritual hunting rewards** (default on, included in the Integrated preset) turns the rewards off. Items
+  already collected stay. Summons, temporary creatures, clones, your own body and evolution bodies never yield rewards.
+- Nothing consumes these items yet (no alchemy, pills, shops or refinement); the descriptions claim no use. Spawn frequency,
+  monster stats, XP and difficulty are unchanged. Values and drop rates are provisional until human play testing.
 
 ## Install and launch
 

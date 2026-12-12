@@ -128,6 +128,7 @@ namespace QudEvolutionBenchmark
             { QebPresentationOptions.LookStats, "Always" },
             { QebPresentationOptions.EquipmentComparison, "Yes" },
             { QebPresentationOptions.QuestHelper, "Yes" },
+            { "OptionQebSpiritualHunting", "Yes" },                  // v0.6.2 (default Yes anyway)
         };
 
         public static void Apply(string[,] preset)

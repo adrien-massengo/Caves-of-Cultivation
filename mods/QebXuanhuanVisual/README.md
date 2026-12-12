@@ -1,5 +1,7 @@
-# QEB Xuanhuan Visual Overhaul 0.6.1.5 (optional companion mod)
+# QEB Xuanhuan Visual Overhaul 0.6.2 (optional companion mod)
 
+
+**0.6.2**: adds the 32x48 high-definition twins of the 287 Spiritual Hunting items of Caves of Cultivation 0.6.2. Nothing else changed from 0.6.1.5.
 **0.6.1.5**, released with Caves of Cultivation 0.6.1.5: a compatibility release for Caves of Qud 2.0.213 (the 'diaspora'
 Steam branch) with no new art. Figures and items defined by the Diaspora DLC are never dressed or overlaid, its art
 folder is never replaced, and the Diaspora title logo and store card stay visible (the title overlay appears only over

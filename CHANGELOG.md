@@ -4,9 +4,28 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.6.2 "Spiritual Hunting" (2026-12-12)
+
+Gameplay mod 0.6.2 and QEB Xuanhuan Visual Overhaul 0.6.2 (adds the high-definition twins of
+the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch.
+
+- **New:** wild cultivation Monsters (22 lineages, 958 forms) leave **spiritual remains** (native corpse-type items,
+  not food; butchered with the game's Butchery skill) and, depending on lineage, stage, affinity and alignment,
+  **cores** (72: 12 families x 6 grades), **signature materials**, **affinity essences** and **Holy / Demonic residues**.
+  287 new items with original art; they stack and can be carried, looked at and traded. Higher stages reward
+  progressively more. Nothing consumes the items yet (the economy comes later).
+- **New option:** *Spiritual hunting rewards* (`OptionQebSpiritualHunting`, default Yes, part of the Integrated preset).
+  Off: no new rewards; items you already have stay.
+- **No duplication:** one shared reward path, a provenance mark per creature, idempotent per death; summons,
+  temporary creatures, clones, your body and evolution bodies never reward; nothing is put in a living creature's
+  inventory. Spawn frequency, monster stats, XP and difficulty are unchanged.
+- **Balance is provisional** until human play testing. Guide: [docs/SPIRITUAL_HUNTING.md](docs/SPIRITUAL_HUNTING.md).
+- **Compatibility wording corrected:** the default 2.0.211 branch has been *reviewed against that build's sources* but
+  not compiled or run there since 0.6.1; earlier notes that it "was checked" meant only this.
+
 ## 0.6.1.6 "Diaspora Compatibility" hotfix (2026-12-12)
 
-Gameplay mod 0.6.1.6 only; QEB Xuanhuan Visual Overhaul 0.6.1.5 and QEB Celestial Effects
+Gameplay mod 0.6.2 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
 0.5.4.1 are the unchanged 0.6.1.5 archives.
 
 - **Fixed:** 0.6.1.5 did not compile on the default 1.0 branch (Caves of Qud 2.0.211): a compatibility helper returned

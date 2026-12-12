@@ -296,6 +296,30 @@ namespace XRL.World.Parts
         public string Lineage = "";
         public string Branch = "none";
         public string Alignment = "Primary";
+
+        // v0.6.2 Spiritual Hunting: see QebHunting.cs (provenance stamp, eligibility, one shared reward pathway).
+        public override bool WantEvent(int ID, int cascade)
+        {
+            return base.WantEvent(ID, cascade) || QebWildFormHunt.Wants(ID);
+        }
+
+        public override bool HandleEvent(ObjectCreatedEvent E)
+        {
+            QebHunting.Stamp(ParentObject);
+            return base.HandleEvent(E);
+        }
+
+        public override bool HandleEvent(EarlyBeforeDeathRemovalEvent E)
+        {
+            if (E.Dying == ParentObject) QebHunting.Early(ParentObject);
+            return base.HandleEvent(E);
+        }
+
+        public override bool HandleEvent(BeforeDeathRemovalEvent E)
+        {
+            if (E.Dying == ParentObject) QebHunting.Grant(ParentObject, E, FormId);
+            return base.HandleEvent(E);
+        }
     }
 
     // Invisible placeholder merged into native population tables; replaced at creation by a wild cultivation NPC.

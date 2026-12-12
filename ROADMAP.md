@@ -9,12 +9,12 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.6.1.6** (0.6.1.5 and its hotfix 0.6.1.6 are compatibility releases for the game's
-Diaspora update; they add no roadmap feature, and every milestone below keeps its scope).
+Current release: **0.6.2** (Spiritual Hunting). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
 |---|---|---|
-| 0.6.2 | Spiritual Hunting | Planned |
+| 0.6.2 | Spiritual Hunting | **Released** |
 | 0.6.3 | Cultivation Combat AI | Planned |
 | 0.6.4 | Cultivation Societies | Planned |
 | 0.6.5 | Xuanhuan World Identity | Planned |
@@ -23,18 +23,20 @@ Diaspora update; they add no roadmap feature, and every milestone below keeps it
 
 ## 0.6.2 — Spiritual Hunting
 
-Status: **Planned** · Builds on: 0.6.1
+Status: **Released** · Builds on: 0.6.1
 
-- [ ] Corpses or remains for wild cultivation monsters.
-- [ ] Beast cores and equivalent spiritual cores.
-- [ ] Lineage-specific spiritual materials.
-- [ ] Hunting rewards that depend on the monster's affinity and evolution stage.
-- [ ] Hunting increasingly evolved monsters becomes progressively more rewarding.
-- [ ] Balanced drop chances and rarity.
-- [ ] New materials work with the existing inventory, trade and item displays.
-- [ ] Original Xuanhuan-themed icons, names and descriptions for the new materials.
-- [ ] Wild monsters stay as rare as before; no reward duplication or farming exploits.
-- [ ] The material foundation for the future cultivation economy.
+- [x] Corpses or remains for wild cultivation monsters.
+- [x] Beast cores and equivalent spiritual cores.
+- [x] Lineage-specific spiritual materials.
+- [x] Hunting rewards that depend on the monster's affinity and evolution stage.
+- [x] Hunting increasingly evolved monsters becomes progressively more rewarding.
+- [x] Balanced drop chances and rarity (provisional until the release has been play tested by people).
+- [x] New materials work with the existing inventory, trade and item displays.
+- [x] Original Xuanhuan-themed icons, names and descriptions for the new materials.
+- [x] Wild monsters stay as rare as before; no reward duplication or farming exploits.
+- [x] The material foundation for the future cultivation economy.
+
+See [docs/SPIRITUAL_HUNTING.md](docs/SPIRITUAL_HUNTING.md). Nothing consumes the new items yet.
 
 ## 0.6.3 — Cultivation Combat AI
 

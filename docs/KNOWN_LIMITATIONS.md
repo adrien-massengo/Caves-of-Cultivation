@@ -4,6 +4,24 @@ Tested setup: Caves of Qud **2.0.213.22** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.6.2
+
+- **Balance is provisional.** Drop chances, stack sizes and values come from a deterministic table and seeded
+  simulations; nobody has play tested them. They may change.
+- **Collect only.** The 287 items have no use yet beyond carrying, looking and trading (the economy is a later
+  milestone). They are not food, not power cells, and grant no mutation.
+- **Butchery needs the game's Butchery skill.** The in-game test skipped that check; the skill's own rules apply to
+  you.
+- **Old wild creatures reward nothing.** Creatures generated before 0.6.2 carry no provenance mark; only creatures
+  created with 0.6.2 do. Dominated or otherwise player-controlled creatures are excluded by a rule that was reviewed in
+  code but not exercised in game.
+- **Not verified in game:** the container (chest) view of the new items, the equipment-comparison panel with them, and
+  whether the inventory *Monster Evolution* command opens its screen from a scripted key press (the command is
+  registered; the scripted press showed no change).
+- **Default branch.** 2.0.211.58 is not compiled or run (see [COMPATIBILITY.md](COMPATIBILITY.md)).
+- Some low-level cores (about 6 px at the native size) and the wind and ice essences look similar at 16x24; the
+  descriptions and names tell them apart.
+
 ## Version 0.6.1.6
 
 - **Default branch not run in game.** The fix for the 1.0 compile error was checked against that build's code only.

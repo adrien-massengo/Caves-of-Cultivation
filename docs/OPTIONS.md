@@ -42,6 +42,15 @@ into a save: switched off, the original names come back within one turn. See the
 ([items](GLOSSARY_ITEMS.md), [creatures](GLOSSARY_CREATURES.md)). The *Integrated Xuanhuan Experience* preset turns on
 both, the item art and the player and NPC equipment.
 
+## Spiritual Hunting (new in 0.6.2)
+
+| Option | ID | Values | Default |
+|---|---|---|---|
+| Spiritual hunting rewards | `OptionQebSpiritualHunting` | Yes / No | Yes |
+
+- **No** stops new remains and materials from wild cultivation Monsters; items you already own stay.
+- Part of the *Integrated Xuanhuan Experience* preset. See [SPIRITUAL_HUNTING.md](SPIRITUAL_HUNTING.md).
+
 ## Living Cultivation World (new in 0.6.0)
 
 | Option | ID | Values | Default |

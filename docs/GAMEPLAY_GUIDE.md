@@ -142,6 +142,12 @@ restless dead, dragonkin, the celestial and infernal hosts, the hive-knot, monst
 spirits); some are neutral to you, most are hostile at first, and reputation follows the game's own rules. Details:
 [WORLD_SPAWNING.md](WORLD_SPAWNING.md) and [FACTIONS.md](FACTIONS.md).
 
+## Spiritual hunting (0.6.2)
+
+Wild Monsters now leave spiritual remains and, by lineage, stage and affinity, cores and materials. Higher-stage kills
+reward more; the sovereign-grade cores come from fifth-stage forms only. Butcher remains with the game's Butchery
+skill for the lineage's remnant material. Nothing uses the items yet. See [SPIRITUAL_HUNTING.md](SPIRITUAL_HUNTING.md).
+
 ## Options
 
 See [OPTIONS.md](OPTIONS.md) and [INSTALL.md](../INSTALL.md#6-options).
