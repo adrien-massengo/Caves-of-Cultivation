@@ -31,16 +31,17 @@ namespace XRL.World
 #endif
 
         /// <summary>Adds the mutation whose implementation class is <paramref name="Class"/> (2.0.211: the original
-        /// AddMutation(string, int) call).</summary>
-        public static BaseMutation QebAddMutationByClass(this Mutations Mutations, string Class, int Level)
+        /// AddMutation(string, int) call). Returns nothing: the callers look the mutation up afterwards, and the
+        /// game's AddMutation overloads return int on 2.0.211.58 (VERIFIED_LOCAL decompile, Mutations.cs:444).</summary>
+        public static void QebAddMutationByClass(this Mutations Mutations, string Class, int Level)
         {
 #if VERSION_1_0
-            return Mutations.AddMutation(Class, Level);
+            Mutations.AddMutation(Class, Level);
 #else
             if (XRL.MutationFactory.TryGetFirstMutationEntryByClass(Class, out var entry))
-                return Mutations.AddMutation(entry, Level);
-            MetricsManager.LogWarning("Caves of Cultivation: no mutation entry for class " + Class);
-            return null;
+                Mutations.AddMutation(entry, Level);
+            else
+                MetricsManager.LogWarning("Caves of Cultivation: no mutation entry for class " + Class);
 #endif
         }
     }

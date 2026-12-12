@@ -4,6 +4,15 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.6.1.6 "Diaspora Compatibility" hotfix (2026-12-12)
+
+Gameplay mod 0.6.1.6 only; QEB Xuanhuan Visual Overhaul 0.6.1.5 and QEB Celestial Effects
+0.5.4.1 are the unchanged 0.6.1.5 archives.
+
+- **Fixed:** 0.6.1.5 did not compile on the default 1.0 branch (Caves of Qud 2.0.211): a compatibility helper returned
+  the game's integer result as a mutation, so the game disabled the gameplay mod there. Players on the `diaspora` branch
+  were not affected. No other change; nothing in saves.
+
 ## 0.6.1.5 "Diaspora Compatibility" (2026-12-12)
 
 Compatibility release for Caves of Qud 2.0.213 (the opt-in `diaspora` Steam branch, game version 1.2), with and without
@@ -16,7 +25,8 @@ save field changed; the shader bundle is byte-identical. No Harmony patch.
   genotype at character creation (now its own category card), Monster level-ups (Intelligence-based skill points, no
   mutation points, +2 HP and an attribute point every third new level, as before), elemental-core metabolism (no
   hunger or thirst), equipment comparison, the Look panel and Celestial Effects' "targets you" check.
-- **Default branch unchanged.** On game version 1.0 every component compiles exactly the 0.6.1 code.
+- **Default branch.** On game version 1.0 the game-specific code is the 0.6.1 code. *Correction: a shared helper did
+  not compile there; fixed in 0.6.1.6.*
 - **Diaspora stays native.** DLC creatures, items, genotypes, regions and art are never renamed, re-drawn, dressed or
   spawned into, and DLC genotypes keep their own progression. The title screen keeps the Diaspora logo and store
   card. The DLC is optional.
@@ -26,8 +36,8 @@ save field changed; the shader bundle is byte-identical. No Harmony patch.
 
 ## 0.6.1 "Xuanhuan Arsenal and World Identity" (2026-12-08)
 
-Gameplay mod (version 0.6.1.5) and QEB Xuanhuan Visual Overhaul (0.6.1.5). QEB Celestial
-Effects is unchanged (0.5.4.1, same archive). No Harmony patch; no blueprint, population, faction,
+Gameplay mod (version 0.6.1) and QEB Xuanhuan Visual Overhaul (0.6.1). QEB Celestial
+Effects is unchanged (0.5.4, same archive). No Harmony patch; no blueprint, population, faction,
 catalogue or existing option changed; game mechanics, quests and saves are unchanged.
 
 - **Item names and descriptions**: 1,056 of the 1,179 obtainable items get a cultivation-world name (material grade
@@ -48,10 +58,10 @@ catalogue or existing option changed; game mechanics, quests and saves are uncha
   *Xuanhuan World Identity* with *Xuanhuan item names and descriptions* and *Xuanhuan creature names*; the Integrated
   Xuanhuan Experience preset turns them on. See [docs/OPTIONS.md](docs/OPTIONS.md).
 
-## 0.6.0 "Living Cultivation World and Xuanhuan Creature Overhaul"
+## 0.6.0 "Living Cultivation World and Xuanhuan Creature Overhaul" (2026-12-07)
 
-Gameplay mod (version 0.6.1.5) and QEB Xuanhuan Visual Overhaul (0.6.1.5). QEB Celestial
-Effects is unchanged (0.5.4.1, same archive). No Harmony patch is used; no existing option ID, stored value,
+Gameplay mod (version 0.6.0) and QEB Xuanhuan Visual Overhaul (0.6.0). QEB Celestial
+Effects is unchanged (0.5.4, same archive). No Harmony patch is used; no existing option ID, stored value,
 form, evolution or player rule changed.
 
 - **Living cultivation world**: wild cultivation monsters for all 958 forms, generated only when the

@@ -9,8 +9,8 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.6.1.5** (0.6.1.5 is a compatibility release for the game's Diaspora update; it adds
-no roadmap feature, and every milestone below keeps its scope).
+Current release: **0.6.1.6** (0.6.1.5 and its hotfix 0.6.1.6 are compatibility releases for the game's
+Diaspora update; they add no roadmap feature, and every milestone below keeps its scope).
 
 | Version | Release | Status |
 |---|---|---|

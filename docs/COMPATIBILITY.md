@@ -4,12 +4,13 @@
 
 | Caves of Qud | Steam branch | Caves of Cultivation code | Tested |
 |---|---|---|---|
-| **2.0.213.22** (game version 1.2) | `diaspora` (opt-in) | 2.0.213 code path | yes, release 0.6.1.5: Diaspora DLC enabled, DLC disabled, companions absent |
-| 2.0.211.58 (game version 1.0) | default | the unchanged 0.6.1 code | with 0.6.1 (same code) |
+| **2.0.213.22** (game version 1.2) | `diaspora` (opt-in) | 2.0.213 code path | yes: Diaspora DLC enabled, DLC disabled, companions absent |
+| 2.0.211.58 (game version 1.0) | default | the 0.6.1 code for everything game-specific | checked against that build's code; not run in game (0.6.1.5 did not compile there; fixed in 0.6.1.6) |
 | anything else | — | — | untested |
 
-The game compiles mods itself and tells them its version through compiler symbols. Every change of 0.6.1.5 sits
-behind that switch: on game version 1.0 the mods are exactly 0.6.1. Platform: Windows 10, Direct3D 11 (the shader
+The game compiles mods itself and tells them its version through compiler symbols. Every game-specific change sits
+behind that switch, so game version 1.0 gets the 0.6.1 code; a few engine-neutral changes (a helper, a DLC check that
+is always off on 1.0) are shared. Platform: Windows 10, Direct3D 11 (the shader
 animations are Windows-only).
 
 ## The Diaspora DLC
@@ -22,7 +23,8 @@ animations are Windows-only).
 - The Monster genotype appears in character creation as its own category card, next to the game's categories.
 - The title screen keeps the Diaspora logo and store card; the Caves of Cultivation title is drawn only over the
   game's Modern logo.
-- Exceptions: 34 base-game icons that DLC objects reuse keep the Xuanhuan art (the art belongs to the base game);
+- Exceptions: 48 base-game tiles and icons that DLC content reuses (terrain, creature bodies, projectiles, item icons) keep the
+  Xuanhuan art (the art belongs to the base game);
   shrunken figures (new in 2.0.213) keep the Xuanhuan art with the art options off.
 
 ## Saves
@@ -31,9 +33,9 @@ animations are Windows-only).
 - New Monster characters on 2.0.213: create, level, evolve, save and load normally.
 - **Pre-Diaspora saves (2.0.211) loaded on 2.0.213:** the game asks before upgrading such a save (back it up first).
   The upgrade then misreads every saved mutation, native and modded alike — the game reports it as "There were N
-  errors while loading this save". For a Monster this empties its organs: their names are blank and evolution refuses
-  with an error (the character is not changed). This comes from the game's save upgrade, not from the mod. Keep such
-  saves on the default branch, where 0.6.1.5 runs the 0.6.1 code, or start a new character on 2.0.213.
+  errors while loading this save". For a Monster this empties its organs: their names are blank and evolution stops
+  with an error before changing anything. This comes from the game's save upgrade, not from the mod. Keep such
+  saves on the default branch, where the mod runs the 0.6.1 rules, or start a new character on 2.0.213.
 - Rolling back to 0.6.1 works on the default branch only; 0.6.1 does not run on 2.0.213.
 
 ## After a game update

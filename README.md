@@ -9,12 +9,12 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: release 0.6.1.5.** It passed automated engine checks and scripted in-game checks on Windows.
+> **Status: release 0.6.1.6.** It passed automated engine checks and scripted in-game checks on Windows.
 > Back up your saves before installing.
 >
-> **0.6.1.5 is a compatibility release** for Caves of Qud 2.0.213 (the opt-in `diaspora` Steam branch), with or without
-> the **Diaspora** DLC; on the default branch it runs exactly the 0.6.1 code. No new content. See
-> [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+> **0.6.1.6 is a compatibility hotfix** (0.6.1.5 did not compile on the default 1.0 branch). Since 0.6.1.5 Caves of
+> Cultivation runs on Caves of Qud 2.0.213 (the opt-in `diaspora` Steam branch), with or without the **Diaspora** DLC.
+> No new content. See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ## What it is
 
@@ -85,7 +85,7 @@ Screenshots show Caves of Qud (c) Freehold Games running with this mod (see
 ## Development Roadmap
 
 Caves of Cultivation is being developed into a comprehensive Xuanhuan cultivation experience. The next planned
-releases (0.6.1.5, a compatibility release for the game's Diaspora update, does not change this plan):
+releases (0.6.1.5 and 0.6.1.6, compatibility releases for the game's Diaspora update, do not change this plan):
 
 | Version | Release | Principal planned features | Status |
 |---|---|---|---|
@@ -106,7 +106,7 @@ The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
 
 | Folder | Mod (install folder name) | Required? |
 |---|---|---|
-| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.6.1.5 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
+| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.6.1.6 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
 | `mods/QebCelestialFx/` | Celestial Effects, the elemental shader animations, version 0.5.4.1 (`qeb.fx.celestial`) | optional; needs Qud Shader Library |
 | `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.6.1.5 (`qeb.visual.xuanhuan`) | optional |
 | `fx/` | shader sources of the effects mod and the Unity editor script that builds its shader bundle | for building only |
@@ -143,7 +143,8 @@ Effects simply stays idle and the gameplay mod plays its own simpler tile effect
 
 - Tested with **Caves of Qud 2.0.213.22** (game version 1.2, the opt-in `diaspora` Steam branch) on **Windows
   10**, with the game's **Direct3D 11** renderer, with the Diaspora DLC enabled and disabled. On the default branch
-  (game version 1.0, 2.0.211.58) every mod compiles the unchanged 0.6.1 code, which was tested there with 0.6.1.
+  (game version 1.0, 2.0.211.58) the mods run the 0.6.1 rules: their shared code was checked against that build, but
+  0.6.1.6 was not run there in game.
   Other game versions, macOS and Linux are untested; the shader animations are Windows-only. Details:
   [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 - **Diaspora DLC**: optional, never required. Its creatures, items, genotypes, regions and art stay as the DLC made
@@ -171,7 +172,7 @@ Full list: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 - Internal IDs are unchanged, so characters made with earlier versions of the gameplay mod load as before, with the
   attributes, skill points and skills they had. The Intelligence-based skill points apply from the next level-up and
   the attribute rule of 0.5.4 from the next evolution; no saved field was added.
-- **0.6.1.5**: nothing is added to saves. Saves of 0.6.1 load on the default branch. On 2.0.213, start new Monster
+- **0.6.1.5 / 0.6.1.6**: nothing is added to saves. Saves of 0.6.1 load on the default branch. On 2.0.213, start new Monster
   characters (see the pre-Diaspora note above).
 - **0.6.1**: nothing is added to saves; item and creature names are only shown, so a save keeps its original names
   and loads without 0.6.1.
@@ -190,8 +191,9 @@ Full list: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
   mods store nothing in saves and can be removed at any time. **Monster characters, and since 0.6.0 any save that
   contains wild cultivation monsters, need the gameplay mod**: do not load such a save without it.
 - **Roll back:** quit, restore the save backup you made before installing or updating, delete the mod folders and
-  extract the previous release's ZIPs (for 0.6.1.5: the 0.6.1 gameplay and Xuanhuan ZIPs and Celestial Effects 0.5.4 —
-  on the default branch only, because 0.6.1 does not run on 2.0.213; for 0.6.1: the 0.6.0 gameplay and Xuanhuan ZIPs; for 0.6.0: the 0.5.7
+  extract the previous release's ZIPs (for 0.6.1.6: the 0.6.1.5 gameplay ZIP on 2.0.213 only — on the default branch
+  0.6.1.5 does not compile, use the 0.6.1 ZIPs; for 0.6.1.5: the 0.6.1 gameplay and Xuanhuan ZIPs and Celestial Effects
+  0.5.4 — on the default branch only, because 0.6.1 does not run on 2.0.213; for 0.6.1: the 0.6.0 gameplay and Xuanhuan ZIPs; for 0.6.0: the 0.5.7
   gameplay ZIP and the Xuanhuan 0.5.6 ZIP; Celestial Effects is unchanged). A save made with 0.6.0 that already holds wild cultivation monsters should not be loaded under
   0.5.7: restore the save backup instead. Rolling
   back to 0.5.4 brings back its flat 25 skill points per level; points already earned stay.
