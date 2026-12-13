@@ -301,7 +301,7 @@ namespace XRL.World.Parts
         public override bool WantEvent(int ID, int cascade)
         {
 #if !VERSION_1_0
-            return base.WantEvent(ID, cascade) || QebWildFormHunt.Wants(ID) || ID == AIGetOffensiveAbilityListEvent.ID || ID == AIGetDefensiveAbilityListEvent.ID || ID == PooledEvent<CommandEvent>.ID;
+            return base.WantEvent(ID, cascade) || QebWildFormHunt.Wants(ID) || ID == BeforeBeginTakeActionEvent.ID || ID == GetShortDescriptionEvent.ID || ID == AIGetOffensiveAbilityListEvent.ID || ID == AIGetDefensiveAbilityListEvent.ID || ID == PooledEvent<CommandEvent>.ID;
 #else
             return base.WantEvent(ID, cascade) || QebWildFormHunt.Wants(ID);
 #endif   // v0.6.3 combat AI
@@ -310,6 +310,7 @@ namespace XRL.World.Parts
         public override bool HandleEvent(ObjectCreatedEvent E)
         {
             QebHunting.Stamp(ParentObject);
+            QebSocieties.Prepare(ParentObject);   // v0.6.4
             return base.HandleEvent(E);
         }
 
@@ -320,6 +321,19 @@ namespace XRL.World.Parts
         }
 
 #if !VERSION_1_0
+        // v0.6.4 Cultivation Societies (QebSocieties.cs): discovery by sighting and the ritual offer follow the option, once per turn of the creature.
+        public override bool HandleEvent(GetShortDescriptionEvent E)
+        {
+            QebSocieties.Looked(ParentObject, E);   // looking at (or hovering over) a member also discovers its society, even while it sleeps
+            return base.HandleEvent(E);
+        }
+
+        public override bool HandleEvent(BeforeBeginTakeActionEvent E)
+        {
+            QebSocieties.Notice(ParentObject);
+            return base.HandleEvent(E);
+        }
+
         // v0.6.3 Cultivation Combat AI (QebNpcCombat.cs): offers through the native AI lists; the proxy command executes.
         public override bool HandleEvent(AIGetOffensiveAbilityListEvent E)
         {
@@ -349,6 +363,7 @@ namespace XRL.World.Parts
         {
             if (E.Dying == ParentObject) QebNpcCombat.Release(ParentObject, "its caster fell");
             if (E.Dying == ParentObject) QebHunting.Grant(ParentObject, E, FormId);
+            if (E.Dying == ParentObject) QebSocieties.Killed(ParentObject, E, E.Killer);   // v0.6.4
             return base.HandleEvent(E);
         }
     }

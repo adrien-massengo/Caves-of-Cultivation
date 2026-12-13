@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.6.3.1** (Combat Safety and Reliability, a corrective release of 0.6.3 Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.6.4** (Cultivation Societies; 0.6.3.1 was a corrective release of 0.6.3 Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -17,7 +17,7 @@ releases for the game's Diaspora update; they added no roadmap feature.
 | 0.6.2 | Spiritual Hunting | **Released** |
 | 0.6.3 | Cultivation Combat AI | **Released** |
 | 0.6.3.1 | Combat Safety and Reliability | **Released** (intermediate corrective release) |
-| 0.6.4 | Cultivation Societies | Planned |
+| 0.6.4 | Cultivation Societies | **Released** |
 | 0.6.5 | Xuanhuan World Identity | Planned |
 | 0.7.0 | Cultivation Economy | Planned |
 | 0.8.0 | Cultivation Sects | Planned |
@@ -66,18 +66,20 @@ Status: **Released** · Builds on: 0.6.3 · An intermediate corrective release; 
 
 ## 0.6.4 — Cultivation Societies
 
-Status: **Planned** · Builds on: 0.6.3
+Status: **Released** · Builds on: 0.6.3
 
-- [ ] Cultivation factions become visible and discoverable.
-- [ ] Richer relationships between cultivation factions and the factions of the base game.
-- [ ] Cultivation factions in the game's reputation screen.
-- [ ] Reputation gains and losses with cultivation factions.
-- [ ] Water rituals and other faction interactions where suitable.
-- [ ] Faction-specific dialogue and social interactions.
-- [ ] Relationships between Monster players and cultivation factions.
-- [ ] Meaningful Holy and Demonic faction interactions.
-- [ ] Settlements stay stable; no uncontrolled faction warfare.
-- [ ] The social foundation for future cultivation sects.
+- [x] Cultivation factions become visible and discoverable.
+- [x] Richer relationships between cultivation factions and the factions of the base game.
+- [x] Cultivation factions in the game's reputation screen.
+- [x] Reputation gains and losses with cultivation factions.
+- [x] Water rituals and other faction interactions where suitable.
+- [x] Faction-specific dialogue and social interactions.
+- [x] Relationships between Monster players and cultivation factions.
+- [x] Meaningful Holy and Demonic faction interactions.
+- [x] Settlements stay stable; no uncontrolled faction warfare.
+- [x] The social foundation for future cultivation sects.
+
+See [docs/FACTIONS.md](docs/FACTIONS.md). Interpretation: "settlements stay stable" means no society has any feeling about a settlement faction and nothing in this release touches a settlement; the sect foundation is data only (`Societies.xml`).
 
 ## 0.6.5 — Xuanhuan World Identity
 

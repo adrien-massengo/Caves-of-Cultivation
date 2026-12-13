@@ -199,7 +199,11 @@ namespace XRL.World.Parts {
   public string CurrentAncestry {get{try{return Catalog.Ancestry(Catalog.Form(EffectiveForm));}catch{return "";}}}
   public string CurrentAlignment {get{try{return Catalog.Alignment(Catalog.Form(EffectiveForm));}catch{return "";}}}
   public override bool WantEvent(int ID,int Cascade) {
-   return ID==AfterGameLoadedEvent.ID || ID==CommandEvent.ID || ID==GetLevelUpPointsEvent.ID || ID==StatChangeEvent.ID || ID==EndTurnEvent.ID || ID==TookDamageEvent.ID || ID==AfterLevelGainedEvent.ID || base.WantEvent(ID,Cascade);
+   return ID==AfterGameLoadedEvent.ID || ID==CommandEvent.ID || ID==GetLevelUpPointsEvent.ID || ID==StatChangeEvent.ID || ID==EndTurnEvent.ID || ID==TookDamageEvent.ID || ID==AfterLevelGainedEvent.ID
+#if !VERSION_1_0
+    || ID==PooledEvent<GetWaterRitualReputationAmountEvent>.ID
+#endif
+    || base.WantEvent(ID,Cascade);
   }
   public override void Initialize() { base.Initialize(); if(string.IsNullOrEmpty(FormId)) { FormId=Starter; OrganSchema=1; OrganAwardedThrough=1; } Ready(); }
   bool ValidateStoredState() {

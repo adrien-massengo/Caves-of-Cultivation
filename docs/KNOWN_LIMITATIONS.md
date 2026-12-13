@@ -4,6 +4,17 @@ Tested setup: Caves of Qud **2.0.213.22** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.6.4
+
+- **What was and was not run in game.** Discovery (sighting, looking, killing), the option, reputation amounts against the data, the exactly-once and gain-cap rules, conversations of all twelve societies,
+  water rituals with kin, aspect and opposed stances, settlement stability (a wild goblin next to a Joppa villager), save and reload, and loading a save made by 0.6.3.1 were exercised on the real game. **Not run:** the 2.0.211
+  branch, long human play, and every water-ritual reward path other than the society conversations.
+- **Societies are mostly hostile at the start.** Initial reputations are unchanged; the quickest way to peace is a common enemy (the devourers). Killing a society's members costs standing with it.
+- **Creatures from older saves** (created before 0.6.4) have no society conversation or ritual; creatures generated after installing have them.
+- **Option off:** a creature that already has a society conversation keeps its text; its ritual offer goes within a turn.
+- **The ritual is the game's own.** It needs water, an adjacent non-hostile member and gives the native reward and messages; there is no mutation, skill or recipe sale by design.
+- **Kill reputation differs a little** between sentient members (the game's own legendary-kill rule, not capped) and the others (this mod's rule, gains capped at 250 per society).
+
 ## Version 0.6.3.1
 
 - **What was and was not run in game.** The corrective fixes were exercised in the real game on the packaged build (committed casts with injected presentation

@@ -130,6 +130,7 @@ namespace QudEvolutionBenchmark
             { QebPresentationOptions.QuestHelper, "Yes" },
             { "OptionQebSpiritualHunting", "Yes" },                  // v0.6.2 (default Yes anyway)
             { "OptionQebCultivationCombatAI", "Yes" },               // v0.6.3 (default Yes anyway)
+            { "OptionQebCultivationSocieties", "Yes" },              // v0.6.4 (default Yes anyway)
         };
 
         public static void Apply(string[,] preset)

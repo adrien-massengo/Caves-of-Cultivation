@@ -9,10 +9,13 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: release 0.6.3.1.** It passed automated engine checks and scripted in-game checks on Windows.
+> **Status: release 0.6.4.** It passed automated engine checks and scripted in-game checks on Windows.
 > Back up your saves before installing.
 >
-> **0.6.3.1 is a combat safety and reliability fix of 0.6.3**: a visual-effect failure can no longer make a creature that already cast a technique take a second action, and wild
+> **0.6.4 adds Cultivation Societies**: the twelve wild factions can be discovered and appear in the reputation screen, speak, offer the water ritual (sentient ones) and move with your kills,
+> your Holy or Demonic form and your stance (see [docs/FACTIONS.md](docs/FACTIONS.md)). Option *Cultivation societies*, default on.
+>
+> **0.6.3.1 was a combat safety and reliability fix of 0.6.3**: a visual-effect failure can no longer make a creature that already cast a technique take a second action, and wild
 > cultivation creatures only harm creatures that are hostile to them (never neutral or allied ones, bystanders included). It adds no content.
 >
 > **0.6.3 added Cultivation Combat AI**: wild cultivation Monsters now fight with their lineage techniques, Dao Domains
@@ -98,7 +101,7 @@ Screenshots show Caves of Qud (c) Freehold Games running with this mod (see
 ## Development Roadmap
 
 Caves of Cultivation is being developed into a comprehensive Xuanhuan cultivation experience. Released
-so far: 0.6.2 Spiritual Hunting, 0.6.3 Cultivation Combat AI and its corrective release 0.6.3.1; the remaining milestones are planned (0.6.1.5 and 0.6.1.6 were compatibility
+so far: 0.6.2 Spiritual Hunting, 0.6.3 Cultivation Combat AI and its corrective release 0.6.3.1, and 0.6.4 Cultivation Societies; the remaining milestones are planned (0.6.1.5 and 0.6.1.6 were compatibility
 releases for the game's Diaspora update and did not change this plan):
 
 | Version | Release | Principal planned features | Status |
@@ -106,7 +109,7 @@ releases for the game's Diaspora update and did not change this plan):
 | 0.6.2 | Spiritual Hunting | remains, beast cores and lineage materials from wild cultivation monsters; richer rewards from more evolved prey | **Released** |
 | 0.6.3 | Cultivation Combat AI | wild monsters use lineage techniques, elemental abilities, Dao Domains and ultimates, with Celestial Effects animations | **Released** |
 | 0.6.3.1 | Combat Safety and Reliability | corrective release: combat actions stay committed when only a visual fails; fixed hostile-only targeting for wild casters | **Released** |
-| 0.6.4 | Cultivation Societies | discoverable cultivation factions, reputation, water rituals, dialogue, Holy and Demonic relations | Planned |
+| 0.6.4 | Cultivation Societies | discoverable cultivation factions in the reputation screen, dialogue, water rituals, reputation, Holy and Demonic relations, sect data groundwork | **Released** |
 | 0.6.5 | Xuanhuan World Identity | Xuanhuan names for regions and settlements, new world-map art and descriptions, with an option to keep the original | Planned |
 | 0.7.0 | Cultivation Economy | spiritual herbs, alchemy and pill refinement, elixirs, treasures, artifact refinement and trade | Planned |
 | 0.8.0 | Cultivation Sects | orthodox, demonic and independent sects with territories, ranks and services; hidden realms and legendary encounters | Planned |
@@ -121,7 +124,7 @@ The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
 
 | Folder | Mod (install folder name) | Required? |
 |---|---|---|
-| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.6.3.1 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
+| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.6.4 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
 | `mods/QebCelestialFx/` | Celestial Effects, the elemental shader animations, version 0.5.4.1 (`qeb.fx.celestial`) | optional; needs Qud Shader Library |
 | `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.6.2 (`qeb.visual.xuanhuan`) | optional |
 | `fx/` | shader sources of the effects mod and the Unity editor script that builds its shader bundle | for building only |
@@ -159,7 +162,7 @@ Effects simply stays idle and the gameplay mod plays its own simpler tile effect
 - Tested with **Caves of Qud 2.0.213.22** (game version 1.2, the opt-in `diaspora` Steam branch) on **Windows
   10**, with the game's **Direct3D 11** renderer, with the Diaspora DLC enabled and disabled. On the default branch
   (game version 1.0, 2.0.211.58) the mods run the 0.6.1 rules for everything game-specific; the code was reviewed
-  against that build's decompiled sources, but **0.6.1.6, 0.6.2, 0.6.3 and 0.6.3.1 were not compiled or run there** (on that branch the 0.6.3 combat AI is compiled out and wild creatures behave as in 0.6.2).
+  against that build's decompiled sources, but **0.6.1.6, 0.6.2, 0.6.3, 0.6.3.1 and 0.6.4 were not compiled or run there** (on that branch the 0.6.3 combat AI and the 0.6.4 societies are compiled out and wild creatures behave as in 0.6.2).
   Other game versions, macOS and Linux are untested; the shader animations are Windows-only. Details:
   [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 - **Diaspora DLC**: optional, never required. Its creatures, items, genotypes, regions and art stay as the DLC made

@@ -85,6 +85,10 @@
   <option ID="OptionQebCultivationCombatAI" DisplayText="Cultivation combat AI" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Wild cultivation Monsters fight with the techniques of their lineage: signature strikes, wards, and, in their later forms, Dao Domains and telegraphed ultimate techniques. Stronger forms use more of them; the first form uses a single simple technique. Turning this off returns them to their v0.6.2 behaviour: they keep their native attacks and abilities, a Domain or ultimate already under way ends at once, and nothing about their loot, your progression or any faction changes. Dominated or player-controlled creatures never use these techniques.</helptext>
   </option>
+  <!-- Cultivation Societies (v0.6.4) -->
+  <option ID="OptionQebCultivationSocieties" DisplayText="Cultivation societies" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>The twelve cultivation factions of wild Monsters become societies you can discover: each appears in your reputation list once you first see, meet or defeat one of its members, has its own dialogue, and responds to what you do. Sentient members (goblins, kobolds, angels, devils, kirin and dragonkin) can share a water ritual. Reputation changes only through the game's own reputation system, once per creature. Turning this off hides the societies again and stops new discoveries, dialogue and reputation effects; your standing is kept and returns when you turn it back on.</helptext>
+  </option>
   <!-- Creature Indicators -->
   <option ID="OptionQebSectionIndicators" DisplayText="=== Creature Indicators ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
     <helptext>Creature indicators: speech bubbles, health bars and red/green rings drawn over creatures you can see.</helptext>

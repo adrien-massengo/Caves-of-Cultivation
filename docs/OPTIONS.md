@@ -42,6 +42,16 @@ into a save: switched off, the original names come back within one turn. See the
 ([items](GLOSSARY_ITEMS.md), [creatures](GLOSSARY_CREATURES.md)). The *Integrated Xuanhuan Experience* preset turns on
 both, the item art and the player and NPC equipment.
 
+## Cultivation Societies (new in 0.6.4)
+
+| Option | ID | Values | Default |
+|---|---|---|---|
+| Cultivation societies | `OptionQebCultivationSocieties` | Yes / No | Yes |
+
+Yes: the twelve wild societies can be discovered, are listed in the reputation screen, speak, offer water rituals (sentient ones) and move your reputation as described in
+[FACTIONS.md](FACTIONS.md). No: they hide again (your standing is kept), new wild creatures carry no society conversation or ritual, and kills change no reputation with them.
+Included in the *Integrated Xuanhuan Experience* preset.
+
 ## Cultivation Combat AI (new in 0.6.3)
 
 | Option | ID | Values | Default |

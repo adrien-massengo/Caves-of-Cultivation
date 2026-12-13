@@ -137,9 +137,10 @@ the reef and in the deep strata. Near Joppa almost all are unevolved; evolved fo
 Demonic ones, become possible as regions get more dangerous, and the strongest appear only in the deepest or most
 anomalous places, and very rarely. They are ordinary creatures of the world: they fight with their natural weapons
 and a few native mutations, do not evolve, never use your cultivation systems, and give the game's normal experience.
-Each lineage belongs to one of twelve hidden factions (spirit beasts, elemental spirits, flame and frost spirits, the
+Each lineage belongs to one of twelve **cultivation societies** (spirit beasts, elemental spirits, flame and frost spirits, the
 restless dead, dragonkin, the celestial and infernal hosts, the hive-knot, monster tribes, the devourers, anomalous
-spirits); some are neutral to you, most are hostile at first, and reputation follows the game's own rules. Details:
+spirits); some are neutral to you, most are hostile at first. Since 0.6.4 a society appears in your reputation screen once you have seen, looked at or defeated one of its
+members; killing members, water rituals with the sentient ones and your Holy or Demonic form move your standing, and hunting the devourers wins you friends among the rest. Details:
 [WORLD_SPAWNING.md](WORLD_SPAWNING.md) and [FACTIONS.md](FACTIONS.md).
 
 ## Cultivation combat (0.6.3)

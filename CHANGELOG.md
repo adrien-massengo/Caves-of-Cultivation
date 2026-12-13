@@ -4,9 +4,25 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.6.4 "Cultivation Societies" (2026-12-13)
+
+Gameplay mod 0.6.4 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
+0.5.4.1 are the unchanged archives. No Harmony patch; no native or Diaspora data is changed.
+
+- **New:** the twelve wild cultivation factions become **societies**. A society is hidden until you see, look at or defeat one of its members; it is then listed in the
+  game's own reputation screen with your standing. New option **Cultivation societies** (default on, in the Integrated preset).
+- **New:** wild members speak a short conversation of their society, with a greeting that depends on your reputation and on your stance (kin, aspect, opposed; derived from your current form, never saved).
+- **New:** goblins, kobolds, angels, devils, kirin and dragonkin offer the game's **water ritual**; the ritual never sells a mutation, skill or recipe. Reward adjusted by stance (kin +25 %, aspect +15 %, opposed -25 %).
+- **New:** reputation through the game's own system: defeating a member lowers its society and raises the societies that hate it (exactly once per creature, gains capped at 250 per society); Holy and Demonic forms
+  matter to the celestial and infernal hosts. Hunting the devourers makes friends. Deliberate relations with the native Beasts and Arachnids were added; no society has any feeling about a settlement faction.
+- **Data:** `Societies.xml` and `Conversations.xml` are plain, editable data; they also carry the sect metadata for the planned 0.8.0.
+- **Saves:** one string (discovered societies) and a few small integers; the game's own faction table keeps visibility. Older saves load with every society hidden and their reputation untouched.
+  Wild creatures created before 0.6.4 have no society conversation or ritual.
+- **Not changed:** initial reputations, spawning, combat, hunting, progression. Balance stays provisional.
+
 ## 0.6.3.1 "Combat Safety and Reliability" (2026-12-13)
 
-Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
+Gameplay mod 0.6.4 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. A focused corrective release of 0.6.3: no new abilities, lineages, forms, items, art or shaders, no change to the combat AI's choices.
 
 - **Fixed:** if an animation, particle or sound effect failed *after* a creature had already cast a technique, the game could treat the action
@@ -21,7 +37,7 @@ Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial 
 
 ## 0.6.3 "Cultivation Combat AI" (2026-12-13)
 
-Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
+Gameplay mod 0.6.4 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) use their lineage techniques in combat through the
@@ -45,7 +61,7 @@ Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial 
 
 ## 0.6.2 "Spiritual Hunting" (2026-12-13)
 
-Gameplay mod 0.6.3.1 and QEB Xuanhuan Visual Overhaul 0.6.2 (adds the high-definition twins of
+Gameplay mod 0.6.4 and QEB Xuanhuan Visual Overhaul 0.6.2 (adds the high-definition twins of
 the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) leave **spiritual remains** (native corpse-type items,
@@ -64,7 +80,7 @@ the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmo
 
 ## 0.6.1.6 "Diaspora Compatibility" hotfix (2026-12-12)
 
-Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
+Gameplay mod 0.6.4 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
 0.5.4.1 are the unchanged 0.6.1.5 archives.
 
 - **Fixed:** 0.6.1.5 did not compile on the default 1.0 branch (Caves of Qud 2.0.211): a compatibility helper returned
