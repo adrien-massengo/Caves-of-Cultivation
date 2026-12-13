@@ -54,6 +54,7 @@ namespace QudEvolutionBenchmark
             if (h == null || h == c.Actor || c.Policy == QebPolicy.Protective || !ApexCombat.Alive(h) || h.Brain == null) return false;
             if (QebWorld.Protected(h, false)) return false;
             if (h.IsImportant() && !(c.Policy == QebPolicy.Precise && Single(c))) return false;
+            if (QebWorld.NpcSpares(c.Actor, h)) return false;   // v0.6.3: a wild NPC caster harms hostile creatures only
             if (hostileOnly) return QebWorld.Hostile(c.Actor, h);
             if (QebWorld.Ally(c.Actor, h) && c.Policy != QebPolicy.Indiscriminate) return false;
             return true;

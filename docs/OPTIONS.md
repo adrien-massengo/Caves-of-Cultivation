@@ -42,6 +42,15 @@ into a save: switched off, the original names come back within one turn. See the
 ([items](GLOSSARY_ITEMS.md), [creatures](GLOSSARY_CREATURES.md)). The *Integrated Xuanhuan Experience* preset turns on
 both, the item art and the player and NPC equipment.
 
+## Cultivation Combat AI (new in 0.6.3)
+
+| Option | ID | Values | Default |
+|---|---|---|---|
+| Cultivation combat AI | `OptionQebCultivationCombatAI` | Yes / No | Yes |
+
+Wild cultivation Monsters use their lineage techniques, Domains and ultimates. No: they fight as in 0.6.2 and running
+effects end. Included in the *Integrated Xuanhuan Experience* preset. See [CULTIVATION_COMBAT.md](CULTIVATION_COMBAT.md).
+
 ## Spiritual Hunting (new in 0.6.2)
 
 | Option | ID | Values | Default |

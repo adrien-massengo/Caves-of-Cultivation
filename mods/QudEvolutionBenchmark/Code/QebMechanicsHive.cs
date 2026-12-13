@@ -1209,7 +1209,7 @@ namespace XRL.World.Effects
             for (int i = 0; i < caught.Count; i++)
             {
                 var h = caught[i];
-                if (QebWorld.Ally(o, h) && pol != QebPolicy.Indiscriminate) continue;
+                if (QebWorld.Ally(o, h) && pol != QebPolicy.Indiscriminate || QebWorld.NpcSpares(o, h)) continue;
                 if (QebWorld.Protected(h, false) || QebHive.IsDrone(o, h) || !QebMechanics.Gate(o, QebMechanics.KMove, h, 1, 0x1A7)) continue;   // once per turn
                 if (!QebMx.TickCharge(QebCharge.Effects, h)) break;
                 QebRooted.Grant(h, o, Source, 1, 0, 0, "snare");

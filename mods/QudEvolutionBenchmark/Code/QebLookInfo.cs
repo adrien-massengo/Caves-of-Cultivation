@@ -98,6 +98,7 @@ namespace QudEvolutionBenchmark
                 block.Length = 0;
                 if (stats) AppendStats(o);
                 if (explain) AppendPowers(o);
+                if (explain) { string npc = QebNpcCombat.Describe(o); if (npc != null) { if (block.Length > 0) block.Append('\n'); block.Append(npc); } }   // v0.6.3: perceivable techniques only
                 if (block.Length == 0) return;
                 if (E.Postfix.Length > 0 && E.Postfix[E.Postfix.Length - 1] != '\n') E.Postfix.Append('\n');
                 E.Postfix.Append('\n').Append(block);

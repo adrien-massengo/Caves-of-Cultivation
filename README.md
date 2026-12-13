@@ -9,11 +9,12 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: release 0.6.2.** It passed automated engine checks and scripted in-game checks on Windows.
+> **Status: release 0.6.3.** It passed automated engine checks and scripted in-game checks on Windows.
 > Back up your saves before installing.
 >
-> **0.6.2 adds Spiritual Hunting**: wild cultivation Monsters now leave spiritual remains, cores and materials
-> (287 new items). See [docs/SPIRITUAL_HUNTING.md](docs/SPIRITUAL_HUNTING.md). Since 0.6.1.5 Caves of Cultivation runs
+> **0.6.3 adds Cultivation Combat AI**: wild cultivation Monsters now fight with their lineage techniques, Dao Domains
+> and telegraphed ultimates (see [docs/CULTIVATION_COMBAT.md](docs/CULTIVATION_COMBAT.md)). 0.6.2 added Spiritual
+> Hunting (remains, cores and materials; [docs/SPIRITUAL_HUNTING.md](docs/SPIRITUAL_HUNTING.md)). Since 0.6.1.5 Caves of Cultivation runs
 > on Caves of Qud 2.0.213 (the opt-in `diaspora` Steam branch), with or without the **Diaspora** DLC; the default
 > 2.0.211 branch is only statically checked, not run in game (see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)).
 
@@ -64,6 +65,10 @@ stories.
   Holy / Demonic variants, evolution animations regenerated, and, in the Xuanhuan companion, new art for the people and
   creatures of the base game. Sprites are now sharp in character creation, menus and portraits, and the species list
   of character creation shows each species in its own colours.
+- **Cultivation combat AI** (new in 0.6.3, optional, on by default): wild Monsters choose and cast their own lineage
+  techniques, Domains (stage 3+) and telegraphed ultimates (stage 5) through the game's turn-based AI, harming
+  only creatures hostile to them (never neutrals or their own party by accident). Option *Cultivation combat AI*. See
+  [docs/CULTIVATION_COMBAT.md](docs/CULTIVATION_COMBAT.md).
 - **Spiritual hunting** (new in 0.6.2, optional, on by default): wild Monsters leave spiritual remains (butchered with
   the game's own Butchery skill) and, by lineage, stage and affinity, beast cores, signature materials, affinity
   essences and Holy or Demonic residues, with original art. They stack, can be traded and, for now, are collected only:
@@ -90,13 +95,13 @@ Screenshots show Caves of Qud (c) Freehold Games running with this mod (see
 ## Development Roadmap
 
 Caves of Cultivation is being developed into a comprehensive Xuanhuan cultivation experience. Released
-so far: 0.6.2 Spiritual Hunting; the remaining milestones are planned (0.6.1.5 and 0.6.1.6 were compatibility
+so far: 0.6.2 Spiritual Hunting and 0.6.3 Cultivation Combat AI; the remaining milestones are planned (0.6.1.5 and 0.6.1.6 were compatibility
 releases for the game's Diaspora update and did not change this plan):
 
 | Version | Release | Principal planned features | Status |
 |---|---|---|---|
 | 0.6.2 | Spiritual Hunting | remains, beast cores and lineage materials from wild cultivation monsters; richer rewards from more evolved prey | **Released** |
-| 0.6.3 | Cultivation Combat AI | wild monsters use lineage techniques, elemental abilities, Dao Domains and ultimates, with Celestial Effects animations | Planned |
+| 0.6.3 | Cultivation Combat AI | wild monsters use lineage techniques, elemental abilities, Dao Domains and ultimates, with Celestial Effects animations | **Released** |
 | 0.6.4 | Cultivation Societies | discoverable cultivation factions, reputation, water rituals, dialogue, Holy and Demonic relations | Planned |
 | 0.6.5 | Xuanhuan World Identity | Xuanhuan names for regions and settlements, new world-map art and descriptions, with an option to keep the original | Planned |
 | 0.7.0 | Cultivation Economy | spiritual herbs, alchemy and pill refinement, elixirs, treasures, artifact refinement and trade | Planned |
@@ -112,7 +117,7 @@ The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
 
 | Folder | Mod (install folder name) | Required? |
 |---|---|---|
-| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.6.2 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
+| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.6.3 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
 | `mods/QebCelestialFx/` | Celestial Effects, the elemental shader animations, version 0.5.4.1 (`qeb.fx.celestial`) | optional; needs Qud Shader Library |
 | `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.6.2 (`qeb.visual.xuanhuan`) | optional |
 | `fx/` | shader sources of the effects mod and the Unity editor script that builds its shader bundle | for building only |
@@ -150,7 +155,7 @@ Effects simply stays idle and the gameplay mod plays its own simpler tile effect
 - Tested with **Caves of Qud 2.0.213.22** (game version 1.2, the opt-in `diaspora` Steam branch) on **Windows
   10**, with the game's **Direct3D 11** renderer, with the Diaspora DLC enabled and disabled. On the default branch
   (game version 1.0, 2.0.211.58) the mods run the 0.6.1 rules for everything game-specific; the code was reviewed
-  against that build's decompiled sources, but **0.6.1.6 and 0.6.2 were not compiled or run there**.
+  against that build's decompiled sources, but **0.6.1.6, 0.6.2 and 0.6.3 were not compiled or run there** (on that branch the 0.6.3 combat AI is compiled out and wild creatures behave as in 0.6.2).
   Other game versions, macOS and Linux are untested; the shader animations are Windows-only. Details:
   [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 - **Diaspora DLC**: optional, never required. Its creatures, items, genotypes, regions and art stay as the DLC made

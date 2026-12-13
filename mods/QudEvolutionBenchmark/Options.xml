@@ -81,6 +81,10 @@
   <option ID="OptionQebSpiritualHunting" DisplayText="Spiritual hunting rewards" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Wild cultivation Monsters leave spiritual remains and, depending on their kind and stage, beast cores and other spiritual materials when they are defeated. Rarer, more evolved creatures give better rewards. Turning this off stops new rewards and remains from being generated; items you already have, and remains already on the ground, are not removed. Creatures that are summoned, cloned or controlled by you never give rewards, and neither do creatures generated before this version.</helptext>
   </option>
+  <!-- Cultivation Combat AI (v0.6.3) -->
+  <option ID="OptionQebCultivationCombatAI" DisplayText="Cultivation combat AI" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Wild cultivation Monsters fight with the techniques of their lineage: signature strikes, wards, and, in their later forms, Dao Domains and telegraphed ultimate techniques. Stronger forms use more of them; the first form uses a single simple technique. Turning this off returns them to their v0.6.2 behaviour: they keep their native attacks and abilities, a Domain or ultimate already under way ends at once, and nothing about their loot, your progression or any faction changes. Dominated or player-controlled creatures never use these techniques.</helptext>
+  </option>
   <!-- Creature Indicators -->
   <option ID="OptionQebSectionIndicators" DisplayText="=== Creature Indicators ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
     <helptext>Creature indicators: speech bubbles, health bars and red/green rings drawn over creatures you can see.</helptext>

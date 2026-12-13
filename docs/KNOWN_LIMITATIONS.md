@@ -4,6 +4,19 @@ Tested setup: Caves of Qud **2.0.213.22** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.6.3
+
+- **Balance is provisional.** Technique frequency, cooldown stretch and stage gates are tuned from scripted fights; no
+  human play test yet. Expect to find fights that are too easy or too hard; please report them.
+- **Native abilities are native.** A creature's own vanilla mutations (Stunning Force, Pyrokinesis and so on) still act as
+  in the base game and can stun, burn or hurt bystanders; only the mod's own techniques are bounded to hostile targets.
+- **Eleven stage-0 starter forms have no techniques** (angel, devil, taotie, ghost, hivemind, void, time, space, soul,
+  kirin and draconic roots): their starter techniques are not implemented yet.
+- **Tested natively on a handful of arenas** (water, fire, skeleton, goblin, angel, devil, void, hivemind lineages; stage 2-5),
+  not on all 958 forms; all 958 profiles pass static validation.
+- **Not verified in game:** domination or zone change of a creature in mid-technique (code paths only), the default
+  2.0.211 branch (the feature is compiled out there), crowds of dozens of casters.
+
 ## Version 0.6.2
 
 - **Balance is provisional.** Drop chances, stack sizes and values come from a deterministic table and seeded

@@ -9,13 +9,13 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.6.2** (Spiritual Hunting). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.6.3** (Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
 |---|---|---|
 | 0.6.2 | Spiritual Hunting | **Released** |
-| 0.6.3 | Cultivation Combat AI | Planned |
+| 0.6.3 | Cultivation Combat AI | **Released** |
 | 0.6.4 | Cultivation Societies | Planned |
 | 0.6.5 | Xuanhuan World Identity | Planned |
 | 0.7.0 | Cultivation Economy | Planned |
@@ -40,18 +40,20 @@ See [docs/SPIRITUAL_HUNTING.md](docs/SPIRITUAL_HUNTING.md). Nothing consumes the
 
 ## 0.6.3 — Cultivation Combat AI
 
-Status: **Planned** · Builds on: 0.6.2
+Status: **Released** · Builds on: 0.6.2
 
-- [ ] Wild cultivation monsters use lineage-specific combat techniques.
-- [ ] Suitable elemental and supernatural abilities.
-- [ ] Natural-weapon and organ abilities where the game supports them.
-- [ ] Intelligent ability selection, targeting and cooldowns.
-- [ ] Evolved monsters that can raise Dao Domains.
-- [ ] Sufficiently advanced monsters that can use ultimate techniques.
-- [ ] Celestial Effects animations for monster cultivation abilities.
-- [ ] Higher-stage encounters become increasingly dangerous and distinctive.
-- [ ] Monsters never use player-only screens or progression.
-- [ ] Fair counterplay, good performance and balance.
+- [x] Wild cultivation monsters use lineage-specific combat techniques.
+- [x] Suitable elemental and supernatural abilities.
+- [x] Natural-weapon and organ abilities where the game supports them.
+- [x] Intelligent ability selection, targeting and cooldowns.
+- [x] Evolved monsters that can raise Dao Domains.
+- [x] Sufficiently advanced monsters that can use ultimate techniques.
+- [x] Celestial Effects animations for monster cultivation abilities.
+- [x] Higher-stage encounters become increasingly dangerous and distinctive.
+- [x] Monsters never use player-only screens or progression.
+- [x] Fair counterplay, good performance and balance (balance provisional until human play testing).
+
+See [docs/CULTIVATION_COMBAT.md](docs/CULTIVATION_COMBAT.md).
 
 ## 0.6.4 — Cultivation Societies
 

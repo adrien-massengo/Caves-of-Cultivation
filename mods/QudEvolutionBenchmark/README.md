@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.6.2
+# Caves of Cultivation 0.6.3
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,20 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.6.3 - Cultivation Combat AI
+
+Wild cultivation Monsters (22 lineages, 958 forms) now fight like cultivators. Through the game's own turn-based AI a
+wild creature may use its lineage techniques, elemental powers, Dao Domain and, at stage 5, a telegraphed ultimate. It
+chooses by distance, line of sight, its own health and who stands near the target, and it never uses a technique that
+would catch its allies or a bystander. Higher stages use more techniques and use them more often; Holy and Demonic
+ascension forms use their own distinct techniques. Look at a creature to see the techniques it can use.
+
+- New option **Cultivation combat AI** (Options > Caves of Cultivation, default Yes, part of the Integrated preset). Off: wild
+  creatures fight as in 0.6.2 and anything they had running ends cleanly.
+- No new save data, no change to spawn rates, player progression, hunting rewards or the DLC. Native creatures, DLC
+  creatures, companions and summons are never given the new techniques.
+- Balance is provisional until human play testing; see docs/CULTIVATION_COMBAT.md in the release.
 
 ## 0.6.2 - Spiritual Hunting
 

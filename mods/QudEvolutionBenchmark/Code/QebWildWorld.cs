@@ -300,7 +300,11 @@ namespace XRL.World.Parts
         // v0.6.2 Spiritual Hunting: see QebHunting.cs (provenance stamp, eligibility, one shared reward pathway).
         public override bool WantEvent(int ID, int cascade)
         {
+#if !VERSION_1_0
+            return base.WantEvent(ID, cascade) || QebWildFormHunt.Wants(ID) || ID == AIGetOffensiveAbilityListEvent.ID || ID == AIGetDefensiveAbilityListEvent.ID || ID == PooledEvent<CommandEvent>.ID;
+#else
             return base.WantEvent(ID, cascade) || QebWildFormHunt.Wants(ID);
+#endif   // v0.6.3 combat AI
         }
 
         public override bool HandleEvent(ObjectCreatedEvent E)
@@ -315,8 +319,35 @@ namespace XRL.World.Parts
             return base.HandleEvent(E);
         }
 
+#if !VERSION_1_0
+        // v0.6.3 Cultivation Combat AI (QebNpcCombat.cs): offers through the native AI lists; the proxy command executes.
+        public override bool HandleEvent(AIGetOffensiveAbilityListEvent E)
+        {
+            QebNpcCombat.Offer(ParentObject, E, false);
+            return base.HandleEvent(E);
+        }
+
+        public override bool HandleEvent(AIGetDefensiveAbilityListEvent E)
+        {
+            QebNpcCombat.Offer(ParentObject, E, true);
+            return base.HandleEvent(E);
+        }
+
+        // Native convention (as Pyrokinesis): return false when the action was NOT taken so the brain tries another entry.
+        public override bool HandleEvent(CommandEvent E)
+        {
+            if (E.Command != null && E.Command.StartsWith(QebNpcCombat.CmdPrefix, StringComparison.Ordinal))
+            {
+                if (E.Actor != ParentObject || !QebNpcCombat.Execute(ParentObject, E.Command, E.Target, E.TargetCell)) return false;
+            }
+            return base.HandleEvent(E);
+        }
+
+#endif
+
         public override bool HandleEvent(BeforeDeathRemovalEvent E)
         {
+            if (E.Dying == ParentObject) QebNpcCombat.Release(ParentObject, "its caster fell");
             if (E.Dying == ParentObject) QebHunting.Grant(ParentObject, E, FormId);
             return base.HandleEvent(E);
         }

@@ -4,9 +4,33 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
-## 0.6.2 "Spiritual Hunting" (2026-12-12)
+## 0.6.3 "Cultivation Combat AI" (2026-12-13)
 
-Gameplay mod 0.6.2 and QEB Xuanhuan Visual Overhaul 0.6.2 (adds the high-definition twins of
+Gameplay mod 0.6.3 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
+0.5.4.1 are the unchanged archives. No Harmony patch.
+
+- **New:** wild cultivation Monsters (22 lineages, 958 forms) use their lineage techniques in combat through the
+  game's own turn-based AI: signature and support techniques, a **Dao Domain** from stage 3 and a **telegraphed
+  ultimate** at stage 5. Higher stages know more techniques, use them more often and wait less. Each lineage has its
+  own fighting style; Holy and Demonic ascension forms use their own techniques. No creature has every technique.
+- **Fair and bounded:** a creature uses a technique only on a hostile target it can see; it refuses techniques that
+  would catch an ally or bystander; an AI caster only harms creatures hostile to it (never neutrals, allies or its
+  own party, whatever a technique's own rule says; you and your followers count only if it is hostile to you); ultimates mark the ground and can be dodged;
+  Domains have a fixed number of beats; a failed or impossible technique falls back to ordinary fighting.
+- **Look** at a creature to see the techniques it can use. Wild casters raise the same effect events as the player,
+  so Celestial Effects can animate them; its own options and reduced motion apply, and gameplay is identical without it.
+- **New option:** *Cultivation combat AI* (`OptionQebCultivationCombatAI`, default Yes, part of the Integrated preset).
+  Off: wild creatures fight as in 0.6.2 and anything running ends cleanly.
+- **Unchanged:** spawn rates, player progression and gates, spiritual hunting rewards (still exactly once; summons and
+  clones never reward), the Diaspora DLC and native creatures (never given these techniques). **No new save data**
+  beyond one small integer mark on each creature that has joined a fight; existing saves load.
+- **Balance is provisional** until human play testing. Guide: [docs/CULTIVATION_COMBAT.md](docs/CULTIVATION_COMBAT.md).
+- **Default 2.0.211 branch:** the combat AI is compiled out there (its AI hooks were only verified against 2.0.213), so
+  wild creatures behave as in 0.6.2; that branch remains reviewed against sources only, not run.
+
+## 0.6.2 "Spiritual Hunting" (2026-12-13)
+
+Gameplay mod 0.6.3 and QEB Xuanhuan Visual Overhaul 0.6.2 (adds the high-definition twins of
 the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) leave **spiritual remains** (native corpse-type items,
@@ -25,7 +49,7 @@ the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmo
 
 ## 0.6.1.6 "Diaspora Compatibility" hotfix (2026-12-12)
 
-Gameplay mod 0.6.2 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
+Gameplay mod 0.6.3 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
 0.5.4.1 are the unchanged 0.6.1.5 archives.
 
 - **Fixed:** 0.6.1.5 did not compile on the default 1.0 branch (Caves of Qud 2.0.211): a compatibility helper returned

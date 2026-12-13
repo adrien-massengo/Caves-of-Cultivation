@@ -119,17 +119,25 @@ namespace QudEvolutionBenchmark
         {
             if (!Valid(obj) || Protected(obj, false)) return false;
             if (obj == actor) return p == QebPolicy.Protective;
+            // v0.6.3: a wild NPC caster harms only creatures that are hostile to it and never its party, whatever the technique's own policy
+            // (140 catalogue techniques are Indiscriminate for the player). Launch v063-v1: an Indiscriminate Domain hurt the player and neutral villagers.
+            if (p != QebPolicy.Protective && actor != null && !actor.IsPlayer() && QebNpcCombat.IsCombatant(actor)) return Hostile(actor, obj) && !Ally(actor, obj);
             switch (p)
             {
                 case QebPolicy.Indiscriminate: return true;
                 case QebPolicy.Precise: return true; // the caller passes only its chosen target(s)
-                case QebPolicy.Discriminating: return actor == null || !Ally(actor, obj);
+                // v0.6.3: a wild NPC caster never harms neutral or allied creatures (native hostility decides); the player keeps v0.6.2 rules.
+                case QebPolicy.Discriminating: return actor == null || (!Ally(actor, obj) && (actor.IsPlayer() || !QebNpcCombat.IsCombatant(actor) || Hostile(actor, obj)));
                 case QebPolicy.Protective: return actor != null && Ally(actor, obj);
             }
             return false;
         }
         // Precise is valid only for an explicit single target the caller chose. Every area/beat path (Gather,
         // Targets, Near, cell passes) reads it as Discriminating (review-kernel-fix F3, DL-05).
+        // v0.6.3: Indiscriminate (140 catalogue techniques) is a player-side choice; an AI caster is always bounded to hostile targets and unowned property.
+        public static QebPolicy NpcPolicy(GameObject actor, QebPolicy p) { return p == QebPolicy.Indiscriminate && actor != null && !actor.IsPlayer() && QebNpcCombat.IsCombatant(actor) ? QebPolicy.Discriminating : p; }
+        // v0.6.3: true when a wild NPC caster must spare this creature (not hostile to it, or in its party). Always false for the player and non-wild actors.
+        public static bool NpcSpares(GameObject actor, GameObject o) { return actor != null && o != null && o != actor && !actor.IsPlayer() && QebNpcCombat.IsCombatant(actor) && (!Hostile(actor, o) || Ally(actor, o)); }
         public static QebPolicy AreaPolicy(QebPolicy p) { return p == QebPolicy.Precise ? QebPolicy.Discriminating : p; }
         // Area helpers spread to bystanders only for these two policies.
         public static bool Collateral(QebPolicy p) { return p == QebPolicy.Indiscriminate || p == QebPolicy.Discriminating; }
@@ -379,6 +387,7 @@ namespace QudEvolutionBenchmark
         // Terrain of tier 1..tier in one cell takes native damage (walls die natively; nothing is deleted here).
         public static int Terrain(GameObject actor, Cell cell, int tier, string type, int amount, QebPolicy policy, ref QebBudget b)
         {
+            policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
             if (Depth > 0) { Refused++; return 0; }
             if (cell == null || tier <= 0 || amount <= 0 || policy == QebPolicy.Protective || cell.OnWorldMap() || cell.ParentZone == null) return 0;
             bool edge = cell.IsEdge(); int n = 0;
@@ -416,6 +425,7 @@ namespace QudEvolutionBenchmark
         // freeze budget is spent). A write never moves an object against its own direction.
         public static bool Heat(GameObject actor, GameObject obj, int nativeDelta, int? min, int? max, QebPolicy policy, ref QebBudget b, bool vaporize = false)
         {
+            policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
             if (obj == null || nativeDelta == 0) return false;
             if (Depth > 0) { Defer(KHeat, actor, obj, null, nativeDelta, 0, null, policy, min ?? int.MinValue, max ?? int.MaxValue); return false; }
             if (!Affects(actor, obj, policy)) return false;
@@ -473,6 +483,7 @@ namespace QudEvolutionBenchmark
         // "never" terrain is skipped). Non-terrain objects (creatures, items, liquids) keep the policy test only.
         public static int Heat(GameObject actor, Cell cell, int nativeDelta, QebPolicy policy, ref QebBudget b, int? min = null, int? max = null, bool vaporize = false, int terrainTier = 3)
         {
+            policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
             if (Depth > 0) { Refused++; return 0; }
             if (cell == null || nativeDelta == 0 || cell.OnWorldMap()) return 0;
             policy = AreaPolicy(policy);
@@ -496,12 +507,14 @@ namespace QudEvolutionBenchmark
         }
         public static bool Ignite(GameObject actor, GameObject obj, QebPolicy policy, ref QebBudget b)
         {
+            policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
             var ph = obj?.Physics; if (ph == null || ph.IsAflame() || ph.FlameTemperature > 9000 || Protected(obj, true)) return false;
             int target = ph.FlameTemperature + 50;
             return Heat(actor, obj, Clamp((long)target - ph.Temperature), null, target, policy, ref b);
         }
         public static bool Freeze(GameObject actor, GameObject obj, QebPolicy policy, ref QebBudget b)
         {
+            policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
             var ph = obj?.Physics; if (ph == null || ph.IsFrozen() || ph.BrittleTemperature < -9000 || Protected(obj, true)) return false;
             int target = ph.BrittleTemperature - 25;
             return Heat(actor, obj, Clamp((long)target - ph.Temperature), target, null, policy, ref b);
@@ -510,6 +523,7 @@ namespace QudEvolutionBenchmark
         // objects are allowed (only X1/X3/X4/X6 apply through Affects).
         public static bool Extinguish(GameObject actor, GameObject obj, QebPolicy policy, ref QebBudget b)
         {
+            policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
             var ph = obj?.Physics; if (ph == null || !ph.IsAflame()) return false;
             if (Depth > 0) { Defer(KExtinguish, actor, obj, null, 0, 0, null, policy, 0, 0); return false; }
             if (!Affects(actor, obj, policy)) return false;
@@ -524,6 +538,7 @@ namespace QudEvolutionBenchmark
         }
         public static bool Thaw(GameObject actor, GameObject obj, QebPolicy policy, ref QebBudget b)
         {
+            policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
             var ph = obj?.Physics; if (ph == null || !ph.IsFreezing()) return false;
             if (Depth > 0) { Refused++; return false; }
             if (!Affects(actor, obj, policy)) return false;
@@ -541,6 +556,7 @@ namespace QudEvolutionBenchmark
         static readonly List<GameObject> hit = new List<GameObject>(64);
         public static bool Explode(GameObject actor, Cell cell, int force, QebPolicy policy, ref QebBudget b, int terrainTier = 1, int seedRadius = 8, string bonusDamage = null)
         {
+            policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
             if (Depth > 0) { Refused++; return false; }
             if (cell == null || force <= 0 || policy == QebPolicy.Protective || cell.OnWorldMap() || cell.ParentZone == null) return false;
             var z = cell.ParentZone; Roll(z);
@@ -576,6 +592,7 @@ namespace QudEvolutionBenchmark
         }
         public static bool Push(GameObject actor, GameObject target, string direction, int force, int maxDistance, QebPolicy policy, ref QebBudget b)
         {
+            policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
             if (direction == null || force <= 0) return false;
             if (Depth > 0) { Refused++; return false; }
             if (!Affects(actor, target, policy) || policy == QebPolicy.Protective) return false;

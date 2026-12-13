@@ -92,7 +92,7 @@ namespace XRL.World.Parts.Mutation
     // tracked native activated abilities, unlocked by form rank 1/2/3/5. All grants
     // are idempotent: Sync never duplicates a handle and preserves existing GUIDs.
     [Serializable]
-    public abstract class QebCultivationOrgan : BaseMutation, IQebTechniqueOrgan
+    public abstract class QebCultivationOrgan : BaseMutation, IQebTechniqueOrgan, IQebNpcOrgan
     {
         public abstract string LineageKey { get; }
         public Guid SignatureID = Guid.Empty, SupportID = Guid.Empty, DomainAbilityID = Guid.Empty, UltimateID = Guid.Empty;
@@ -148,6 +148,7 @@ namespace XRL.World.Parts.Mutation
         int StageFor(GameObject owner)
         {
             int rank = owner.GetIntProperty("QebRank"); var evo = owner.GetPart<QebEvolutionPart>(); var l = Lineage;
+            if (evo == null && l != null && !owner.IsPlayer()) return QebNpcCombat.ApexStage(owner, l.Branch);   // v0.6.3: wild NPC stage provider
             if (evo == null || l == null || rank <= 1) return rank;
             return evo.CurrentPath == l.Branch ? rank : Math.Min(rank, 1);
         }
@@ -684,6 +685,45 @@ namespace XRL.World.Parts.Mutation
             }
             return base.HandleEvent(E);
         }
+        // ---------------- v0.6.3 NPC entry points (QebNpcCombat only; the player never calls these) ----------------
+        public bool NpcBusy { get { return Field != null || Windup != null; } }
+        public bool NpcUsable(int slot)
+        {
+            var o = ParentObject; var l = Lineage; if (o == null || l == null || o.IsPlayer() || slot < 0 || slot > 3 || active) return false;
+            var id = Handle(slot);
+            return id != Guid.Empty && Stage >= l.Techniques[slot].Unlock && IsMyActivatedAbilityUsable(id, o);
+        }
+        public int NpcReach(int slot)
+        {
+            int stage = Stage;
+            if (slot == 0) return 6;
+            if (slot == 2) return QebDomain.Radius(Math.Max(3, Math.Min(5, stage)), stage >= ApexModes.PassiveUnlock);
+            if (slot == 3) return QebDomain.SoloUltimateRadius;
+            return 0;
+        }
+        public ApexShape NpcShape(int slot, Cell target, out string refusal)
+        {
+            refusal = null; var o = ParentObject; var origin = o == null ? null : o.CurrentCell;
+            if (origin == null || target == null || target.ParentZone != origin.ParentZone) { refusal = "no target"; return null; }
+            var c = Context(slot);
+            if (slot == 0) { refusal = Law.SignatureRefusal(c, target); return refusal != null ? null : Law.SignatureShape(c, origin, target); }
+            if (slot == 3)
+            {
+                bool assisted = UltimateAssisted(c), enhanced = assisted && Field.Enhanced; int reach = assisted ? QebDomain.AssistedUltimateRadius : QebDomain.SoloUltimateRadius;
+                refusal = UltimateRefusal(c, target, reach); return refusal != null ? null : UltimatePlan(c, target, assisted, enhanced);
+            }
+            return null;
+        }
+        public bool NpcCast(int slot, Cell aim, int cooldownPct)
+        {
+            var actor = ParentObject; if (actor == null || actor.IsPlayer() || aim == null) return false;
+            var id = Handle(slot);
+            bool ok = Activate(slot, ApexAim.At(aim));
+            if (ok && cooldownPct > 100) QebNpcCooldown.Scale(this, id, actor, cooldownPct);
+            return ok;
+        }
+        public void NpcRelease(string reason) { if (Field != null || Windup != null) Cancel(reason); }
+
         public override bool HandleEvent(EndTurnEvent E) { Tick(); return base.HandleEvent(E); }
         // One owner beat. Exposed for disposable engine fixtures.
         public void Tick()
@@ -697,6 +737,7 @@ namespace XRL.World.Parts.Mutation
         void TickCore(GameObject actor)
         {
             serial++;
+            if (QebNpcCombat.Suspended(actor)) { Cancel(null); return; }   // v0.6.3: option off, domination, death
             if (chargedBy != null) chargedBy.Clear();
             if (!ApexCombat.Alive(actor)) { Cancel(null); if (QebFxBus.Active) QebFxEmit.ApexPassive(this, false); return; }
             bool wasActive = Field != null || Windup != null;

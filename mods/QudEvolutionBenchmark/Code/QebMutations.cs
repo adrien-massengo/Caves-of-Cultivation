@@ -51,7 +51,7 @@ namespace XRL.World.Parts.Mutation
     }
 
     [Serializable]
-    public abstract class QebMutation : BaseMutation
+    public abstract class QebMutation : BaseMutation, QudEvolutionBenchmark.IQebNpcOrgan
     {
         [NonSerialized] bool digesting;
         public abstract string DescriptorID { get; }
@@ -78,7 +78,35 @@ namespace XRL.World.Parts.Mutation
         // v0.4.0: a branch organ (qeb.m.<lineage>.<branch>) whose owner forked into a
         // Holy/Demonic ascension stays at Stage 1 potency; lineage core/secondary organs
         // keep scaling with the form rank. Derived from the saved form id, never stored.
-        int Rank { get { int r = ParentObject.GetIntProperty("QebRank"); return r > 1 && FrozenBranch ? 1 : r; } }
+        int Rank
+        {
+            get
+            {
+                int r = ParentObject.GetIntProperty("QebRank");
+                if (r == 0 && !ParentObject.IsPlayer() && ParentObject.GetPart<XRL.World.Parts.QebEvolutionPart>() == null) return QudEvolutionBenchmark.QebNpcCombat.Rank(ParentObject, NpcBranch);   // v0.6.3 wild NPC rank provider
+                return r > 1 && FrozenBranch ? 1 : r;
+            }
+        }
+        string NpcBranch { get { var parts = DescriptorID.Split('.'); return parts.Length != 4 || parts[3] == "core" || parts[3] == "secondary" ? null : "qeb.p." + parts[2] + "." + parts[3]; } }
+        // ---------------- v0.6.3 NPC entry points (QebNpcCombat only; the player never calls these) ----------------
+        [NonSerialized] Cell npcAim;
+        public bool NpcBusy { get { return false; } }
+        public bool NpcUsable(int slot)
+        {
+            var o = ParentObject; if (o == null || o.IsPlayer() || Ability == null || ActivatedAbilityID == Guid.Empty) return false;
+            return IsMyActivatedAbilityUsable(ActivatedAbilityID, o);
+        }
+        public int NpcReach(int slot) { return 4; }
+        public QudEvolutionBenchmark.ApexShape NpcShape(int slot, Cell target, out string refusal) { refusal = null; return null; }
+        public bool NpcCast(int slot, Cell aim, int cooldownPct)
+        {
+            var actor = ParentObject; if (actor == null || actor.IsPlayer() || aim == null) return false;
+            var id = ActivatedAbilityID; npcAim = aim; bool ok;
+            try { ok = Activate(); } finally { npcAim = null; }
+            if (ok && cooldownPct > 100) QudEvolutionBenchmark.QebNpcCooldown.Scale(this, id, actor, cooldownPct);
+            return ok;
+        }
+        public void NpcRelease(string reason) { }
         bool FrozenBranch
         {
             get
@@ -532,12 +560,14 @@ namespace XRL.World.Parts.Mutation
             if (DescriptorID == "qeb.m.slime.secondary") return SlipCells(level, formRank);
             return Ability.HasAttribute("Range") ? int.Parse(Ability.GetAttribute("Range")) : Math.Min(4, 2 + formRank / 2);
         }
+        // v0.6.3: "visible" meant visible to the PLAYER. A wild NPC caster is bound by its own line of sight (already tested by HasLOSTo on the cell), not by the player's view.
+        bool SeenBy(GameObject o) { return !ParentObject.IsPlayer() || o.IsVisible(); }
         GameObject ControlTarget(Cell cell, int range)
         {
             var actor = ParentObject;
             if (cell == null || cell.ParentZone != actor.CurrentCell.ParentZone || actor.DistanceTo(cell) > range || !actor.HasLOSTo(cell)) return null;
             foreach (var obj in cell.GetObjectsWithPart("Combat"))
-                if (obj != actor && GameObject.Validate(obj) && !obj.IsInGraveyard() && obj.Stat("Hitpoints") > 0 && obj.IsVisible()) return obj;
+                if (obj != actor && GameObject.Validate(obj) && !obj.IsInGraveyard() && obj.Stat("Hitpoints") > 0 && SeenBy(obj)) return obj;
             return null;
         }
         List<GameObject> AdjacentHostiles()
@@ -547,7 +577,7 @@ namespace XRL.World.Parts.Mutation
             {
                 if (cell.ParentZone != actor.CurrentCell.ParentZone || !actor.HasLOSTo(cell)) continue;
                 foreach (var obj in cell.GetObjectsWithPart("Combat"))
-                    if (obj != actor && seen.Add(obj) && GameObject.Validate(obj) && !obj.IsInGraveyard() && obj.Stat("Hitpoints") > 0 && obj.IsVisible() && (obj.IsHostileTowards(actor) || actor.IsHostileTowards(obj))) result.Add(obj);
+                    if (obj != actor && seen.Add(obj) && GameObject.Validate(obj) && !obj.IsInGraveyard() && obj.Stat("Hitpoints") > 0 && SeenBy(obj) && (obj.IsHostileTowards(actor) || actor.IsHostileTowards(obj))) result.Add(obj);
             }
             return result;
         }
@@ -557,7 +587,7 @@ namespace XRL.World.Parts.Mutation
         {
             var actor = ParentObject; target = null; direction = null; next = null;
             if (cell == null || cell.ParentZone != actor.CurrentCell.ParentZone || actor.DistanceTo(cell) > 2 || !actor.HasLOSTo(cell)) return "choose a visible creature within 2.";
-            foreach (var obj in cell.GetObjectsWithPart("Combat")) if (obj != actor && obj.IsVisible()) { target = obj; break; }
+            foreach (var obj in cell.GetObjectsWithPart("Combat")) if (obj != actor && SeenBy(obj)) { target = obj; break; }
             if (target == null || target.GetPart<Physics>() == null) return "no creature there to push.";
             direction = actor.CurrentCell.GetDirectionFromCell(cell);
             next = cell.GetCellFromDirection(direction);
@@ -594,7 +624,7 @@ namespace XRL.World.Parts.Mutation
         {
             var actor = ParentObject;
             if (cell == null || cell.ParentZone != actor.CurrentCell.ParentZone || actor.DistanceTo(cell) > 4 || !actor.HasLOSTo(cell)) return null;
-            foreach (var o in cell.GetObjectsWithPart("Combat")) if (o != actor && o.IsVisible()) return o;
+            foreach (var o in cell.GetObjectsWithPart("Combat")) if (o != actor && SeenBy(o)) return o;
             return null;
         }
         // Player aim: QebAreaPicker draws the exact cells the resolution reads (I-01..I-05; Escape/right click = null,
@@ -602,7 +632,7 @@ namespace XRL.World.Parts.Mutation
         Cell AimCell(string kind, int range, bool requireCombat)
         {
             var actor = ParentObject;
-            if (!actor.IsPlayer()) return PickDestinationCell(Range: range, IgnoreSolid: false, IgnoreLOS: false, RequireCombat: requireCombat, Label: Ability.GetAttribute("Name"));
+            if (!actor.IsPlayer()) { var given = npcAim; npcAim = null; return given; }   // v0.6.3: explicit NPC aim, never a UI picker
             return QudEvolutionBenchmark.QebAreaPicker.Pick(AimPreview(kind, range));
         }
         QudEvolutionBenchmark.QebAreaRequest AimPreview(string kind, int range)

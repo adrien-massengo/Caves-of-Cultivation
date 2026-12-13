@@ -787,7 +787,7 @@ namespace QudEvolutionBenchmark
             if (c == null) c = new QebMechContext();   // overflow: never shared, never pooled
             c.Reset(); c.InUse = true;
             c.Actor = actor; c.Tech = tech; c.Organ = organ; c.Stage = Math.Max(0, Math.Min(5, stage)); c.Rank = Math.Max(1, rank); c.Phase = phase; c.Family = family;
-            if (tech != null) { c.Policy = tech.Policy; c.Terrain = tech.Terrain; }
+            if (tech != null) { c.Policy = QebWorld.NpcPolicy(actor, tech.Policy); c.Terrain = tech.Terrain; }   // v0.6.3: a wild NPC caster is never Indiscriminate
             c.Origin = actor == null ? null : actor.CurrentCell; c.Zone = c.Origin == null ? null : c.Origin.ParentZone;
             if (tech != null && actor != null) QebBoon.Arm(c);
             return c;
@@ -1532,7 +1532,7 @@ namespace QudEvolutionBenchmark
                 for (int i = 0; i < list.Count && n < cap; i++)
                 {
                     var h = list[i]; if (!ApexCombat.Alive(h) || !c.Charge(QebCharge.Effects)) continue;
-                    if (target != "ally" && (h == c.Actor || QebWorld.Ally(c.Actor, h) && c.Policy != QebPolicy.Indiscriminate)) continue;
+                    if (target != "ally" && (h == c.Actor || QebWorld.Ally(c.Actor, h) && c.Policy != QebPolicy.Indiscriminate || QebWorld.NpcSpares(c.Actor, h))) continue;
                     if (QebMechShift.Grant(h, c.Actor, c.Tech.Id, c.Label, stat, amount, Math.Max(1, turns))) n++;
                 }
                 return n;

@@ -286,7 +286,7 @@ namespace XRL.World.Effects
                         {
                             var o = objs[i];
                             if (o == Object || o == caster || o.Brain == null || !ApexCombat.Alive(o) || QebWorld.Protected(o, false) || o.IsImportant()) continue;
-                            if (QebWorld.Ally(caster, o) && pol != QebPolicy.Indiscriminate) continue;
+                            if (QebWorld.Ally(caster, o) && pol != QebPolicy.Indiscriminate || QebWorld.NpcSpares(caster, o)) continue;
                             if (Find<QebContagion>(o, null) != null || picks.Contains(o)) continue;
                             picks.Add(o);
                         }

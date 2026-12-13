@@ -142,6 +142,12 @@ restless dead, dragonkin, the celestial and infernal hosts, the hive-knot, monst
 spirits); some are neutral to you, most are hostile at first, and reputation follows the game's own rules. Details:
 [WORLD_SPAWNING.md](WORLD_SPAWNING.md) and [FACTIONS.md](FACTIONS.md).
 
+## Cultivation combat (0.6.3)
+
+Wild Monsters now fight with their lineage techniques; from stage 3 they can raise a Dao Domain and at stage 5 they
+gather a telegraphed ultimate (marked ground, announced: step out of it). They only ever target creatures hostile to
+them. Look at a creature to read its techniques. See [CULTIVATION_COMBAT.md](CULTIVATION_COMBAT.md).
+
 ## Spiritual hunting (0.6.2)
 
 Wild Monsters now leave spiritual remains and, by lineage, stage and affinity, cores and materials. Higher-stage kills

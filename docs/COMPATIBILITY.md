@@ -5,7 +5,7 @@
 | Caves of Qud | Steam branch | Caves of Cultivation code | Tested |
 |---|---|---|---|
 | **2.0.213.22** (game version 1.2) | `diaspora` (opt-in) | 2.0.213 code path | yes: Diaspora DLC enabled, DLC disabled, companions absent |
-| 2.0.211.58 (game version 1.0) | default | the 0.6.1 code for everything game-specific; the Spiritual Hunting code (0.6.2) has no version-specific branch | reviewed against that build's decompiled sources only. **Not compiled and not run in game**: 0.6.1.5 did not compile there, and neither the fix in 0.6.1.6 nor 0.6.2 has been verified on this build |
+| 2.0.211.58 (game version 1.0) | default | the 0.6.1 code for everything game-specific; the Spiritual Hunting code (0.6.2) has no version-specific branch; the Cultivation Combat AI (0.6.3) is compiled out there (inert stub) | reviewed against that build's decompiled sources only. **Not compiled and not run in game**: 0.6.1.5 did not compile there, and neither the fix in 0.6.1.6 nor 0.6.2 has been verified on this build |
 | anything else | — | — | untested |
 
 The game compiles mods itself and tells them its version through compiler symbols. Every game-specific change sits
@@ -29,6 +29,7 @@ animations are Windows-only).
 
 ## Saves
 
+- 0.6.3 adds no save field of its own: the only new stored data is one int property (`QebNpcAtt`) on a wild creature that has joined a fight; the techniques it uses are ordinary mutation parts of this mod. Wild creatures from older saves attach them on their first fight. Switching the option off or removing the mod leaves nothing else behind.
 - 0.6.2 adds no save field of its own: reward items are ordinary game items and each wild creature carries two small properties (a provenance mark and a done flag). Wild creatures created before 0.6.2 have no mark and leave no rewards. Switching the option off does not remove items you already own.
 - 0.6.1.5 adds nothing to saves.
 - New Monster characters on 2.0.213: create, level, evolve, save and load normally.
