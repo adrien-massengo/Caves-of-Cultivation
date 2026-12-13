@@ -42,6 +42,14 @@ into a save: switched off, the original names come back within one turn. See the
 ([items](GLOSSARY_ITEMS.md), [creatures](GLOSSARY_CREATURES.md)). The *Integrated Xuanhuan Experience* preset turns on
 both, the item art and the player and NPC equipment.
 
+## Cultivation Economy (new in 0.7.0)
+
+| Option | ID | Values | Default |
+|---|---|---|---|
+| Cultivation economy | `OptionQebCultivationEconomy` | Yes / No | Yes (in the Integrated preset) |
+
+Turning it off stops herbs, formula slips and other economy goods from being generated in zones, containers and shops created afterwards, and closes the **Alt+A** menu. Items, learned formulae and refinements you already have keep working; the option never deletes or grants anything. See [CULTIVATION_ECONOMY.md](CULTIVATION_ECONOMY.md).
+
 ## Xuanhuan World Identity: places (new in 0.6.5)
 
 | Option | ID | Default |

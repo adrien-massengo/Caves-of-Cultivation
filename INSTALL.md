@@ -62,8 +62,8 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 1. Start Caves of Qud.
 2. **Options → Mods**: tick **Enable mods** and **Allow scripting mods** (the game warns that scripting mods may
    contain code; all three mods of this project are C# mods that the game compiles at start-up). Restart if asked.
-3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.6.5), and
-   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.6.5).
+3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.7.0), and
+   if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.7.0).
 4. Restart the game. If a mod shows a compile error, see "Troubleshooting".
 5. **New Game → Monster**, then choose a species.
 
@@ -99,6 +99,8 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 Quit the game, back up your saves, delete the old `Mods/QudEvolutionBenchmark` folder (and the optional folders
 you update), and extract the new ZIPs. Never merge old and new files. Read the [CHANGELOG](CHANGELOG.md) for save
 notes before loading an existing Monster character.
+
+Updating to 0.7.0: replace `Mods/QudEvolutionBenchmark` with the 0.7.0 folder and `Mods/QebXuanhuanVisual` with the 0.7.0 companion (it holds the high-resolution item art of the new items); Celestial Effects 0.5.4.1 is unchanged. The new option *Cultivation economy* is on by default; an existing save loads unchanged and nothing is granted on load. To go back, restore the 0.6.5 folders from the Releases page (back up saves first); economy items you made would then show as unknown objects.
 
 Updating to 0.6.5: replace `Mods/QudEvolutionBenchmark` with the 0.6.5 folder and `Mods/QebXuanhuanVisual` with the 0.6.5 companion (the world-map art lives there); Celestial Effects 0.5.4.1 is unchanged. Three new options are on by default and nothing new is saved. To go back, restore the 0.6.4 and 0.6.2 folders from the Releases page (back up saves first).
 

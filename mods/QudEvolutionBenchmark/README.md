@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.6.5
+# Caves of Cultivation 0.7.0
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,24 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.7.0 - Cultivation Economy
+
+The materials from Spiritual Hunting (beast cores, lineage fragments, elemental essences, remnants, alignment residues) now have uses, and so do 26 new spiritual
+herbs, minerals and fungi found in the world and sold by apothecaries and tinkers. One menu (**Alt+A**, the key at the A position of a QWERTY keyboard; rebindable
+in the game's key settings) offers alchemy for cultivation pills, spiritual medicine, treasure forging, equipment and artifact refinement, and recipe information.
+Formulae are learned from jade slips found in ruins and caves or bought; stronger formulae need more cultivation standing (character level / 6, or your Monster stage).
+
+* 74 new items with original art: 26 ingredients, 16 pills, 7 medicines, 7 spiritual treasures, 4 rare pieces of equipment, 14 jade slips.
+* Pills and treasures give **temporary** boons only: at most two stat boons at once, one per kind; restorative items share a 15-turn residue. Nothing gives a
+  mutation, a skill, experience or a permanent statistic.
+* Refinement improves the armour, weapon or treasure you already own, in place; one path per item, up to three layers; natural weapons and quest items are excluded.
+* Every operation shows what it will use and asks for confirmation; a failure undoes the whole operation. There is no way to profit from buying, crafting and
+  selling, and nothing you make can be used as an ingredient.
+* Option: **Cultivation economy** (Options > Caves of Cultivation, default Yes; part of the Integrated preset). Turning it off stops new goods from being generated and
+  closes the menu; items, formulae and refinements you already have keep working. The economy touches no Diaspora content.
+* Existing saves load unchanged; nothing is granted on load. Tested on Caves of Qud 2.0.213.22 with automated and scripted in-game checks; nobody has play-tested it
+  by hand, so balance is provisional.
 
 ## 0.6.5 - Xuanhuan World Identity
 

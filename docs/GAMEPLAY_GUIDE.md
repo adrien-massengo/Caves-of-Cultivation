@@ -186,3 +186,7 @@ unidentified. Both switches are in *Options > Xuanhuan World Identity*; see the 
 ### Xuanhuan world identity: places (0.6.5)
 
 The world map has new art, and the regions and landmarks you Look at carry Xuanhuan names and descriptions: *Ivory Salt Sea (salt dunes)*, *Joppa (Salt-Farm Hamlet)*. The original name is always part of the text, so you can still follow quests and travel advice. Zone titles, the journal and the quest log keep the game's own words. Three options in *Options > Xuanhuan World Identity* switch the names, the descriptions and the art independently; see [GLOSSARY_PLACES.md](GLOSSARY_PLACES.md).
+
+### Cultivation Economy (0.7.0)
+
+Press **Alt+A** (the key at the A position of a QWERTY keyboard) to open the cultivation menu: alchemy, spiritual medicine, treasure forging, equipment and artifact refinement, and recipe information. Study jade slips to learn formulae, gather herbs, minerals and fungi in the wild and from apothecaries and tinkers, and spend beast cores, lineage materials and essences from hunting. Pills and treasures give temporary boons (two at a time at most); refinement improves an item you own in place. Everything is explained in [CULTIVATION_ECONOMY.md](CULTIVATION_ECONOMY.md).

@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.6.5** (Cultivation Societies; 0.6.3.1 was a corrective release of 0.6.3 Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.7.0** (Cultivation Economy; 0.6.3.1 was a corrective release of 0.6.3 Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -19,7 +19,7 @@ releases for the game's Diaspora update; they added no roadmap feature.
 | 0.6.3.1 | Combat Safety and Reliability | **Released** (intermediate corrective release) |
 | 0.6.4 | Cultivation Societies | **Released** |
 | 0.6.5 | Xuanhuan World Identity | **Released** |
-| 0.7.0 | Cultivation Economy | Planned |
+| 0.7.0 | Cultivation Economy | **Released** |
 | 0.8.0 | Cultivation Sects | Planned |
 
 ## 0.6.2 — Spiritual Hunting
@@ -98,20 +98,20 @@ Status: **Released** · Builds on: 0.6.4
 
 ## 0.7.0 — Cultivation Economy
 
-Status: **Planned** · Builds on: 0.6.2, 0.6.4 and 0.6.5
+Status: **Released** · Builds on: 0.6.2, 0.6.4 and 0.6.5
 
-- [ ] A meaningful spiritual-resource economy.
-- [ ] Practical uses for beast cores and lineage-specific materials.
-- [ ] Spiritual herbs and alchemical ingredients.
-- [ ] Alchemy and pill refinement.
-- [ ] Cultivation elixirs and spiritual medicines.
-- [ ] Cultivation treasures and rare spiritual artifacts.
-- [ ] Artifact and equipment refinement.
-- [ ] Meaningful links between material rarity, refinement and power.
-- [ ] Cultivation resources in merchants, trade and exploration.
-- [ ] Resource sinks and progression requirements.
-- [ ] Original Xuanhuan-themed artwork, names and descriptions for the new content.
-- [ ] Existing progression preserved; no exploitable economic loops.
+- [x] A meaningful spiritual-resource economy.
+- [x] Practical uses for beast cores and lineage-specific materials.
+- [x] Spiritual herbs and alchemical ingredients.
+- [x] Alchemy and pill refinement.
+- [x] Cultivation elixirs and spiritual medicines.
+- [x] Cultivation treasures and rare spiritual artifacts.
+- [x] Artifact and equipment refinement.
+- [x] Meaningful links between material rarity, refinement and power.
+- [x] Cultivation resources in merchants, trade and exploration.
+- [x] Resource sinks and progression requirements.
+- [x] Original Xuanhuan-themed artwork, names and descriptions for the new content.
+- [x] Existing progression preserved; no exploitable economic loops.
 
 ## 0.8.0 — Cultivation Sects
 

@@ -47,4 +47,8 @@
     <keyboardBind Key="o" Modifier="ctrl" />
     <gamepadBind Button="rightStickPress" />
   </command>
+  <!-- v0.7.0 Cultivation Economy menu (QebEcoUi.cs). Alt+A is unbound in every layer of the base game (base Commands.xml, VERIFIED_LOCAL 2026-12-13). No gamepad binding: the popups it opens are navigable by gamepad natively. -->
+  <command ID="QebCultivationEconomy" DisplayText="Cultivation Economy: alchemy, medicine, treasures and refinement" Category="Adventuring" Layer="Adventure" Auto="Down">
+    <keyboardBind Key="a" Modifier="alt" />
+  </command>
 </commands>

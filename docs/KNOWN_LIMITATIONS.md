@@ -4,6 +4,18 @@ Tested setup: Caves of Qud **2.0.213.22** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.7.0
+
+- **What was and was not run in game.** On the real game (2.0.213, Diaspora enabled): the Alt+A menu (list, detail, cancel, confirm, result), crafting that consumes exactly the listed items, a forced failure that restores everything, studying jade slips, pills and boon limits, armour and weapon refinement, a treasure with its cooldown, apothecary and tinker stock, herb placement in 17 native tables, the option off and on, a kill that drops materials, evolution with refined gear, a save, a full restart, and loading a save made by 0.6.5. **Not run:** the 2.0.211 branch, the Diaspora-off configuration (compile check only), items that are not yet identified, gamepad control of the menu, and any long human play.
+- **Balance is provisional.** Drop chances, merchant stock, ingredient scarcity and the strength of pills and refinement come from a simulation and short scripted runs, not from play. Expect to want changes.
+- **Boons are small and temporary on purpose.** At most two stat boons at a time and a 15-turn pause between restorative items; this is a design limit, not a bug.
+- **Cooldown and boon durations use the game's effect turns.** In our scripted runs one "wait" action advanced them by about a fifth of a turn, so do not read "150 turns" as 150 player actions.
+- **Refinement edits only your item.** It never changes the game's item definitions, so items from the Diaspora DLC can be refined, and a refined item stays refined if you turn the option off.
+- **Natural weapons, quest items and unidentified items cannot be refined**; refinement paths do not combine.
+- **Ruins tiers overlap.** The game's Tier 5 ruins table includes its Tier 4 table, so goods listed for ruins can also appear one tier deeper.
+- **Key layout.** Alt+A is the key at the A position of a QWERTY keyboard; the game labels it with your layout's letter (Alt+Q on AZERTY). Rebind it in the key settings if it clashes.
+- **Removing the mod** leaves economy items you made as unknown objects in an old save, like any item mod.
+
 ## Version 0.6.5
 
 - **What was and was not run in game.** On the real game (2.0.213, Diaspora enabled): the world map with the new art at 1920x1080 and 1280x720, Look on the themed regions, the three options and their combinations, a save and a restart, and unchanged zone titles and journal text. **Not run:** the 2.0.211 branch, the native reputation screen, long human play, and any judgement of the art by a person. The art is original but its quality has only been checked by the author.
