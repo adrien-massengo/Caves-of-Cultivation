@@ -4,6 +4,14 @@ Tested setup: Caves of Qud **2.0.213.22** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.6.5
+
+- **What was and was not run in game.** On the real game (2.0.213, Diaspora enabled): the world map with the new art at 1920x1080 and 1280x720, Look on the themed regions, the three options and their combinations, a save and a restart, and unchanged zone titles and journal text. **Not run:** the 2.0.211 branch, the native reputation screen, long human play, and any judgement of the art by a person. The art is original but its quality has only been checked by the author.
+- **Only the Look text is themed.** Zone titles, the journal, the quest log, travel prompts and the names of generated settlements and historic sites keep the game's own text. The message log line "You pass by ..." does show the themed name.
+- **Dense tiles.** Salt dunes, jungle and ruins are busy at 1280x720; the options *Xuanhuan world-map art* or *Xuanhuan tile art* restore the earlier look.
+- **No local maps.** Only the world map is redrawn; local zone tiles keep earlier art.
+- **No performance figure beyond the name scan.** The world-map name scan takes 2 to 4 ms and runs on turns; frame rate was not measured.
+
 ## Version 0.6.4
 
 - **What was and was not run in game.** Discovery (sighting, looking, killing), the option, reputation amounts against the data, the exactly-once and gain-cap rules, conversations of all twelve societies,

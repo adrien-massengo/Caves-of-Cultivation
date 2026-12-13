@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.6.4** (Cultivation Societies; 0.6.3.1 was a corrective release of 0.6.3 Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.6.5** (Cultivation Societies; 0.6.3.1 was a corrective release of 0.6.3 Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -18,7 +18,7 @@ releases for the game's Diaspora update; they added no roadmap feature.
 | 0.6.3 | Cultivation Combat AI | **Released** |
 | 0.6.3.1 | Combat Safety and Reliability | **Released** (intermediate corrective release) |
 | 0.6.4 | Cultivation Societies | **Released** |
-| 0.6.5 | Xuanhuan World Identity | Planned |
+| 0.6.5 | Xuanhuan World Identity | **Released** |
 | 0.7.0 | Cultivation Economy | Planned |
 | 0.8.0 | Cultivation Sects | Planned |
 
@@ -83,18 +83,18 @@ See [docs/FACTIONS.md](docs/FACTIONS.md). Interpretation: "settlements stay stab
 
 ## 0.6.5 — Xuanhuan World Identity
 
-Status: **Planned** · Builds on: 0.6.4
+Status: **Released** · Builds on: 0.6.4
 
-- [ ] Thematic Xuanhuan names for locations and regions.
-- [ ] Thematic settlement names and titles where appropriate.
-- [ ] Rewritten environmental descriptions.
-- [ ] Redesigned world-map artwork with a coherent cultivation-fantasy identity.
-- [ ] Better thematic presentation of significant landmarks and environments.
-- [ ] Consistent with the existing creature and item names.
-- [ ] Important proper names and quest references kept where needed.
-- [ ] World generation and save compatibility unchanged.
-- [ ] Options to keep the original presentation.
-- [ ] Consistent with the existing Xuanhuan artwork and interface themes.
+- [x] Thematic Xuanhuan names for locations and regions.
+- [x] Thematic settlement names and titles where appropriate.
+- [x] Rewritten environmental descriptions.
+- [x] Redesigned world-map artwork with a coherent cultivation-fantasy identity.
+- [x] Better thematic presentation of significant landmarks and environments.
+- [x] Consistent with the existing creature and item names.
+- [x] Important proper names and quest references kept where needed.
+- [x] World generation and save compatibility unchanged.
+- [x] Options to keep the original presentation.
+- [x] Consistent with the existing Xuanhuan artwork and interface themes.
 
 ## 0.7.0 — Cultivation Economy
 

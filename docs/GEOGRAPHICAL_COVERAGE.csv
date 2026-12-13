@@ -1,0 +1,425 @@
+surface,id,native_name,disposition,note
+terrain_blueprint,BaseTerrainFungal,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (exact)
+terrain_blueprint,HistoricArch,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricArms,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricBuilding,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricBuilding2,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricBuilding3,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricCastle,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricGardens,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricGrid,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricHills,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricHouse,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricHouses,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricHuts,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricPantheon,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricPond,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricPools,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricRing,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,HistoricTower,[Terrain],Protected quest or historical content,historic-site template: names are generated per site at world creation (procedural); only the tile is themed
+terrain_blueprint,MoverStopStarOrchidTemple,mover stop,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,RandomCrater,craters,Renamed,record RandomCrater (exact)
+terrain_blueprint,Terrain,[Terrain],Not verified,"abstract base object, never placed"
+terrain_blueprint,TerrainArrivarium,Arrivarium,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainAsphaltMines,asphalt mines,Renamed + Rewritten,record TerrainAsphaltMines (exact)
+terrain_blueprint,TerrainBananaGrove,banana grove,Renamed + Rewritten,record TerrainBananaGrove (exact)
+terrain_blueprint,TerrainBananaGroveSpindleShadow,banana grove,Renamed + Rewritten,record TerrainBananaGrove (via ancestor TerrainBananaGrove)
+terrain_blueprint,TerrainBaroqueRuins,baroque ruins,Renamed + Rewritten,record TerrainBaroqueRuins (exact)
+terrain_blueprint,TerrainBazaarOfSamech,bazaar of Samech,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainBethesdaSusa,Bethesda Susa,Renamed + Rewritten,record TerrainBethesdaSusa (exact)
+terrain_blueprint,TerrainBrightsheol,Brightsheol,Retained intentionally,named endgame-adjacent location without description; quest-sensitive
+terrain_blueprint,TerrainConsulate,Triangulum Consulate,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainConsulate U,Triangulum Consulate,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainCosmos,jeweled cosmos,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainCraters,craters,Renamed,record TerrainCraters (exact)
+terrain_blueprint,TerrainDarkMatterMast,dark matter mast,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainDarkMatterMastRail,dark matter mast,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainDeepJungle,deep jungle,Renamed + Rewritten,record TerrainDeepJungle (exact)
+terrain_blueprint,TerrainDesertCanyon,desert canyons,Renamed + Rewritten,record TerrainDesertCanyon (exact)
+terrain_blueprint,TerrainDesertCanyon2,desert canyons,Renamed + Rewritten,record TerrainDesertCanyon (via ancestor TerrainDesertCanyon)
+terrain_blueprint,TerrainDesertCanyon3,desert canyons,Renamed + Rewritten,record TerrainDesertCanyon (via ancestor TerrainDesertCanyon)
+terrain_blueprint,TerrainDesertCanyon4,desert canyons,Renamed + Rewritten,record TerrainDesertCanyon (via ancestor TerrainDesertCanyon)
+terrain_blueprint,TerrainDishHorn,dish horn,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainEarthGate,Earth Gate,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainEarthGateFlank,Earth Gate,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainExtrasolarFungi,extrasolar fungi,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainEynRogel,Eyn Rogel,Retained intentionally,name only; native description is the name itself (no information to rewrite)
+terrain_blueprint,TerrainEynRoj,Eyn Roj,Renamed + Rewritten,record TerrainEynRoj (exact)
+terrain_blueprint,TerrainFarmShelf,ultraviolet farming shelf,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainFlowerfields,flower fields,Renamed + Rewritten,record TerrainFlowerfields (exact)
+terrain_blueprint,TerrainForceCore,forcecore,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainForceCore R,forcecore,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainFungal,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalB,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalC,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalCenter,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalG,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalGw,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalM,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalOuter,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalOuterB,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalOuterC,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalOuterG,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalOuterGw,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalOuterM,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalOuterR,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalOuterW,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalOutercG,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalR,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalW,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainFungalcG,Rainbow Wood,Renamed + Rewritten,record BaseTerrainFungal (via ancestor BaseTerrainFungal)
+terrain_blueprint,TerrainGlassDome,glass dome,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainGolgotha,Golgotha,Renamed + Rewritten,record TerrainGolgotha (exact)
+terrain_blueprint,TerrainGreatMachineTemple,temple to the Great Machine,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainGritGate,Grit Gate,Renamed + Rewritten,record TerrainGritGate (exact)
+terrain_blueprint,TerrainHalo,atmospheric halo,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainHighMedina,high medina,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainHills,hills,Renamed + Rewritten,record TerrainHills (exact)
+terrain_blueprint,TerrainJoppa,Joppa,Renamed + Rewritten,record TerrainJoppa (exact)
+terrain_blueprint,TerrainJoppaRedrockChannel,salt marsh,Renamed + Rewritten,record TerrainSaltmarsh (exact)
+terrain_blueprint,TerrainJoppaRuins,salt marsh,Renamed + Rewritten,record TerrainSaltmarsh (exact)
+terrain_blueprint,TerrainJoppaTutorial,salt marsh,Renamed + Rewritten,record TerrainSaltmarsh (via ancestor TerrainSaltmarsh)
+terrain_blueprint,TerrainJungle,jungle,Renamed + Rewritten,record TerrainJungle (exact)
+terrain_blueprint,TerrainJyEgregore C,Jy egregore,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainJyEgregore L,Jy egregore,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainJyEgregore R,Jy egregore,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainKyakukya,Kyakukya,Renamed + Rewritten,record TerrainKyakukya (exact)
+terrain_blueprint,TerrainLakeAvalon,Lake Avalon,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainLakeHinnom,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (exact)
+terrain_blueprint,TerrainLakeHinnom 1i,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 1j,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 2c,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 2d,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 2g,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 2l,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 2m,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 2n,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 3c,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 3d,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 3e,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 3f,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 3g,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 3o,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 4c,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 4d,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 4e,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 4f,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 4m,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 5b,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 5c,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 6a,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 6b,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 6c,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 6g,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 6h,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 6i,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 6m,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7a,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7b,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7c,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7d,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7e,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7f,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7g,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7i,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7j,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7k,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 7l,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 8a,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 8b,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 8c,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 8d,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 8e,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 8f,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 8g,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 9c,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 9d,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 9e,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 9f,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 9g,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom 9h,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLakeHinnom blank,Lake Hinnom,Renamed + Rewritten,record TerrainLakeHinnom (via ancestor TerrainLakeHinnom)
+terrain_blueprint,TerrainLowMedina,low medina,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainMoonStair,Moon Stair,Renamed + Rewritten,record TerrainMoonStair (exact)
+terrain_blueprint,TerrainMotedForest,moted forest,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainMountainStream,mountain stream,Renamed + Rewritten,record TerrainMountainStream (exact)
+terrain_blueprint,TerrainMountainStream NE,mountain stream,Renamed + Rewritten,record TerrainMountainStream (via ancestor TerrainMountainStream)
+terrain_blueprint,TerrainMountainStream NS,mountain stream,Renamed + Rewritten,record TerrainMountainStream (via ancestor TerrainMountainStream)
+terrain_blueprint,TerrainMountainStream NSW,mountain stream,Renamed + Rewritten,record TerrainMountainStream (via ancestor TerrainMountainStream)
+terrain_blueprint,TerrainMountainStream SW,mountain stream,Renamed + Rewritten,record TerrainMountainStream (via ancestor TerrainMountainStream)
+terrain_blueprint,TerrainMountainStream WE,mountain stream,Renamed + Rewritten,record TerrainMountainStream (via ancestor TerrainMountainStream)
+terrain_blueprint,TerrainMountains,mountains,Renamed + Rewritten,record TerrainMountains (exact)
+terrain_blueprint,TerrainMountainsSpindleShadow,mountains,Renamed + Rewritten,record TerrainMountains (via ancestor TerrainMountains)
+terrain_blueprint,TerrainMoverRail,mover rail,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainMoverStop,mover stop,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainMoverStopActive,mover stop,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainMoverStopRuined,ruined mover stop,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainNorthForum,North Forum,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainNorthSheva,[Terrain],Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainNorthernArk,Northern Ark,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainNorthernArkSiach,Northern Ark,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainNorthernArkStop,mover stop,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainObservationLune,observation lune,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainObservationLune R,observation lune,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainOmonporch,Omonporch,Renamed + Rewritten,record TerrainOmonporch (exact)
+terrain_blueprint,TerrainOpalDuskwaters,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (exact)
+terrain_blueprint,TerrainOpalDuskwaters 1,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (via ancestor TerrainOpalDuskwaters)
+terrain_blueprint,TerrainOpalDuskwaters 10,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (via ancestor TerrainOpalDuskwaters)
+terrain_blueprint,TerrainOpalDuskwaters 2,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (via ancestor TerrainOpalDuskwaters)
+terrain_blueprint,TerrainOpalDuskwaters 3,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (via ancestor TerrainOpalDuskwaters)
+terrain_blueprint,TerrainOpalDuskwaters 4,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (via ancestor TerrainOpalDuskwaters)
+terrain_blueprint,TerrainOpalDuskwaters 5,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (via ancestor TerrainOpalDuskwaters)
+terrain_blueprint,TerrainOpalDuskwaters 6,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (via ancestor TerrainOpalDuskwaters)
+terrain_blueprint,TerrainOpalDuskwaters 7,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (via ancestor TerrainOpalDuskwaters)
+terrain_blueprint,TerrainOpalDuskwaters 8,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (via ancestor TerrainOpalDuskwaters)
+terrain_blueprint,TerrainOpalDuskwaters 9,Opal's Duskwaters,Renamed + Rewritten,record TerrainOpalDuskwaters (via ancestor TerrainOpalDuskwaters)
+terrain_blueprint,TerrainOutworldVault,outworld vault,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainPalladiumReef,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (exact)
+terrain_blueprint,TerrainPalladiumReef 1k,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 1l,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 1o,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 2h,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 2i,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 2j,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 2k,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 3j,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 3k,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 3l,Yd Freehold,Retained intentionally,inherits a themed record but display name differs from the record (kept native)
+terrain_blueprint,TerrainPalladiumReef 3m,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 3n,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 3p,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 4h,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 4j,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 4k,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 4l,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 4n,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 4o,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 4q,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 5h,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 5i,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 5j,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 5k,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 5l,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 5m,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 5n,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 6j,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 6k,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainPalladiumReef 6l,Palladium Reef,Renamed + Rewritten,record TerrainPalladiumReef (via ancestor TerrainPalladiumReef)
+terrain_blueprint,TerrainQor,kingdom of Qor,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainRedRock,Red Rock,Renamed + Rewritten,record TerrainRedRock (exact)
+terrain_blueprint,TerrainRiverOpal,River Opal,Renamed + Rewritten,record TerrainRiverOpal (exact)
+terrain_blueprint,TerrainRiverOpal NE,River Opal,Renamed + Rewritten,record TerrainRiverOpal (via ancestor TerrainRiverOpal)
+terrain_blueprint,TerrainRiverOpal NS,River Opal,Renamed + Rewritten,record TerrainRiverOpal (via ancestor TerrainRiverOpal)
+terrain_blueprint,TerrainRiverOpal NW,River Opal,Renamed + Rewritten,record TerrainRiverOpal (via ancestor TerrainRiverOpal)
+terrain_blueprint,TerrainRiverOpal SE,River Opal,Renamed + Rewritten,record TerrainRiverOpal (via ancestor TerrainRiverOpal)
+terrain_blueprint,TerrainRiverOpal SW,River Opal,Renamed + Rewritten,record TerrainRiverOpal (via ancestor TerrainRiverOpal)
+terrain_blueprint,TerrainRiverOpal WE,River Opal,Renamed + Rewritten,record TerrainRiverOpal (via ancestor TerrainRiverOpal)
+terrain_blueprint,TerrainRiverSvy,River Svy,Renamed + Rewritten,record TerrainRiverSvy (exact)
+terrain_blueprint,TerrainRiverSvy EtoEnd,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 1i,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 1j,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 2h,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 2i,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 2j,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 3e,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 3f,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 3g,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 3h,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 3i,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 3j,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 4d,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 4e,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 4f,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 4g,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 4i,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 5c,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 5d,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 5h,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 5i,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 6c,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 6f,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 6h,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 6i,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 7a,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 7b,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 7c,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 7d,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 7e,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 7f,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 8b,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 8c,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake 8d,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy Lake Blank,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy NE,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy NS,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy NSE,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy NSW,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy NW,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy NWE,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy NtoEnd,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy SE,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy SW,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy SWE,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverSvy WE,River Svy,Renamed + Rewritten,record TerrainRiverSvy (via ancestor TerrainRiverSvy)
+terrain_blueprint,TerrainRiverYonth,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (exact)
+terrain_blueprint,TerrainRiverYonth NE,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth NS,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth NSE,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth NSW,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth NW,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth NWE,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth NorthLake 1,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth NorthLake 2,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth NorthLake 3,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth NorthLake 4,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth NtoEnd,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth SE,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth SW,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth SouthLake 1,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth SouthLake 2,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth SouthLake 3,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth SouthLake 4,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth SouthLake 5,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRiverYonth WE,River Yonth,Renamed + Rewritten,record TerrainRiverYonth (via ancestor TerrainRiverYonth)
+terrain_blueprint,TerrainRuins,ruins,Renamed + Rewritten,record TerrainRuins (exact)
+terrain_blueprint,TerrainRustWell,rust wells,Renamed + Rewritten,record TerrainRustWell (exact)
+terrain_blueprint,TerrainRustedArchway,rusted archway,Renamed + Rewritten,record TerrainRustedArchway (exact)
+terrain_blueprint,TerrainSaltdunes,salt dunes,Renamed + Rewritten,record TerrainSaltdunes (exact)
+terrain_blueprint,TerrainSaltdunes2,salt dunes,Renamed + Rewritten,record TerrainSaltdunes (via ancestor TerrainSaltdunes)
+terrain_blueprint,TerrainSaltmarsh,salt marsh,Renamed + Rewritten,record TerrainSaltmarsh (exact)
+terrain_blueprint,TerrainSaltmarsh2,salt marsh,Renamed + Rewritten,record TerrainSaltmarsh (via ancestor TerrainSaltmarsh)
+terrain_blueprint,TerrainSeedVault,seed vault,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainShatteredStratum,shattered stratum,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainShatteredTerrarium,shattered terrarium,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainSheshDacha,shesh dacha,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainShevaDacha,sheva dacha,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainShieldingArch,Northern Ark,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainSixDayStilt,Six Day Stilt,Renamed + Rewritten,record TerrainSixDayStilt (exact)
+terrain_blueprint,TerrainSkyBridge,southwise bridge,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainSolarRibbon,solar ribbon,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainSpindleTether,Spindle tether,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainStarOrchidTemple,Star Orchid Temple,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainStarfarersQuay,Starfarer's Quay,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainStarfarersQuayNorthwiseMoors,Starfarer's Quay,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainStarfarersQuayStop,mover stop,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainStarshipMoor,starship moor,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainSuperStratum,superstratum,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainSurfaceStratum,surface stratum,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainSurfaceStratumNorthwiseMoors,surface stratum,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainTelescope,scrying horn,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainTerrarium,terrarium,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainTheSpindle,Spindle,Renamed + Rewritten,record TerrainTheSpindle (exact)
+terrain_blueprint,TerrainTifaret,Point of Tifaret,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainTremblezone,salt dunes,Renamed + Rewritten,record TerrainSaltdunes (via ancestor TerrainSaltdunes)
+terrain_blueprint,TerrainTzimtzlum,Tzimtzlum,Retained intentionally,named location without description; quest-sensitive
+terrain_blueprint,TerrainUnderground,[Terrain],Unsupported,no display name or description; not shown on the surface map
+terrain_blueprint,TerrainUnderground-1,[Terrain],Unsupported,no display name or description; not shown on the surface map
+terrain_blueprint,TerrainUnderground-2,[Terrain],Unsupported,no display name or description; not shown on the surface map
+terrain_blueprint,TerrainUnderground-3,[Terrain],Unsupported,no display name or description; not shown on the surface map
+terrain_blueprint,TerrainUnderground-4,[Terrain],Unsupported,no display name or description; not shown on the surface map
+terrain_blueprint,TerrainUnderground-5,[Terrain],Unsupported,no display name or description; not shown on the surface map
+terrain_blueprint,TerrainUnderground-6,[Terrain],Unsupported,no display name or description; not shown on the surface map
+terrain_blueprint,TerrainUnderground-7,[Terrain],Unsupported,no display name or description; not shown on the surface map
+terrain_blueprint,TerrainUnderground-8,[Terrain],Unsupported,no display name or description; not shown on the surface map
+terrain_blueprint,TerrainUnderhorn,underhorn,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainUnderstratum,understratum,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+terrain_blueprint,TerrainWater,water,Renamed,record TerrainWater (exact)
+terrain_blueprint,TerrainWatervine,salt marsh,Renamed + Rewritten,record TerrainSaltmarsh (via ancestor TerrainSaltmarsh)
+terrain_blueprint,TerrainWorld,blue marble world,Protected quest or historical content,"North Sheva / dimension terrain (separate endgame world map, quest-sensitive)"
+world_map_tile,terrain/sw/canyon,sw_canyon,"Redesigned (original art, zone-gated key)","LD+HD PNG Terrain/WorldMap/sw/canyon.png; category canyon; used by TerrainDesertCanyon, TerrainDesertCanyon3"
+world_map_tile,terrain/sw/chavvah/worldmap,sw_chavvah_worldmap,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/chavvah/worldmap.png; category landmark; used by TerrainEynRoj
+world_map_tile,terrain/sw/craters1,sw_craters1,"Redesigned (original art, zone-gated key)","LD+HD PNG Terrain/WorldMap/sw/craters1.png; category craters; used by RandomCrater, TerrainCraters"
+world_map_tile,terrain/sw/craters2,sw_craters2,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/craters2.png; category craters; used by RandomCrater
+world_map_tile,terrain/sw/craters3,sw_craters3,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/craters3.png; category craters; used by RandomCrater
+world_map_tile,terrain/sw/craters4,sw_craters4,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/craters4.png; category craters; used by RandomCrater
+world_map_tile,terrain/sw/desert,sw_desert,"Redesigned (original art, zone-gated key)","LD+HD PNG Terrain/WorldMap/sw/desert.png; category salt_dunes; used by TerrainSaltdunes, TerrainTremblezone"
+world_map_tile,terrain/sw/hills,sw_hills,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/hills.png; category hills; used by TerrainHills
+world_map_tile,terrain/sw/hills/2,sw_hills_2,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/hills/2.png; category hills; used by TerrainHills
+world_map_tile,terrain/sw/hills2,sw_hills2,"Redesigned (original art, zone-gated key)","LD+HD PNG Terrain/WorldMap/sw/hills2.png; category canyon; used by TerrainDesertCanyon2, TerrainDesertCanyon4"
+world_map_tile,terrain/sw/historic/arch,sw_historic_arch,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/arch.png; category historic; used by HistoricArch
+world_map_tile,terrain/sw/historic/arms,sw_historic_arms,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/arms.png; category historic; used by HistoricArms
+world_map_tile,terrain/sw/historic/building,sw_historic_building,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/building.png; category historic; used by HistoricBuilding
+world_map_tile,terrain/sw/historic/building2,sw_historic_building2,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/building2.png; category historic; used by HistoricBuilding2
+world_map_tile,terrain/sw/historic/building3,sw_historic_building3,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/building3.png; category historic; used by HistoricBuilding3
+world_map_tile,terrain/sw/historic/castle,sw_historic_castle,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/castle.png; category historic; used by HistoricCastle
+world_map_tile,terrain/sw/historic/gardens,sw_historic_gardens,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/gardens.png; category historic; used by HistoricGardens
+world_map_tile,terrain/sw/historic/grid,sw_historic_grid,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/grid.png; category historic; used by HistoricGrid
+world_map_tile,terrain/sw/historic/hills,sw_historic_hills,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/hills.png; category historic; used by HistoricHills
+world_map_tile,terrain/sw/historic/house,sw_historic_house,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/house.png; category historic; used by HistoricHouse
+world_map_tile,terrain/sw/historic/houses,sw_historic_houses,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/houses.png; category historic; used by HistoricHouses
+world_map_tile,terrain/sw/historic/huts,sw_historic_huts,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/huts.png; category historic; used by HistoricHuts
+world_map_tile,terrain/sw/historic/pantheon,sw_historic_pantheon,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/pantheon.png; category historic; used by HistoricPantheon
+world_map_tile,terrain/sw/historic/pond,sw_historic_pond,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/pond.png; category historic; used by HistoricPond
+world_map_tile,terrain/sw/historic/pools,sw_historic_pools,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/pools.png; category historic; used by HistoricPools
+world_map_tile,terrain/sw/historic/ring,sw_historic_ring,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/ring.png; category historic; used by HistoricRing
+world_map_tile,terrain/sw/historic/tower,sw_historic_tower,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/historic/tower.png; category historic; used by HistoricTower
+world_map_tile,terrain/sw/joppa,sw_joppa,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/joppa.png; category landmark; used by TerrainJoppa
+world_map_tile,terrain/sw/marsh/worldmap/1,sw_marsh_worldmap_1,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/marsh/worldmap/1.png; category salt_marsh; used by TerrainSaltmarsh
+world_map_tile,terrain/sw/marsh/worldmap/2,sw_marsh_worldmap_2,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/marsh/worldmap/2.png; category salt_marsh; used by TerrainSaltmarsh
+world_map_tile,terrain/sw/marsh/worldmap/3,sw_marsh_worldmap_3,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/marsh/worldmap/3.png; category salt_marsh; used by TerrainSaltmarsh
+world_map_tile,terrain/sw/marsh/worldmap/4,sw_marsh_worldmap_4,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/marsh/worldmap/4.png; category salt_marsh; used by TerrainSaltmarsh
+world_map_tile,terrain/sw/moonstair/worldmap/1,sw_moonstair_worldmap_1,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/moonstair/worldmap/1.png; category moon_stair; used by TerrainMoonStair
+world_map_tile,terrain/sw/mountains,sw_mountains,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/mountains.png; category mountains; used by TerrainMountains
+world_map_tile,terrain/sw/mushroom/terrain1,sw_mushroom_terrain1,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/mushroom/terrain1.png; category rainbow_wood; used by BaseTerrainFungal
+world_map_tile,terrain/sw/omonporch,sw_omonporch,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/omonporch.png; category landmark; used by TerrainOmonporch
+world_map_tile,terrain/sw/plains,sw_plains,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/plains.png; category salt_dunes; used by TerrainSaltdunes2
+world_map_tile,terrain/sw/ruins/10,sw_ruins_10,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/10.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/11,sw_ruins_11,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/11.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/12,sw_ruins_12,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/12.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/13,sw_ruins_13,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/13.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/14,sw_ruins_14,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/14.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/15,sw_ruins_15,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/15.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/16,sw_ruins_16,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/16.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/17,sw_ruins_17,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/17.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/18,sw_ruins_18,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/18.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/19,sw_ruins_19,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/19.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/20,sw_ruins_20,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/20.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/9,sw_ruins_9,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/9.png; category ruins; used by TerrainRuins
+world_map_tile,terrain/sw/ruins/deep/1,sw_ruins_deep_1,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/1.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/10,sw_ruins_deep_10,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/10.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/11,sw_ruins_deep_11,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/11.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/12,sw_ruins_deep_12,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/12.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/2,sw_ruins_deep_2,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/2.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/3,sw_ruins_deep_3,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/3.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/4,sw_ruins_deep_4,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/4.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/5,sw_ruins_deep_5,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/5.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/6,sw_ruins_deep_6,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/6.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/7,sw_ruins_deep_7,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/7.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/8,sw_ruins_deep_8,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/8.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins/deep/9,sw_ruins_deep_9,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins/deep/9.png; category baroque_ruins; used by TerrainBaroqueRuins
+world_map_tile,terrain/sw/ruins1,sw_ruins1,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/ruins1.png; category banana_grove; used by TerrainBananaGrove
+world_map_tile,terrain/sw/ruins2,sw_ruins2,"Redesigned (original art, zone-gated key)","LD+HD PNG Terrain/WorldMap/sw/ruins2.png; category ruins; used by TerrainBaroqueRuins, TerrainRuins"
+world_map_tile,terrain/sw/rusted/archway,sw_rusted_archway,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/rusted/archway.png; category landmark; used by TerrainRustedArchway
+world_map_tile,terrain/sw/six/day/stilt,sw_six_day_stilt,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/six/day/stilt.png; category landmark; used by TerrainSixDayStilt
+world_map_tile,terrain/sw/spindle/bottom,sw_spindle_bottom,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/spindle/bottom.png; category spindle; used by TerrainTheSpindle
+world_map_tile,terrain/sw/spindle/mid,sw_spindle_mid,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/spindle/mid.png; category spindle; used by TerrainBananaGroveSpindleShadow
+world_map_tile,terrain/sw/spindle/top,sw_spindle_top,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/spindle/top.png; category spindle; used by TerrainMountainsSpindleShadow
+world_map_tile,terrain/sw/worldmap/musa/1,sw_worldmap_musa_1,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/worldmap/musa/1.png; category banana_grove; used by TerrainBananaGrove
+world_map_tile,terrain/sw/worldmap/musa/2,sw_worldmap_musa_2,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/worldmap/musa/2.png; category banana_grove; used by TerrainBananaGrove
+world_map_tile,terrain/sw/worldmap/musa/3,sw_worldmap_musa_3,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/worldmap/musa/3.png; category banana_grove; used by TerrainBananaGrove
+world_map_tile,terrain/sw/worldmap/rainbowwood/1,sw_worldmap_rainbowwood_1,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/worldmap/rainbowwood/1.png; category rainbow_wood; used by BaseTerrainFungal
+world_map_tile,terrain/sw/worldmap/rainbowwood/2,sw_worldmap_rainbowwood_2,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/worldmap/rainbowwood/2.png; category rainbow_wood; used by BaseTerrainFungal
+world_map_tile,terrain/sw/worldmap/rainbowwood/3,sw_worldmap_rainbowwood_3,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/worldmap/rainbowwood/3.png; category rainbow_wood; used by BaseTerrainFungal
+world_map_tile,terrain/sw/worldmap/rainbowwood/4,sw_worldmap_rainbowwood_4,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/worldmap/rainbowwood/4.png; category rainbow_wood; used by BaseTerrainFungal
+world_map_tile,terrain/sw/worldmap/rainbowwood/center,sw_worldmap_rainbowwood_center,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/sw/worldmap/rainbowwood/center.png; category rainbow_wood; used by TerrainFungalCenter
+world_map_tile,terrain/tile/flowers2,tile_flowers2,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/tile/flowers2.png; category flower_fields; used by TerrainFlowerfields
+world_map_tile,terrain/tile/jungleleft1,tile_jungleleft1,"Redesigned (original art, zone-gated key)","LD+HD PNG Terrain/WorldMap/tile/jungleleft1.png; category jungle; used by TerrainDeepJungle, TerrainJungle"
+world_map_tile,terrain/tile/kya,tile_kya,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/tile/kya.png; category landmark; used by TerrainKyakukya
+world_map_tile,terrain/tile/location,tile_location,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/tile/location.png; category landmark; used by TerrainBethesdaSusa
+world_map_tile,terrain/tile/location3,tile_location3,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/tile/location3.png; category landmark; used by TerrainRustWell
+world_map_tile,terrain/tile/location5,tile_location5,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/tile/location5.png; category landmark; used by TerrainGolgotha
+world_map_tile,terrain/tile/location7,tile_location7,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/tile/location7.png; category landmark; used by TerrainRedRock
+world_map_tile,terrain/tile/location8,tile_location8,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/tile/location8.png; category landmark; used by TerrainGritGate
+world_map_tile,terrain/tile/location9,tile_location9,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/tile/location9.png; category landmark; used by TerrainAsphaltMines
+world_map_tile,terrain/tile/swamp1,tile_swamp1,"Redesigned (original art, zone-gated key)","LD+HD PNG Terrain/WorldMap/tile/swamp1.png; category salt_marsh; used by TerrainJoppaRedrockChannel, TerrainJoppaRuins, TerrainSaltmarsh, TerrainSaltmarsh2"
+world_map_tile,tiles/tile-water,Tile-Water,"Redesigned (original art, zone-gated key)",LD+HD PNG Terrain/WorldMap/tiles/tile-water.png; category water; used by TerrainWater
+world_map_tile,"river, lake and reef connector tiles (water family)",,Retained intentionally,keep the earlier companion art: seamless connector joins would break if redrawn; native colours preserved
+zone_title,ZoneManager.GetZoneDisplayName / ZoneName_* state,,Unsupported (no safe hook),zone titles come from serialized game state; changing them needs Harmony or save edits; verified unchanged natively (p.zonename: JoppaWorld.11.22.1.1.10 => Joppa)
+journal,JournalAPI map notes and location list,,Unsupported (no safe hook),map-note text is serialized; verified h_notes identical before and after the layer
+quest_log,"Quest names, steps and destinations",,Protected quest or historical content,quest text and ids untouched; quest-sensitive places keep their native name first
+travel_text,Travel and arrival messages,,Partially supported,"walking messages use the object display name, so ""You pass by Joppa (Salt-Farm Hamlet)."" appears natively"
+procedural_settlements,Generated village and historic-site names,,Protected quest or historical content,procedural names are serialized per world; only tiles themed
+roads,Road/path presentation,,Not applicable,no road terrain objects exist in JoppaWorld
+dlc_terrain,Diaspora DLC terrain,,Protected quest or historical content,DLC adds only a SphinxPerch tag merge; no DLC-exclusive world terrain exists; DLC art untouched
+underground,Underground strata and local zones,,Unsupported,out of scope: local map presentation unchanged
+north_sheva,North Sheva / hidden objects,,Protected quest or historical content,hidden terrain left native

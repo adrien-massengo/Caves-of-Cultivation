@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.6.4
+# Caves of Cultivation 0.6.5
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,17 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.6.5 - Xuanhuan World Identity
+
+The world map now has a cultivation-world identity. Look at a world-map cell and the region, river, ruin or landmark has a
+thematic name and an original description; famous places keep their own name first (`Joppa (Salt-Farm Hamlet)`), ordinary
+regions put the thematic name first and the original in brackets (`Ivory Salt Sea (salt dunes)`). With the optional
+QEB Xuanhuan Visual 0.6.5, the world map is drawn with original terrain and landmark artwork. Three options under
+Options > Caves of Cultivation > Xuanhuan World Identity switch the artwork, the names and the descriptions
+separately; with them off the game's own presentation returns. Names and descriptions are display-only: nothing is saved,
+and quests, zone names, the journal, travel, world generation and Diaspora content are unchanged. See `docs/` in the
+public release for the glossary and limitations.
 
 ## 0.6.3 - Cultivation Combat AI
 

@@ -121,7 +121,8 @@ namespace QebXuanhuanVisual
                 int now = Environment.TickCount;
                 if (unchecked(now - nextRead) >= 0) { ReadOptions(); nextRead = unchecked(now + 250); }
                 bool reduced = XRL.UI.Options.DisableTextAnimationEffects || XRL.UI.Options.DisableAllIdleTileAnimations;
-                if (!optOn || bqStep || reduced) { Running = false; SwapsLastFrame = 0; return; }
+                // v0.6.5: the world map is drawn with its own static artwork while that is on; the v0.6.0 animation frames are old art
+                if (!optOn || bqStep || reduced || QxvHiRes.WorldArtOn) { Running = false; SwapsLastFrame = 0; return; }
                 Zone z = core?.Game?.ZoneManager?.ActiveZone;
                 ConsoleChar[,] b = buf?.Buffer;
                 if (z == null || b == null) return;

@@ -182,3 +182,7 @@ internal names, quests, trade, crafting and saves are untouched, numbers and sta
 characters, peoples' own names and sect and settlement titles keep their original form. Unidentified artifacts stay
 unidentified. Both switches are in *Options > Xuanhuan World Identity*; see the item and creature glossaries
 ([GLOSSARY_ITEMS.md](GLOSSARY_ITEMS.md), [GLOSSARY_CREATURES.md](GLOSSARY_CREATURES.md)).
+
+### Xuanhuan world identity: places (0.6.5)
+
+The world map has new art, and the regions and landmarks you Look at carry Xuanhuan names and descriptions: *Ivory Salt Sea (salt dunes)*, *Joppa (Salt-Farm Hamlet)*. The original name is always part of the text, so you can still follow quests and travel advice. Zone titles, the journal and the quest log keep the game's own words. Three options in *Options > Xuanhuan World Identity* switch the names, the descriptions and the art independently; see [GLOSSARY_PLACES.md](GLOSSARY_PLACES.md).

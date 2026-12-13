@@ -43,7 +43,7 @@ namespace QudEvolutionBenchmark
         {
             public string Id, O, T, Ref, D;
             public ulong H;
-            public bool HasHash, Creature;
+            public bool HasHash, Creature, Place;
             public string[] SubO, SubN;
         }
 
@@ -63,18 +63,21 @@ namespace QudEvolutionBenchmark
         static bool renderHooked;
         static Dictionary<string, Rec> recs;
         static Dictionary<string, string> unknown;
+        // v0.6.5: place records (world-map terrain objects), matched by the nearest ancestor blueprint; null entries cache a miss.
+        static Dictionary<string, Rec> places;
+        static readonly Dictionary<string, Rec> placeByBlueprint = new Dictionary<string, Rec>(512);
 
         // Diagnostics (read by the test verbs through reflection).
         public static string LoadState = "not loaded";
-        public static int ItemRecords, CreatureRecords, UnknownNames, Registered, Scans, LastVisits, NameSwaps, DescriptionSwaps, Faults;
+        public static int ItemRecords, CreatureRecords, PlaceRecords, UnknownNames, Registered, Scans, LastVisits, NameSwaps, DescriptionSwaps, Faults;
         public static long LastScanMicros, MaxScanMicros;
         // Test-only override: -1 = read the option, 0 = force off, 1 = force on (engine probe; never set by the mod).
-        public static int ForceItems = -1, ForceCreatures = -1;
+        public static int ForceItems = -1, ForceCreatures = -1, ForceGeoNames = -1, ForceGeoDescriptions = -1;
 
         [ModSensitiveCacheInit]
         public static void Init()
         {
-            recs = null; unknown = null; stamp = -1; renderStamp = -1;
+            recs = null; unknown = null; places = null; placeByBlueprint.Clear(); PlaceRecords = 0; stamp = -1; renderStamp = -1;
             try
             {
                 Load();
@@ -118,12 +121,75 @@ namespace QudEvolutionBenchmark
             }
             ItemRecords = items; CreatureRecords = creatures; UnknownNames = unk.Count;
             unknown = unk; recs = map;
+            LoadPlaces();
             LoadState = "loaded " + files[0].Path + (files.Count > 1 ? " (+" + (files.Count - 1) + " ignored)" : "");
+        }
+
+        // v0.6.5: XuanhuanPlaces.xml (custom root "qebPlaces"): names, titles and rewritten descriptions for the base game's
+        // world-map terrain objects. Same replace-only-if-unchanged rules as items; a record applies to its blueprint and to every
+        // descendant blueprint that has no record of its own (river tiles inherit their river's record).
+        static void LoadPlaces()
+        {
+            try
+            {
+                var files = DataManager.GetXMLFilesWithRoot("qebPlaces");
+                if (files.Count == 0) return;
+                var doc = new XmlDocument();
+                doc.Load(files[0].Path);
+                if (doc.DocumentElement.GetAttribute("SchemaVersion") != "1") return;
+                var map = new Dictionary<string, Rec>(64);
+                foreach (XmlNode n in doc.DocumentElement.ChildNodes)
+                {
+                    var e = n as XmlElement;
+                    if (e == null || e.Name != "place") continue;
+                    var r = new Rec { Id = e.GetAttribute("Id"), Place = true, O = e.GetAttribute("O"), T = e.GetAttribute("T") };
+                    if (e.HasAttribute("Ref")) r.Ref = e.GetAttribute("Ref");
+                    if (e.HasAttribute("D")) r.D = e.GetAttribute("D");
+                    if (e.HasAttribute("H")) { r.H = Convert.ToUInt64(e.GetAttribute("H"), 16); r.HasHash = true; }
+                    if (string.IsNullOrEmpty(r.Id) || string.IsNullOrEmpty(r.O) || string.IsNullOrEmpty(r.T) || map.ContainsKey(r.Id)) continue;
+                    map.Add(r.Id, r);
+                }
+                places = map; PlaceRecords = map.Count;
+            }
+            catch (Exception x) { places = null; PlaceRecords = 0; MetricsManager.LogWarning("QEB places: " + x.Message); }
+        }
+
+        // Nearest-ancestor place record of an object's blueprint (cached per blueprint name, misses included).
+        static Rec PlaceFor(GameObject o)
+        {
+            if (places == null || o == null || o.Blueprint == null) return null;
+            Rec r;
+            if (placeByBlueprint.TryGetValue(o.Blueprint, out r)) return r;
+            r = null;
+            try
+            {
+                var bp = o.GetBlueprint(false);
+                int guard = 0;
+                while (bp != null && guard++ < 40)
+                {
+                    if (places.TryGetValue(bp.Name, out r)) break;
+                    r = null;
+                    bp = bp.ShallowParent;
+                }
+            }
+            catch (Exception) { r = null; }
+            if (placeByBlueprint.Count > 8192) placeByBlueprint.Clear();
+            placeByBlueprint[o.Blueprint] = r;
+            return r;
+        }
+
+        // The record that applies to an object: the exact item/creature record, otherwise the place record of its nearest ancestor.
+        static Rec Find(GameObject o)
+        {
+            Rec r;
+            if (o == null || o.Blueprint == null) return null;
+            if (recs != null && recs.TryGetValue(o.Blueprint, out r)) return r;
+            return PlaceFor(o);
         }
 
         // ---------------- options ----------------
         static int stamp = -1;
-        static bool itemsOn = true, creaturesOn = true;
+        static bool itemsOn = true, creaturesOn = true, geoNamesOn = true, geoDescOn = true;
 
         static bool Yes(string id)
         {
@@ -138,12 +204,16 @@ namespace QudEvolutionBenchmark
             stamp = now;
             itemsOn = Yes(QebPresentationOptions.XuanhuanItemNames);
             creaturesOn = Yes(QebPresentationOptions.XuanhuanCreatureNames);
+            geoNamesOn = Yes(QebPresentationOptions.XuanhuanGeoNames);
+            geoDescOn = Yes(QebPresentationOptions.XuanhuanGeoDescriptions);
         }
 
         public static void InvalidateOptions() { stamp = -1; }
         public static bool ItemsOn { get { RefreshOptions(); return ForceItems >= 0 ? ForceItems == 1 : itemsOn; } }
         public static bool CreaturesOn { get { RefreshOptions(); return ForceCreatures >= 0 ? ForceCreatures == 1 : creaturesOn; } }
-        static bool On(Rec r) { return r.Creature ? CreaturesOn : ItemsOn; }
+        public static bool GeoNamesOn { get { RefreshOptions(); return ForceGeoNames >= 0 ? ForceGeoNames == 1 : geoNamesOn; } }
+        public static bool GeoDescriptionsOn { get { RefreshOptions(); return ForceGeoDescriptions >= 0 ? ForceGeoDescriptions == 1 : geoDescOn; } }
+        static bool On(Rec r) { return r.Place ? (GeoNamesOn || GeoDescriptionsOn) : r.Creature ? CreaturesOn : ItemsOn; }
 
         // ---------------- events ----------------
         static void OnName(GetDisplayNameEvent E)
@@ -152,7 +222,17 @@ namespace QudEvolutionBenchmark
             {
                 var o = E.Object;
                 Rec r;
-                if (o == null || recs == null || o.Blueprint == null || !recs.TryGetValue(o.Blueprint, out r) || !On(r)) return;
+                if (o == null || (recs == null && places == null)) return;
+                r = Find(o);
+                if (r == null) return;
+                if (r.Place)
+                {
+                    if (!GeoNamesOn) return;
+                    string pb = E.GetPrimaryBase();
+                    if (pb != null && pb == r.O) { E.ReplacePrimaryBase(r.T); NameSwaps++; }
+                    return;
+                }
+                if (!On(r)) return;
                 string b = E.GetPrimaryBase();
                 if (b == null) return;
                 if (r.O != null && b == r.O) { E.ReplacePrimaryBase(r.T); NameSwaps++; return; }
@@ -168,7 +248,11 @@ namespace QudEvolutionBenchmark
             {
                 var o = E.Object;
                 Rec r;
-                if (o == null || recs == null || o.Blueprint == null || !recs.TryGetValue(o.Blueprint, out r) || !On(r)) return;
+                if (o == null || (recs == null && places == null)) return;
+                r = Find(o);
+                if (r == null) return;
+                if (r.Place) { OnPlaceDescription(E, o, r); return; }
+                if (!On(r)) return;
                 if (r.HasHash && E.Base != null && (r.D != null || r.SubO != null))
                 {
                     string cur = E.Base.ToString();
@@ -193,6 +277,22 @@ namespace QudEvolutionBenchmark
                 }
             }
             catch (Exception x) { Fault(x); }
+        }
+
+        // Places: the Base is replaced only while its hash equals the native text's hash (changed text stays native); the dim line
+        // with the native name is added only while the name is themed and the object still carries the native name.
+        static void OnPlaceDescription(GetShortDescriptionEvent E, GameObject o, Rec r)
+        {
+            if (GeoDescriptionsOn && r.HasHash && r.D != null && E.Base != null && Hash(E.Base.ToString()) == r.H)
+            {
+                E.Base.Clear().Append(r.D);
+                DescriptionSwaps++;
+            }
+            if (GeoNamesOn && r.Ref != null && E.Postfix != null && o.Render != null && o.Render.DisplayName == r.O)
+            {
+                if (E.Postfix.Length > 0 && E.Postfix[E.Postfix.Length - 1] != '\n') E.Postfix.Append('\n');
+                E.Postfix.Append("{{K|Original name: ").Append(r.Ref).Append("}}");
+            }
         }
 
         // FNV-1a 64 over UTF-16 code units, runs of space/tab/CR/LF collapsed to one space, trimmed
@@ -231,8 +331,8 @@ namespace QudEvolutionBenchmark
         // Registers the handler on one object if its blueprint has a record. Returns true when newly registered.
         public static bool Attach(GameObject o)
         {
-            Rec r;
-            if (o == null || recs == null || o.Blueprint == null || !recs.TryGetValue(o.Blueprint, out r)) return false;
+            Rec r = Find(o);
+            if (r == null) return false;
             if (o.HasRegisteredEventFrom(GetDisplayNameEvent.ID, handler)) return false;
             o.RegisterEvent(handler, GetDisplayNameEvent.ID, 0, false);
             if (r.HasHash || r.Ref != null) o.RegisterEvent(handler, GetShortDescriptionEvent.ID, DescriptionOrder, false);
@@ -275,7 +375,7 @@ namespace QudEvolutionBenchmark
 
         public static void ScanZone(Zone z)
         {
-            if (z == null || recs == null || recs.Count == 0) return;
+            if (z == null || (recs == null && places == null)) return;
             long t0 = Stopwatch.GetTimestamp();
             visits = 0;
             for (int y = 0; y < z.Height && visits < ScanCap; y++)
@@ -296,7 +396,7 @@ namespace QudEvolutionBenchmark
         {
             try
             {
-                if (recs == null || (!ItemsOn && !CreaturesOn)) return;
+                if ((recs == null && places == null) || (!ItemsOn && !CreaturesOn && !GeoNamesOn && !GeoDescriptionsOn)) return;
                 ScanZone(The.ActiveZone);
             }
             catch (Exception x) { Fault(x); }
@@ -323,8 +423,8 @@ namespace QudEvolutionBenchmark
 
         public static string State()
         {
-            return "load=" + LoadState + " items=" + ItemRecords + " creatures=" + CreatureRecords + " unknown=" + UnknownNames
-                + " itemsOn=" + ItemsOn + " creaturesOn=" + CreaturesOn + " force=" + ForceItems + "/" + ForceCreatures
+            return "load=" + LoadState + " items=" + ItemRecords + " creatures=" + CreatureRecords + " places=" + PlaceRecords + " unknown=" + UnknownNames
+                + " itemsOn=" + ItemsOn + " creaturesOn=" + CreaturesOn + " geoNames=" + GeoNamesOn + " geoDesc=" + GeoDescriptionsOn + " force=" + ForceItems + "/" + ForceCreatures
                 + " registered=" + Registered + " scans=" + Scans + " lastVisits=" + LastVisits + " lastScanUs=" + LastScanMicros
                 + " maxScanUs=" + MaxScanMicros + " nameSwaps=" + NameSwaps + " descSwaps=" + DescriptionSwaps + " faults=" + Faults;
         }

@@ -42,6 +42,16 @@ into a save: switched off, the original names come back within one turn. See the
 ([items](GLOSSARY_ITEMS.md), [creatures](GLOSSARY_CREATURES.md)). The *Integrated Xuanhuan Experience* preset turns on
 both, the item art and the player and NPC equipment.
 
+## Xuanhuan World Identity: places (new in 0.6.5)
+
+| Option | ID | Default |
+|---|---|---|
+| Xuanhuan place names | `OptionQebXuanhuanGeoNames` | Yes |
+| Xuanhuan place descriptions | `OptionQebXuanhuanGeoDescriptions` | Yes |
+| Xuanhuan world-map art | `OptionQebXuanhuanWorldMapArt` | Yes (needs *Xuanhuan tile art*, companion) |
+
+Names and descriptions are shown when you Look at a place on the world map; they are never stored in a save, and each option can be switched independently. The world-map art is drawn only on the world map; switched off, the base game's own world-map tiles are shown. See [GLOSSARY_PLACES.md](GLOSSARY_PLACES.md).
+
 ## Cultivation Societies (new in 0.6.4)
 
 | Option | ID | Values | Default |

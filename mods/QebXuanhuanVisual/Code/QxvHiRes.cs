@@ -97,6 +97,8 @@ namespace QebXuanhuanVisual
         public const string CreatureFolder = "creatures/";        // normalised key prefix of creature and NPC tiles
         public const string OptionItemArt = "OptionQebXuanhuanItemArt";
         public const string ItemFolder = "items/";                // normalised key prefix of item tiles (v0.6.1)
+        public const string OptionWorldMapArt = "OptionQebXuanhuanWorldMapArt";   // v0.6.5, declared by the gameplay mod
+        public const string WorldDir = "Terrain/WorldMap/";       // v0.6.5: world-map art lives under its own keys (never shadows a base key)
         public const int FolderCreatures = 1, FolderItems = 2;     // base-art folder mask bits
         public const string KitLd = "QebKit/Walls/", KitHd = "QebKit/WallsHD/";
         const int W = 80, H = 25;
@@ -126,6 +128,11 @@ namespace QebXuanhuanVisual
         // textures resolved to base art.
         public static bool ItemArtOff;
         public static int ItemBase;
+        // World-map artwork (v0.6.5): WorldArtOn = the active zone is the world map, the tile presentation and the world-map
+        // option are Yes (cells whose key has a Terrain/WorldMap twin show it); WorldArtOff = the world map with the option No
+        // (companion keys show the base game's own art, only on the world map). WorldSwaps counts cells given world art.
+        public static bool WorldArtOn, WorldArtOff, WorldZone;
+        public static int WorldSwaps, WorldBase, WorldKeys;
 
         // Effective creature-art setting shared with QxvUiTiles: the companion's creature art is shown only while both the
         // tile presentation and the creature artwork options are Yes.
@@ -215,7 +222,7 @@ namespace QebXuanhuanVisual
         readonly Dictionary<exTextureInfo, exTextureInfo> pair = new Dictionary<exTextureInfo, exTextureInfo>(512);
         Dictionary<exTextureInfo, int> charIndex;
         int frame;
-        bool optEnabled = true, optSmooth = true, optWalls = true, optPresentation = true, optCreature = true, optItem = true, optRead;
+        bool optEnabled = true, optSmooth = true, optWalls = true, optPresentation = true, optCreature = true, optItem = true, optWorld = true, optRead;
         bool minify = true;                                        // twin drawn below its own size: bilinear allowed
 
         // Presentation toggle state (built lazily, only once the option is No).
@@ -283,8 +290,9 @@ namespace QebXuanhuanVisual
                 optPresentation = !string.Equals(XRL.UI.Options.GetOption(OptionPresentation, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
                 optCreature = !string.Equals(XRL.UI.Options.GetOption(OptionCreatureArt, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
                 optItem = !string.Equals(XRL.UI.Options.GetOption(OptionItemArt, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
+                optWorld = !string.Equals(XRL.UI.Options.GetOption(OptionWorldMapArt, "Yes"), "No", StringComparison.OrdinalIgnoreCase);
             }
-            catch (Exception) { optEnabled = true; optSmooth = true; optWalls = true; optPresentation = true; optCreature = true; optItem = true; }
+            catch (Exception) { optEnabled = true; optSmooth = true; optWalls = true; optPresentation = true; optCreature = true; optItem = true; optWorld = true; }
             PresentationOn = optPresentation;
         }
 
@@ -330,7 +338,21 @@ namespace QebXuanhuanVisual
                         lock (sourceOf) sourceOf.Clear();
                     }
                 }
-                if (!Active && !WallsOn && !VanillaOn && !CreatureArtOff && !ItemArtOff) return;
+                // World-map artwork: depends on the option AND on whether the active zone is the world map, which can change
+                // between two option reads (entering or leaving the map), so it is evaluated every frame (one cached bool).
+                bool wz = false;
+                try { XRL.World.Zone az = The.ActiveZone; wz = az != null && az.IsWorldMap(); } catch (Exception) { }
+                WorldZone = wz;
+                bool wOn = wz && !VanillaOn && optWorld, wOff = wz && !VanillaOn && !optWorld;
+                if (wOn != WorldArtOn || wOff != WorldArtOff)
+                {
+                    RestoreAll();
+                    WorldArtOn = wOn; WorldArtOff = wOff; WorldBase = 0;
+                    pair.Clear(); PairCount = 0; HdPairs = 0; WallPairs = 0;
+                    Array.Clear(seen, 0, seen.Length);
+                    lock (sourceOf) sourceOf.Clear();
+                }
+                if (!Active && !WallsOn && !VanillaOn && !CreatureArtOff && !ItemArtOff && !WorldArtOn && !WorldArtOff) return;
                 string[,] tiles = gm.CurrentTile;
                 for (int x = 0; x < W; x++)
                 {
@@ -345,7 +367,7 @@ namespace QebXuanhuanVisual
                             ldOf[x, y] = info;
                             Assign(gm, s, x, y, hd);
                             if (baseInfos.Contains(hd)) { s.customSize = false; VanillaSwaps++; }   // native size, as the game would draw it
-                            else { s.width = CellW; s.height = CellH; s.customSize = true; }
+                            else { s.width = CellW; s.height = CellH; s.customSize = true; if (WorldArtOn) WorldSwaps++; }
                             if (!hdOn[x, y]) { hdOn[x, y] = true; ActiveCells++; }
                             seen[x, y] = hd;
                             Swaps++;
@@ -382,6 +404,37 @@ namespace QebXuanhuanVisual
                 hd = key != null ? BaseArt(key) : null;
                 pair[info] = hd; PairCount++;
                 return hd;
+            }
+            if ((WorldArtOn || WorldArtOff) && tile != null)
+            {
+                string wk = NormKey(tile);
+                if (WorldArtOn)
+                {
+                    // the twin of this key under Terrain/WorldMap (HD twin when the HD layer is active): keys without one stay as they are
+                    string rest = wk.StartsWith("terrain/", StringComparison.Ordinal) ? wk.Substring(8) : wk;
+                    string wpath = WorldDir + rest + ".png";
+                    exTextureInfo wt;
+                    if (SpriteManager.HasTextureInfo(wpath))
+                    {
+                        exTextureInfo h2;
+                        if (Active && SpriteManager.HasTextureInfo(Prefix + wpath) && SpriteManager.TryGetTextureInfo(Prefix + wpath, out h2)
+                            && h2 != null && h2.texture != null && h2.width * 3 == h2.height * 2) { ApplyFilter(h2); hd = h2; HdPairs++; }
+                        else if (SpriteManager.TryGetTextureInfo(wpath, out wt) && wt != null && wt.texture != null && !ReferenceEquals(wt, info)
+                                 && wt.width * 3 == wt.height * 2) { ApplyFilter(wt); hd = wt; }
+                        if (!ReferenceEquals(hd, null))
+                        {
+                            NoteSource(wk, 'h'); WorldKeys++;
+                            pair[info] = hd; PairCount++;
+                            return hd;
+                        }
+                    }
+                }
+                else
+                {
+                    // world-map artwork off: the base game's own texture for companion keys, on the world map only
+                    hd = BaseArt(wk);
+                    if (!ReferenceEquals(hd, null)) { NoteSource(wk, 'v'); pair[info] = hd; PairCount++; WorldBase++; return hd; }
+                }
             }
             if ((CreatureArtOff || ItemArtOff) && tile != null)
             {

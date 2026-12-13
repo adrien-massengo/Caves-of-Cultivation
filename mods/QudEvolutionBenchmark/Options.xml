@@ -67,6 +67,16 @@
   <option ID="OptionQebXuanhuanCreatureNames" DisplayText="Xuanhuan creature names" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>The creatures and monsters of the base game are called by cultivation-world names (spirit beasts, demonic beasts, ancient constructs and so on). Named characters keep their own names; factions, behaviour and quests are unchanged. Turn it off to see the game's original creature names. Applies to creatures as they are next shown (within one turn).</helptext>
   </option>
+  <!-- Xuanhuan World Identity (v0.6.5): world-map presentation -->
+  <option ID="OptionQebXuanhuanWorldMapArt" Requires="OptionQebXuanhuanTiles==Yes" DisplayText="Xuanhuan world-map artwork (needs QEB Xuanhuan Visual)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Draws the world map (the overland map you travel across) with original Xuanhuan terrain and landmark artwork. Turn it off to see the game's own world-map tiles while keeping everything else. Only the world map is affected; local areas, creatures and items keep their own settings. Applies at once. Has no effect when the QEB Xuanhuan Visual companion is not installed.</helptext>
+  </option>
+  <option ID="OptionQebXuanhuanGeoNames" DisplayText="Xuanhuan geographical names" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Shows cultivation-world names for the regions, rivers, ruins and landmarks of the world map. Famous places keep their own name first and gain a title in brackets (Joppa (Salt-Farm Hamlet)); ordinary regions get a thematic name with the original in brackets. Only what Look shows for a world-map cell changes: your saved world, zone names, the journal, quests and travel keep the game's own names. Turn it off to see the game's own names. Applies the next time a world-map cell is shown (within one turn).</helptext>
+  </option>
+  <option ID="OptionQebXuanhuanGeoDescriptions" DisplayText="Xuanhuan environmental descriptions" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Shows original descriptions for the regions and landmarks of the world map when you look at them. Travel information, hazards and other game text shown with a description are unchanged. A description the game has since changed stays as the game wrote it. Turn it off to see the game's own descriptions. Applies the next time a world-map cell is shown (within one turn).</helptext>
+  </option>
   <!-- Living Cultivation World (v0.6.0) -->
   <option ID="OptionQebSectionLivingWorld" DisplayText="=== Living Cultivation World ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
     <helptext>Living cultivation world: whether the Monsters of Caves of Cultivation and their evolved forms are encountered as wild creatures in newly generated areas, and how often.</helptext>

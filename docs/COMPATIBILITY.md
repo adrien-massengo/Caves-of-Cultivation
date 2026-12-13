@@ -15,6 +15,8 @@ animations are Windows-only).
 
 ## The Diaspora DLC
 
+*0.6.5:* the Diaspora adds no world-map terrain of its own (it only merges a tag into five terrain blueprints), so the world-map art and place names cannot touch DLC content; the redirected art is active only while the world map is open.
+
 - **Optional.** Everything works with the DLC disabled or not owned.
 - **Left as the DLC made it.** Caves of Cultivation does not rename, re-draw, dress or spawn into DLC content: DLC
   creatures, items, genotypes, regions and art keep their own names and look; DLC genotypes keep their own level-ups

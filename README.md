@@ -9,8 +9,11 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: release 0.6.4.** It passed automated engine checks and scripted in-game checks on Windows.
+> **Status: release 0.6.5.** It passed automated engine checks and scripted in-game checks on Windows.
 > Back up your saves before installing.
+>
+> **0.6.5 gives the world a Xuanhuan identity**: new original world-map art for terrain, ruins, landmarks and historic sites (Xuanhuan Visual Overhaul 0.6.5), Xuanhuan names and rewritten descriptions for the regions and
+> landmarks you Look at (the original name always stays in the text), three separate options, and nothing in world generation, quests or saves changed (see [docs/GLOSSARY_PLACES.md](docs/GLOSSARY_PLACES.md)).
 >
 > **0.6.4 adds Cultivation Societies**: the twelve wild factions can be discovered and appear in the reputation screen, speak, offer the water ritual (sentient ones) and move with your kills,
 > your Holy or Demonic form and your stance (see [docs/FACTIONS.md](docs/FACTIONS.md)). Option *Cultivation societies*, default on.
@@ -95,13 +98,17 @@ A longer introduction is in [docs/GAMEPLAY_GUIDE.md](docs/GAMEPLAY_GUIDE.md).
 |---|---|
 | ![Main menu with the Caves of Cultivation title](docs/screenshots/title-screen.png) | ![Evolution page of a Lesser Fire Elemental at level 5](docs/screenshots/evolution-page.png) |
 
+| World map with the 0.6.5 art (1920x1080, in game) | Look at Joppa: Xuanhuan title and description (1280x720) |
+|---|---|
+| ![World map with the Xuanhuan art](docs/screenshots/world-map.png) | ![Look screen for Joppa (Salt-Farm Hamlet)](docs/screenshots/look-joppa.png) |
+
 Screenshots show Caves of Qud (c) Freehold Games running with this mod (see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md#screenshots)).
 
 ## Development Roadmap
 
 Caves of Cultivation is being developed into a comprehensive Xuanhuan cultivation experience. Released
-so far: 0.6.2 Spiritual Hunting, 0.6.3 Cultivation Combat AI and its corrective release 0.6.3.1, and 0.6.4 Cultivation Societies; the remaining milestones are planned (0.6.1.5 and 0.6.1.6 were compatibility
+so far: 0.6.2 Spiritual Hunting, 0.6.3 Cultivation Combat AI and its corrective release 0.6.3.1, 0.6.4 Cultivation Societies and 0.6.5 Xuanhuan World Identity; the remaining milestones are planned (0.6.1.5 and 0.6.1.6 were compatibility
 releases for the game's Diaspora update and did not change this plan):
 
 | Version | Release | Principal planned features | Status |
@@ -110,7 +117,7 @@ releases for the game's Diaspora update and did not change this plan):
 | 0.6.3 | Cultivation Combat AI | wild monsters use lineage techniques, elemental abilities, Dao Domains and ultimates, with Celestial Effects animations | **Released** |
 | 0.6.3.1 | Combat Safety and Reliability | corrective release: combat actions stay committed when only a visual fails; fixed hostile-only targeting for wild casters | **Released** |
 | 0.6.4 | Cultivation Societies | discoverable cultivation factions in the reputation screen, dialogue, water rituals, reputation, Holy and Demonic relations, sect data groundwork | **Released** |
-| 0.6.5 | Xuanhuan World Identity | Xuanhuan names for regions and settlements, new world-map art and descriptions, with an option to keep the original | Planned |
+| 0.6.5 | Xuanhuan World Identity | Xuanhuan names for regions and settlements, new world-map art and descriptions, with an option to keep the original | **Released** |
 | 0.7.0 | Cultivation Economy | spiritual herbs, alchemy and pill refinement, elixirs, treasures, artifact refinement and trade | Planned |
 | 0.8.0 | Cultivation Sects | orthodox, demonic and independent sects with territories, ranks and services; hidden realms and legendary encounters | Planned |
 
@@ -124,9 +131,9 @@ The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
 
 | Folder | Mod (install folder name) | Required? |
 |---|---|---|
-| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.6.4 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
+| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.6.5 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
 | `mods/QebCelestialFx/` | Celestial Effects, the elemental shader animations, version 0.5.4.1 (`qeb.fx.celestial`) | optional; needs Qud Shader Library |
-| `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.6.2 (`qeb.visual.xuanhuan`) | optional |
+| `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.6.5 (`qeb.visual.xuanhuan`) | optional |
 | `fx/` | shader sources of the effects mod and the Unity editor script that builds its shader bundle | for building only |
 | `tools/` | `validate_mods.py` (static checks) and `build_release.py` (builds the install ZIPs) | for building only |
 | `docs/` | gameplay guide, world spawning, factions, options, building notes, known limitations | |
@@ -162,7 +169,7 @@ Effects simply stays idle and the gameplay mod plays its own simpler tile effect
 - Tested with **Caves of Qud 2.0.213.22** (game version 1.2, the opt-in `diaspora` Steam branch) on **Windows
   10**, with the game's **Direct3D 11** renderer, with the Diaspora DLC enabled and disabled. On the default branch
   (game version 1.0, 2.0.211.58) the mods run the 0.6.1 rules for everything game-specific; the code was reviewed
-  against that build's decompiled sources, but **0.6.1.6, 0.6.2, 0.6.3, 0.6.3.1 and 0.6.4 were not compiled or run there** (on that branch the 0.6.3 combat AI and the 0.6.4 societies are compiled out and wild creatures behave as in 0.6.2).
+  against that build's decompiled sources, but **0.6.1.6, 0.6.2, 0.6.3, 0.6.3.1, 0.6.4 and 0.6.5 were not compiled or run there** (on that branch the 0.6.3 combat AI and the 0.6.4 societies are compiled out and wild creatures behave as in 0.6.2).
   Other game versions, macOS and Linux are untested; the shader animations are Windows-only. Details:
   [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 - **Diaspora DLC**: optional, never required. Its creatures, items, genotypes, regions and art stay as the DLC made
