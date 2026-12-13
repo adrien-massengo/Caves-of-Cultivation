@@ -540,7 +540,7 @@ namespace QudEvolutionBenchmark
         }
         public static bool Hinder(GameObject actor, GameObject target, string kind, int turns, int move = 0, int dv = 0, int av = 0, int ma = 0)
         {
-            if (!Alive(target) || HasHinder(target, kind)) return false;
+            if (!Alive(target) || HasHinder(target, kind) || QebWorld.NpcSpares(actor, target)) return false;   // v0.6.3.1: a wild caster's status never lands on a neutral or allied creature
             // C-02 status severity (SCALING.md row 8): inside an organ's technique scope the magnitudes scale by
             // SeverityPct(s, E) and the duration gains SeverityTurns(s, E) (QebApexHinder clamps turns to 1..6).
             if (QebScale.InScope)

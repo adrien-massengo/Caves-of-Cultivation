@@ -394,7 +394,7 @@ namespace QudEvolutionBenchmark
         // Rider by the law's save attribute and alignment. Returns true when control applied.
         public static bool Control(GameObject actor, GameObject target, LawProfile p, int stage, string label, int bonusDC = 0)
         {
-            if (!ApexCombat.Alive(target) || target.IsImportant()) return false;
+            if (!ApexCombat.Alive(target) || target.IsImportant() || QebWorld.NpcSpares(actor, target)) return false;   // v0.6.3.1: re-validated when the rider resolves
             if (Save(actor, target, p.Save, p.SaveDC(Math.Max(3, stage)) + bonusDC, p.Name)) return false;
             string kind = (p.Holy ? "Sealed by " : p.Demonic ? "Indebted to " : "Bound by ") + label;
             bool seal = p.Has("seal");

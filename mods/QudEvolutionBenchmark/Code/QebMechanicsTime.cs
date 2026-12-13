@@ -762,6 +762,13 @@ namespace XRL.World.Effects
             }
         }
         public GameObject LiveCaster { get { var c = Caster; return c != null && ApexCombat.Alive(c) && Object != null && c.CurrentZone == Object.CurrentZone ? c : null; } }
+        // v0.6.3.1: same rule as QebMechFx.HarmRefused (a negative effect of a wild NPC caster is refused for a creature the caster must spare)
+        public bool HarmRefused(GameObject obj)
+        {
+            if (obj == null || string.IsNullOrEmpty(CasterID) || (GetEffectType() & TYPE_NEGATIVE) == 0) return false;
+            var c = Caster; return c != null && c != obj && QudEvolutionBenchmark.QebWorld.NpcSpares(c, obj);
+        }
+        public override bool Apply(GameObject obj) { return !HarmRefused(obj); }
         public void Bind(GameObject caster, string source, bool passive)
         {
             CasterID = caster == null ? "" : caster.ID; casterCache = caster; casterLost = false; Source = source ?? ""; Passive = passive;

@@ -1229,7 +1229,7 @@ namespace XRL.World.Effects
                 for (int i = 0; i < caught.Count; i++)
                 {
                     var h = caught[i];
-                    if (QebWorld.Protected(h, false) || QebSpawnFactory.IsOwn(o, h) || !QebVital.Drainable(h) || h.HasEffect<LifeDrain>()) continue;
+                    if (QebWorld.NpcSpares(o, h) || QebWorld.Protected(h, false) || QebSpawnFactory.IsOwn(o, h) || !QebVital.Drainable(h) || h.HasEffect<LifeDrain>()) continue;   // v0.6.3.1: a wild caster's hunger never reaches neutral or allied creatures
                     if (!QebMechanics.Gate(o, QebMechanics.KDrain, h, 13, 0x5A17)) continue;   // once per creature per cast (a salting lasts 12 turns at most)
                     if (!QebMx.TickCharge(QebCharge.Effects, h)) break;
                     h.ApplyEffect(new LifeDrain(3, Math.Max(1, HungerLevel), string.IsNullOrEmpty(HungerDice) ? "1d4+2" : HungerDice, o), o);

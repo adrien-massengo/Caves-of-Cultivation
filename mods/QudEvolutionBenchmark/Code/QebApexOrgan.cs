@@ -369,7 +369,7 @@ namespace XRL.World.Parts.Mutation
             QebDomain.Census(aura, 0, census);
             if (passiveSource == 0) passiveSource = QebDomainLedger.NewSource();
             LastPassiveHits = ApexModes.Pulse(c, spec, aura, census, QebDomainLedger.For(owner), passiveSource, hit); PassivePulses++;
-            if (hit.Count > 0 && (!QebFxBus.Active || (QebFxEmit.ApexPulse(c, hit) & QebFxTake.PassiveParticles) == 0)) QebApexVisuals.PassivePulse(c, hit);   // H09
+            QebSafeFx.Post("apex.passive", () => { if (hit.Count > 0 && (!QebFxBus.Active || (QebFxEmit.ApexPulse(c, hit) & QebFxTake.PassiveParticles) == 0)) QebApexVisuals.PassivePulse(c, hit); });   // H09
         }
         public int HandleCount() { int n = 0; for (int i = 0; i < 4; i++) if (Handle(i) != Guid.Empty && ParentObject.GetActivatedAbility(Handle(i)) != null) n++; return n; }
         public bool Quiescent { get { return Field == null && Windup == null; } }
@@ -435,7 +435,7 @@ namespace XRL.World.Parts.Mutation
                 UseEnergy(t.Energy, "Physical Mutation");
                 if (outcome.Message != null) ApexCombat.Note(actor, outcome.Message);
                 // v0.5.2: the legacy sequence plays unless a renderer took this cast (H01).
-                if (!QebFxBus.Active || (QebFxEmit.CastApex(c, t, outcome, fxFrom, aim.Cell) & QebFxTake.TechniqueParticles) == 0) QebApexVisuals.Play(c, t, outcome);
+                QebSafeFx.Post("apex.cast", () => { if (!QebFxBus.Active || (QebFxEmit.CastApex(c, t, outcome, fxFrom, aim.Cell) & QebFxTake.TechniqueParticles) == 0) QebApexVisuals.Play(c, t, outcome); });
                 return true;
             }
             catch (Exception e) { MetricsManager.LogWarning("QEB apex " + t.Id + ": " + e); return false; }
@@ -457,8 +457,8 @@ namespace XRL.World.Parts.Mutation
             QebDomain.TerrainCells(f.Shape, f.Terrain, ApexShape.AnyRole, f.TerrainCells);
             Field = f; f.Serial = serial;
             lastCell = c.Origin;
-            QebApexVisuals.Track(this);
-            if (QebFxBus.Active) { QebFxEmit.ApexDomainOpened(c, f); QebFxEmit.ApexPassive(this, false); }   // H02, then H08: the Domain suspends the rim at once
+            QebSafeFx.Post("apex.track", () => QebApexVisuals.Track(this));
+            QebSafeFx.Post("apex.domain.open", () => { if (QebFxBus.Active) { QebFxEmit.ApexDomainOpened(c, f); QebFxEmit.ApexPassive(this, false); } });   // H02, then H08: the Domain suspends the rim at once
             return new ApexOutcome { Committed = true, Shape = f.Shape, Field = f, Message = f.Name + " claims the ground around you (radius " + f.Radius + ", " + f.Shape.Cells.Count + " cells, " + f.BeatsTotal + " beats, up to " + f.TargetCap + " per beat, " + QebDomain.PolicyName(f.Policy) + (f.Follow ? "; it moves with you" : "") + ")" + (enhanced && PassivePreferred ? "; your passive Domain is suspended until it ends" : "") + ". The first beat follows your next action." };
         }
         // ---------------- shared Domain/ultimate builders (cast AND preview; pure: no RNG, no events, no state) ----------------
@@ -616,8 +616,8 @@ namespace XRL.World.Parts.Mutation
                 Field.Consumed = true; w.Consumed = Field; EndField("consumed by " + t.Name, false);
             }
             Windup = w;
-            QebApexVisuals.Track(this);
-            if (QebFxBus.Active) { QebFxEmit.ApexGathered(c, w, w.ResolveAt - serial); QebFxEmit.ApexPassive(this, false); }   // H05, then H08
+            QebSafeFx.Post("apex.track", () => QebApexVisuals.Track(this));
+            QebSafeFx.Post("apex.gather", () => { if (QebFxBus.Active) { QebFxEmit.ApexGathered(c, w, w.ResolveAt - serial); QebFxEmit.ApexPassive(this, false); } });   // H05, then H08
             return new ApexOutcome { Committed = true, Shape = shape, Windup = w, Message = t.Name + (enhanced ? " draws the Enhanced Domain into itself" : assisted ? " draws the Domain into itself" : " gathers") + ". It falls after your next action; foes may still escape the marked ground." };
         }
 
@@ -648,9 +648,9 @@ namespace XRL.World.Parts.Mutation
                 if (ground.Count > 0) QebDomain.TerrainPass(actor, ground, ref cursor, u.Terrain, string.IsNullOrEmpty(u.Element) ? "Physical" : u.Element, ApexCombat.Roll(w.Low, w.High), policy, ref b);
             }
             ApexCombat.Note(actor, w.Label + " resolves: " + targets.Count + " creatures in the marked ground, " + hit + " wounded.");
-            if (!QebFxBus.Active || (QebFxEmit.ApexFront(c, w, targets) & QebFxTake.UltimateParticles) == 0) QebApexVisuals.Resolve(c, w);   // H06
+            QebSafeFx.Post("apex.resolve", () => { if (!QebFxBus.Active || (QebFxEmit.ApexFront(c, w, targets) & QebFxTake.UltimateParticles) == 0) QebApexVisuals.Resolve(c, w); });   // H06
             QebApexVisuals.Forget(this);
-            if (QebFxBus.Active) QebFxEmit.UltimateEnded(actor, w.FxId, QebFxEnd.Resolved);   // H07
+            QebSafeFx.Post("apex.ended", () => { if (QebFxBus.Active) QebFxEmit.UltimateEnded(actor, w.FxId, QebFxEnd.Resolved); });   // H07
         }
 
         public void EndField(string reason, bool announce = true)
@@ -753,7 +753,7 @@ namespace XRL.World.Parts.Mutation
                     else
                     {
                         f.Beat++; f.BeatsLeft--;
-                        if (f.Follow || ApexGeo.Dist(actor.CurrentCell, f.Anchor) <= QebDomain.Tether(f.Radius)) { DomainBeat(c, f); if (!QebFxBus.Active || (QebFxEmit.ApexBeat(c, f) & QebFxTake.DomainBeatParticles) == 0) QebApexVisuals.Beat(c, f); }
+                        if (f.Follow || ApexGeo.Dist(actor.CurrentCell, f.Anchor) <= QebDomain.Tether(f.Radius)) { DomainBeat(c, f); QebSafeFx.Post("apex.beat", () => { if (!QebFxBus.Active || (QebFxEmit.ApexBeat(c, f) & QebFxTake.DomainBeatParticles) == 0) QebApexVisuals.Beat(c, f); }); }
                         else ApexCombat.Note(actor, f.Name + " lies dormant while you are beyond its tether.");
                         if (Field == f && f.BeatsLeft <= 0) EndField("its beats are spent");
                         else if (Field == f && f.BeatsLeft <= 2) ApexCombat.Note(actor, f.Name + ": " + f.BeatsLeft + " beats remain.");
@@ -769,7 +769,7 @@ namespace XRL.World.Parts.Mutation
                 else ApexCombat.Note(actor, w.Label + " gathers over the marked ground...");
             }
             PassiveTick(wasActive);
-            if (QebFxBus.Active) QebFxEmit.ApexSync(this, serial);   // H02/H05 again after an overlay release, then H08 (changed rim state or owner cell)
+            QebSafeFx.Post("apex.sync", () => { if (QebFxBus.Active) QebFxEmit.ApexSync(this, serial); });   // H02/H05 again after an overlay release, then H08 (changed rim state or owner cell)
         }
     }
 

@@ -51,9 +51,13 @@ namespace QudEvolutionBenchmark
     {
         public static void Scale(BaseMutation organ, Guid id, GameObject actor, int pct)
         {
-            var e = actor.GetActivatedAbility(id); if (e == null) return;
-            int cd = e.CooldownRounds, scaled = (cd * pct + 99) / 100;
-            if (scaled > cd) organ.CooldownMyActivatedAbility(id, scaled, actor);
+            try
+            {
+                var e = actor.GetActivatedAbility(id); if (e == null) return;
+                int cd = e.CooldownRounds, scaled = (cd * pct + 99) / 100;
+                if (scaled > cd) organ.CooldownMyActivatedAbility(id, scaled, actor);
+            }
+            catch (Exception ex) { MetricsManager.LogWarning("QebNpcCooldown.Scale (ignored): " + ex); }   // v0.6.3.1: runs after the commit; never reports failure
         }
     }
 
@@ -398,29 +402,44 @@ namespace QudEvolutionBenchmark
         }
 
         // ---------------- execution (proxy command) ----------------
-        // Returns true when the cast committed (native: the action was taken), false otherwise (native falls back).
+        // Returns true when the cast COMMITTED (native: the action was taken), false when it was refused before commitment (native falls back).
+        // v0.6.3.1: the return value is decided by the organ's commit and nothing after it. Bookkeeping, the chat line and the cooldown stretch run
+        // after the commit and can never turn a committed cast into "not executed" (that would let the native brain take a second action).
+        // Test-only diagnostics (read by the controller by reflection, never saved):
+        public static int CommittedCasts, RefusedBeforeCommit, PostCommitFaults;
         public static bool Execute(GameObject actor, string command, GameObject target, Cell aimCell)
         {
+            bool committed = false;
             try
             {
-                if (!Enabled() || !IsCombatant(actor) || actor.CurrentCell == null || !command.StartsWith(CmdPrefix, StringComparison.Ordinal)) { Refusals++; return false; }
+                if (!Enabled() || !IsCombatant(actor) || actor.CurrentCell == null || !command.StartsWith(CmdPrefix, StringComparison.Ordinal)) { Refusals++; RefusedBeforeCommit++; return false; }
                 string id = command.Substring(CmdPrefix.Length);
                 var f = FormOf(actor); var st = StateOf(actor);
-                if (f == null || st.Refs == null) { Refusals++; return false; }
+                if (f == null || st.Refs == null) { Refusals++; RefusedBeforeCommit++; return false; }
                 Ref r = null; for (int i = 0; i < st.Refs.Length; i++) if (st.Refs[i].Id == id) { r = st.Refs[i]; break; }
-                if (r == null || !ValidTarget(actor, target)) { Refusals++; return false; }
+                if (r == null || !ValidTarget(actor, target)) { Refusals++; RefusedBeforeCommit++; return false; }
                 var row = QebNpcData.Stage(f.Stage); long now = XRLCore.CurrentTurn;
-                if (now < st.NextTurn || !r.Npc.NpcUsable(r.Slot)) { Refusals++; return false; }
+                if (now < st.NextTurn || !r.Npc.NpcUsable(r.Slot)) { Refusals++; RefusedBeforeCommit++; return false; }
                 // The aim must belong to this actor's zone and, for targeted roles, be the validated target's cell.
-                if (aimCell == null || aimCell.ParentZone != actor.CurrentCell.ParentZone) { Refusals++; return false; }
+                if (aimCell == null || aimCell.ParentZone != actor.CurrentCell.ParentZone) { Refusals++; RefusedBeforeCommit++; return false; }
                 bool visible = false; try { visible = actor.IsVisible(); } catch (Exception) { }
-                bool ok = r.Npc.NpcCast(r.Slot, aimCell, row.CooldownMult);
-                if (!ok) { Refusals++; LastRefusal = f.Id + ":" + id; st.Backoff[id] = now + 3; return false; }
-                st.NextTurn = now + row.Gap; Casts++; CastsByRole[r.Role == 's' ? 0 : r.Role == 'p' ? 1 : r.Role == 'd' ? 2 : r.Role == 'u' ? 3 : 4]++; LastCast = f.Id + ":" + id;
-                if (visible) Say(actor, r);
+                committed = r.Npc.NpcCast(r.Slot, aimCell, row.CooldownMult);   // validation, commit, ONE energy charge, cooldown; presentation faults are absorbed inside
+                if (!committed) { Refusals++; RefusedBeforeCommit++; LastRefusal = f.Id + ":" + id; st.Backoff[id] = now + 3; return false; }
+                CommittedCasts++;
+                try
+                {
+                    st.NextTurn = now + row.Gap; Casts++; CastsByRole[r.Role == 's' ? 0 : r.Role == 'p' ? 1 : r.Role == 'd' ? 2 : r.Role == 'u' ? 3 : 4]++; LastCast = f.Id + ":" + id;
+                    if (visible) Say(actor, r);
+                }
+                catch (Exception ex) { PostCommitFaults++; MetricsManager.LogWarning("QebNpcCombat.Execute (after commit, ignored): " + ex); }
                 return true;
             }
-            catch (Exception ex) { MetricsManager.LogWarning("QebNpcCombat.Execute: " + ex); return false; }
+            catch (Exception ex)
+            {
+                // An exception before the commit is a refusal. After the commit it cannot happen (the post-commit work above is guarded), but if the organ itself
+                // threw after committing, `committed` is still false here, which is the safe reading: the organ's own catch already logged it.
+                MetricsManager.LogWarning("QebNpcCombat.Execute: " + ex); return committed;
+            }
         }
 
         static void Say(GameObject actor, Ref r)

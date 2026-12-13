@@ -39,6 +39,7 @@ looking* is on).
 preset). **No** returns wild creatures to the 0.6.2 behaviour at once and ends anything they had running.
 
 ## Good to know
+* 0.6.3.1: casts stay committed when only an animation fails, and creatures only harm creatures hostile to them (see the changelog).
 * Creatures also keep their **own native abilities** (for example Stunning Force or Pyrokinesis); these work as in the
   base game and can still affect bystanders.
 * Hunting rewards are unchanged: a creature that dies leaves its spiritual remains exactly once.

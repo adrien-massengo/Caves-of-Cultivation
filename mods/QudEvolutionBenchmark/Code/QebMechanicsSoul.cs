@@ -279,7 +279,7 @@ namespace XRL.World.Effects
         }
         public override int GetEffectType() { return TYPE_GENERAL | TYPE_NEGATIVE | TYPE_REMOVABLE; }
         public override string GetDetails() { return "Max HP -" + Pct + "% (soul-rend)."; }
-        public override bool Apply(GameObject obj) { return obj != null && obj.GetStat("Hitpoints") != null; }
+        public override bool Apply(GameObject obj) { return obj != null && obj.GetStat("Hitpoints") != null && !HarmRefused(obj); }
         public override void Applied(GameObject obj) { Recompute(); base.Applied(obj); }
         void Recompute()
         {
@@ -322,7 +322,7 @@ namespace XRL.World.Effects
         }
         public override int GetEffectType() { return TYPE_MENTAL | TYPE_NEGATIVE | TYPE_REMOVABLE; }
         public override string GetDetails() { return "Pressed x" + Stacks + ": -" + Stacks + " DV, -" + Stacks + " MA, -" + 5 * Stacks + " Speed."; }
-        public override bool Apply(GameObject obj) { return obj != null; }
+        public override bool Apply(GameObject obj) { return obj != null && !HarmRefused(obj); }
         public override void Applied(GameObject obj) { Recompute(); base.Applied(obj); }
         void Shift(string stat, int amount) { if (Object != null && Object.HasStat(stat)) StatShifter.SetStatShift(stat, amount); }
         void Recompute()

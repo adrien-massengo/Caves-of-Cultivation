@@ -4,9 +4,24 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.6.3.1 "Combat Safety and Reliability" (2026-12-13)
+
+Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
+0.5.4.1 are the unchanged archives. A focused corrective release of 0.6.3: no new abilities, lineages, forms, items, art or shaders, no change to the combat AI's choices.
+
+- **Fixed:** if an animation, particle or sound effect failed *after* a creature had already cast a technique, the game could treat the action
+  as not taken and let the creature act again. The cast now stays what it was: one action's energy, one cooldown, no repeat and no fallback attack. Only
+  the optional presentation is guarded; real gameplay errors are not hidden.
+- **Fixed:** wild cultivation creatures only harm creatures that are hostile to them. Neutral and friendly creatures, followers and bystanders are left alone
+  by direct hits, area effects, Domains, ultimates and lingering effects (including the Hivemind and Void techniques), and the relationship is
+  checked again every time harm would land, so a relationship that changes mid-fight is respected at once. Faction membership alone, or being Holy or Demonic,
+  does not make anything hostile. Lingering effects of a caster that is gone no longer deal damage.
+- **Unchanged:** options, saves (no new save data), spawn rates, progression, hunting rewards, the Diaspora DLC. Balance stays provisional; hostile Hivemind
+  Domains still deal repeated damage per beat inside their radius, as designed.
+
 ## 0.6.3 "Cultivation Combat AI" (2026-12-13)
 
-Gameplay mod 0.6.3 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
+Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) use their lineage techniques in combat through the
@@ -30,7 +45,7 @@ Gameplay mod 0.6.3 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Ef
 
 ## 0.6.2 "Spiritual Hunting" (2026-12-13)
 
-Gameplay mod 0.6.3 and QEB Xuanhuan Visual Overhaul 0.6.2 (adds the high-definition twins of
+Gameplay mod 0.6.3.1 and QEB Xuanhuan Visual Overhaul 0.6.2 (adds the high-definition twins of
 the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) leave **spiritual remains** (native corpse-type items,
@@ -49,7 +64,7 @@ the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmo
 
 ## 0.6.1.6 "Diaspora Compatibility" hotfix (2026-12-12)
 
-Gameplay mod 0.6.3 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
+Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
 0.5.4.1 are the unchanged 0.6.1.5 archives.
 
 - **Fixed:** 0.6.1.5 did not compile on the default 1.0 branch (Caves of Qud 2.0.211): a compatibility helper returned

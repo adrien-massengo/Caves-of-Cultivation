@@ -389,7 +389,7 @@ namespace XRL.World.Parts.Mutation
                 if (dealt > 0) { n++; hit.Add(t); Rider(t, 1); }
             }
             LastPassiveHits = n; PassivePulses++;
-            if (hit.Count > 0 && (!QebFxBus.Active || (QebFxEmit.LawPulse(this, hit) & QebFxTake.PassiveParticles) == 0)) QebLawVisuals.Pulse(this, hit);
+            QebSafeFx.Post("law.passive", () => { if (hit.Count > 0 && (!QebFxBus.Active || (QebFxEmit.LawPulse(this, hit) & QebFxTake.PassiveParticles) == 0)) QebLawVisuals.Pulse(this, hit); });
         }
 
         // ---------------- alignment state (bounded, transient) ----------------
@@ -598,7 +598,7 @@ namespace XRL.World.Parts.Mutation
                 UseEnergy(t.Energy, "Physical Mutation");
                 if (outcome.Message != null) ApexCombat.Note(actor, outcome.Message);
                 // v0.5.2: the legacy sequence plays unless a renderer took this cast (H01).
-                if (!QebFxBus.Active || (QebFxEmit.CastLaw(this, t, outcome, fxFrom, aim.Cell, mc) & QebFxTake.TechniqueParticles) == 0) QebLawVisuals.Play(this, t, outcome);
+                QebSafeFx.Post("law.cast", () => { if (!QebFxBus.Active || (QebFxEmit.CastLaw(this, t, outcome, fxFrom, aim.Cell, mc) & QebFxTake.TechniqueParticles) == 0) QebLawVisuals.Play(this, t, outcome); });
                 return true;
             }
             catch (Exception e) { MetricsManager.LogWarning("QEB law " + t.Id + ": " + e); return false; }
@@ -845,8 +845,8 @@ namespace XRL.World.Parts.Mutation
             f.Shape = DomainDisc(f.Frame, f.Radius, stage);   // the same builder the AoE preview draws (K3)
             if (f.Shape.Cells.Count < 4) return LawOutcome.Reject("there is no ground here to claim.");
             QebDomain.TerrainCells(f.Shape, f.Terrain, ApexShape.AnyRole, f.TerrainCells);
-            Field = f; QebLawVisuals.Track(this);
-            if (QebFxBus.Active) { QebFxEmit.LawDomainOpened(this, f, t); QebFxEmit.LawPassive(this, false); }   // H02, then H08: the Domain suspends the rim at once
+            Field = f; QebSafeFx.Post("law.track", () => QebLawVisuals.Track(this));
+            QebSafeFx.Post("law.domain.open", () => { if (QebFxBus.Active) { QebFxEmit.LawDomainOpened(this, f, t); QebFxEmit.LawPassive(this, false); } });   // H02, then H08: the Domain suspends the rim at once
             return new LawOutcome { Committed = true, Shape = f.Shape, Cooldown = t.DomainCooldown[Math.Max(0, Math.Min(t.DomainCooldown.Length - 1, tier - 3))],
                 Message = f.Name + " claims the ground around you (radius " + f.Radius + ", " + f.Shape.Cells.Count + " cells, " + f.BeatsTotal + " beats, up to " + f.Cap + " per beat, " + QebDomain.PolicyName(f.Policy) + (f.Follow ? "; it moves with you" : "; anchored here") + (PassivePreferred ? "; passive suspended" : "") + "). The first beat follows your next action." };
         }
@@ -922,7 +922,7 @@ namespace XRL.World.Parts.Mutation
             }
             if (f.Terrain > 0 && f.TerrainCells.Count > 0) QebDomain.TerrainPass(o, f.TerrainCells, ref f.TerrainCursor, f.Terrain, p.Damage, ApexCombat.Roll(f.Low, f.High), f.Policy, ref f.Budget);
             foreach (var t in f.Track.Values) if (t.Obj != null && t.Obj.CurrentCell != null && t.Obj.CurrentCell != t.Last) { t.Last = t.Obj.CurrentCell; t.Dx = t.Dy = 0; }
-            if (!QebFxBus.Active || (QebFxEmit.LawBeat(this, f) & QebFxTake.DomainBeatParticles) == 0) QebLawVisuals.Beat(this, f, f.Struck);   // H03
+            QebSafeFx.Post("law.beat", () => { if (!QebFxBus.Active || (QebFxEmit.LawBeat(this, f) & QebFxTake.DomainBeatParticles) == 0) QebLawVisuals.Beat(this, f, f.Struck); });   // H03
         }
 
         LawOutcome CastUltimate(Cell target)
@@ -954,8 +954,8 @@ namespace XRL.World.Parts.Mutation
             var ordered = shape.Cells.OrderBy(c => ApexGeo.Dist(origin, c)).ToList(); int per = Math.Max(1, (ordered.Count + 2) / 3);
             for (int i = 0; i < 3; i++) w.Fronts.Add(ordered.Skip(i * per).Take(i == 2 ? int.MaxValue : per).ToList());
             if (assisted) { Field.Consumed = true; EndField("consumed by " + t.Name, false); }
-            Windup = w; QebLawVisuals.Track(this);
-            if (QebFxBus.Active) { QebFxEmit.LawGathered(this, w, t, target, w.ResolveAt - serial); QebFxEmit.LawPassive(this, false); }   // H05, then H08
+            Windup = w; QebSafeFx.Post("law.track", () => QebLawVisuals.Track(this));
+            QebSafeFx.Post("law.gather", () => { if (QebFxBus.Active) { QebFxEmit.LawGathered(this, w, t, target, w.ResolveAt - serial); QebFxEmit.LawPassive(this, false); } });   // H05, then H08
             return new LawOutcome { Committed = true, Shape = shape, Cooldown = assisted ? t.AssistCooldown : t.Cooldown,
                 Message = t.Name + (assisted ? " draws the Domain into itself" : " gathers") + (tokenBonus > 0 ? ", pouring " + tokenBonus / 4 + " captured tokens" : "") + ": three fronts fall over the next turns; leave the marked ground." };
         }
@@ -990,9 +990,9 @@ namespace XRL.World.Parts.Mutation
             if (um != null) QebMechanics.LawRiders(o, this, um, Math.Max(3, Stage), E, QebMechPhase.UltimateFront, frontShape, o.CurrentCell, hit, affected, p.Verbs, w.Front, ref w.Budget);
             if (w.Terrain > 0 && w.Ground.Count > 0) QebDomain.TerrainPass(o, w.Ground, ref w.TerrainCursor, w.Terrain, p.Damage, ApexCombat.Roll(w.Low, w.High), w.Policy, ref w.Budget);
             if (o.IsPlayer()) ApexCombat.Note(o, w.Label + " front " + (w.Front + 1) + "/3: " + hit.Count + " struck.");
-            if (!QebFxBus.Active || (QebFxEmit.LawFront(this, w, front, hit) & QebFxTake.UltimateParticles) == 0) QebLawVisuals.Front(this, w, front, hit);   // H06
+            QebSafeFx.Post("law.front", () => { if (!QebFxBus.Active || (QebFxEmit.LawFront(this, w, front, hit) & QebFxTake.UltimateParticles) == 0) QebLawVisuals.Front(this, w, front, hit); });   // H06
             w.Front++; w.ResolveAt = serial + 1;
-            if (w.Front >= 3) { Windup = null; QebLawVisuals.Forget(this); ApexCombat.Note(o, w.Label + " resolves: " + w.Struck.Count + " creatures struck once each."); if (QebFxBus.Active) QebFxEmit.UltimateEnded(o, w.FxId, QebFxEnd.Resolved); }
+            if (w.Front >= 3) { Windup = null; QebLawVisuals.Forget(this); ApexCombat.Note(o, w.Label + " resolves: " + w.Struck.Count + " creatures struck once each."); QebSafeFx.Post("law.ended", () => { if (QebFxBus.Active) QebFxEmit.UltimateEnded(o, w.FxId, QebFxEnd.Resolved); }); }
         }
 
         // ---------------- lineage Domain laws (Holy/Demonic ascensions) ----------------
@@ -1075,7 +1075,7 @@ namespace XRL.World.Parts.Mutation
             LawFires++; LastLaw = what;
             var o = ParentObject;
             if (o != null && o.IsPlayer()) ApexCombat.Note(o, f.Name + ": " + what + (h != null ? " (" + h.t() + ")" : "") + ".");
-            if (h != null && (!QebFxBus.Active || (QebFxEmit.LawRule(this, f, h, what) & QebFxTake.PassiveParticles) == 0)) QebLawVisuals.Pulse(this, h);   // H09
+            QebSafeFx.Post("law.rule", () => { if (h != null && (!QebFxBus.Active || (QebFxEmit.LawRule(this, f, h, what) & QebFxTake.PassiveParticles) == 0)) QebLawVisuals.Pulse(this, h); });   // H09
         }
         // Allocation-free poison/acid probe: one Type-name test per effect class, cached (R8 H11).
         static readonly Dictionary<Type, bool> toxicTypes = new Dictionary<Type, bool>();
@@ -1314,7 +1314,7 @@ namespace XRL.World.Parts.Mutation
                 else if (serial >= w.ResolveAt) ResolveFront();
             }
             PassiveTick(wasActive);
-            if (QebFxBus.Active) QebFxEmit.LawSync(this, serial);   // H02/H05 again after an overlay release, then H08 (changed rim state or owner cell)
+            QebSafeFx.Post("law.sync", () => { if (QebFxBus.Active) QebFxEmit.LawSync(this, serial); });   // H02/H05 again after an overlay release, then H08 (changed rim state or owner cell)
         }
     }
 
@@ -1475,7 +1475,7 @@ namespace XRL.World.Parts.Mutation
                 CooldownMyActivatedAbility(ActivatedAbilityID, Cooldown, o);
                 UseEnergy(int.Parse(Ability.GetAttribute("Energy")), "Physical Mutation");
                 // v0.5.2: the legacy sequence plays unless a renderer took this cast (H01).
-                if (!QebFxBus.Active || (QebFxEmit.CastStarter(this, Ability.GetAttribute("Id"), kind, Ability.GetAttribute("Damage"), o, c, aim, shape, hit) & QebFxTake.TechniqueParticles) == 0) QebLawVisuals.Starter(Ability.GetAttribute("Id"), o, shape, hit);
+                QebSafeFx.Post("law.starter", () => { if (!QebFxBus.Active || (QebFxEmit.CastStarter(this, Ability.GetAttribute("Id"), kind, Ability.GetAttribute("Damage"), o, c, aim, shape, hit) & QebFxTake.TechniqueParticles) == 0) QebLawVisuals.Starter(Ability.GetAttribute("Id"), o, shape, hit); });
                 return true;
             }
             catch (Exception e) { MetricsManager.LogWarning("QEB starter " + DescriptorID + ": " + e); return false; }

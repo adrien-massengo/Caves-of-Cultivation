@@ -556,6 +556,21 @@ namespace XRL.World.Effects
         }
         // The caster alive and in the bearer's zone (cross-zone resolution returns null, X-4/X-12).
         public GameObject LiveCaster { get { var c = Caster; return c != null && ApexCombat.Alive(c) && Object != null && c.CurrentZone == Object.CurrentZone ? c : null; } }
+        // v0.6.3.1: an effect cast by a creature other than the player, whose caster is gone (dead, elsewhere), cannot be re-checked against the native
+        // relationship any more. Such an effect must not keep dealing damage as if the bearer were still a legitimate victim (no field is stored: the player's
+        // own ID is the only "player origin" that keeps the v0.6.2 behaviour).
+        // v0.6.3.1: a NEGATIVE effect cast by a wild NPC is refused at application when the native relationship says the bearer must be spared
+        // (neutral or allied). Re-evaluated at the moment of application, so a relationship that changed since the technique was prepared is honoured.
+        public bool HarmRefused(GameObject obj)
+        {
+            if (obj == null || string.IsNullOrEmpty(CasterID) || (GetEffectType() & TYPE_NEGATIVE) == 0) return false;
+            var c = Caster; return c != null && c != obj && QebWorld.NpcSpares(c, obj);
+        }
+        public override bool Apply(GameObject obj) { return !HarmRefused(obj); }
+        public bool OrphanedNpcEffect { get { return !string.IsNullOrEmpty(CasterID) && LiveCaster == null && (The.Player == null || CasterID != The.Player.ID); } }
+        // v0.6.3.1: the (live, non-player) caster must now spare the bearer (neutral or allied under the native relationship). Re-evaluated on every tick,
+        // so a relationship that changed after the effect was applied is honoured immediately.
+        public bool SparedByCaster { get { var c = LiveCaster; return c != null && c != Object && QebWorld.NpcSpares(c, Object); } }
         public void Bind(GameObject caster, string source, bool passive)
         {
             CasterID = caster == null ? "" : caster.ID; casterCache = caster; casterLost = false; Source = source ?? ""; Passive = passive;
@@ -656,6 +671,7 @@ namespace XRL.World.Effects
         public static QebAffliction Add(GameObject h, GameObject caster, string source, string variant, int stacks, int max, int turns, int mag, int tickLow, int tickHigh, string tickType, int stage, int rank, out bool capped)
         {
             capped = false; if (h == null) return null;
+            if (caster != null && !Beneficial(variant) && QebWorld.NpcSpares(caster, h)) return null;   // v0.6.3.1: stacking re-checks the relationship too
             QebAffliction found = null; int distinct = 0; QebAffliction oldest = null; var fx = h.Effects;
             for (int i = 0, n = fx.Count; i < n; i++)
             {
@@ -684,7 +700,7 @@ namespace XRL.World.Effects
         }
         public override bool Apply(GameObject obj)
         {
-            if (obj == null || string.IsNullOrEmpty(Variant)) return false;
+            if (obj == null || string.IsNullOrEmpty(Variant) || (!Beneficial(Variant) && HarmRefused(obj))) return false;
             var fx = obj.Effects;
             for (int i = 0, n = fx.Count; i < n; i++) { var a = fx[i] as QebAffliction; if (a != null && a != this && a.Variant == Variant) return false; }
             Recompute();
@@ -763,10 +779,13 @@ namespace XRL.World.Effects
             if (Duration > 0 && o != null && tickTurn != now)
             {
                 tickTurn = now;
+                // v0.6.3.1: a harmful variant cast by an NPC ends (and stops ticking) when its caster must now spare the bearer.
+                if (!Beneficial(Variant) && SparedByCaster) { Duration = 0; return base.HandleEvent(E); }
                 if (Variant == "soaked") { var p = o.Physics; if (p != null && p.IsAflame()) QebWorld.Extinguish(LiveCaster, o, QebPolicy.Indiscriminate, ref QudEvolutionBenchmark.QebMx.TickBudget()); }
                 if (TickHigh > 0 && (Variant != "drowning" || InLiquid(o)))
                 {
                     var caster = LiveCaster;
+                    if (caster == null && OrphanedNpcEffect) return base.HandleEvent(E);   // v0.6.3.1: no damage on behalf of a vanished NPC caster
                     int amount = ApexCombat.Roll(TickLow, TickHigh) * (Variant == "gapped" ? Math.Max(1, Stacks) : 1);
                     var scope = QebScale.Enter(Stage, Rank);
                     try { QebWorld.Strike(caster, o, TickType, amount, 0, DisplayName, caster == null ? QebPolicy.Indiscriminate : QebPolicy.Precise, ref QudEvolutionBenchmark.QebMx.TickBudget()); }

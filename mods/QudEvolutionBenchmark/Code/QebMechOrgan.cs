@@ -391,7 +391,7 @@ namespace XRL.World.Parts.Mutation
                 ApexCombat.Note(o, c.Message ?? (t.Name + ": " + (c.Affected > 0 ? c.Affected + " affected." : "nothing answers.")));
                 var hit = new List<GameObject>(c.Struck.Count > 0 ? c.Struck : c.Foes.Count > 0 ? c.Foes : c.Friends);   // visuals keep their own copy
                 // v0.5.2: the legacy sequence plays unless a renderer took this cast (H01).
-                if (!QebFxBus.Active || (QebFxEmit.CastMechStarter(this, t, c, cell, hit, stage) & QebFxTake.TechniqueParticles) == 0) QebLawVisuals.Starter(t.Id, o, c.Shape, hit);
+                QebSafeFx.Post("mech.cast", () => { if (!QebFxBus.Active || (QebFxEmit.CastMechStarter(this, t, c, cell, hit, stage) & QebFxTake.TechniqueParticles) == 0) QebLawVisuals.Starter(t.Id, o, c.Shape, hit); });
                 return true;
             }
             catch (Exception e) { MetricsManager.LogWarning("QEB mechanic " + t.Id + ": " + e); return false; }

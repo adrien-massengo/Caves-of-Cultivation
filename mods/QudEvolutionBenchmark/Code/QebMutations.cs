@@ -540,11 +540,13 @@ namespace XRL.World.Parts.Mutation
             // walking charge. One UseEnergy here uses native 90-110% variance.
             UseEnergy(1000, "Physical Mutation");
             // v0.5.2 (H01): raised for every committed cast, also a miss (cueCell == null); the legacy cue plays unless a renderer took it.
+            QudEvolutionBenchmark.QebSafeFx.Post("classic.cast", () => {
             var fxTaken = QudEvolutionBenchmark.QebFxBus.Active ? QudEvolutionBenchmark.QebFxEmit.CastLegacy(this, Ability.GetAttribute("Id"), kind, Ability.GetAttribute("Damage"), s, e, actor, visualOrigin, fxAim, cueCell, visualTarget) : QudEvolutionBenchmark.QebFxTake.None;
             if (cueCell != null && (fxTaken & QudEvolutionBenchmark.QebFxTake.TechniqueParticles) == 0) {
                 if(visualTarget!=null)QudEvolutionBenchmark.QebVisuals.AttackCue(Ability.GetAttribute("Id"),actor,visualTarget,visualOrigin,cueCell);
                 else QudEvolutionBenchmark.QebVisuals.Cue(Ability.GetAttribute("Id"), cueCell,actor);
             }
+            });
             return true;
         }
         // Explicit interim icon mapping is catalog data; no synthetic secondary art.

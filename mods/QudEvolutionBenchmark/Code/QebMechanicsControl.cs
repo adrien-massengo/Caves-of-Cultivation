@@ -345,6 +345,7 @@ namespace XRL.World.Effects
         public override string GetDetails() { return "Can't move (attacks still allowed)." + (BreakDamage > 0 ? " Breaks after " + BreakDamage + " damage." : "") + (CoilPct > 0 ? " The binder's attacks deal +" + CoilPct + "%." : ""); }
         public override bool Apply(GameObject obj)
         {
+            if (HarmRefused(obj)) return false;   // v0.6.3.1
             if (Find<QebRooted>(obj, null) != null && Find<QebRooted>(obj, null) != this) return false;
             if (obj.HasStat("MoveSpeed")) StatShifter.SetStatShift(obj, "MoveSpeed", 1000);
             return true;
@@ -443,7 +444,7 @@ namespace XRL.World.Effects
         }
         public override int GetEffectType() { return TYPE_MENTAL | TYPE_NEGATIVE | TYPE_REMOVABLE; }
         public override string GetDetails() { return "Cannot use " + (MutationsOnly ? "mutations" : "activated abilities") + "."; }
-        public override bool Apply(GameObject obj) { if (Find<QebSilenced>(obj, null) != null) return false; return true; }
+        public override bool Apply(GameObject obj) { if (HarmRefused(obj) || Find<QebSilenced>(obj, null) != null) return false; return true; }
         public override void Applied(GameObject obj) { Hold(); base.Applied(obj); }
         public void Hold()
         {

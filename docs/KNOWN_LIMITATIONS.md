@@ -4,6 +4,17 @@ Tested setup: Caves of Qud **2.0.213.22** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.6.3.1
+
+- **What was and was not run in game.** The corrective fixes were exercised in the real game on the packaged build (committed casts with injected presentation
+  failures; hostile, neutral, friendly and companion casters; bystanders; relationship changes during a Domain and a prepared ultimate; death, zone change and hunting
+  rewards). **Not run in game:** a creature being dominated (code path only), whether a cooldown survives save and load (the reload test had no running cooldown to compare), and
+  the 2.0.211 branch.
+- **Hivemind signature.** The Hivemind signature technique needs Brood and a bare cell, so a wild Hivemind creature normally cannot start it; it is refused harmlessly
+  and the creature uses other techniques.
+- **A hostile Hivemind or Void Domain can hurt a lot.** Damage repeats on every beat for every hostile creature in range; it is intentional and the numbers are provisional.
+- **A harmful effect already on you stays until it expires** if its caster died; it no longer deals damage.
+
 ## Version 0.6.3
 
 - **Balance is provisional.** Technique frequency, cooldown stretch and stage gates are tuned from scripted fights; no

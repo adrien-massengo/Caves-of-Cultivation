@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.6.3
+# Caves of Cultivation 0.6.3.1
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's

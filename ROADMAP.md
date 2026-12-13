@@ -9,13 +9,14 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.6.3** (Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.6.3.1** (Combat Safety and Reliability, a corrective release of 0.6.3 Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
 |---|---|---|
 | 0.6.2 | Spiritual Hunting | **Released** |
 | 0.6.3 | Cultivation Combat AI | **Released** |
+| 0.6.3.1 | Combat Safety and Reliability | **Released** (intermediate corrective release) |
 | 0.6.4 | Cultivation Societies | Planned |
 | 0.6.5 | Xuanhuan World Identity | Planned |
 | 0.7.0 | Cultivation Economy | Planned |
@@ -54,6 +55,14 @@ Status: **Released** · Builds on: 0.6.2
 - [x] Fair counterplay, good performance and balance (balance provisional until human play testing).
 
 See [docs/CULTIVATION_COMBAT.md](docs/CULTIVATION_COMBAT.md).
+
+## 0.6.3.1 — Combat Safety and Reliability
+
+Status: **Released** · Builds on: 0.6.3 · An intermediate corrective release; it does not change the milestones below.
+
+- [x] A visual-effect failure after a committed technique no longer lets the creature take another action.
+- [x] Wild casters harm only creatures hostile to them, re-checked at every point of harm (direct, area, Domain, ultimate, lingering effects).
+- [x] Hardened automated game-test harness.
 
 ## 0.6.4 — Cultivation Societies
 
