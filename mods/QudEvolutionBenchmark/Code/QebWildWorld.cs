@@ -364,6 +364,7 @@ namespace XRL.World.Parts
             if (E.Dying == ParentObject) QebNpcCombat.Release(ParentObject, "its caster fell");
             if (E.Dying == ParentObject) QebHunting.Grant(ParentObject, E, FormId);
             if (E.Dying == ParentObject) QebSocieties.Killed(ParentObject, E, E.Killer);   // v0.6.4
+            if (E.Dying == ParentObject) { try { QebSects.OnWildKill(ParentObject, E.Killer); } catch (Exception ex) { MetricsManager.LogError("QebSects.OnWildKill: " + ex); } }   // v0.8.0
             return base.HandleEvent(E);
         }
     }

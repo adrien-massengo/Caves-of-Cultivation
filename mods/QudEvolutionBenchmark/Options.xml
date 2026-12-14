@@ -102,6 +102,10 @@
   <option ID="OptionQebCultivationSocieties" DisplayText="Cultivation societies" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>The twelve cultivation factions of wild Monsters become societies you can discover: each appears in your reputation list once you first see, meet or defeat one of its members, has its own dialogue, and responds to what you do. Sentient members (goblins, kobolds, angels, devils, kirin and dragonkin) can share a water ritual. Reputation changes only through the game's own reputation system, once per creature. Turning this off hides the societies again and stops new discoveries, dialogue and reputation effects; your standing is kept and returns when you turn it back on.</helptext>
   </option>
+  <!-- Cultivation Sects (v0.8.0) -->
+  <option ID="OptionQebCultivationSects" DisplayText="Cultivation sects" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Seven sects (three orthodox, two demonic, two independent) keep compounds in the wilderness. You can discover them, join one (or stay independent forever), take assignments, earn merit and rank, use their services, and enter the hidden realms some of them guard. Sects add places, people and optional services only; nothing is forced and no mutation, ability or evolution rule changes. Turning this off hides the sects, stops patrols, assignments and services and makes the realm gates refuse; the compounds already built stay as scenery, and your standing, rank and merit are kept and return when you turn it back on.</helptext>
+  </option>
   <!-- Creature Indicators -->
   <option ID="OptionQebSectionIndicators" DisplayText="=== Creature Indicators ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
     <helptext>Creature indicators: speech bubbles, health bars and red/green rings drawn over creatures you can see.</helptext>

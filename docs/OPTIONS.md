@@ -50,6 +50,14 @@ both, the item art and the player and NPC equipment.
 
 Turning it off stops herbs, formula slips and other economy goods from being generated in zones, containers and shops created afterwards, and closes the **Alt+A** menu. Items, learned formulae and refinements you already have keep working; the option never deletes or grants anything. See [CULTIVATION_ECONOMY.md](CULTIVATION_ECONOMY.md).
 
+## Cultivation Sects (new in 0.8.0)
+
+| Option | ID | Values | Default |
+|---|---|---|---|
+| Cultivation sects | `OptionQebCultivationSects` | Yes / No | Yes (in the Integrated preset) |
+
+Turning it off stops sect compounds from being built in zones you have not visited yet (such a zone then stays without its compound in that save), closes the entry gates of the hidden realms and stops new patrols, applications, assignments and services. It never deletes or grants anything: membership, merit, items and the compounds already built stay as they are, turning it back on restores everything, and the golden return gate of a hidden realm keeps working with the option off so the way back is never closed.
+
 ## Xuanhuan World Identity: places (new in 0.6.5)
 
 | Option | ID | Default |

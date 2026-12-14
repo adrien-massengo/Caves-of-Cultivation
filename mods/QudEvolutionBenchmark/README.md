@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.7.1
+# Caves of Cultivation 0.8.0
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,18 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.8.0 - Cultivation Sects
+
+Seven original sects now keep compounds in the wilderness, each with its own philosophy, colours and people: three orthodox houses (Azure Cloud Sword Pavilion, Jade Spring Medicine Hall, Iron Mountain Body Temple), two demonic ones (Blood Lotus Hall, Nine Springs Ghost Court) and two independent ones (Myriad Forge Guild, Still Water Hermitage). Each seat is a walled compound on its own stretch of open country, with a gate warden, disciples, a steward, an elder and a master. A sect's territory reaches about eight parasangs around its seat; its disciples sometimes patrol the wilds there.
+
+* **Nothing is required.** You can walk past every sect, talk to any warden without joining, decline, or stay independent for the whole game. Joining is a choice made with the gate warden: you apply, bring the entrance goods (a few of the house's own kind of pill or herb), and are admitted at the lowest rank. You can leave at any time (it costs standing with that house, and your rank and merit with it).
+* **One house at a time.** A member of one sect cannot apply to another. Orthodox houses will not take in a character whose Monster form has turned to the pit, and demonic houses will not take a radiant one; independents take anyone. Changing your path later never throws you out: it only closes advancement and the hall until you walk back.
+* **Merit and rank.** The elder gives one assignment at a time: deliver goods, or hunt a lineage (kills of wild cultivation creatures count once each, and only for the assignment you carry). Assignments pay merit and standing. Each house has four ranks; the next one needs enough merit, enough standing and a larger trial assignment. Gifts to the hall give a little merit, capped per stretch of time, so wealth cannot buy rank.
+* **Services.** Stewards trade like ordinary merchants (a different stock for each house), and a member can draw finite stock from the hall with merit (formula slips, treasures, pills), at a rank the house sets. Some houses have an infirmary that tends wounds for a little merit once in a while. Your standing with each house appears in the reputation list once you have found it, and a member's token shows the standing in its description.
+* **Hidden realms.** Four realms lie behind gates in the sect compounds: the Azure Sword Tomb, the Nine Springs Hollow and the Jade Spirit Garden (for members of the houses that keep them, at the rank each sets) and the Frozen Star Sanctum (for anyone who has learned the way: members of Still Water at the second rank, or an outsider who leaves an offering with its master). Each realm is a separate underground level with guardians, a few spirit coffers with finite loot, a stronger guardian that carries a rare relic, and a golden gate near where you arrive that always takes you back. A relic is a temporary boon like any pill's, with a long cooldown; it grants no ability and changes no mutation.
+* **Safe.** The sects never touch the game's own settlements, quests or world generation: compounds are added only to unvisited, plain wilderness, and only once. Saves made before 0.8.0 load; the compounds appear when you first visit their regions. Turning the **Cultivation sects** option off hides the factions and stops patrols, assignments, services and realm entry; compounds already built stay as scenery, and your rank and merit return when you turn it on again.
+* Monster evolution, mutation purchases, the starting forms and all earlier systems work exactly as before. No Diaspora DLC content is changed or required.
 
 ## 0.7.1 - Cultivation Professions and Economic Rebalancing
 

@@ -15,6 +15,8 @@ animations are Windows-only).
 
 ## The Diaspora DLC
 
+*0.8.0:* the Cultivation Sects add only new objects, a plain-state sect record and one invisible slot object merged into five base-game creature population tables that exist without the DLC (hills, flower fields, jungle, watervine, desert canyon). Seats are placed on surface zones of the base Joppa world map and each hidden realm replaces the first underground level (z = 11) of the parasang that holds its seat, a generic level (a seat is never chosen where that zone is already built or has a builder of its own); no DLC creature, region, faction, merchant, quest or population is read or changed. Native world generation and settlements are not replaced. Compiled with the DLC on and off; the native runs had the DLC on.
+
 *0.7.1:* only value and stock data and two code fixes changed; the same population tables are merged as in 0.7.0, no DLC definition is read or changed.
 
 *0.7.0:* the Cultivation Economy merges new entries only into base-game population tables that exist without the DLC, uses no DLC merchant, region, creature or item, and refines only the player's own item instances, so DLC items can be refined without any DLC definition being read or changed. Tested with the DLC enabled; the DLC-off configuration is covered by the compile check only.

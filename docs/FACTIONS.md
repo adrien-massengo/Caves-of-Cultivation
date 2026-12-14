@@ -64,4 +64,4 @@ Monster genotype cannot buy ordinary mutations. Beasts, spirits, undead, swarms,
 
 ## For the future
 
-`Societies.xml` also records, for every society, a sect orientation and territory metadata. Nothing uses them yet; they are the groundwork for the planned 0.8.0 Cultivation Sects.
+`Societies.xml` also records, for every society, a sect orientation and territory metadata. Since 0.8.0 the [sects](SECTS.md) use their own seven factions, independent of these societies; the societies' Holy and Demonic relations are unchanged.

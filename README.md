@@ -9,8 +9,10 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: release 0.7.1.** It passed automated engine checks and scripted in-game checks on Windows.
+> **Status: release 0.8.0.** It passed automated engine checks and scripted in-game checks on Windows.
 > Back up your saves before installing.
+>
+> **0.8.0 adds Cultivation Sects**: seven houses (three orthodox, two demonic, two independent) keep walled compounds in the wilderness. Discover one, join it by passing its entrance trial (or stay independent forever), take assignments, earn merit and rank, use its hall, infirmary and tutelage, and enter the hidden realms the houses guard through golden gates, where guardians, caches and rare relics wait and the way back always stays open. The new option *Cultivation sects* is on by default. Sects add places, people and optional services only; no mutation, ability or evolution rule changes. See the [sect guide](docs/SECTS.md) and the [known limitations](docs/KNOWN_LIMITATIONS.md) (no human play-test; some parts compiled and reviewed but not yet seen in play).
 >
 > **0.7.1 turns crafting into a trade** (Cultivation Professions and Economic Rebalancing): products are now worth more than their materials, refined equipment resells for more, and apothecaries and tinkers stock a little more of the basic ingredients, so alchemists, artifact makers, refiners and independent artisans can earn. Prices still follow the game's own trade formula, so a low-Ego character earns little by trading alone; all safety rules and the exploit protections of 0.7.0 are unchanged. Two small 0.7.0 bugs are fixed. See the [CHANGELOG](CHANGELOG.md).
 >
@@ -112,7 +114,7 @@ Screenshots show Caves of Qud (c) Freehold Games running with this mod (see
 ## Development Roadmap
 
 Caves of Cultivation is being developed into a comprehensive Xuanhuan cultivation experience. Released
-so far: 0.6.2 Spiritual Hunting, 0.6.3 Cultivation Combat AI and its corrective release 0.6.3.1, 0.6.4 Cultivation Societies, 0.6.5 Xuanhuan World Identity, 0.7.0 Cultivation Economy and its intermediate release 0.7.1 Cultivation Professions; the remaining milestone is planned (0.6.1.5 and 0.6.1.6 were compatibility
+so far: 0.6.2 Spiritual Hunting, 0.6.3 Cultivation Combat AI and its corrective release 0.6.3.1, 0.6.4 Cultivation Societies, 0.6.5 Xuanhuan World Identity, 0.7.0 Cultivation Economy, its intermediate release 0.7.1 Cultivation Professions, and 0.8.0 Cultivation Sects, the last milestone of this roadmap (0.6.1.5 and 0.6.1.6 were compatibility
 releases for the game's Diaspora update and did not change this plan):
 
 | Version | Release | Principal planned features | Status |
@@ -124,7 +126,7 @@ releases for the game's Diaspora update and did not change this plan):
 | 0.6.5 | Xuanhuan World Identity | Xuanhuan names for regions and settlements, new world-map art and descriptions, with an option to keep the original | **Released** |
 | 0.7.0 | Cultivation Economy | spiritual herbs, alchemy and pill refinement, elixirs, treasures, artifact refinement and trade | **Released** |
 | 0.7.1 | Cultivation Professions and Economic Rebalancing | profitable alchemy, artifact making and refinement within the native trade rules (intermediate release) | **Released** |
-| 0.8.0 | Cultivation Sects | orthodox, demonic and independent sects with territories, ranks and services; hidden realms and legendary encounters | Planned |
+| 0.8.0 | Cultivation Sects | orthodox, demonic and independent sects with territories, ranks and services; hidden realms and legendary encounters | **Released** |
 
 The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
 
@@ -136,7 +138,7 @@ The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
 
 | Folder | Mod (install folder name) | Required? |
 |---|---|---|
-| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.7.1 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
+| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.8.0 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
 | `mods/QebCelestialFx/` | Celestial Effects, the elemental shader animations, version 0.5.4.1 (`qeb.fx.celestial`) | optional; needs Qud Shader Library |
 | `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.7.0 (`qeb.visual.xuanhuan`) | optional |
 | `fx/` | shader sources of the effects mod and the Unity editor script that builds its shader bundle | for building only |
