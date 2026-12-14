@@ -96,8 +96,10 @@ namespace QudEvolutionBenchmark
                 return drop.Count == 1 ? "The medicine clears the " + drop[0].DisplayNameStripped.ToLowerInvariant() + "." : "The medicine clears " + drop.Count + " afflictions.";
             }
             QebPillBoon old = null; foreach (var e in actor.Effects) { var b = e as QebPillBoon; if (b != null && b.Kind == boon) old = b; }
-            if (old != null) actor.RemoveEffect(old);
+            // v0.7.1: apply the new boon BEFORE removing the weaker one, so a failed application can never lose the boon the player already had
+            if (old != null && old.Duration <= 0) { actor.RemoveEffect(old); old = null; }   // an expired boon must not block its replacement
             if (!actor.ApplyEffect(new QebPillBoon(boon, magnitude, duration))) throw new InvalidOperationException("boon could not be applied");
+            if (old != null) actor.RemoveEffect(old);
             return "A " + Label(boon) + " boon settles over you for " + duration + " turns.";
         }
 
@@ -352,7 +354,7 @@ namespace XRL.World.Parts
         {
             var armor = ParentObject == null ? null : ParentObject.GetPart<Armor>(); var weapon = ParentObject == null ? null : ParentObject.GetPart<MeleeWeapon>();
             if (armor != null) { if (AvD != 0) armor.AV -= AvD; if (DvD != 0) armor.DV -= DvD; }
-            if (weapon != null) { weapon.PenBonus -= PenD; weapon.HitBonus -= HitD; if (!string.IsNullOrEmpty(BaseDamage0)) weapon.BaseDamage = BaseDamage0; }
+            if (weapon != null) { weapon.PenBonus -= PenD; weapon.HitBonus -= HitD; if (DmgD != 0) weapon.BaseDamage = AddDamage(weapon.BaseDamage, -DmgD); }   // v0.7.1: undo the delta, never a stale snapshot string
             var wearer = ParentObject == null ? null : ParentObject.Equipped; if (wearer != null) StatShifter.RemoveStatShifts(wearer);
             AvD = DvD = MaD = ResD = HitD = PenD = DmgD = 0;
             var tr = ParentObject == null ? null : ParentObject.GetPart<QebTreasure>(); if (tr != null) tr.CooldownCutPct = 0;
@@ -365,7 +367,7 @@ namespace XRL.World.Parts
             if (weapon != null)
             {
                 weapon.PenBonus += pen; weapon.HitBonus += hit;
-                if (dmg != 0) { if (string.IsNullOrEmpty(BaseDamage0)) BaseDamage0 = weapon.BaseDamage; weapon.BaseDamage = AddDamage(BaseDamage0, dmg); }
+                if (dmg != 0) { if (string.IsNullOrEmpty(BaseDamage0)) BaseDamage0 = weapon.BaseDamage; weapon.BaseDamage = AddDamage(weapon.BaseDamage, dmg); }
             }
             AvD = av; DvD = dv; MaD = ma; ResD = res; HitD = hit; PenD = pen; DmgD = dmg; ResStat = resStat;
             var wearer = ParentObject.Equipped; if (wearer != null) Shift(wearer);
@@ -392,7 +394,7 @@ namespace XRL.World.Parts
         {
             var fx = tier.Fx; int v;
             bool armor = path.Applies == "armor", weapon = path.Applies == "weapon", art = path.Applies == "artifact";
-            if (weapon && fx.TryGetValue("Dmg", out v) && !DamageSupported(string.IsNullOrEmpty(BaseDamage0) ? ParentObject.GetPart<MeleeWeapon>().BaseDamage : BaseDamage0)) throw new InvalidOperationException("this weapon's damage cannot be refined");
+            if (weapon && fx.TryGetValue("Dmg", out v) && !DamageSupported(ParentObject.GetPart<MeleeWeapon>().BaseDamage)) throw new InvalidOperationException("this weapon's damage cannot be refined");
             Revert();
             Path = path.Id; Tier = tier.N; Element = element ?? "";
             int av = 0, dv = 0, ma = 0, res = 0, hit = 0, pen = 0, dmg = 0; string resStat = "";
@@ -408,8 +410,12 @@ namespace XRL.World.Parts
 
         public override bool WantEvent(int ID, int cascade)
         {
-            return base.WantEvent(ID, cascade) || ID == EquippedEvent.ID || ID == UnequippedEvent.ID || ID == GetShortDescriptionEvent.ID || ID == GetDisplayNameEvent.ID;
+            return base.WantEvent(ID, cascade) || ID == EquippedEvent.ID || ID == UnequippedEvent.ID || ID == GetShortDescriptionEvent.ID || ID == GetDisplayNameEvent.ID || ID == GetIntrinsicValueEvent.ID;
         }
+        /// <summary>v0.7.1: the commercial value a refinement adds (data: EconomyData.xml tier Value). It is a pure function of the CURRENT path and layer, derived
+        /// every time the price is asked, so it is never stored, never accumulates, is gone when the layer is gone and cannot be earned twice for one layer.</summary>
+        public int ValueBonus { get { var p = QebEco.Path(Path); return Tier <= 0 || p == null || Tier > p.Tiers.Count ? 0 : Math.Max(0, p.Tiers[Tier - 1].Value); } }
+        public override bool HandleEvent(GetIntrinsicValueEvent E) { E.Value += ValueBonus; return base.HandleEvent(E); }
         void Shift(GameObject who)
         {
             StatShifter.RemoveStatShifts(who);

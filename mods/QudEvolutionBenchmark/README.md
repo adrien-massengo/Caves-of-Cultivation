@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.7.0
+# Caves of Cultivation 0.7.1
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -24,6 +24,16 @@ Cultivation" options section. It passed automated engine checks and scripted in-
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
 
+## 0.7.1 - Cultivation Professions and Economic Rebalancing
+
+0.7.0 priced every product at a fraction of its ingredients, so no craft could be sold for more than it cost. 0.7.1 removes that rule. Alchemy, treasure forging and equipment refinement now add value, so a peaceful artisan can make a living: buy herbs and minerals from apothecaries and tinkers, gather them in the wild, turn spiritual remains from hunting into products, and sell pills, medicine and treasures to merchants. Refined equipment sells for more, with a bigger gain for each layer.
+
+* Prices follow the game's own trade rules: a merchant pays you a share of an item's value that depends on your Ego, your reputation and your skills. A starting Monster with a low Ego earns little from buying and selling; a better bargainer, a gatherer or a hunter earns more. Nothing is guaranteed, and every price comes from the base game's own trade formula.
+* Apothecaries and tinkers stock a little more of the basic herbs and minerals, and apothecaries sometimes carry beast cores, essences and remnants of the lowest grades. Formula slips appear in the stock of apothecaries from tier 2.
+* Fixes: refining and then reverting a weapon now keeps any other change to its damage; replacing a boon no longer leaves you without one if the new boon is refused.
+* Safety is unchanged: every operation is confirmed and all-or-nothing, products still cannot be used as ingredients, refinement stays limited to one path and three layers, boons stay temporary and limited, and nothing grants mutations, skills, experience or permanent statistics.
+* Items you already carry from 0.7.0 are repriced to the new values when you load; items stored elsewhere keep their old price until you pick them up and reload.
+
 ## 0.7.0 - Cultivation Economy
 
 The materials from Spiritual Hunting (beast cores, lineage fragments, elemental essences, remnants, alignment residues) now have uses, and so do 26 new spiritual
@@ -35,8 +45,7 @@ Formulae are learned from jade slips found in ruins and caves or bought; stronge
 * Pills and treasures give **temporary** boons only: at most two stat boons at once, one per kind; restorative items share a 15-turn residue. Nothing gives a
   mutation, a skill, experience or a permanent statistic.
 * Refinement improves the armour, weapon or treasure you already own, in place; one path per item, up to three layers; natural weapons and quest items are excluded.
-* Every operation shows what it will use and asks for confirmation; a failure undoes the whole operation. There is no way to profit from buying, crafting and
-  selling, and nothing you make can be used as an ingredient.
+* Every operation shows what it will use and asks for confirmation; a failure undoes the whole operation. Nothing you make can be used as an ingredient. (0.7.0 priced products below their inputs; 0.7.1 removed that rule, see above.)
 * Option: **Cultivation economy** (Options > Caves of Cultivation, default Yes; part of the Integrated preset). Turning it off stops new goods from being generated and
   closes the menu; items, formulae and refinements you already have keep working. The economy touches no Diaspora content.
 * Existing saves load unchanged; nothing is granted on load. Tested on Caves of Qud 2.0.213.22 with automated and scripted in-game checks; nobody has play-tested it

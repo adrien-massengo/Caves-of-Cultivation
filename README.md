@@ -9,10 +9,12 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: release 0.7.0.** It passed automated engine checks and scripted in-game checks on Windows.
+> **Status: release 0.7.1.** It passed automated engine checks and scripted in-game checks on Windows.
 > Back up your saves before installing.
 >
-> **0.7.0 adds the Cultivation Economy**: the materials you hunt now have uses. Learn formulae from jade slips and, with the new **Alt+A** menu, refine cultivation pills and spiritual medicine, forge talismans and seals, and refine the armour, weapons and treasures you own (74 new items with original art, 26 new herbs, minerals and fungi, merchants that stock the low and middle grades). Boons are temporary, every operation is confirmed and all-or-nothing, nothing can be bought, crafted and sold for a profit, and nothing grants mutations, skills or permanent statistics (see [docs/CULTIVATION_ECONOMY.md](docs/CULTIVATION_ECONOMY.md)). Option *Cultivation economy*, default on. Balance is provisional: nobody has play-tested it by hand.
+> **0.7.1 turns crafting into a trade** (Cultivation Professions and Economic Rebalancing): products are now worth more than their materials, refined equipment resells for more, and apothecaries and tinkers stock a little more of the basic ingredients, so alchemists, artifact makers, refiners and independent artisans can earn. Prices still follow the game's own trade formula, so a low-Ego character earns little by trading alone; all safety rules and the exploit protections of 0.7.0 are unchanged. Two small 0.7.0 bugs are fixed. See the [CHANGELOG](CHANGELOG.md).
+>
+> **0.7.0 added the Cultivation Economy**: the materials you hunt now have uses. Learn formulae from jade slips and, with the new **Alt+A** menu, refine cultivation pills and spiritual medicine, forge talismans and seals, and refine the armour, weapons and treasures you own (74 new items with original art, 26 new herbs, minerals and fungi, merchants that stock the low and middle grades). Boons are temporary, every operation is confirmed and all-or-nothing, nothing grants mutations, skills or permanent statistics (see [docs/CULTIVATION_ECONOMY.md](docs/CULTIVATION_ECONOMY.md)). Option *Cultivation economy*, default on. Balance is provisional: nobody has play-tested it by hand.
 >
 > **0.6.5 gave the world a Xuanhuan identity**: new original world-map art for terrain, ruins, landmarks and historic sites (Xuanhuan Visual Overhaul 0.7.0), Xuanhuan names and rewritten descriptions for the regions and
 > landmarks you Look at (the original name always stays in the text), three separate options, and nothing in world generation, quests or saves changed (see [docs/GLOSSARY_PLACES.md](docs/GLOSSARY_PLACES.md)).
@@ -110,7 +112,7 @@ Screenshots show Caves of Qud (c) Freehold Games running with this mod (see
 ## Development Roadmap
 
 Caves of Cultivation is being developed into a comprehensive Xuanhuan cultivation experience. Released
-so far: 0.6.2 Spiritual Hunting, 0.6.3 Cultivation Combat AI and its corrective release 0.6.3.1, 0.6.4 Cultivation Societies, 0.6.5 Xuanhuan World Identity and 0.7.0 Cultivation Economy; the remaining milestone is planned (0.6.1.5 and 0.6.1.6 were compatibility
+so far: 0.6.2 Spiritual Hunting, 0.6.3 Cultivation Combat AI and its corrective release 0.6.3.1, 0.6.4 Cultivation Societies, 0.6.5 Xuanhuan World Identity, 0.7.0 Cultivation Economy and its intermediate release 0.7.1 Cultivation Professions; the remaining milestone is planned (0.6.1.5 and 0.6.1.6 were compatibility
 releases for the game's Diaspora update and did not change this plan):
 
 | Version | Release | Principal planned features | Status |
@@ -121,6 +123,7 @@ releases for the game's Diaspora update and did not change this plan):
 | 0.6.4 | Cultivation Societies | discoverable cultivation factions in the reputation screen, dialogue, water rituals, reputation, Holy and Demonic relations, sect data groundwork | **Released** |
 | 0.6.5 | Xuanhuan World Identity | Xuanhuan names for regions and settlements, new world-map art and descriptions, with an option to keep the original | **Released** |
 | 0.7.0 | Cultivation Economy | spiritual herbs, alchemy and pill refinement, elixirs, treasures, artifact refinement and trade | **Released** |
+| 0.7.1 | Cultivation Professions and Economic Rebalancing | profitable alchemy, artifact making and refinement within the native trade rules (intermediate release) | **Released** |
 | 0.8.0 | Cultivation Sects | orthodox, demonic and independent sects with territories, ranks and services; hidden realms and legendary encounters | Planned |
 
 The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
@@ -133,7 +136,7 @@ The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
 
 | Folder | Mod (install folder name) | Required? |
 |---|---|---|
-| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.7.0 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
+| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.7.1 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
 | `mods/QebCelestialFx/` | Celestial Effects, the elemental shader animations, version 0.5.4.1 (`qeb.fx.celestial`) | optional; needs Qud Shader Library |
 | `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.7.0 (`qeb.visual.xuanhuan`) | optional |
 | `fx/` | shader sources of the effects mod and the Unity editor script that builds its shader bundle | for building only |

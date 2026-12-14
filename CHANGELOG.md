@@ -4,22 +4,33 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
-## 0.7.0 "Cultivation Economy" (2026-12-13)
+## 0.7.1 "Cultivation Professions and Economic Rebalancing" (2026-12-14)
 
-Gameplay mod 0.7.0 and QEB Xuanhuan Visual Overhaul 0.7.0 (high-resolution twins of the new item art); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch; no base-game or Diaspora blueprint, table entry or data is replaced.
+Gameplay mod 0.7.1; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. No new art, no Harmony patch, no change to any base-game or Diaspora definition. A focused corrective release of 0.7.0.
+
+- **Changed:** crafting can now be a livelihood. 0.7.0 priced every product below the value of its ingredients, so no recipe could earn anything; that rule is gone. Products are worth more than their materials and a stronger product of a family is worth more than the weaker one, and a refinement layer adds value to the item you refined. The eight basic recipes (the four tier-1 pills, antidote, powder and the two talismans) are commercially viable for a median starting Monster buying from native merchants; the other 26 crafting formulae are viable with better trade performance or gathered and hunted materials; the gourd refill is for your own use. Every price still comes from the base game's own trade formula (you pay value / P and receive value x P, P from Ego, reputation and Persuasion), so a low-Ego character earns little by trading alone.
+- **Changed:** apothecaries stock slightly more basic herbs, tinkers more cinnabar powder, apothecaries sometimes carry a few low-grade beast cores, essences and remnants, and formula slips appear from apothecary tier 2.
+- **Fixed:** reverting or re-applying a weapon refinement now keeps any other change to the weapon's damage; replacing a boon with a stronger one can no longer leave you with no boon if the new one is refused.
+- **Saves:** 0.7.0 saves load unchanged; economy items in your pack are repriced to the new values once when the game loads (items stored elsewhere keep the old price until you carry them when a game is loaded; a price changed by anything else, such as a tinkering modification, is left alone). Nothing is granted or removed on load; rollback to 0.7.0 is safe.
+- **Unchanged safety rules:** every operation is confirmed and all-or-nothing, products are never ingredients, one refinement path and at most three layers per item, at most two stat boons, a 15-turn residue between restoratives, and nothing grants mutations, skills, experience or permanent statistics.
+- **Limits:** no human play-test. Profit margins grow quickly with trade performance and are bounded only by merchant stock; treat the balance as provisional. Native checks used the packaged build on Caves of Qud 2.0.213.22 (Diaspora on): real merchant purchases, crafting, sales (three consecutive cycles +32 drams each at P 0.35), a forged talisman sold for 216 drams, refined equipment resold for more, and a full restart. See [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+
+## 0.7.0 "Cultivation Economy" (2026-12-14)
+
+Gameplay mod 0.7.1 and QEB Xuanhuan Visual Overhaul 0.7.0 (high-resolution twins of the new item art); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch; no base-game or Diaspora blueprint, table entry or data is replaced.
 
 - **New:** the **Cultivation economy menu** (Alt+A; the key at the A position of a QWERTY keyboard, rebindable): alchemy for 16 cultivation pills, spiritual medicine (7), treasure forging (11 formulae: talismans, seals, a spirit gourd, a heaven-gazing amulet, four pieces of rare equipment) and equipment and artifact refinement (8 paths, 21 layers), plus recipe information. 35 formulae in total; stronger ones are learned from 14 jade slips and gated by cultivation standing (level / 6, or Monster stage).
 - **New:** 74 items with original Xuanhuan art (16x24, plus 32x48 twins in the companion): 26 herbs, minerals, fungi and purifiers; 16 pills; 7 medicines; 7 spiritual treasures; 4 rare equipment pieces; 14 jade slips. Herbs are found in the habitats of the wild monsters (merged into existing tables), jade slips and treasures are rare finds, and apothecaries and tinkers sell low and middle grades (never advanced ingredients, relics or rare equipment).
 - **Uses for hunting:** all 287 Spiritual Hunting items now have at least one use (221 directly, 66 through butchering remains into lineage remnants).
-- **Safety rules:** at most two stat boons at a time, one per kind; recovery items share a 15-turn residue; output value is at most 80% of the cheapest input, products are never ingredients, no dismantling; one refinement path per item, layers replace each other; every operation lists what it will use, asks for confirmation, and is all-or-nothing (a failure restores everything).
+- **Safety rules:** at most two stat boons at a time, one per kind; recovery items share a 15-turn residue; output value is at most 80% of the cheapest input (removed in 0.7.1), products are never ingredients, no dismantling; one refinement path per item, layers replace each other; every operation lists what it will use, asks for confirmation, and is all-or-nothing (a failure restores everything).
 - **Not granted by any pill, recipe or refinement:** mutations, skills, experience, levels, evolution, or uncapped permanent statistics. Monster mutation purchase stays disabled.
 - **New option:** *Cultivation economy* (default on, in the Integrated preset). Off: no new goods are generated and the menu closes; what you own keeps working.
 - **Saves:** a save made by 0.6.5 loads unchanged and nothing is granted on load. New saves hold the items you make, their refinement and the formulae you learned.
 - **Limits:** balance is provisional (simulation and scripted game runs only; no human play-test). Refinement edits only the item instance you own. Not run: the 2.0.211 branch, long human play. See [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
-## 0.6.5 "Xuanhuan World Identity" (2026-12-13)
+## 0.6.5 "Xuanhuan World Identity" (2026-12-14)
 
-Gameplay mod 0.7.0 and QEB Xuanhuan Visual Overhaul 0.7.0; QEB Celestial Effects 0.5.4.1 is the unchanged archive. A presentation release: no new gameplay, no Harmony patch, no change to world generation, quests, factions, travel or saves.
+Gameplay mod 0.7.1 and QEB Xuanhuan Visual Overhaul 0.7.0; QEB Celestial Effects 0.5.4.1 is the unchanged archive. A presentation release: no new gameplay, no Harmony patch, no change to world generation, quests, factions, travel or saves.
 
 - **New:** original world-map art for 87 terrain, ruin, landmark and historic-site tiles (16x24 and a 32x48 high-resolution twin each). The art is drawn only while the world map is open and uses its own tile keys, so tiles of the Diaspora DLC and of local maps are untouched. Rivers, lakes and reefs keep their earlier art.
 - **New:** Xuanhuan names for 38 groups of terrain (regions, landmarks, settlements) and rewritten descriptions, shown when you Look. Generic regions read *Ivory Salt Sea (salt dunes)*; named places keep their own name first (*Joppa (Salt-Farm Hamlet)*). The original name is always present, and a dim line under a description shows it too.
@@ -27,9 +38,9 @@ Gameplay mod 0.7.0 and QEB Xuanhuan Visual Overhaul 0.7.0; QEB Celestial Effects
 - **Not changed:** zone titles, the journal, the quest log, travel prompts and procedural settlement names keep the game's own text; the game offers no supported way to retheme them without a Harmony patch, so they are listed in the coverage ledger as unsupported. About 80 historic-site templates and hidden places stay native.
 - **Saves:** nothing new is saved. A save made by 0.6.4 loads unchanged; removing the mod or an option restores the original presentation.
 
-## 0.6.4 "Cultivation Societies" (2026-12-13)
+## 0.6.4 "Cultivation Societies" (2026-12-14)
 
-Gameplay mod 0.7.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.7.1 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. No Harmony patch; no native or Diaspora data is changed.
 
 - **New:** the twelve wild cultivation factions become **societies**. A society is hidden until you see, look at or defeat one of its members; it is then listed in the
@@ -43,9 +54,9 @@ Gameplay mod 0.7.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Ef
   Wild creatures created before 0.6.4 have no society conversation or ritual.
 - **Not changed:** initial reputations, spawning, combat, hunting, progression. Balance stays provisional.
 
-## 0.6.3.1 "Combat Safety and Reliability" (2026-12-13)
+## 0.6.3.1 "Combat Safety and Reliability" (2026-12-14)
 
-Gameplay mod 0.7.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.7.1 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. A focused corrective release of 0.6.3: no new abilities, lineages, forms, items, art or shaders, no change to the combat AI's choices.
 
 - **Fixed:** if an animation, particle or sound effect failed *after* a creature had already cast a technique, the game could treat the action
@@ -58,9 +69,9 @@ Gameplay mod 0.7.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Ef
 - **Unchanged:** options, saves (no new save data), spawn rates, progression, hunting rewards, the Diaspora DLC. Balance stays provisional; hostile Hivemind
   Domains still deal repeated damage per beat inside their radius, as designed.
 
-## 0.6.3 "Cultivation Combat AI" (2026-12-13)
+## 0.6.3 "Cultivation Combat AI" (2026-12-14)
 
-Gameplay mod 0.7.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.7.1 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) use their lineage techniques in combat through the
@@ -82,9 +93,9 @@ Gameplay mod 0.7.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Ef
 - **Default 2.0.211 branch:** the combat AI is compiled out there (its AI hooks were only verified against 2.0.213), so
   wild creatures behave as in 0.6.2; that branch remains reviewed against sources only, not run.
 
-## 0.6.2 "Spiritual Hunting" (2026-12-13)
+## 0.6.2 "Spiritual Hunting" (2026-12-14)
 
-Gameplay mod 0.7.0 and QEB Xuanhuan Visual Overhaul 0.7.0 (adds the high-definition twins of
+Gameplay mod 0.7.1 and QEB Xuanhuan Visual Overhaul 0.7.0 (adds the high-definition twins of
 the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) leave **spiritual remains** (native corpse-type items,
@@ -103,7 +114,7 @@ the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmo
 
 ## 0.6.1.6 "Diaspora Compatibility" hotfix (2026-12-12)
 
-Gameplay mod 0.7.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.7.1 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 0.5.4.1 are the unchanged 0.6.1.5 archives.
 
 - **Fixed:** 0.6.1.5 did not compile on the default 1.0 branch (Caves of Qud 2.0.211): a compatibility helper returned

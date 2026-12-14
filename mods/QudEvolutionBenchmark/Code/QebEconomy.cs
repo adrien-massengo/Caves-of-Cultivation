@@ -71,7 +71,7 @@ namespace QudEvolutionBenchmark
     {
         public string Id, Cat, Name, Unlock, Out, Target; public int Tier, Standing, OutQty; public List<QebEcoSlot> In = new List<QebEcoSlot>();
     }
-    public sealed class QebEcoTier { public int N, Standing; public string Unlock; public Dictionary<string, int> Fx = new Dictionary<string, int>(); public List<QebEcoSlot> In = new List<QebEcoSlot>(); }
+    public sealed class QebEcoTier { public int N, Standing, Value; public string Unlock; public Dictionary<string, int> Fx = new Dictionary<string, int>(); public List<QebEcoSlot> In = new List<QebEcoSlot>(); }
     public sealed class QebEcoPath
     {
         public string Id, Applies, Name, Gist, Align; public int MaxTier; public List<QebEcoTier> Tiers = new List<QebEcoTier>();
@@ -153,7 +153,7 @@ namespace QudEvolutionBenchmark
                             var p = new QebEcoPath { Id = A(e, "Id"), Applies = A(e, "Applies"), Name = A(e, "Name"), Gist = A(e, "Gist"), Align = A(e, "Align"), MaxTier = I(e, "MaxTier") };
                             foreach (XmlElement te in e.ChildNodes.OfType())
                             {
-                                var t = new QebEcoTier { N = I(te, "N"), Standing = I(te, "Standing"), Unlock = A(te, "Unlock") };
+                                var t = new QebEcoTier { N = I(te, "N"), Standing = I(te, "Standing"), Unlock = A(te, "Unlock"), Value = I(te, "Value") };
                                 foreach (string kv in A(te, "Effect").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)) { string[] p2 = kv.Split('='); t.Fx[p2[0]] = int.Parse(p2[1], CultureInfo.InvariantCulture); }
                                 ReadSlots(te, t.In); p.Tiers.Add(t);
                             }
@@ -258,16 +258,18 @@ namespace QudEvolutionBenchmark
         public static int WorldPatched, WorldSyncs;
         static bool lastEnabled = true;
 
-        static void Visit(PopulationItem item, bool enabled)
+        public const string GroupName = "QebEco";
+        // v0.7.1: everything inside our own merged group counts as ours, including the existing Spiritual Hunting materials now offered by apothecaries
+        static void Visit(PopulationItem item, bool enabled, bool inEco = false)
         {
             var obj = item as PopulationObject;
-            if (obj != null && obj.Blueprint != null && obj.Blueprint.StartsWith(BlueprintPrefix, StringComparison.Ordinal))
+            if (obj != null && obj.Blueprint != null && (inEco || obj.Blueprint.StartsWith(BlueprintPrefix, StringComparison.Ordinal)))
             {
                 string orig; if (!originalChance.TryGetValue(obj, out orig)) { orig = obj.Chance; originalChance[obj] = orig; }
                 obj.Chance = enabled ? orig : "0"; WorldPatched++;
             }
             var grp = item as PopulationGroup;
-            if (grp != null) foreach (var child in grp.Items) Visit(child, enabled);
+            if (grp != null) { bool ours = inEco || string.Equals(grp.Name, GroupName, StringComparison.Ordinal); foreach (var child in grp.Items) Visit(child, enabled, ours); }
         }
 
         public static void SyncWorld(bool force)
@@ -295,14 +297,43 @@ namespace QudEvolutionBenchmark
         static bool ContainsEco(PopulationItem item)
         {
             var o = item as PopulationObject; if (o != null) return o.Blueprint != null && o.Blueprint.StartsWith(BlueprintPrefix, StringComparison.Ordinal);
-            var g = item as PopulationGroup; if (g != null) foreach (var c in g.Items) if (ContainsEco(c)) return true;
+            var g = item as PopulationGroup; if (g != null) { if (string.Equals(g.Name, GroupName, StringComparison.Ordinal)) return true; foreach (var c in g.Items) if (ContainsEco(c)) return true; }
             return false;
         }
 
         [OptionFlagUpdate]
         public static void OnOptionsChanged() { if (The.Game != null) SyncWorld(true); }
+        /// <summary>v0.7.1 migration (idempotent, pack only): items made by v0.7.0 carry the old, capped price in their own saved Commerce part. This sets the price of
+        /// the PLAYER's carried or worn Cultivation Economy items to their current blueprint value; it touches no other field and nothing outside the player's gear.
+        /// Items elsewhere (shop shelves, the ground, other zones) keep their saved price until they are picked up or the game is reloaded while carried.</summary>
+        public static int ValuesSynced;
+        public static int SyncOwnedValues()
+        {
+            int n = 0;
+            try
+            {
+                var p = The.Player; if (p == null) return 0;
+                var all = new List<GameObject>();
+                foreach (var o in p.Inventory.GetObjectsDirect()) all.Add(o);
+                if (p.Body != null) p.Body.GetEquippedObjects(all);
+                foreach (var o in all)
+                {
+                    if (o == null || o.Blueprint == null || !o.Blueprint.StartsWith(BlueprintPrefix, StringComparison.Ordinal)) continue;
+                    var c = o.GetPart<XRL.World.Parts.Commerce>(); var bp = GameObjectFactory.Factory.GetBlueprint(o.Blueprint);
+                    if (c == null || bp == null) continue;
+                    double want = bp.GetPartParameter<double>("Commerce", "Value", c.Value);
+                    double was; string tag = o.GetTag("QebValue070", null);
+                    // only an item still carrying EXACTLY its 0.7.0 price is repriced: any other saved price (a tinkering modification, anything else) is left alone
+                    if (want > 0 && tag != null && double.TryParse(tag, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out was)
+                        && Math.Abs(c.Value - was) < 0.0001 && Math.Abs(c.Value - want) > 0.0001) { c.Value = want; n++; }
+                }
+                ValuesSynced += n;
+            }
+            catch (Exception ex) { MetricsManager.LogError("QebEco.SyncOwnedValues: " + ex); }
+            return n;
+        }
         [CallAfterGameLoaded]
-        public static void OnGameLoaded() { SyncWorld(true); }
+        public static void OnGameLoaded() { SyncWorld(true); SyncOwnedValues(); }
     }
 
     [PlayerMutator]

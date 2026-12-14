@@ -4,6 +4,15 @@ Tested setup: Caves of Qud **2.0.213.22** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.7.1
+
+- **What was run in game.** On the real game (2.0.213, Diaspora enabled, packaged archives, a disposable copy of a 0.7.0 save): real purchases from native merchants, crafting, and sales through the game's own trade code (three repeated cycles, a talisman, refined equipment), duplication and rollback safeguards, repricing of old items, an unidentified-item refusal, the option switched off with an owned pill, expiry of the 15-turn residue, and a full restart. **Not run:** the 2.0.211 branch, the Diaspora-off configuration (compile check only), gamepad, other keyboard layouts, other mods that merge the same tables, long human play.
+- **Low trade performance cannot profit by merchants alone.** A species with Ego 12 or less (P 0.21 or lower) sees no profit from buying ingredients and selling products; gathering, hunting, higher Ego, reputation or Persuasion are the ways up.
+- **High trade performance earns a lot.** At P 0.56 a basic cycle returns several times what it cost and at P 0.95 (Ego 30 with Persuasion) about thirteen times (computed, not simulated); supply is the only limit (a few dozen units per merchant restock, a few cores). Whether this is too generous has not been tested by play; expect adjustments.
+- **Selling needs somewhere to put the water.** The game completes only the drams your containers can hold; a 216-dram sale with a nearly full waterskin is cut short or refused.
+- **Old prices.** Economy items from 0.7.0 that are on the ground, in a container or in a shop keep their old price until you carry them when a game is loaded; the ones in your pack are repriced on load. Stale cheap 0.7.0 goods on merchant shelves can be bought in an upgraded save (a few units, a few drams each).
+- **Effect turns.** One "wait" action of our scripted runs advanced effect durations by about a twelfth of a turn, so durations in this mod are game turns, not player actions.
+
 ## Version 0.7.0
 
 - **What was and was not run in game.** On the real game (2.0.213, Diaspora enabled): the Alt+A menu (list, detail, cancel, confirm, result), crafting that consumes exactly the listed items, a forced failure that restores everything, studying jade slips, pills and boon limits, armour and weapon refinement, a treasure with its cooldown, apothecary and tinker stock, herb placement in 17 native tables, the option off and on, a kill that drops materials, evolution with refined gear, a save, a full restart, and loading a save made by 0.6.5. **Not run:** the 2.0.211 branch, the Diaspora-off configuration (compile check only), items that are not yet identified, gamepad control of the menu, and any long human play.

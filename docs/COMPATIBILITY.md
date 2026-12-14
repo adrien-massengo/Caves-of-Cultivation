@@ -15,6 +15,8 @@ animations are Windows-only).
 
 ## The Diaspora DLC
 
+*0.7.1:* only value and stock data and two code fixes changed; the same population tables are merged as in 0.7.0, no DLC definition is read or changed.
+
 *0.7.0:* the Cultivation Economy merges new entries only into base-game population tables that exist without the DLC, uses no DLC merchant, region, creature or item, and refines only the player's own item instances, so DLC items can be refined without any DLC definition being read or changed. Tested with the DLC enabled; the DLC-off configuration is covered by the compile check only.
 
 *0.6.5:* the Diaspora adds no world-map terrain of its own (it only merges a tag into five terrain blueprints), so the world-map art and place names cannot touch DLC content; the redirected art is active only while the world map is open.

@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.7.0** (Cultivation Economy; 0.6.3.1 was a corrective release of 0.6.3 Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.7.1** (Cultivation Economy; 0.6.3.1 was a corrective release of 0.6.3 Cultivation Combat AI). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -20,6 +20,7 @@ releases for the game's Diaspora update; they added no roadmap feature.
 | 0.6.4 | Cultivation Societies | **Released** |
 | 0.6.5 | Xuanhuan World Identity | **Released** |
 | 0.7.0 | Cultivation Economy | **Released** |
+| 0.7.1 | Cultivation Professions and Economic Rebalancing | **Released** (intermediate release) |
 | 0.8.0 | Cultivation Sects | Planned |
 
 ## 0.6.2 — Spiritual Hunting
@@ -112,6 +113,16 @@ Status: **Released** · Builds on: 0.6.2, 0.6.4 and 0.6.5
 - [x] Resource sinks and progression requirements.
 - [x] Original Xuanhuan-themed artwork, names and descriptions for the new content.
 - [x] Existing progression preserved; no exploitable economic loops.
+
+## 0.7.1 — Cultivation Professions and Economic Rebalancing
+
+Status: **Released** (intermediate corrective release of 0.7.0; it adds no milestone of its own)
+
+- [x] The 0.7.0 rule that kept every craft unprofitable is removed.
+- [x] Alchemists, artifact makers, equipment refiners and independent artisans can earn within the game's own trade rules.
+- [x] A profitability ledger classifies every formula and refinement layer (commercially viable, conditionally viable, primarily personal-use).
+- [x] Merchant stock adjusted; duplication, rollback, cap and save protections kept and re-tested on the real game.
+- [x] Two 0.7.0 edge cases fixed (weapon damage on refinement revert; boon replacement order).
 
 ## 0.8.0 — Cultivation Sects
 

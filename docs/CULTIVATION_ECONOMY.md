@@ -1,4 +1,4 @@
-# Cultivation Economy (0.7.0)
+# Cultivation Economy (0.7.0, professions in 0.7.1)
 
 Open the menu with **Alt+A** (the key at the A position of a QWERTY keyboard; on other layouts the game shows its own letter, e.g. Alt+Q on AZERTY; rebind it in the game's key settings, command *Cultivation economy*). Option: *Cultivation economy* (default Yes).
 
@@ -21,10 +21,23 @@ Each operation lists the exact items it will use, and nothing happens until you 
 * **Standing** (your level / 6, or your Monster stage if higher; 0 to 5) gates the stronger formulae and refinement layers. It is never spent.
 * **Ingredients** come from your own pack only (not from worn items or containers). Ingredient slots ask for a *kind* and a minimum *grade* (for example "a beast core of the body group, grade 1 or better") and use the **lowest qualifying grade first**.
 * **Nothing is permanent.** Pills and treasures give temporary boons: at most **two** stat boons at once, one per kind, a stronger one replaces a weaker one, and restorative items share a 15-turn residue. Nothing grants a mutation, a skill, experience, a level or a permanent statistic. Mutation purchase for the Monster genotype stays disabled.
-* **No profit loop.** What you make is never worth more than 80% of the cheapest ingredients it needs, and nothing you make can be an ingredient. There is no way to dismantle or convert items.
+* **Crafting can pay, exploits cannot.** (0.7.0 priced every product below its ingredients; 0.7.1 removed that rule.) A product is worth more than its materials, and trading follows the game's own formula: a merchant sells to you at `value / P` and buys from you at `value x P`, where P = 0.35 + 0.07 x (Ego modifier + reputation + Persuasion), at least 0.05 and at most 0.95. Buying and selling the same good straight back keeps only P squared of its value, nothing you make can be an ingredient, there is no way to dismantle or convert items, and every operation consumes exactly what it lists or nothing at all.
 * **Refinement** has one path per item and up to three layers (two for treasures); a new layer **replaces** the previous layer's bonus rather than adding to it. Natural weapons and quest items cannot be refined. Refinement edits only the item you own, never the game's item definitions, so it also works on items from the Diaspora DLC.
-* **Merchants** sell low and middle grades only. Advanced ingredients, relics and rare equipment are never sold.
+* **Merchants** sell low and middle grades only. Advanced ingredients, relics and rare equipment are never sold. Apothecaries and tinkers sell the basic herbs and powders; apothecaries sometimes carry a few low-grade beast cores, essences and remnants; slips of the talisman formula appear from apothecary tier 2.
 * Turning the option off stops new economy goods from being generated and closes the menu; what you already have keeps working.
+
+## Making a living (0.7.1)
+
+Your trade performance decides what kind of artisan you can be. The eleven starting Monster species have P between 0.14 and 0.49 (median 0.28); you can check yours by comparing a merchant's price to an item's value.
+
+| Career | What it needs | What to expect (simulation, not play) |
+|---|---|---|
+| Alchemist | buy herbs and powders from apothecaries and tinkers, brew the four tier-1 pills, antidote and powder, sell the products to merchants | P 0.28: about +16 % per cycle on what you spent; P 0.35: about +80 %; P 0.21 or below: no profit from merchant-bought materials |
+| Artifact maker | the talisman jade slip, grade-1 cores (apothecaries stock them rarely) | a jade ward talisman is worth 617: it sold for 216 drams at P 0.35 in the native check |
+| Equipment refiner | armour or weapons you found, plus hunted or gathered materials | layer 1 roughly adds 1.5 x its materials' value to the item; with bought materials you need P of about 0.8 to profit |
+| Independent artisan | gather herbs in the wild, buy only what you cannot find | slow but steady; supplements trading |
+
+Native check on the real game (packaged 0.7.1, P = 0.35): two jade-vein grass (23 drams) and one cinnabar powder (17) became three jade-pulse pills that sold for 72: +32 drams, three times in a row; found Chain Mail and a found sword rose in value by refinement (sword: 15 to 69; a merchant paid 24 drams against 5 for the plain one). A sale larger than the drams your water containers can hold is cut short by the game: carry more waterskins.
 
 Balance is provisional: it was checked by simulation and scripted game runs, and nobody has play-tested it by hand.
 
