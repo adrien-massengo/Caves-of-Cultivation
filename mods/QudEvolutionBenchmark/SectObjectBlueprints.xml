@@ -51,7 +51,7 @@
   </object>
   <object Name="QEB_SectNpcBase_azure_cloud" Inherits="NPC">
     <tag Name="BaseObject" Value="*noinherit" />
-    <tag Name="ExcludeFromDynamicEncounters" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
     <tag Name="QebSect" />
     <part Name="Brain" Wanders="false" Factions="QebSect_azure_cloud-100" />
   </object>
@@ -129,7 +129,7 @@
   </object>
   <object Name="QEB_SectNpcBase_jade_spring" Inherits="NPC">
     <tag Name="BaseObject" Value="*noinherit" />
-    <tag Name="ExcludeFromDynamicEncounters" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
     <tag Name="QebSect" />
     <part Name="Brain" Wanders="false" Factions="QebSect_jade_spring-100" />
   </object>
@@ -207,7 +207,7 @@
   </object>
   <object Name="QEB_SectNpcBase_iron_mountain" Inherits="NPC">
     <tag Name="BaseObject" Value="*noinherit" />
-    <tag Name="ExcludeFromDynamicEncounters" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
     <tag Name="QebSect" />
     <part Name="Brain" Wanders="false" Factions="QebSect_iron_mountain-100" />
   </object>
@@ -285,7 +285,7 @@
   </object>
   <object Name="QEB_SectNpcBase_blood_lotus" Inherits="NPC">
     <tag Name="BaseObject" Value="*noinherit" />
-    <tag Name="ExcludeFromDynamicEncounters" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
     <tag Name="QebSect" />
     <part Name="Brain" Wanders="false" Factions="QebSect_blood_lotus-100" />
   </object>
@@ -363,7 +363,7 @@
   </object>
   <object Name="QEB_SectNpcBase_nine_springs" Inherits="NPC">
     <tag Name="BaseObject" Value="*noinherit" />
-    <tag Name="ExcludeFromDynamicEncounters" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
     <tag Name="QebSect" />
     <part Name="Brain" Wanders="false" Factions="QebSect_nine_springs-100" />
   </object>
@@ -441,7 +441,7 @@
   </object>
   <object Name="QEB_SectNpcBase_myriad_forge" Inherits="NPC">
     <tag Name="BaseObject" Value="*noinherit" />
-    <tag Name="ExcludeFromDynamicEncounters" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
     <tag Name="QebSect" />
     <part Name="Brain" Wanders="false" Factions="QebSect_myriad_forge-100" />
   </object>
@@ -519,7 +519,7 @@
   </object>
   <object Name="QEB_SectNpcBase_still_water" Inherits="NPC">
     <tag Name="BaseObject" Value="*noinherit" />
-    <tag Name="ExcludeFromDynamicEncounters" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
     <tag Name="QebSect" />
     <part Name="Brain" Wanders="false" Factions="QebSect_still_water-100" />
   </object>

@@ -187,7 +187,10 @@ unidentified. Both switches are in *Options > Xuanhuan World Identity*; see the 
 
 The world map has new art, and the regions and landmarks you Look at carry Xuanhuan names and descriptions: *Ivory Salt Sea (salt dunes)*, *Joppa (Salt-Farm Hamlet)*. The original name is always part of the text, so you can still follow quests and travel advice. Zone titles, the journal and the quest log keep the game's own words. Three options in *Options > Xuanhuan World Identity* switch the names, the descriptions and the art independently; see [GLOSSARY_PLACES.md](GLOSSARY_PLACES.md).
 
-### Cultivation Sects (0.8.0)
+### Cultivation Sects (0.8.0, corrected in 0.8.1)
+
+Since 0.8.1 a patrol disciple or elder of the house that owns the land can be met on the surface (rarely, only inside its territory); a patrol elder gives assignments like the one at the compound.
+
 
 Seven houses keep walled compounds on the overland map; see the [sect guide](SECTS.md). Walk into one, talk to the warden (*status*, *apply*), and nothing is forced: you may join, refuse, or stay independent forever.
 

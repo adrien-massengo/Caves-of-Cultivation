@@ -50,7 +50,10 @@ both, the item art and the player and NPC equipment.
 
 Turning it off stops herbs, formula slips and other economy goods from being generated in zones, containers and shops created afterwards, and closes the **Alt+A** menu. Items, learned formulae and refinements you already have keep working; the option never deletes or grants anything. See [CULTIVATION_ECONOMY.md](CULTIVATION_ECONOMY.md).
 
-## Cultivation Sects (new in 0.8.0)
+## Cultivation Sects (new in 0.8.0; behaviour confirmed in 0.8.1)
+
+Verified on the real game: switching it off hides services and stops patrols without deleting anything (membership, rank, merit, compounds stay), the way back from a realm stays open, and switching it on restores everything without duplicates.
+
 
 | Option | ID | Values | Default |
 |---|---|---|---|

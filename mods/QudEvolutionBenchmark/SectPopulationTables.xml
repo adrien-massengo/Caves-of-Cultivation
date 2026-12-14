@@ -74,4 +74,32 @@
       <object Blueprint="QEB_SectSlot" Number="1" Weight="6" Chance="100" />
     </group>
   </population>
+  <population Name="HillsPerSector">
+    <group Name="Creatures">
+      <object Blueprint="QEB_SectSlot" Number="1" Weight="100" Chance="100" />
+    </group>
+  </population>
+  <population Name="DesertCanyonPerSector">
+    <group Name="Creatures">
+      <object Blueprint="QEB_SectSlot" Number="1" Weight="100" Chance="100" />
+    </group>
+  </population>
+  <population Name="SaltDesertPerSector">
+    <group Name="Creatures">
+      <object Blueprint="QEB_SectSlot" Number="1" Weight="100" Chance="100" />
+    </group>
+  </population>
+  <population Name="FlowerFieldsPopulation">
+    <group Name="Creatures">
+      <object Blueprint="QEB_SectSlot" Number="1" Weight="3" Chance="100" />
+    </group>
+  </population>
+  <population Name="JungleZoneGlobals">
+    <group Name="Creatures">
+      <object Blueprint="QEB_SectSlot" Number="1" Chance="2" />
+    </group>
+  </population>
+  <population Name="SaltMarshZoneGlobals">
+    <object Blueprint="QEB_SectSlot" Number="1" Chance="2" />
+  </population>
 </populations>

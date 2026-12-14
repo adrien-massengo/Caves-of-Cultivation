@@ -4,6 +4,13 @@ Tested setup: Caves of Qud **2.0.213.22** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.8.1
+
+- **Still no human play-test.** All checks are scripted runs of the packaged mod on the real game (2.0.213, four launches, one of them the final package with the DLC off and one a restart). The default 2.0.211 branch, pre-Diaspora game builds and mod combinations other than those tested are not verified. The final 0.8.1 package was not itself run with the DLC on (the DLC-on runs used the published 0.8.0 and a build that differs only in the two files above).
+- **Patrols are rare.** About 1 percent of surface creature picks (0.2 percent in flower fields) become a patrol candidate, times the influence and 60 percent; underground tables are richer. Balance is provisional.
+- **Legendary encounter:** only some stage-5 forms have a telegraphed technique (the Mother of Nine Springs does; the Azure and Frozen Star guardians fight with ordinary techniques). When surrounded by guardians, stepping out of a marked area may be impossible; the area is announced in a message and drawn on the map.
+- **Closing the game:** use the pause menu's "Save and Quit". Nothing in this mod changes it.
+
 ## Version 0.8.0
 
 - **No human play-test.** Everything below was checked with scripted runs on the real game (2.0.213, Diaspora on, packaged archives; a v0.7.0 save and its descendants) plus compile checks with the DLC on and off. Six native launches were used.

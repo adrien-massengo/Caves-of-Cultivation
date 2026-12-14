@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.8.0** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.8.1** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -22,6 +22,7 @@ releases for the game's Diaspora update; they added no roadmap feature.
 | 0.7.0 | Cultivation Economy | **Released** |
 | 0.7.1 | Cultivation Professions and Economic Rebalancing | **Released** (intermediate release) |
 | 0.8.0 | Cultivation Sects | **Released** |
+| 0.8.1 | Final Integration and Reliability | **Released** (intermediate release; no new objectives) |
 
 ## 0.6.2 — Spiritual Hunting
 
@@ -124,6 +125,10 @@ Status: **Released** (intermediate corrective release of 0.7.0; it adds no miles
 - [x] Merchant stock adjusted; duplication, rollback, cap and save protections kept and re-tested on the real game.
 - [x] Two 0.7.0 edge cases fixed (weapon damage on refinement revert; boon replacement order).
 
+## 0.8.1 — Final Integration and Reliability (intermediate release)
+
+Status: **Released** · A corrective and verification release for 0.8.0; it adds no objective and no feature (see [CHANGELOG](CHANGELOG.md)).
+
 ## 0.8.0 — Cultivation Sects
 
 Status: **Released** · Builds on: 0.6.3, 0.6.4, 0.6.5 and 0.7.0
@@ -132,14 +137,14 @@ A checked box means the feature has shipped. Checked boxes marked *(partly obser
 
 - [x] Cultivation sects with distinct identities and philosophies (seven houses, each with its own people, trial, hall and art).
 - [x] Orthodox, demonic and independent cultivation organizations (three, two and two).
-- [x] Sect territories and regional influence *(partly observed: the influence at a seat was seen in play, patrols in a territory were not)*.
+- [x] Sect territories and regional influence *(confirmed in 0.8.1: patrols and influence away from the seat were seen in play)*.
 - [x] Sect disciples, elders, masters and other roles (warden, disciples, steward, elder, master per house).
 - [x] Sect membership and reputation (one house at a time; leaving costs standing; rivals react once).
 - [x] Sect ranks and advancement (four ranks, two for the hermitage; merit, standing and a trial assignment).
 - [x] Sect-specific interactions, services and progression (assignments, hall purchases, tutelage, infirmary, trade).
-- [x] Hidden realms and spiritual sanctuaries (four, entered through golden gates; the way back is always open) *(partly observed: two of the four realms were entered in real-game runs)*.
+- [x] Hidden realms and spiritual sanctuaries (four, entered through golden gates; the way back is always open) *(0.8.1: the Azure Sword Tomb and the Nine Springs Hollow were entered, left, and one was reloaded after a full restart)*.
 - [x] Rare cultivation treasures and opportunities in hidden realms (four relics, finite caches).
-- [x] Legendary cultivation encounters *(partly observed: the guardians were placed and one was killed; the windup of the last one was not recorded)*.
+- [x] Legendary cultivation encounters *(0.8.1: the Mother of Nine Springs' telegraphed technique was seen in play)*.
 - [x] Sects tied into factions, combat, hunting and the economy.
 - [x] Player freedom and Monster evolution preserved (joining is optional, nothing grants or removes a mutation).
 - [x] An interconnected cultivation world without compromising game stability *(no native world generation is replaced; see the limitations)*.

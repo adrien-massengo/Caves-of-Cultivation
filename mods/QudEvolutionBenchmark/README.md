@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.8.0
+# Caves of Cultivation 0.8.1
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,13 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.8.1 - Final integration and reliability
+
+A corrective release for 0.8.0. Two data defects found while verifying the sects in the real game are fixed, nothing new is added:
+
+* **Patrols now walk the wilderness.** In 0.8.0 the sect patrol slot was only merged into tables the game reaches below ground, so no patrol could appear on the surface. The slot is now also part of the ordinary surface creature tables around each house. A patrol is still only a few disciples or an elder near their own house, only inside its territory, and still switched off by the Cultivation Sects option.
+* **Sect people are no longer picked as random strangers.** The sect people's blueprint tag that keeps them out of the game's random-encounter and pariah generators was not inherited by the individual people; it is now.
 
 ## 0.8.0 - Cultivation Sects
 

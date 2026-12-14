@@ -15,6 +15,8 @@ animations are Windows-only).
 
 ## The Diaspora DLC
 
+*0.8.1:* two data files changed. The patrol slot is now also merged into six surface population tables (hills and desert canyon sectors, salt desert sector, flower fields, jungle and salt marsh zone globals), all in the base game and not in the DLC; the sect people's blueprints now inherit the base game's own "exclude from dynamic encounters" tag. A complete run (new game, sect services, realm, save, restart) was made with the Diaspora DLC switched off in a disposable profile; the ordinary profile was not used for tests.
+
 *0.8.0:* the Cultivation Sects add only new objects, a plain-state sect record and one invisible slot object merged into five base-game creature population tables that exist without the DLC (hills, flower fields, jungle, watervine, desert canyon). Seats are placed on surface zones of the base Joppa world map and each hidden realm replaces the first underground level (z = 11) of the parasang that holds its seat, a generic level (a seat is never chosen where that zone is already built or has a builder of its own); no DLC creature, region, faction, merchant, quest or population is read or changed. Native world generation and settlements are not replaced. Compiled with the DLC on and off; the native runs had the DLC on.
 
 *0.7.1:* only value and stock data and two code fixes changed; the same population tables are merged as in 0.7.0, no DLC definition is read or changed.
