@@ -45,11 +45,12 @@ scaled: falls, fire and hunger are not. Monsters and legendary creatures do not 
 
 ## Scriptures
 
-33 original scriptures in four grades (Mortal, Earth, Sky, Heaven; higher grades are strictly better), each with an element (which
-slightly raises an attribute from Golden Core onward) and a specialisation. Every sect has an introductory scripture, given at the start of
-an outer disciple and entrusted again at ranks 2, 3 and 4 (grades Earth, Sky, Heaven); the Still Water Hermitage keeps only two (the introductory and the Earth grade). Independent scriptures are in the starting choices;
-finding the higher independent ones is not yet possible (planned for 0.9.1). Study a scripture from the inventory to change yours;
-changing never stacks bonuses.
+44 original scriptures in four grades (Mortal, Earth, Sky, Heaven; higher grades are strictly better), each with an element (which
+slightly raises an attribute from Golden Core onward) and a specialisation. Seven are the sects' (four each, one of every grade) and sixteen are independent. You start with one and learn more from
+**manuals**: real items you study (a turn-consuming action that stops when you are hurt or a hostile appears, and keeps your progress),
+then take up. Each scripture keeps its own five-stage mastery, earned only by practice. Sects teach their own through their elders; the
+Still Water Hermitage teaches its Sky and Heaven scriptures too, without any higher rank. Details, grades and rules are in the
+[Scripture guide](SCRIPTURES.md).
 
 ## The Cultivation screen
 

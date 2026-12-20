@@ -8,7 +8,7 @@ absorbs Qi and breaks through seven realms.
 > **Unofficial fan mod.** Caves of Cultivation is not made, endorsed or supported by Freehold Games or the game's publisher, and it is
 > not a Freehold Games product. You need your own copy of **Caves of Qud**. No file of the game is included here.
 
-**Download:** [the latest release](../../releases/latest) (version 0.9.0). **Install:** [INSTALL.md](INSTALL.md).
+**Download:** [the latest release](../../releases/latest) (version 0.9.1). **Install:** [INSTALL.md](INSTALL.md).
 Back up your saves first. All checks so far are automated and scripted runs on Windows; nobody has play-tested it by hand yet.
 
 ## Overview
@@ -18,8 +18,9 @@ Caves of Cultivation adds two ways to play, both inspired by xianxia and xuanhua
 - **Monster.** Start as one of 22 weak creatures (Slime, Goblin, Kobold, Skeleton, Snake, Lesser Water Elemental, Lesser Wind Elemental, Lesser Fire Elemental, Lesser Earth Elemental, Lesser Ice Elemental, Lesser Gravity Elemental, Angel, Devil, Taotie, Unlaid Shade, Knotjewel Brood, Lesser Void Elemental, Lesser Time Elemental, Lesser Space Elemental, Lesser Soul Elemental, Kirin Hatchling, Draconic Hatchling) and evolve through
   958 forms along 72 branches and Holy or Demonic ascension routes. Each evolution is a permanent choice;
   Monsters cannot buy ordinary mutations.
-- **Human Cultivator** (new in 0.9.0). An ordinary human with ordinary equipment, skills and experience, who cultivates. Choose one of
-  nine origins (an inheritor, a wanderer, or an outer disciple of any of the seven sects), a spiritual talent and a scripture. Use the
+- **Human Cultivator** (0.9.0). An ordinary human with ordinary equipment, skills and experience, who cultivates. Choose one of
+  nine origins (an inheritor, a wanderer, or an outer disciple of any of the seven sects), a spiritual talent and a scripture, and learn more
+  scriptures from manuals as you play. Use the
   **Cultivate** action to absorb Qi, then break through **28 stages** from Early Mortal to Peak Mahayana. Power multiplies with every
   realm. Press **Alt+C** for the Cultivation screen. See the [Human Cultivator guide](docs/HUMAN_CULTIVATION.md).
 
@@ -28,8 +29,12 @@ hidden realms, an economy of herbs, pills and forged treasures, Xuanhuan names f
 
 ## Features
 
+- **Cultivation Scriptures** (0.9.1): 44 original scriptures in four grades (Mortal, Earth, Sky, Heaven), 28 of them taught by the seven sects
+  and 16 found or bought independently. Scriptures are real manuals you study (a real, interruptible action), take up and switch; each has its
+  own five-stage mastery earned only by practice. Higher grades are strictly better in the fundamentals; realms now also turn aside the
+  negative effects of lower-realm creatures. See the [Scripture guide](docs/SCRIPTURES.md).
 - **Human Cultivators** (0.9.0): nine origins, four spiritual talents (Mortal, Earth, Sky, Heaven; each strictly better than the last),
-  33 original scriptures in four grades, a real Qi absorption action with interruptions, 28 stages with breakthroughs that can fail, and
+  a real Qi absorption action with interruptions, 28 stages with breakthroughs that can fail, and
   exponential power (each realm multiplies your damage by 12 against lower realms; equal realms fight as the base game does).
 - **Monster evolution**: branching forms, natural weapons, organs, Dao Domains, techniques, ultimates and wild Monsters with their own AI.
 - **Sects** (0.8): seven sects (three orthodox, two demonic, two independent) with territories, ranks, assignments, merit, services and
@@ -79,14 +84,14 @@ Cultivator saves need the gameplay mod. Monster saves made on the default branch
 
 ## Roadmap
 
-Released: 0.5.4 to 0.8.2 (see [CHANGELOG.md](CHANGELOG.md)) and 0.9.0 Human Cultivation Foundations. Planned next: **0.9.1** Cultivation
-Scriptures, **0.9.2** Spiritual Martial Arts, **0.9.3** Living Cultivator World, **0.9.4** Body Cultivation, **0.9.5** Spiritual Arsenal,
+Released: 0.5.4 to 0.8.2 (see [CHANGELOG.md](CHANGELOG.md)), 0.9.0 Human Cultivation Foundations and 0.9.1 Cultivation Scriptures. Planned
+next: **0.9.2** Spiritual Martial Arts, **0.9.3** Living Cultivator World, **0.9.4** Body Cultivation, **0.9.5** Spiritual Arsenal,
 **0.9.6** Ancient Inheritances, **0.9.7** The Great Cultivation Overhaul, **1.0.0** the complete Caves of Cultivation. No dates are
 promised. The full checklist is in [ROADMAP.md](ROADMAP.md).
 
 ## Documentation and links
 
-[Human Cultivator guide](docs/HUMAN_CULTIVATION.md) | [Gameplay guide](docs/GAMEPLAY_GUIDE.md) | [Options](docs/OPTIONS.md) | [Sects](docs/SECTS.md) |
+[Human Cultivator guide](docs/HUMAN_CULTIVATION.md) | [Scriptures](docs/SCRIPTURES.md) | [Gameplay guide](docs/GAMEPLAY_GUIDE.md) | [Options](docs/OPTIONS.md) | [Sects](docs/SECTS.md) |
 [Economy](docs/CULTIVATION_ECONOMY.md) | [Factions](docs/FACTIONS.md) | [Building](docs/BUILDING.md) | [Releases](../../releases) |
 [Issues](../../issues)
 

@@ -25,8 +25,17 @@ namespace QudEvolutionBenchmark
         public int OverCeilingChance = 15, StatPerMajor = 1;
         public long DamageClamp = 1000000000L;
         public double StoneMult = 2.0; public int StoneTurns = 120, StoneCap = 600;
-        public double SectZoneQi = 2.0, SectElementQi = 1.25, DepthQiStep = 0.05, DepthQiMax = 1.5, SafeZoneQi = 1.0;
+        public double SectZoneQi = 2.0, SectElementQi = 1.0, DepthQiStep = 0.05, DepthQiMax = 1.5, SafeZoneQi = 1.0;
         public int[] LevelReq = { 0, 5, 10, 16, 22, 28, 34 };
+        // v0.9.1 scripture rules
+        public double QualityEffMin = 1.00, QualityEffMax = 1.10;
+        public int SettleTurns = 60; public double SettleAbsorb = 0.5;
+        public int StudyIntBase = 20; public double StudyIntStep = 0.0125, StudyIntMin = 0.75, StudyIntMax = 1.15, StudyUnderRealm = 1.5;
+        public int StudyStoneTurns = 30; public double StudyStoneFrac = 0.40, InsightFrac = 0.30, MasteryGain = 1;
+        public int SwitchCost = 1000;
+        // v0.9.1 realm resistance (negative effects): a lower-realm source is resisted fully (plus a step per realm of difference), an equal one by a fraction,
+        // a higher one not at all, and an effect with no creature source (the environment) by a quarter
+        public double ResistEqual = 0.5, ResistEnv = 0.25; public int ResistStep = 5, ResistMax = 90;
     }
 
     public static class QebCvMath
@@ -62,11 +71,26 @@ namespace QudEvolutionBenchmark
         public static double BreakCost(QebCvRules r, int stage, double capacity) { return Math.Round(capacity * (IsMajorStep(stage) ? r.BreakCostMajor : r.BreakCostMinor)); }
 
         /// <summary>Fatigue from continuous cultivation: 1 up to StrainFree consecutive turns, then StrainFree/strain down to StrainFloor.</summary>
-        public static double StrainEff(QebCvRules r, int strain)
+        public static double StrainEff(QebCvRules r, int strain) { return StrainEff(r, strain, 1.0); }
+        /// <summary>Same with a scripture's endurance (free turns multiplied by freeMult, bounded by the data).</summary>
+        public static double StrainEff(QebCvRules r, int strain, double freeMult)
         {
-            if (strain <= r.StrainFree) return 1.0;
-            double e = (double)r.StrainFree / strain;
+            double free = r.StrainFree * (freeMult < 1.0 ? 1.0 : freeMult);
+            if (strain <= free) return 1.0;
+            double e = free / strain;
             return e < r.StrainFloor ? r.StrainFloor : e;
+        }
+
+        /// <summary>Percent chance (0..ResistMax) that a negative effect is turned aside. targetMajor: the defender's major realm; sourceMajor: the source creature's, or -1 when the effect has no creature source.</summary>
+        public static double ResistPercent(QebCvRules r, int basePct, int targetMajor, int sourceMajor)
+        {
+            if (basePct <= 0) return 0;
+            double v;
+            if (sourceMajor < 0) v = basePct * r.ResistEnv;
+            else if (targetMajor > sourceMajor) v = basePct + r.ResistStep * (targetMajor - sourceMajor - 1);
+            else if (targetMajor == sourceMajor) v = basePct * r.ResistEqual;
+            else v = 0;
+            return v > r.ResistMax ? r.ResistMax : v < 0 ? 0 : v;
         }
 
         /// <summary>One turn of cultivation. Qi is absorbed into spiritual energy (capped by capacity; the rest is wasted) and then
@@ -110,7 +134,7 @@ namespace QudEvolutionBenchmark
         }
 
         /// <summary>Ambient Qi multiplier for a place: underground depth adds a little; a sect seat or sect realm doubles; a scripture
-        /// element matching the sect's element adds a quarter more.</summary>
+        /// the element match is carried by the capped env_sect scripture property since v0.9.1 (SectElementQi = 1).</summary>
         public static double EnvQi(QebCvRules r, int depthLevels, bool sectZone, bool elementMatch)
         {
             double m = r.SafeZoneQi + Math.Min(r.DepthQiMax - 1.0, Math.Max(0, depthLevels) * r.DepthQiStep);

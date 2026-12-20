@@ -97,9 +97,12 @@ namespace QudEvolutionBenchmark
             }
             order.Sort((a, b) => { int c = units[a].CompareTo(units[b]); return c != 0 ? c : a.CompareTo(b); });   // most constrained first, stable
             var chosen = new string[slots.Count]; var ok = new bool[slots.Count]; var picked = new List<QebEcoPick>();
+            // v0.9.1 artisan thrift: an active scripture with the property saves ONE unit of the single largest slot of 3 or more (decided here, so the plan the player confirms and the plan Commit rebuilds always agree)
+            int thrift = QebCv.Thrift(actor), thriftSlot = -1;
+            if (thrift > 0) { int best = 2; for (int i = 0; i < slots.Count; i++) if (slots[i].Qty > best) { best = slots[i].Qty; thriftSlot = i; } }
             foreach (int i in order)
             {
-                int need = slots[i].Qty; var sb = new StringBuilder();
+                int need = slots[i].Qty - (i == thriftSlot ? thrift : 0); var sb = new StringBuilder();
                 foreach (var c in fits[i])
                 {
                     if (need <= 0) break;
@@ -113,14 +116,14 @@ namespace QudEvolutionBenchmark
                 chosen[i] = sb.ToString(); ok[i] = need <= 0;
             }
             for (int i = 0; i < slots.Count; i++)
-                views.Add(new QebEcoSlotView { Slot = slots[i].Slot, Need = Describe(slots[i]), Qty = slots[i].Qty, Have = units[i], Ok = ok[i], Chosen = chosen[i] });
+                views.Add(new QebEcoSlotView { Slot = slots[i].Slot, Need = Describe(slots[i]), Qty = slots[i].Qty - (i == thriftSlot ? thrift : 0), Have = units[i], Ok = ok[i], Chosen = chosen[i] });
             // merge picks of the same object (it may serve two slots) into one entry per object
             var merged = new Dictionary<string, QebEcoPick>();
             foreach (var p in picked)
             {
                 QebEcoPick m; if (merged.TryGetValue(p.Id, out m)) m.Count += p.Count; else { merged[p.Id] = new QebEcoPick { Obj = p.Obj, Id = p.Id, Blueprint = p.Blueprint, Name = p.Name, Count = p.Count }; picks.Add(merged[p.Id]); }
             }
-            for (int i = 0; i < slots.Count; i++) if (!ok[i]) { why = "You lack the materials: " + Describe(slots[i]) + " x" + slots[i].Qty + "."; return false; }
+            for (int i = 0; i < slots.Count; i++) if (!ok[i]) { why = "You lack the materials: " + Describe(slots[i]) + " x" + (slots[i].Qty - (i == thriftSlot ? thrift : 0)) + "."; return false; }
             return true;
         }
 

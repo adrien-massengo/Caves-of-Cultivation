@@ -155,6 +155,10 @@ Wild Monsters now leave spiritual remains and, by lineage, stage and affinity, c
 reward more; the sovereign-grade cores come from fifth-stage forms only. Butcher remains with the game's Butchery
 skill for the lineage's remnant material. Since 0.7.0 the items are ingredients and materials of the cultivation economy ([CULTIVATION_ECONOMY.md](CULTIVATION_ECONOMY.md)). See [SPIRITUAL_HUNTING.md](SPIRITUAL_HUNTING.md).
 
+## Scriptures (0.9.1)
+
+A Human Cultivator knows scriptures, not just one: find or earn a manual (sect library, merchant, hidden realm, inheritance), *study* it (it takes real turns, stops when a hostile appears or you are hurt, and resumes with the progress kept), then take it up from the Cultivation screen (Alt+C, *Scripture*) or from the manual's inventory action. Switching takes one turn and the new scripture settles for 60 turns of cultivation. Mastery (five stages) is earned only by cultivating with the scripture. See [SCRIPTURES.md](SCRIPTURES.md).
+
 ## Options
 
 See [OPTIONS.md](OPTIONS.md) and [INSTALL.md](../INSTALL.md#6-options).

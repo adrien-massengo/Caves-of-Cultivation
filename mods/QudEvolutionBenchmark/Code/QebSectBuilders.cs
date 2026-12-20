@@ -100,7 +100,7 @@ namespace XRL.World.ZoneBuilders
                             case 'R': Put(cell, "QEB_RealmReturn_" + r.Id); break;
                             case 'p': Put(cell, "QEB_SectPillar"); break;
                             case 'x': Put(cell, "QEB_SectStele"); break;
-                            case 'c': Put(cell, "QEB_RealmCache_" + r.Id); ci++; break;
+                            case 'c': QebCvAcquire.StockCache(Put(cell, "QEB_RealmCache_" + r.Id), r.Id); ci++; break;
                             case 'g':
                                 if (r.Guardians.Count > 0) { Put(cell, r.Guardians[gi % r.Guardians.Count]); gi++; }
                                 break;
@@ -109,7 +109,7 @@ namespace XRL.World.ZoneBuilders
                                     var boss = Put(cell, r.Boss);
                                     if (boss != null)
                                     {
-                                        boss.AddPart(new QebRealmBoss { Realm = r.Id });
+                                        boss.AddPart(new QebRealmBoss { Realm = r.Id }); QebCvAcquire.StockBoss(boss, r.Id);
                                         if (!string.IsNullOrEmpty(r.BossName)) { boss.Render.DisplayName = r.BossName; boss.HasProperName = true; }
                                         if (!string.IsNullOrEmpty(r.Relic)) { var relic = GameObject.Create(r.Relic); if (relic != null) boss.ReceiveObject(relic); }
                                     }

@@ -90,6 +90,8 @@ namespace XRL.World.Conversations.Parts
                             if (other == null) { Popup.Show("\"I have told you every house I know of.\""); return base.HandleEvent(E); }
                             QebSects.Discover(other.Id, "rumor"); Popup.Show("\"Then you should know of " + other.Name + ". Look in your journal.\""); return base.HandleEvent(E);
                         }
+                    case "library":
+                        QebCvAcquire.Library(p, s); return base.HandleEvent(E);
                     case "lore":
                         {
                             var pr = (Arg ?? "").Split('|'); var r = QebSects.Realm(pr[0]);

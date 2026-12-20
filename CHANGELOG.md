@@ -4,9 +4,24 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.9.1 "Cultivation Scriptures" (2026-12-20)
+
+Gameplay mod 0.9.1; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. Scriptures become a system of their own: a full catalogue, real manuals, real study, mastery earned by practice, and a way to find every one of them in play. See the [scripture guide](docs/SCRIPTURES.md).
+
+- **44 scriptures in four grades** (Mortal, Earth, Sky, Heaven): 28 taught by the seven sects (one per grade each; Still Water Hermitage now has Sky and Heaven scriptures although its highest rank stays 2) and 16 independent ones (four per grade). The 33 scriptures of 0.9.0 keep their identities.
+- **A higher grade is strictly better** at equal mastery, checked by an automated comparison of every property of every scripture. Sixteen kinds of property share one engine; there are no free permanent bonuses and every bonus is bounded.
+- **Learning is a real action.** A manual is a real item. Studying it takes real turns (more for a higher grade, less with talent and Intelligence; a spirit stone shortens a long study), is interrupted by a hostile or an injury and resumes later with the progress kept. A realm minimum applies to Sky and Heaven texts. You may know several scriptures and take one up at a time; switching takes one turn, grants no free spiritual energy, and the new scripture settles for 60 turns of cultivation.
+- **Mastery** has five stages and is earned only by cultivating with the scripture. Each scripture keeps its own mastery; spiritual cores and affinity essences can deepen the active scripture by a bounded amount.
+- **Where to find them.** Sect libraries (rank, merit and requirements; one book per character), merchants and scribes (the ledger of chances is in the scripture guide; no Heaven scripture is sold in ordinary stock), the guardians and coffers of the four hidden realms, the heirs' inheritance, and the Still Water Hermitage's long road. The Cultivation screen (Alt+C) gains a *Scripture* section: your scripture, the learned ones, the manuals you carry, and a spoiler-conscious catalogue with grade and status filters.
+- **Realms shrug off negative effects.** A cultivator resists a negative effect from a lower-realm creature (more the higher the gap), half as often from an equal one, never from a higher one, and a quarter as often from the environment; beneficial effects are never blocked. Checked in the real game for each of those cases.
+- **Changed from 0.9.0:** the element bonus of a sect scripture no longer multiplies absorption by 1.25 on its own (the grade table carries it now). Independent scriptures of every grade can be found.
+- **Saves:** 0.9.0 saves load, migrate once and keep everything: the one scripture a 0.9.0 character held becomes learned knowledge at mastery 0, with no extra book, bonus or progress. The new state is kept in a companion part so that the saved layout of the 0.9.0 part is unchanged (see KNOWN_LIMITATIONS for what this means for developers). Verified in the real game with real 0.9.0 saves (a Human Cultivator heir, an outer disciple and a Monster) and across a complete restart of the game.
+- **Original art:** 18 new 16x24 tiles (mastery marks, study, unknown scripture and the new manuals).
+- **Verified in the real game (scripted, no human play-test):** five launches, the last two for save migration and restart persistence; see KNOWN_LIMITATIONS.
+
 ## 0.9.0 "Human Cultivation Foundations" (2026-12-20)
 
-Gameplay mod 0.9.0; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. The first release of the **Human Cultivator**: a second playable genotype beside the Monster. Read the [guide](docs/HUMAN_CULTIVATION.md).
+Gameplay mod 0.9.1; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. The first release of the **Human Cultivator**: a second playable genotype beside the Monster. Read the [guide](docs/HUMAN_CULTIVATION.md).
 
 - **New genotype, Human Cultivator.** Normal human body, equipment, skills and experience; no Monster systems, no mutations. Nine origins: Mortal with Inheritance (Early Mortal, an inherited scripture and a keepsake, no sect), Wandering Cultivator (Early Qi Gathering, free to join a sect later) and an Outer Disciple of any of the seven sects (Early Qi Gathering and a real membership in the sect system). Four spiritual talents (Mortal, Earth, Sky, Heaven; chosen or left to fate; each strictly better than the last, none limits how far you can go).
 - **Qi absorption.** The Cultivate action (Alt+C opens the Cultivation screen) spends real turns turning Qi into spiritual energy and then into progress; it refuses with enemies near, stops when a hostile comes into view or you are hurt, and cannot be exploited by waiting (strain, a saturation limit, environment multipliers). Experience points are not cultivation. New item: the spirit stone (doubles absorption for 120 of your cultivation turns).
@@ -21,7 +36,7 @@ Gameplay mod 0.9.0; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 
 ## 0.8.2 "Compatibility with Caves of Qud 2.0.213.26" (2026-12-20)
 
-Gameplay mod 0.9.0; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. A compatibility release for the Diaspora feature patch of 17 December 2026 (Steam build 27485304, game 2.0.213.26: playable spiders, new preset characters, mutation changes, digging equipment). No source, data or art file changed; only the version and the notes did.
+Gameplay mod 0.9.1; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. A compatibility release for the Diaspora feature patch of 17 December 2026 (Steam build 27485304, game 2.0.213.26: playable spiders, new preset characters, mutation changes, digging equipment). No source, data or art file changed; only the version and the notes did.
 
 - **Checked:** all components compile against the new game with the DLC on and off; the game functions the mod calls are all still present (two overloads the game marked obsolete still work); the Diaspora spider is a native genotype that keeps its own art, subtypes and rules; the sect, wild-world and economy population merges are present in all 55 native tables they extend.
 - **Verified in the real game (scripted, no human play-test):** a Monster character and a native Diaspora spider character are created and played with the mod loaded; the inventory screen, the veil effect on the game's reworked phasing base class, and a Save and Quit round trip work; with the DLC disabled the mod behaves as before (Monster character, effects, inventory).
@@ -30,7 +45,7 @@ Gameplay mod 0.9.0; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 
 ## 0.8.1 "Final Integration and Reliability" (2026-12-20)
 
-Gameplay mod 0.9.0; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. A corrective release: two data files changed (`SectPopulationTables.xml`, `SectObjectBlueprints.xml`) plus the version texts; no code, no new art, no new feature.
+Gameplay mod 0.9.1; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. A corrective release: two data files changed (`SectPopulationTables.xml`, `SectObjectBlueprints.xml`) plus the version texts; no code, no new art, no new feature.
 
 - **Fixed:** sect patrols could only ever appear underground in 0.8.0 (the invisible patrol slot was merged only into tables the game reads for caves). It is now also merged into six surface creature tables. Patrols stay rare (about 1 percent of creature picks on the surface, times the territory influence and 60 percent) and still only appear inside a territory, as a disciple or elder of the owning house.
 - **Fixed:** sect people (stewards, elders, disciples) were not excluded from the game's random encounter and pariah generators, because the exclusion tag was not inherited; a steward could turn up as a wandering pariah. The tag is now inherited.
@@ -40,7 +55,7 @@ Gameplay mod 0.9.0; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 
 ## 0.8.0 "Cultivation Sects" (2026-12-20)
 
-Gameplay mod 0.9.0; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. 63 new original tiles ship inside the gameplay mod (they are drawn in plain colour and need no companion). No Harmony patch; no base-game or Diaspora blueprint is replaced.
+Gameplay mod 0.9.1; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. 63 new original tiles ship inside the gameplay mod (they are drawn in plain colour and need no companion). No Harmony patch; no base-game or Diaspora blueprint is replaced.
 
 - **Added:** seven sects (Azure Cloud Sword Pavilion, Jade Spring Medicine Hall and Iron Mountain Body Temple are orthodox; Blood Lotus Hall and Nine Springs Ghost Court are demonic; Myriad Forge Guild and Still Water Hermitage are independent), each with a walled compound, a warden, disciples, a steward, an elder and a master, banners, an entrance trial and a hall.
 - **Added:** membership (one house at a time, or none), merit and standing, four ranks (two for the hermitage) with a trial assignment each, deliver and hunt assignments, hall purchases with lifetime limits, tutelage, infirmary, trade, and refusals by path (orthodox houses refuse Demonic cultivators, demonic houses refuse Holy ones, independents accept all).
@@ -51,7 +66,7 @@ Gameplay mod 0.9.0; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 
 ## 0.7.1 "Cultivation Professions and Economic Rebalancing" (2026-12-20)
 
-Gameplay mod 0.9.0; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. No new art, no Harmony patch, no change to any base-game or Diaspora definition. A focused corrective release of 0.7.0.
+Gameplay mod 0.9.1; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. No new art, no Harmony patch, no change to any base-game or Diaspora definition. A focused corrective release of 0.7.0.
 
 - **Changed:** crafting can now be a livelihood. 0.7.0 priced every product below the value of its ingredients, so no recipe could earn anything; that rule is gone. Products are worth more than their materials and a stronger product of a family is worth more than the weaker one, and a refinement layer adds value to the item you refined. The eight basic recipes (the four tier-1 pills, antidote, powder and the two talismans) are commercially viable for a median starting Monster buying from native merchants; the other 26 crafting formulae are viable with better trade performance or gathered and hunted materials; the gourd refill is for your own use. Every price still comes from the base game's own trade formula (you pay value / P and receive value x P, P from Ego, reputation and Persuasion), so a low-Ego character earns little by trading alone.
 - **Changed:** apothecaries stock slightly more basic herbs, tinkers more cinnabar powder, apothecaries sometimes carry a few low-grade beast cores, essences and remnants, and formula slips appear from apothecary tier 2.
@@ -62,7 +77,7 @@ Gameplay mod 0.9.0; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 
 ## 0.7.0 "Cultivation Economy" (2026-12-20)
 
-Gameplay mod 0.9.0 and QEB Xuanhuan Visual Overhaul 0.7.0 (high-resolution twins of the new item art); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch; no base-game or Diaspora blueprint, table entry or data is replaced.
+Gameplay mod 0.9.1 and QEB Xuanhuan Visual Overhaul 0.7.0 (high-resolution twins of the new item art); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch; no base-game or Diaspora blueprint, table entry or data is replaced.
 
 - **New:** the **Cultivation economy menu** (Alt+A; the key at the A position of a QWERTY keyboard, rebindable): alchemy for 16 cultivation pills, spiritual medicine (7), treasure forging (11 formulae: talismans, seals, a spirit gourd, a heaven-gazing amulet, four pieces of rare equipment) and equipment and artifact refinement (8 paths, 21 layers), plus recipe information. 35 formulae in total; stronger ones are learned from 14 jade slips and gated by cultivation standing (level / 6, or Monster stage).
 - **New:** 74 items with original Xuanhuan art (16x24, plus 32x48 twins in the companion): 26 herbs, minerals, fungi and purifiers; 16 pills; 7 medicines; 7 spiritual treasures; 4 rare equipment pieces; 14 jade slips. Herbs are found in the habitats of the wild monsters (merged into existing tables), jade slips and treasures are rare finds, and apothecaries and tinkers sell low and middle grades (never advanced ingredients, relics or rare equipment).
@@ -75,7 +90,7 @@ Gameplay mod 0.9.0 and QEB Xuanhuan Visual Overhaul 0.7.0 (high-resolution twins
 
 ## 0.6.5 "Xuanhuan World Identity" (2026-12-20)
 
-Gameplay mod 0.9.0 and QEB Xuanhuan Visual Overhaul 0.7.0; QEB Celestial Effects 0.5.4.1 is the unchanged archive. A presentation release: no new gameplay, no Harmony patch, no change to world generation, quests, factions, travel or saves.
+Gameplay mod 0.9.1 and QEB Xuanhuan Visual Overhaul 0.7.0; QEB Celestial Effects 0.5.4.1 is the unchanged archive. A presentation release: no new gameplay, no Harmony patch, no change to world generation, quests, factions, travel or saves.
 
 - **New:** original world-map art for 87 terrain, ruin, landmark and historic-site tiles (16x24 and a 32x48 high-resolution twin each). The art is drawn only while the world map is open and uses its own tile keys, so tiles of the Diaspora DLC and of local maps are untouched. Rivers, lakes and reefs keep their earlier art.
 - **New:** Xuanhuan names for 38 groups of terrain (regions, landmarks, settlements) and rewritten descriptions, shown when you Look. Generic regions read *Ivory Salt Sea (salt dunes)*; named places keep their own name first (*Joppa (Salt-Farm Hamlet)*). The original name is always present, and a dim line under a description shows it too.
@@ -85,7 +100,7 @@ Gameplay mod 0.9.0 and QEB Xuanhuan Visual Overhaul 0.7.0; QEB Celestial Effects
 
 ## 0.6.4 "Cultivation Societies" (2026-12-20)
 
-Gameplay mod 0.9.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.9.1 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. No Harmony patch; no native or Diaspora data is changed.
 
 - **New:** the twelve wild cultivation factions become **societies**. A society is hidden until you see, look at or defeat one of its members; it is then listed in the
@@ -101,7 +116,7 @@ Gameplay mod 0.9.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Ef
 
 ## 0.6.3.1 "Combat Safety and Reliability" (2026-12-20)
 
-Gameplay mod 0.9.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.9.1 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. A focused corrective release of 0.6.3: no new abilities, lineages, forms, items, art or shaders, no change to the combat AI's choices.
 
 - **Fixed:** if an animation, particle or sound effect failed *after* a creature had already cast a technique, the game could treat the action
@@ -116,7 +131,7 @@ Gameplay mod 0.9.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Ef
 
 ## 0.6.3 "Cultivation Combat AI" (2026-12-20)
 
-Gameplay mod 0.9.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.9.1 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) use their lineage techniques in combat through the
@@ -140,7 +155,7 @@ Gameplay mod 0.9.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Ef
 
 ## 0.6.2 "Spiritual Hunting" (2026-12-20)
 
-Gameplay mod 0.9.0 and QEB Xuanhuan Visual Overhaul 0.7.0 (adds the high-definition twins of
+Gameplay mod 0.9.1 and QEB Xuanhuan Visual Overhaul 0.7.0 (adds the high-definition twins of
 the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) leave **spiritual remains** (native corpse-type items,
@@ -159,7 +174,7 @@ the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmo
 
 ## 0.6.1.6 "Diaspora Compatibility" hotfix (2026-12-12)
 
-Gameplay mod 0.9.0 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.9.1 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
 0.5.4.1 are the unchanged 0.6.1.5 archives.
 
 - **Fixed:** 0.6.1.5 did not compile on the default 1.0 branch (Caves of Qud 2.0.211): a compatibility helper returned

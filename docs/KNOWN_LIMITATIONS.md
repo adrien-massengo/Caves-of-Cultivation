@@ -4,16 +4,30 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.1
+
+- **No human play-test.** Everything was checked with scripted runs of the real game (five launches: new characters, real 0.9.0 saves, and a complete restart with a new save) and with deterministic checks (864 unit assertions, 54 static checks). Balance is *calibrated*, not play-tested: study times, mastery thresholds, grade multipliers and the chances in the scripture ledger may change.
+- **Saves written by 0.9.1 are not meant to be opened by 0.9.0.** Going back is not supported and was not tested; back up your saves before updating. Saves from 0.9.0 and earlier load in 0.9.1.
+- **For developers: the saved layout of a part must never change.** The game stores each part's public fields in a length-prefixed block read back by name and type; adding a field makes every older save fail to load (this happened in a development build of 0.9.1 and was caught by loading real 0.9.0 saves). New scripture state therefore lives in a separate companion part (`QebCvKeep`) that the cultivation part reaches through properties, and a static check compares every saved class with the previous release.
+- **Reloading can change which attempt succeeds.** A breakthrough roll is fixed by the character's seed; switching to a scripture with a higher chance and trying again can use that fixed roll (the roll is shown when an attempt fails). This was already so in 0.9.0.
+- **A negative effect without an owner counts as environmental** and is resisted at a quarter strength; some effects the player inflicts on themselves may be shrugged off.
+- **A sold or lost sect book is not issued again** (to prevent selling and re-acquiring); learned knowledge is never lost.
+- **Several chests in a realm may each hold a copy** of a scripture; you may find duplicates.
+- **Requirement texts are not validated** by the game; a hand-edited catalogue with a malformed requirement is not diagnosed.
+- **The element's attribute bonus depends on your current Intelligence** for the study time.
+- **The Frozen Star Sanctum** is entered through the hermitage's realm service once the hermit has told you the way (a member of rank 2 or more is told; an outsider who leaves an offering of three of the house's trial goods is told). The 0.9.1 test runs set that clue directly and then entered through the real service; the hermit's dialogue itself was verified in 0.8.x.
+- **Not verified in game:** the default 2.0.211 branch, a long play-through with many scriptures, and combinations with other mods that change the player's damage, experience or negative effects.
+
 ## Version 0.9.0
 
 - **No human play-test.** Everything described in the changelog was checked with scripted runs of the real game (four launches: the gameplay mod alone, a full restart and load, and both optional companions enabled) and with deterministic simulations. Balance is therefore *calibrated*, not play-tested: the realm multipliers, absorption speed, breakthrough chances and costs may change.
-- **Independent scriptures are Mortal-grade only for now.** The Earth, Sky and Heaven grade independent scriptures exist and can be chosen at the start, but cannot yet be found in the world; sects hand out their own higher scriptures with rank. A way to find them is planned for 0.9.1.
+- **Independent scriptures were Mortal-grade only in 0.9.0** (fixed in 0.9.1: every grade can now be found).
 - **Talent and scripture are chosen in pop-ups on the first turn**, not on a character-creation page. The talent pop-up cannot be dismissed without a choice; *Let fate decide* is its last entry.
 - **The Cultivation screen is built of the game's own pop-ups**, not a custom window. Keyboard and mouse both work; there is no separate window to drag.
 - **Outer disciples need the sect option.** With *Cultivation sects* off, an outer disciple still starts at Early Qi Gathering with the sect's introductory scripture but has no membership (a note in the character's state records this).
 - **Option off means an ordinary human.** All saved values are kept; nothing is converted or lost either way. Existing characters are never converted into Human Cultivators.
 - **Art size.** The new tiles are 16x24 like the game's own; no larger art exists.
-- **Not verified in game:** the default 2.0.211 branch; a human cultivator in a hidden realm; extreme high stages in long fights beyond the scripted damage tests; the higher realms' chance to shrug off negative effects (the code was reviewed and calibrated by simulation, and uses an effect-type call the game marks obsolete but still forwards to its replacement); combinations with other mods that change the player's damage or experience.
+- **Not verified in game:** the default 2.0.211 branch; a human cultivator in a hidden realm; extreme high stages in long fights beyond the scripted damage tests; the higher realms' chance to shrug off negative effects (verified in the real game in 0.9.1); combinations with other mods that change the player's damage or experience.
 - **A scripted-check mistake worth knowing:** two checks of the launch that restarted the game first failed because the test left a hostile snapjaw beside the character; the game was right to refuse to cultivate. They were repeated after removing it (see the evidence index of the release).
 
 ## Version 0.8.2

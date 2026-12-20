@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.9.0
+# Caves of Cultivation 0.9.1
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,18 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.9.1 - Cultivation Scriptures
+
+Scriptures become a real system for the Human Cultivator (Monsters and every other genotype are untouched; the option "Human cultivation" still turns it all off).
+
+- **44 scriptures** in four grades (Mortal, Earth, Sky, Heaven): 28 taught by the seven sects (every sect now has all four) and 16 independent ones. Each has its own element, specialisation, bounded **properties** and its own physical manual item with original art.
+- **A higher grade is always better** in the fundamentals (absorption, refinement, capacity, breakthrough support, suited realm) at equal mastery, whatever the quality of the copy or the place; no grade is forbidden at any realm.
+- **Study** a manual over real turns (it stops if an enemy comes near or you are hurt, and keeps what you understood), **learn** it, **take it up** (one turn). Your Progress is kept, spiritual energy can only fall, each scripture keeps its own **mastery** (Initiated to Perfected, earned only by practice), and a newly taken-up scripture needs 60 turns of cultivation to settle.
+- **Finding scriptures**: sect libraries and tutelage (ask your house elder), book merchants, village apothecaries and tinkers, caves and ruins, and the four hidden realms. Heaven-grade scriptures are never ordinary stock. Still Water Hermitage keeps its two ranks and teaches its Sky and Heaven scriptures by mastery, assignments, standing and a discovery instead.
+- **Alt+C > Scripture**: your scripture and mastery, learned scriptures, the manuals you carry, and a catalogue of all 44 with learned / held / discovered / unknown states, filters and side-by-side comparison. Spiritual cores can be drawn on for a bounded amount of insight.
+- Realm resistance to harmful effects now depends on the source: full against lower-realm creatures, half against equals, none against higher realms, a quarter against the environment.
+- Saves from 0.9.0 migrate automatically (your scripture becomes your first learned scripture, with no free mastery).
 
 ## 0.9.0 - Human Cultivation Foundations
 

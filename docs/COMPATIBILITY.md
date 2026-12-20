@@ -15,6 +15,8 @@ animations are Windows-only).
 
 ## The Diaspora DLC
 
+*0.9.1:* extends the 0.9.0 data files and adds one data file (the scripture stock tables), three code files and 18 tiles. Saves: the saved layout of the 0.9.0 cultivation part is unchanged and the new state sits in a companion part, so 0.9.0 saves load and migrate (verified with real 0.9.0 saves, including an old Monster save); saves made with 0.9.1 are not meant for 0.9.0. The negative-effect resistance of higher realms uses the game's effect-type test and was observed working. Game 2.0.213.26 only; compiles with the DLC on and off.
+
 *0.9.0:* adds a second genotype (Human Cultivator), new data files (stage and scripture catalogue, items, skills, populations) and a damage hook on the player's creature damage events, all additive; nothing of the base game, the DLC or the Monster genotype is overridden. The game version 1.2 code path is the tested one; game version 1.0 (2.0.211) is not compiled or run. Compiles with the DLC on and off; run with the DLC on, with the gameplay mod alone, and with both optional companions. Mods that change the player's damage, experience or the genotype list may conflict.
 
 *0.8.2:* the Diaspora feature patch of 17 December 2026 (game 2.0.213.26, Steam build 27485304) added playable spiders, presets and mutation changes. No change to Caves of Cultivation was needed: it compiles with the DLC on and off, every game member it calls still exists, and the spider genotype (a native Diaspora genotype) is left as the game ships it, with its own player art. Checked in the real game with a Monster character, a spider character, and with the DLC disabled.

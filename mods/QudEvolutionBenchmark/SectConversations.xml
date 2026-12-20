@@ -59,6 +59,7 @@
       <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
       <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
       <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
       <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
       <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
     </node>
@@ -149,6 +150,7 @@
       <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
       <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
       <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
       <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
       <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
     </node>
@@ -242,6 +244,7 @@
       <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
       <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
       <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
       <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
       <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
     </node>
@@ -333,6 +336,7 @@
       <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
       <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
       <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
       <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
       <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
     </node>
@@ -428,6 +432,7 @@
       <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
       <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
       <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
       <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
       <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
     </node>
@@ -518,6 +523,7 @@
       <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
       <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
       <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
       <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
       <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
     </node>
@@ -610,6 +616,7 @@
       <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
       <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
       <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
       <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
       <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
     </node>

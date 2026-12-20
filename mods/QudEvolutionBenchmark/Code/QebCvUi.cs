@@ -20,7 +20,7 @@ using XRL.World.Parts;
 
 namespace QudEvolutionBenchmark
 {
-    public static class QebCvUi
+    public static partial class QebCvUi
     {
         public static string KeyHint()
         {
@@ -42,7 +42,7 @@ namespace QudEvolutionBenchmark
             return new Renderable("QEB/Cultivation/realm_" + r.Glyph + ".png", " ", "&y", null, 'W');
         }
 
-        static IRenderable Tile(string name) { return new Renderable("QEB/Cultivation/" + name + ".png", " ", "&y", null, 'W'); }
+        public static IRenderable Tile(string name) { return new Renderable("QEB/Cultivation/" + name + ".png", " ", "&y", null, 'W'); }
 
         /// <summary>A one-button popup with an icon (the game's Show has none).</summary>
         public static void Notice(string title, string text, string tile)
@@ -58,15 +58,15 @@ namespace QudEvolutionBenchmark
             var sb = new StringBuilder();
             sb.Append("{{W|" + cv.StageName + "}}   (stage " + (cv.Stage + 1) + " of 28, major realm " + (cv.Major + 1) + " of 7)\n");
             sb.Append("Talent: {{W|" + t.Name + "}}   Scripture: {{W|" + (sc == null ? "none (bare breathing)" : sc.Name) + "}}");
-            if (sc != null) sb.Append("\n  " + M.Grades[sc.Grade].Name + ", " + M.Qualities[Math.Max(0, Math.Min(cv.Quality, M.Qualities.Count - 1))].Name + " quality, element " + sc.Element + ", " + M.Specs[sc.Spec].Label);
+            if (sc != null) { sb.Append("\n  " + M.Grades[sc.Grade].Name + ", " + M.Qualities[Math.Max(0, Math.Min(cv.Quality, M.Qualities.Count - 1))].Name + " quality, element " + sc.Element + ", " + M.Specs[sc.Spec].Label); MasteryLine(cv, sb); }
             sb.Append("\n\nProgress          " + Bar(cv.Progress, need) + "  " + N(cv.Progress) + " / " + N(need));
             sb.Append("\nSpiritual energy  " + Bar(cv.SE, cap) + "  " + N(cv.SE) + " / " + N(cap));
             if (cv.Boost > 0) sb.Append("\n{{C|Spirit stone: " + cv.Boost + " turns of doubled absorption left.}}");
             sb.Append("\n\nAbsorbing " + X(abs) + " Qi per turn here (place x" + X(env) + "); refining up to " + X(refine) + " per turn at " + X(m.Refine / Math.Max(0.0001, m.Spec.Refine)) + " efficiency.");
-            if (QebCvMath.StrainEff(R, cv.Strain) < 1.0) sb.Append("\n{{r|You are fatigued from long cultivation (x" + X(QebCvMath.StrainEff(R, cv.Strain)) + "). Rest and it passes.}}");
+            if (QebCvMath.StrainEff(R, cv.Strain, 1.0 + cv.Prop("fatigue") / 100.0) < 1.0) sb.Append("\n{{r|You are fatigued from long cultivation (x" + X(QebCvMath.StrainEff(R, cv.Strain, 1.0 + cv.Prop("fatigue") / 100.0)) + "). Rest and it passes.}}");
             double go = cv.OffenceG(), gd = cv.DefenceG();
             sb.Append("\n\nPower: against an ordinary creature your blows land x" + X(go) + " as hard, and its blows land x" + X(QebCvMath.Ratio(R, 1.0, gd)) + " as hard.");
-            int rp = M.Realms[cv.Major].ResistPct; if (rp > 0) sb.Append("\nYour Qi turns aside " + rp + "% of afflictions and incapacitating effects.");
+            int rp = M.Realms[cv.Major].ResistPct; if (rp > 0) sb.Append("\nYour Qi turns aside up to " + rp + "% of harmful afflictions from creatures of a lower realm (half from equals, none from higher realms, a quarter from the environment).");
             sb.Append("\n\n");
             if (cv.Stage >= QebCvMath.LastStage) sb.Append("{{Y|You have reached the Peak of Mahayana.}} No stage lies beyond it.");
             else
@@ -88,7 +88,7 @@ namespace QudEvolutionBenchmark
                 opts.Add("{{W|Cultivate}}\n{{y|Absorb Qi for up to 500 turns (stops when a hostile appears, you are hurt, or you are ready to break through).}}"); keys.Add('c');
                 opts.Add("{{W|Attempt breakthrough}}\n{{y|Spend spiritual energy to enter the next stage.}}"); keys.Add('b');
                 opts.Add("{{W|Realm ladder}}\n{{y|All 28 stages: power, cost and where you stand.}}"); keys.Add('r');
-                opts.Add("{{W|Scripture}}\n{{y|Your scripture, the books you carry, and the catalogue.}}"); keys.Add('s');
+                opts.Add("{{W|Scripture}}\n{{y|Your scripture and its mastery, learned scriptures, books you carry (study, take up) and the catalogue.}}"); keys.Add('s');
                 opts.Add("{{W|How cultivation works}}"); keys.Add('h');
                 var icons = new List<IRenderable> { Tile("fx_absorb"), Tile("fx_breakthrough"), RealmIcon(Math.Min(cv.Major + 1, 6)), Tile(cv.ScriptureDef == null ? "skill_qi" : "scr_" + cv.ScriptureDef.Id), Tile("skill_cultivation") };
                 int pick = Popup.PickOption("Cultivation", Status(cv), Options: opts, Hotkeys: keys, Icons: icons, IntroIcon: RealmIcon(cv.Major), AllowEscape: true, RespectOptionNewlines: true, DefaultSelected: last, MaxWidth: 90);
@@ -99,7 +99,7 @@ namespace QudEvolutionBenchmark
                     case 0: cv.StartCultivating(); return;
                     case 1: Breakthrough(cv); break;
                     case 2: Ladder(cv); break;
-                    case 3: Scriptures(cv); break;
+                    case 3: Scriptures(cv); if (XRL.World.Capabilities.AutoAct.IsActive()) return; break;
                     case 4: Help(); break;
                 }
             }
@@ -134,43 +134,6 @@ namespace QudEvolutionBenchmark
                 }
             }
             Popup.Show(sb.ToString(), "Realm ladder");
-        }
-
-        static void Scriptures(QebCultivation cv)
-        {
-            var M = QebCv.Model;
-            var carried = new List<GameObject>();
-            foreach (var o in cv.ParentObject.Inventory.GetObjects()) if (o.HasPart<QebScripture>()) carried.Add(o);
-            var opts = new List<string> { "{{W|Your scripture}}", "{{W|Scriptures you carry}} (" + carried.Count + ")", "{{W|Catalogue of all scriptures}} (" + M.Scriptures.Count + ")" };
-            int pick = Popup.PickOption("Scripture", "A scripture sets how fast you absorb and refine Qi, how much spiritual energy you can hold, and how likely a major breakthrough is. Higher grades are better at all of these. You can change scripture by studying a book from your inventory.", Options: opts, AllowEscape: true);
-            if (pick == 0) { var sc = cv.ScriptureDef; Popup.Show(sc == null ? "You practise no scripture: bare breathing is slow and inefficient." : Describe(sc, cv.Quality)); }
-            else if (pick == 1)
-            {
-                if (carried.Count == 0) { Popup.Show("You carry no scripture books."); return; }
-                var lab = carried.Select(o => o.DisplayName).ToList();
-                int p2 = Popup.PickOption("Scriptures you carry", "Choose one to study.", Options: lab, AllowEscape: true);
-                if (p2 >= 0) { var part = carried[p2].GetPart<QebScripture>(); part.Study(cv.ParentObject); }
-            }
-            else if (pick == 2) Catalogue();
-        }
-
-        static string Describe(QebCvScripture s, int quality)
-        {
-            var M = QebCv.Model; var g = M.Grades[s.Grade]; var sp = M.Specs[s.Spec]; double q = M.Qualities[Math.Max(0, Math.Min(quality, M.Qualities.Count - 1))].Mult;
-            return "{{W|" + s.Name + "}}\n" + g.Name + ", element " + s.Element + ", " + sp.Label + ".\n" + s.Text + "\n\nSource: " + s.Source + "\nAbsorption x" + X(g.Absorb * sp.Absorb * q) + " (quality x" + X(q) + "); refinement efficiency x" + X(g.Refine * sp.Refine)
-                + "; capacity x" + X(g.Capacity) + "; breakthrough +" + g.Chance + "%.\nEffective up to the " + M.Realms[g.Ceiling].Name + " realm; beyond it absorption halves and breakthroughs get harder, but nothing is forbidden."
-                + (sp.Offense != 1 || sp.Durability != 1 ? "\nIn combat: offence x" + X(sp.Offense) + ", durability x" + X(sp.Durability) + "." : "");
-        }
-
-        static void Catalogue()
-        {
-            var M = QebCv.Model; var sb = new StringBuilder("Where each scripture is obtained: sect scriptures are entrusted to members who reach rank 2 (Earth), 3 (Sky) and 4 (Heaven); introductory scriptures are the sect's gift to its outer disciples; independent scriptures are found, inherited or given.\n");
-            for (int g = 0; g < 4; g++)
-            {
-                sb.Append("\n{{W|" + M.Grades[g].Name + "}}\n");
-                foreach (var s in M.Scriptures) if (s.Grade == g) sb.Append("  " + s.Name + "  (" + s.Element + ", " + s.Spec + "; " + s.Source + ")\n");
-            }
-            Popup.Show(sb.ToString(), "Catalogue");
         }
 
         static void Help()

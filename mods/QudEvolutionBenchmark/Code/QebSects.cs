@@ -564,6 +564,7 @@ namespace QudEvolutionBenchmark
             }
             else if (a.Progress < a.N) { text = "The count is not met yet (" + a.Progress + " of " + a.N + ")."; return false; }
             Store(null); AssignsDone++;
+            try { QebCvAcquire.OnAssign(s.Id); } catch (Exception) { }
             G.SetInt64GameState(KAssignNext, Now() + AssignCooldown);
             AddMerit(a.Merit); Rep(s.Faction, a.RepGain, "because you fulfilled an assignment");
             text = "Assignment done: +" + a.Merit + " merit, +" + a.RepGain + " standing.";

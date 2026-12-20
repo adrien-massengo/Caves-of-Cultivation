@@ -89,6 +89,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_beast_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade beast core" Tile="QEB/Hunt/core_beast_1.png" ColorString="&amp;w" DetailColor="G" />
@@ -106,6 +107,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_beast_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade beast core" Tile="QEB/Hunt/core_beast_2.png" ColorString="&amp;w" DetailColor="C" />
@@ -123,6 +125,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_beast_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade beast core" Tile="QEB/Hunt/core_beast_3.png" ColorString="&amp;w" DetailColor="W" />
@@ -140,6 +143,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_beast_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade beast core" Tile="QEB/Hunt/core_beast_4.png" ColorString="&amp;w" DetailColor="M" />
@@ -157,6 +161,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_beast_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade beast core" Tile="QEB/Hunt/core_beast_5.png" ColorString="&amp;w" DetailColor="O" />
@@ -174,6 +179,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_brood_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade brood core" Tile="QEB/Hunt/core_brood_0.png" ColorString="&amp;G" DetailColor="y" />
@@ -191,6 +197,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_brood_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade brood core" Tile="QEB/Hunt/core_brood_1.png" ColorString="&amp;G" DetailColor="G" />
@@ -208,6 +215,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_brood_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade brood core" Tile="QEB/Hunt/core_brood_2.png" ColorString="&amp;G" DetailColor="C" />
@@ -225,6 +233,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_brood_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade brood core" Tile="QEB/Hunt/core_brood_3.png" ColorString="&amp;G" DetailColor="W" />
@@ -242,6 +251,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_brood_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade brood core" Tile="QEB/Hunt/core_brood_4.png" ColorString="&amp;G" DetailColor="M" />
@@ -259,6 +269,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_brood_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade brood core" Tile="QEB/Hunt/core_brood_5.png" ColorString="&amp;G" DetailColor="O" />
@@ -276,6 +287,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_celestial_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade celestial core" Tile="QEB/Hunt/core_celestial_0.png" ColorString="&amp;Y" DetailColor="y" />
@@ -293,6 +305,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_celestial_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade celestial core" Tile="QEB/Hunt/core_celestial_1.png" ColorString="&amp;Y" DetailColor="G" />
@@ -310,6 +323,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_celestial_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade celestial core" Tile="QEB/Hunt/core_celestial_2.png" ColorString="&amp;Y" DetailColor="C" />
@@ -327,6 +341,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_celestial_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade celestial core" Tile="QEB/Hunt/core_celestial_3.png" ColorString="&amp;Y" DetailColor="W" />
@@ -344,6 +359,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_celestial_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade celestial core" Tile="QEB/Hunt/core_celestial_4.png" ColorString="&amp;Y" DetailColor="M" />
@@ -361,6 +377,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_celestial_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade celestial core" Tile="QEB/Hunt/core_celestial_5.png" ColorString="&amp;Y" DetailColor="O" />
@@ -378,6 +395,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_demonic_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade demonic core" Tile="QEB/Hunt/core_demonic_0.png" ColorString="&amp;R" DetailColor="y" />
@@ -395,6 +413,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_demonic_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade demonic core" Tile="QEB/Hunt/core_demonic_1.png" ColorString="&amp;R" DetailColor="G" />
@@ -412,6 +431,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_demonic_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade demonic core" Tile="QEB/Hunt/core_demonic_2.png" ColorString="&amp;R" DetailColor="C" />
@@ -429,6 +449,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_demonic_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade demonic core" Tile="QEB/Hunt/core_demonic_3.png" ColorString="&amp;R" DetailColor="W" />
@@ -446,6 +467,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_demonic_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade demonic core" Tile="QEB/Hunt/core_demonic_4.png" ColorString="&amp;R" DetailColor="M" />
@@ -463,6 +485,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_demonic_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade demonic core" Tile="QEB/Hunt/core_demonic_5.png" ColorString="&amp;R" DetailColor="O" />
@@ -480,6 +503,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_devouring_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade devouring core" Tile="QEB/Hunt/core_devouring_0.png" ColorString="&amp;m" DetailColor="y" />
@@ -497,6 +521,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_devouring_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade devouring core" Tile="QEB/Hunt/core_devouring_1.png" ColorString="&amp;m" DetailColor="G" />
@@ -514,6 +539,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_devouring_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade devouring core" Tile="QEB/Hunt/core_devouring_2.png" ColorString="&amp;m" DetailColor="C" />
@@ -531,6 +557,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_devouring_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade devouring core" Tile="QEB/Hunt/core_devouring_3.png" ColorString="&amp;m" DetailColor="W" />
@@ -548,6 +575,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_devouring_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade devouring core" Tile="QEB/Hunt/core_devouring_4.png" ColorString="&amp;m" DetailColor="M" />
@@ -565,6 +593,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_devouring_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade devouring core" Tile="QEB/Hunt/core_devouring_5.png" ColorString="&amp;m" DetailColor="O" />
@@ -582,6 +611,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_draconic_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade draconic core" Tile="QEB/Hunt/core_draconic_0.png" ColorString="&amp;O" DetailColor="y" />
@@ -599,6 +629,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_draconic_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade draconic core" Tile="QEB/Hunt/core_draconic_1.png" ColorString="&amp;O" DetailColor="G" />
@@ -616,6 +647,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_draconic_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade draconic core" Tile="QEB/Hunt/core_draconic_2.png" ColorString="&amp;O" DetailColor="C" />
@@ -633,6 +665,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_draconic_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade draconic core" Tile="QEB/Hunt/core_draconic_3.png" ColorString="&amp;O" DetailColor="W" />
@@ -650,6 +683,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_draconic_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade draconic core" Tile="QEB/Hunt/core_draconic_4.png" ColorString="&amp;O" DetailColor="M" />
@@ -667,6 +701,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_draconic_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade draconic core" Tile="QEB/Hunt/core_draconic_5.png" ColorString="&amp;O" DetailColor="O" />
@@ -684,6 +719,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_elemental_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade elemental core" Tile="QEB/Hunt/core_elemental_0.png" ColorString="&amp;C" DetailColor="y" />
@@ -701,6 +737,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_elemental_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade elemental core" Tile="QEB/Hunt/core_elemental_1.png" ColorString="&amp;C" DetailColor="G" />
@@ -718,6 +755,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_elemental_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade elemental core" Tile="QEB/Hunt/core_elemental_2.png" ColorString="&amp;C" DetailColor="C" />
@@ -735,6 +773,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_elemental_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade elemental core" Tile="QEB/Hunt/core_elemental_3.png" ColorString="&amp;C" DetailColor="W" />
@@ -752,6 +791,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_elemental_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade elemental core" Tile="QEB/Hunt/core_elemental_4.png" ColorString="&amp;C" DetailColor="M" />
@@ -769,6 +809,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_elemental_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade elemental core" Tile="QEB/Hunt/core_elemental_5.png" ColorString="&amp;C" DetailColor="O" />
@@ -786,6 +827,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_soul_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade soul core" Tile="QEB/Hunt/core_soul_0.png" ColorString="&amp;M" DetailColor="y" />
@@ -803,6 +845,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_soul_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade soul core" Tile="QEB/Hunt/core_soul_1.png" ColorString="&amp;M" DetailColor="G" />
@@ -820,6 +863,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_soul_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade soul core" Tile="QEB/Hunt/core_soul_2.png" ColorString="&amp;M" DetailColor="C" />
@@ -837,6 +881,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_soul_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade soul core" Tile="QEB/Hunt/core_soul_3.png" ColorString="&amp;M" DetailColor="W" />
@@ -854,6 +899,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_soul_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade soul core" Tile="QEB/Hunt/core_soul_4.png" ColorString="&amp;M" DetailColor="M" />
@@ -871,6 +917,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_soul_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade soul core" Tile="QEB/Hunt/core_soul_5.png" ColorString="&amp;M" DetailColor="O" />
@@ -888,6 +935,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_spatial_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade spatial core" Tile="QEB/Hunt/core_spatial_0.png" ColorString="&amp;B" DetailColor="y" />
@@ -905,6 +953,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_spatial_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade spatial core" Tile="QEB/Hunt/core_spatial_1.png" ColorString="&amp;B" DetailColor="G" />
@@ -922,6 +971,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_spatial_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade spatial core" Tile="QEB/Hunt/core_spatial_2.png" ColorString="&amp;B" DetailColor="C" />
@@ -939,6 +989,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_spatial_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade spatial core" Tile="QEB/Hunt/core_spatial_3.png" ColorString="&amp;B" DetailColor="W" />
@@ -956,6 +1007,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_spatial_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade spatial core" Tile="QEB/Hunt/core_spatial_4.png" ColorString="&amp;B" DetailColor="M" />
@@ -973,6 +1025,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_spatial_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade spatial core" Tile="QEB/Hunt/core_spatial_5.png" ColorString="&amp;B" DetailColor="O" />
@@ -990,6 +1043,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_temporal_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade temporal core" Tile="QEB/Hunt/core_temporal_0.png" ColorString="&amp;W" DetailColor="y" />
@@ -1007,6 +1061,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_temporal_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade temporal core" Tile="QEB/Hunt/core_temporal_1.png" ColorString="&amp;W" DetailColor="G" />
@@ -1024,6 +1079,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_temporal_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade temporal core" Tile="QEB/Hunt/core_temporal_2.png" ColorString="&amp;W" DetailColor="C" />
@@ -1041,6 +1097,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_temporal_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade temporal core" Tile="QEB/Hunt/core_temporal_3.png" ColorString="&amp;W" DetailColor="W" />
@@ -1058,6 +1115,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_temporal_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade temporal core" Tile="QEB/Hunt/core_temporal_4.png" ColorString="&amp;W" DetailColor="M" />
@@ -1075,6 +1133,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_temporal_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade temporal core" Tile="QEB/Hunt/core_temporal_5.png" ColorString="&amp;W" DetailColor="O" />
@@ -1092,6 +1151,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_undead_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade undead core" Tile="QEB/Hunt/core_undead_0.png" ColorString="&amp;y" DetailColor="y" />
@@ -1109,6 +1169,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_undead_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade undead core" Tile="QEB/Hunt/core_undead_1.png" ColorString="&amp;y" DetailColor="G" />
@@ -1126,6 +1187,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_undead_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade undead core" Tile="QEB/Hunt/core_undead_2.png" ColorString="&amp;y" DetailColor="C" />
@@ -1143,6 +1205,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_undead_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade undead core" Tile="QEB/Hunt/core_undead_3.png" ColorString="&amp;y" DetailColor="W" />
@@ -1160,6 +1223,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_undead_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade undead core" Tile="QEB/Hunt/core_undead_4.png" ColorString="&amp;y" DetailColor="M" />
@@ -1177,6 +1241,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_undead_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade undead core" Tile="QEB/Hunt/core_undead_5.png" ColorString="&amp;y" DetailColor="O" />
@@ -1194,6 +1259,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_void_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mortal-grade void core" Tile="QEB/Hunt/core_void_0.png" ColorString="&amp;b" DetailColor="y" />
@@ -1211,6 +1277,7 @@
     <tag Name="QebMatGradeName" Value="mortal" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_void_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="yellow-grade void core" Tile="QEB/Hunt/core_void_1.png" ColorString="&amp;b" DetailColor="G" />
@@ -1228,6 +1295,7 @@
     <tag Name="QebMatGradeName" Value="yellow" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_void_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="mystic-grade void core" Tile="QEB/Hunt/core_void_2.png" ColorString="&amp;b" DetailColor="C" />
@@ -1245,6 +1313,7 @@
     <tag Name="QebMatGradeName" Value="mystic" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_void_3" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="earth-grade void core" Tile="QEB/Hunt/core_void_3.png" ColorString="&amp;b" DetailColor="W" />
@@ -1262,6 +1331,7 @@
     <tag Name="QebMatGradeName" Value="earth" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_void_4" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="heaven-grade void core" Tile="QEB/Hunt/core_void_4.png" ColorString="&amp;b" DetailColor="M" />
@@ -1279,6 +1349,7 @@
     <tag Name="QebMatGradeName" Value="heaven" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="very rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntCore_void_5" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="sovereign-grade void core" Tile="QEB/Hunt/core_void_5.png" ColorString="&amp;b" DetailColor="O" />
@@ -1296,6 +1367,7 @@
     <tag Name="QebMatGradeName" Value="sovereign" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="legendary" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_acid_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser vitriol essence" Tile="QEB/Hunt/ess_acid_0.png" ColorString="&amp;G" DetailColor="g" />
@@ -1312,6 +1384,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_acid_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined vitriol essence" Tile="QEB/Hunt/ess_acid_1.png" ColorString="&amp;G" DetailColor="g" />
@@ -1328,6 +1401,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_acid_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless vitriol essence" Tile="QEB/Hunt/ess_acid_2.png" ColorString="&amp;G" DetailColor="g" />
@@ -1344,6 +1418,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_bolt_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser thunder essence" Tile="QEB/Hunt/ess_bolt_0.png" ColorString="&amp;W" DetailColor="Y" />
@@ -1360,6 +1435,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_bolt_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined thunder essence" Tile="QEB/Hunt/ess_bolt_1.png" ColorString="&amp;W" DetailColor="Y" />
@@ -1376,6 +1452,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_bolt_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless thunder essence" Tile="QEB/Hunt/ess_bolt_2.png" ColorString="&amp;W" DetailColor="Y" />
@@ -1392,6 +1469,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_bone_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser bone-qi essence" Tile="QEB/Hunt/ess_bone_0.png" ColorString="&amp;y" DetailColor="Y" />
@@ -1408,6 +1486,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_bone_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined bone-qi essence" Tile="QEB/Hunt/ess_bone_1.png" ColorString="&amp;y" DetailColor="Y" />
@@ -1424,6 +1503,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_bone_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless bone-qi essence" Tile="QEB/Hunt/ess_bone_2.png" ColorString="&amp;y" DetailColor="Y" />
@@ -1440,6 +1520,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_chain_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser fettering essence" Tile="QEB/Hunt/ess_chain_0.png" ColorString="&amp;K" DetailColor="y" />
@@ -1456,6 +1537,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_chain_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined fettering essence" Tile="QEB/Hunt/ess_chain_1.png" ColorString="&amp;K" DetailColor="y" />
@@ -1472,6 +1554,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_chain_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless fettering essence" Tile="QEB/Hunt/ess_chain_2.png" ColorString="&amp;K" DetailColor="y" />
@@ -1488,6 +1571,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_coin_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser gilded essence" Tile="QEB/Hunt/ess_coin_0.png" ColorString="&amp;W" DetailColor="w" />
@@ -1504,6 +1588,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_coin_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined gilded essence" Tile="QEB/Hunt/ess_coin_1.png" ColorString="&amp;W" DetailColor="w" />
@@ -1520,6 +1605,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_coin_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless gilded essence" Tile="QEB/Hunt/ess_coin_2.png" ColorString="&amp;W" DetailColor="w" />
@@ -1536,6 +1622,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_drop_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser dew essence" Tile="QEB/Hunt/ess_drop_0.png" ColorString="&amp;B" DetailColor="C" />
@@ -1552,6 +1639,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_drop_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined dew essence" Tile="QEB/Hunt/ess_drop_1.png" ColorString="&amp;B" DetailColor="C" />
@@ -1568,6 +1656,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_drop_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless dew essence" Tile="QEB/Hunt/ess_drop_2.png" ColorString="&amp;B" DetailColor="C" />
@@ -1584,6 +1673,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_feather_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser plume essence" Tile="QEB/Hunt/ess_feather_0.png" ColorString="&amp;c" DetailColor="Y" />
@@ -1600,6 +1690,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_feather_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined plume essence" Tile="QEB/Hunt/ess_feather_1.png" ColorString="&amp;c" DetailColor="Y" />
@@ -1616,6 +1707,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_feather_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless plume essence" Tile="QEB/Hunt/ess_feather_2.png" ColorString="&amp;c" DetailColor="Y" />
@@ -1632,6 +1724,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_flame_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser flame essence" Tile="QEB/Hunt/ess_flame_0.png" ColorString="&amp;R" DetailColor="W" />
@@ -1648,6 +1741,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_flame_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined flame essence" Tile="QEB/Hunt/ess_flame_1.png" ColorString="&amp;R" DetailColor="W" />
@@ -1664,6 +1758,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_flame_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless flame essence" Tile="QEB/Hunt/ess_flame_2.png" ColorString="&amp;R" DetailColor="W" />
@@ -1680,6 +1775,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_frost_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser frost essence" Tile="QEB/Hunt/ess_frost_0.png" ColorString="&amp;C" DetailColor="Y" />
@@ -1696,6 +1792,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_frost_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined frost essence" Tile="QEB/Hunt/ess_frost_1.png" ColorString="&amp;C" DetailColor="Y" />
@@ -1712,6 +1809,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_frost_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless frost essence" Tile="QEB/Hunt/ess_frost_2.png" ColorString="&amp;C" DetailColor="Y" />
@@ -1728,6 +1826,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_grain_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser sand-of-hours essence" Tile="QEB/Hunt/ess_grain_0.png" ColorString="&amp;w" DetailColor="W" />
@@ -1744,6 +1843,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_grain_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined sand-of-hours essence" Tile="QEB/Hunt/ess_grain_1.png" ColorString="&amp;w" DetailColor="W" />
@@ -1760,6 +1860,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_grain_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless sand-of-hours essence" Tile="QEB/Hunt/ess_grain_2.png" ColorString="&amp;w" DetailColor="W" />
@@ -1776,6 +1877,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_leaf_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser verdant essence" Tile="QEB/Hunt/ess_leaf_0.png" ColorString="&amp;g" DetailColor="G" />
@@ -1792,6 +1894,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_leaf_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined verdant essence" Tile="QEB/Hunt/ess_leaf_1.png" ColorString="&amp;g" DetailColor="G" />
@@ -1808,6 +1911,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_leaf_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless verdant essence" Tile="QEB/Hunt/ess_leaf_2.png" ColorString="&amp;g" DetailColor="G" />
@@ -1824,6 +1928,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_mite_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser swarm essence" Tile="QEB/Hunt/ess_mite_0.png" ColorString="&amp;G" DetailColor="w" />
@@ -1840,6 +1945,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_mite_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined swarm essence" Tile="QEB/Hunt/ess_mite_1.png" ColorString="&amp;G" DetailColor="w" />
@@ -1856,6 +1962,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_mite_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless swarm essence" Tile="QEB/Hunt/ess_mite_2.png" ColorString="&amp;G" DetailColor="w" />
@@ -1872,6 +1979,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_ray_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser radiant essence" Tile="QEB/Hunt/ess_ray_0.png" ColorString="&amp;Y" DetailColor="W" />
@@ -1888,6 +1996,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_ray_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined radiant essence" Tile="QEB/Hunt/ess_ray_1.png" ColorString="&amp;Y" DetailColor="W" />
@@ -1904,6 +2013,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_ray_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless radiant essence" Tile="QEB/Hunt/ess_ray_2.png" ColorString="&amp;Y" DetailColor="W" />
@@ -1920,6 +2030,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_rock_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser stone essence" Tile="QEB/Hunt/ess_rock_0.png" ColorString="&amp;w" DetailColor="y" />
@@ -1936,6 +2047,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_rock_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined stone essence" Tile="QEB/Hunt/ess_rock_1.png" ColorString="&amp;w" DetailColor="y" />
@@ -1952,6 +2064,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_rock_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless stone essence" Tile="QEB/Hunt/ess_rock_2.png" ColorString="&amp;w" DetailColor="y" />
@@ -1968,6 +2081,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_scale_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser scale-qi essence" Tile="QEB/Hunt/ess_scale_0.png" ColorString="&amp;r" DetailColor="O" />
@@ -1984,6 +2098,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_scale_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined scale-qi essence" Tile="QEB/Hunt/ess_scale_1.png" ColorString="&amp;r" DetailColor="O" />
@@ -2000,6 +2115,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_scale_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless scale-qi essence" Tile="QEB/Hunt/ess_scale_2.png" ColorString="&amp;r" DetailColor="O" />
@@ -2016,6 +2132,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_shard_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser shard essence" Tile="QEB/Hunt/ess_shard_0.png" ColorString="&amp;C" DetailColor="Y" />
@@ -2032,6 +2149,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_shard_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined shard essence" Tile="QEB/Hunt/ess_shard_1.png" ColorString="&amp;C" DetailColor="Y" />
@@ -2048,6 +2166,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_shard_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless shard essence" Tile="QEB/Hunt/ess_shard_2.png" ColorString="&amp;C" DetailColor="Y" />
@@ -2064,6 +2183,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_venom_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser venom essence" Tile="QEB/Hunt/ess_venom_0.png" ColorString="&amp;g" DetailColor="m" />
@@ -2080,6 +2200,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_venom_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined venom essence" Tile="QEB/Hunt/ess_venom_1.png" ColorString="&amp;g" DetailColor="m" />
@@ -2096,6 +2217,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_venom_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless venom essence" Tile="QEB/Hunt/ess_venom_2.png" ColorString="&amp;g" DetailColor="m" />
@@ -2112,6 +2234,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_void_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser void essence" Tile="QEB/Hunt/ess_void_0.png" ColorString="&amp;b" DetailColor="K" />
@@ -2128,6 +2251,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_void_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined void essence" Tile="QEB/Hunt/ess_void_1.png" ColorString="&amp;b" DetailColor="K" />
@@ -2144,6 +2268,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_void_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless void essence" Tile="QEB/Hunt/ess_void_2.png" ColorString="&amp;b" DetailColor="K" />
@@ -2160,6 +2285,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_wisp_0" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="lesser wisp essence" Tile="QEB/Hunt/ess_wisp_0.png" ColorString="&amp;Y" DetailColor="c" />
@@ -2176,6 +2302,7 @@
     <tag Name="QebMatGradeName" Value="lesser" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="common" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_wisp_1" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="refined wisp essence" Tile="QEB/Hunt/ess_wisp_1.png" ColorString="&amp;Y" DetailColor="c" />
@@ -2192,6 +2319,7 @@
     <tag Name="QebMatGradeName" Value="refined" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="uncommon" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntEss_wisp_2" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="peerless wisp essence" Tile="QEB/Hunt/ess_wisp_2.png" ColorString="&amp;Y" DetailColor="c" />
@@ -2208,6 +2336,7 @@
     <tag Name="QebMatGradeName" Value="peerless" />
     <tag Name="QebMatAlignment" Value="any" />
     <tag Name="QebMatRarity" Value="rare" />
+    <part Name="QebCvInsightCore" />
   </object>
   <object Name="QEB_HuntMat_angel_r" Inherits="QEB_HuntBase">
     <part Name="Render" DisplayName="luminous feather" Tile="QEB/Hunt/mat_angel_r.png" ColorString="&amp;Y" DetailColor="W" />

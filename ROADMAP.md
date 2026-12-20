@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.9.0** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.9.1** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -158,7 +158,7 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 |---|---|---|
 | 0.8.2 | Latest Game Update Compatibility | **Released** |
 | 0.9.0 | Human Cultivation Foundations | **Released** |
-| 0.9.1 | Cultivation Scriptures | Planned |
+| 0.9.1 | Cultivation Scriptures | **Released** |
 | 0.9.2 | Spiritual Martial Arts | Planned |
 | 0.9.3 | Living Cultivator World | Planned |
 | 0.9.4 | Body Cultivation | Planned |
@@ -196,17 +196,17 @@ Status: **Released** · Builds on: 0.8.2
 
 ### 0.9.1 - Cultivation Scriptures
 
-Status: **Planned** · Builds on: 0.9.0
+Status: **Released** · Builds on: 0.9.0
 
-- [ ] Complete the cultivation scripture catalogue.
-- [ ] Provide at least one scripture of each grade for every existing cultivation sect.
-- [ ] Provide at least sixteen independent scriptures covering different elements, specialisations and grades.
-- [ ] Give scriptures meaningful identities, benefits, requirements and progression.
-- [ ] Implement learning, changing and mastering scriptures.
-- [ ] Integrate scripture acquisition into sect libraries, merchants, exploration, inheritances and hidden realms.
-- [ ] Connect appropriate existing pills, spiritual cores, herbs and cultivation resources to advancement.
-- [ ] Ensure higher-grade scriptures possess objectively superior cultivation capabilities.
-- [ ] Provide original manual icons, illustrations and descriptions.
+- [x] Complete the cultivation scripture catalogue.
+- [x] Provide at least one scripture of each grade for every existing cultivation sect.
+- [x] Provide at least sixteen independent scriptures covering different elements, specialisations and grades.
+- [x] Give scriptures meaningful identities, benefits, requirements and progression.
+- [x] Implement learning, changing and mastering scriptures.
+- [x] Integrate scripture acquisition into sect libraries, merchants, exploration, inheritances and hidden realms.
+- [x] Connect appropriate existing pills, spiritual cores, herbs and cultivation resources to advancement.
+- [x] Ensure higher-grade scriptures possess objectively superior cultivation capabilities.
+- [x] Provide original manual icons, illustrations and descriptions.
 
 ### 0.9.2 - Spiritual Martial Arts
 
