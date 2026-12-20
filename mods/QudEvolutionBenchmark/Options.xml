@@ -106,6 +106,10 @@
   <option ID="OptionQebCultivationSects" DisplayText="Cultivation sects" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Seven sects (three orthodox, two demonic, two independent) keep compounds in the wilderness. You can discover them, join one (or stay independent forever), take assignments, earn merit and rank, use their services, and enter the hidden realms some of them guard. Sects add places, people and optional services only; nothing is forced and no mutation, ability or evolution rule changes. Turning this off hides the sects, stops patrols, assignments and services and makes the realm gates refuse; the compounds already built stay as scenery, and your standing, rank and merit are kept and return when you turn it back on.</helptext>
   </option>
+  <!-- Human Cultivation (v0.9.0) -->
+  <option ID="OptionQebHumanCultivation" DisplayText="Human cultivation (realms, Qi absorption, breakthroughs and realm power)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Makes the Human Cultivator genotype work: the Cultivate action and screen, breakthroughs through 28 stages, and the realm combat multiplier. Turned off, a Human Cultivator plays as an ordinary human: nothing is multiplied and Cultivate does nothing, but nothing is deleted, and turning it on again resumes exactly where you left off. It never changes Monster characters or any other genotype.</helptext>
+  </option>
   <!-- Creature Indicators -->
   <option ID="OptionQebSectionIndicators" DisplayText="=== Creature Indicators ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
     <helptext>Creature indicators: speech bubbles, health bars and red/green rings drawn over creatures you can see.</helptext>

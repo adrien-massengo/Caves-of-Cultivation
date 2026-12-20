@@ -4,6 +4,18 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.0
+
+- **No human play-test.** Everything described in the changelog was checked with scripted runs of the real game (four launches: the gameplay mod alone, a full restart and load, and both optional companions enabled) and with deterministic simulations. Balance is therefore *calibrated*, not play-tested: the realm multipliers, absorption speed, breakthrough chances and costs may change.
+- **Independent scriptures are Mortal-grade only for now.** The Earth, Sky and Heaven grade independent scriptures exist and can be chosen at the start, but cannot yet be found in the world; sects hand out their own higher scriptures with rank. A way to find them is planned for 0.9.1.
+- **Talent and scripture are chosen in pop-ups on the first turn**, not on a character-creation page. The talent pop-up cannot be dismissed without a choice; *Let fate decide* is its last entry.
+- **The Cultivation screen is built of the game's own pop-ups**, not a custom window. Keyboard and mouse both work; there is no separate window to drag.
+- **Outer disciples need the sect option.** With *Cultivation sects* off, an outer disciple still starts at Early Qi Gathering with the sect's introductory scripture but has no membership (a note in the character's state records this).
+- **Option off means an ordinary human.** All saved values are kept; nothing is converted or lost either way. Existing characters are never converted into Human Cultivators.
+- **Art size.** The new tiles are 16x24 like the game's own; no larger art exists.
+- **Not verified in game:** the default 2.0.211 branch; a human cultivator in a hidden realm; extreme high stages in long fights beyond the scripted damage tests; the higher realms' chance to shrug off negative effects (the code was reviewed and calibrated by simulation, and uses an effect-type call the game marks obsolete but still forwards to its replacement); combinations with other mods that change the player's damage or experience.
+- **A scripted-check mistake worth knowing:** two checks of the launch that restarted the game first failed because the test left a hostile snapjaw beside the character; the game was right to refuse to cultivate. They were repeated after removing it (see the evidence index of the release).
+
 ## Version 0.8.2
 
 - **Compatibility only.** 0.8.2 was checked against Caves of Qud 2.0.213.26 with scripted runs (two launches: DLC on with a Monster and a spider character, DLC off). Spider characters are the game's own and are not part of Monster evolution; the mod does not add anything to them. The default 2.0.211 branch is not verified. Disabling the Diaspora DLC makes the game itself log some blueprint binding errors at start-up (identical with and without this mod).
@@ -96,8 +108,8 @@ human play-through has been done. Please report what you find (see the README).
 
 - **Balance is provisional.** Drop chances, stack sizes and values come from a deterministic table and seeded
   simulations; nobody has play tested them. They may change.
-- **Collect only.** The 287 items have no use yet beyond carrying, looking and trading (the economy is a later
-  milestone). They are not food, not power cells, and grant no mutation.
+- **Collect only (superseded in 0.7.0).** In 0.6.2 the 287 items had no use beyond carrying, looking and trading; since 0.7.0
+  they are the materials of the cultivation economy. They are still not food or power cells, and grant no mutation.
 - **Butchery needs the game's Butchery skill.** The in-game test skipped that check; the skill's own rules apply to
   you.
 - **Old wild creatures reward nothing.** Creatures generated before 0.6.2 carry no provenance mark; only creatures

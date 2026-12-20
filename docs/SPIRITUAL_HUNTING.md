@@ -1,9 +1,10 @@
 # Spiritual hunting (new in 0.6.2)
 
 Wild cultivation Monsters (the creatures of the [Living Cultivation World](WORLD_SPAWNING.md)) now leave spiritual
-remains and materials when they die. This is the foundation of the later cultivation economy; in 0.6.2 the items can be
-collected, carried, looked at and traded, **and nothing consumes them yet** (no alchemy, pills, refinement, shops or
-sects). Their descriptions say so.
+remains and materials when they die. This is the foundation of the cultivation economy. Since 0.7.0 these items are the ingredients and
+materials of alchemy, spiritual medicine, treasure forging and equipment refinement (see
+[CULTIVATION_ECONOMY.md](CULTIVATION_ECONOMY.md)); they can also be carried, looked at and traded. In 0.6.2, when they
+were introduced, nothing consumed them yet.
 
 ## What you can find
 

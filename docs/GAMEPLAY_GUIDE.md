@@ -153,7 +153,7 @@ them. Look at a creature to read its techniques. See [CULTIVATION_COMBAT.md](CUL
 
 Wild Monsters now leave spiritual remains and, by lineage, stage and affinity, cores and materials. Higher-stage kills
 reward more; the sovereign-grade cores come from fifth-stage forms only. Butcher remains with the game's Butchery
-skill for the lineage's remnant material. Nothing uses the items yet. See [SPIRITUAL_HUNTING.md](SPIRITUAL_HUNTING.md).
+skill for the lineage's remnant material. Since 0.7.0 the items are ingredients and materials of the cultivation economy ([CULTIVATION_ECONOMY.md](CULTIVATION_ECONOMY.md)). See [SPIRITUAL_HUNTING.md](SPIRITUAL_HUNTING.md).
 
 ## Options
 

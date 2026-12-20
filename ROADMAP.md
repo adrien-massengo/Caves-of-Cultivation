@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.8.2** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.9.0** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -156,8 +156,8 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 
 | Version | Release | Status |
 |---|---|---|
-| 0.8.2 | Latest Game Update Compatibility | In development |
-| 0.9.0 | Human Cultivation Foundations | In development |
+| 0.8.2 | Latest Game Update Compatibility | **Released** |
+| 0.9.0 | Human Cultivation Foundations | **Released** |
 | 0.9.1 | Cultivation Scriptures | Planned |
 | 0.9.2 | Spiritual Martial Arts | Planned |
 | 0.9.3 | Living Cultivator World | Planned |
@@ -169,30 +169,30 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 
 ### 0.8.2 - Latest Game Update Compatibility
 
-Status: **In development** · Builds on: 0.8.1
+Status: **Released** · Builds on: 0.8.1
 
-- [ ] Verify the current Steam branch, build, game version, Unity version and DLC state.
-- [ ] Correct mod compilation, runtime and integration incompatibilities.
-- [ ] Protect newly introduced native content.
-- [ ] Maintain optional Diaspora support.
-- [ ] Update version compatibility documentation.
+- [x] Verify the current Steam branch, build, game version, Unity version and DLC state.
+- [x] Correct mod compilation, runtime and integration incompatibilities.
+- [x] Protect newly introduced native content.
+- [x] Maintain optional Diaspora support.
+- [x] Update version compatibility documentation.
 
 ### 0.9.0 - Human Cultivation Foundations
 
-Status: **In development** · Builds on: 0.8.2
+Status: **Released** · Builds on: 0.8.2
 
-- [ ] Add a distinct playable Human Cultivator character type.
-- [ ] Implement mortal inheritance, wandering cultivator and outer disciple origins.
-- [ ] Integrate all seven existing cultivation sects into disciple character creation.
-- [ ] Implement four spiritual talent grades.
-- [ ] Implement the Cultivation skill and active spiritual energy absorption.
-- [ ] Establish cultivation scripture data structures and basic starter scriptures.
-- [ ] Implement all seven major cultivation realms and their four minor realms.
-- [ ] Implement exponential realm-based power progression.
-- [ ] Provide a dedicated cultivation interface.
-- [ ] Implement save-safe progression.
-- [ ] Produce original art for all new content.
-- [ ] Redesign the public README.
+- [x] Add a distinct playable Human Cultivator character type.
+- [x] Implement mortal inheritance, wandering cultivator and outer disciple origins.
+- [x] Integrate all seven existing cultivation sects into disciple character creation.
+- [x] Implement four spiritual talent grades.
+- [x] Implement the Cultivation skill and active spiritual energy absorption.
+- [x] Establish cultivation scripture data structures and basic starter scriptures.
+- [x] Implement all seven major cultivation realms and their four minor realms.
+- [x] Implement exponential realm-based power progression.
+- [x] Provide a dedicated cultivation interface.
+- [x] Implement save-safe progression.
+- [x] Produce original art for all new content.
+- [x] Redesign the public README.
 
 ### 0.9.1 - Cultivation Scriptures
 

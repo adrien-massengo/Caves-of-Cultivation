@@ -15,6 +15,8 @@ animations are Windows-only).
 
 ## The Diaspora DLC
 
+*0.9.0:* adds a second genotype (Human Cultivator), new data files (stage and scripture catalogue, items, skills, populations) and a damage hook on the player's creature damage events, all additive; nothing of the base game, the DLC or the Monster genotype is overridden. The game version 1.2 code path is the tested one; game version 1.0 (2.0.211) is not compiled or run. Compiles with the DLC on and off; run with the DLC on, with the gameplay mod alone, and with both optional companions. Mods that change the player's damage, experience or the genotype list may conflict.
+
 *0.8.2:* the Diaspora feature patch of 17 December 2026 (game 2.0.213.26, Steam build 27485304) added playable spiders, presets and mutation changes. No change to Caves of Cultivation was needed: it compiles with the DLC on and off, every game member it calls still exists, and the spider genotype (a native Diaspora genotype) is left as the game ships it, with its own player art. Checked in the real game with a Monster character, a spider character, and with the DLC disabled.
 
 *0.8.1:* two data files changed. The patrol slot is now also merged into six surface population tables (hills and desert canyon sectors, salt desert sector, flower fields, jungle and salt marsh zone globals), all in the base game and not in the DLC; the sect people's blueprints now inherit the base game's own "exclude from dynamic encounters" tag. A complete run (new game, sect services, realm, save, restart) was made with the Diaspora DLC switched off in a disposable profile; the ordinary profile was not used for tests.

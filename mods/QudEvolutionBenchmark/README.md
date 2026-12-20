@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.8.2
+# Caves of Cultivation 0.9.0
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,20 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.9.0 - Human Cultivation Foundations
+
+A second playable kind of character: the **Human Cultivator** genotype. It is an ordinary human (normal body, equipment, skills, experience and skill points; no mutations, no cybernetics) who walks the cultivation path.
+
+- **Nine origins**: *Mortal with Inheritance* (starts Early Mortal with a family scripture and keepsake), *Wandering Cultivator* (starts Early Qi Gathering with an independent scripture) and an *Outer Disciple* of each of the seven sects (starts Early Qi Gathering as a real member: rank, merit, token and services are the sect's own).
+- **Four spiritual talents** (Mortal, Earth, Sky, Heaven; choose or leave it to fate): each is strictly better than the one below in absorption, capacity and breakthrough chance, and none limits how far you can go.
+- **33 original scriptures** in four grades; sect scriptures are entrusted to members at rank 2, 3 and 4; independent ones are chosen at the start or found.
+- **Cultivate** is a real action that spends turns absorbing Qi into spiritual energy and refining it into Progress. A breakthrough needs Progress for the stage *and* spiritual energy to pay for it; between realms it also needs a character level and can fail.
+- **28 stages** (seven realms x Early/Middle/High/Peak, Mortal to Mahayana). Power is exponential: each realm multiplies your blows by 12 against lower-realm creatures; equal realms fight exactly as the base game does.
+- **Alt+C** (or the inventory screen's "Cultivation" entry) opens the Cultivation screen.
+- Option "Human cultivation" turns all of it off without deleting anything; Monsters and every other genotype are unchanged.
+
+Not in this release (planned): techniques, body cultivation, cultivator NPCs, artifacts, hidden realms, further art for companions. See the project roadmap.
 
 ## 0.8.2 - Compatibility with Caves of Qud 2.0.213.26
 

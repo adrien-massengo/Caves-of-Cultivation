@@ -51,4 +51,8 @@
   <command ID="QebCultivationEconomy" DisplayText="Cultivation Economy: alchemy, medicine, treasures and refinement" Category="Adventuring" Layer="Adventure" Auto="Down">
     <keyboardBind Key="a" Modifier="alt" />
   </command>
+  <!-- v0.9.0 Cultivation screen (QebCvUi.cs). Alt+C is unbound in every layer of the base game (base Commands.xml, VERIFIED_LOCAL 2026-12-20: Alt is bound only to numpad/arrow movement and Alt+Enter). -->
+  <command ID="QebCvOpen" DisplayText="Cultivation: open the Cultivation screen (Human Cultivators)" Category="Adventuring" Layer="Adventure" Auto="Down">
+    <keyboardBind Key="c" Modifier="alt" />
+  </command>
 </commands>

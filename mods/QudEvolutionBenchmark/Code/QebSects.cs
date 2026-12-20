@@ -420,6 +420,32 @@ namespace QudEvolutionBenchmark
             return true;
         }
 
+        /// <summary>v0.9.0: the Human Cultivator "Outer disciple" origin begins as a real outer disciple. Mirrors Initiate (same state keys, the
+        /// same admission reputation, rival shift, token and journal line) without the entrance trial. Idempotent: a character who already
+        /// belongs to this sect gets nothing again; one who belongs to another sect is refused.</summary>
+        public static bool Enroll(GameObject player, QebSectDef s, out string refusal)
+        {
+            refusal = null;
+            if (G == null || s == null) { refusal = "No game."; return false; }
+            if (!Enabled()) { refusal = "Cultivation sects are turned off in the options."; return false; }
+            if (Member() == s.Id) return true;
+            if (Member().Length > 0) { refusal = "Already a member of another sect."; return false; }
+            G.SetStringGameState(KMember, s.Id); G.SetIntGameState(KRank, 1); G.SetIntGameState(KMerit, 0); G.SetStringGameState(KApplicant, "");
+            G.RemoveStringGameState(KAssign);
+            Discover(s.Id, "enrolment");
+            Rep(s.Faction, JoinRepGrant, "because you began as an outer disciple");
+            foreach (var o in All)
+            {
+                if (o.Id == s.Id) continue;
+                if ((s.Orientation == "orthodox" && o.Orientation == "demonic") || (s.Orientation == "demonic" && o.Orientation == "orthodox"))
+                    if (G.GetIntGameState(KRival + o.Id, 0) == 0) { G.SetIntGameState(KRival + o.Id, 1); Rep(o.Faction, RivalRepShift, "because you joined their rival"); }
+            }
+            GiveToken(player, s);
+            Joins++; Sync();
+            try { JournalAPI.AddAccomplishment("You began your path as an " + RankName(s, 1) + " of " + s.Name + ".", null, null, null, "general", MuralCategory.Generic, MuralWeight.Low, null, -1L, true); } catch (Exception) { }
+            return true;
+        }
+
         public static void GiveToken(GameObject player, QebSectDef s)
         {
             if (CountItem(player, s.Token) > 0) return;
@@ -451,6 +477,7 @@ namespace QudEvolutionBenchmark
             text = AdvanceBlock(player, s); if (text != null) return false;
             int next = Rank() + 1;
             G.SetIntGameState(KRank, next); Advances++;
+            try { QebCvStart.OnRank(player, s, next); } catch (Exception x) { MetricsManager.LogError("QebCvStart.OnRank: " + x); }
             text = "You are raised to " + RankName(s, next) + " of " + s.Name + ".";
             try { JournalAPI.AddAccomplishment("You rose to " + RankName(s, next) + " of " + s.Name + ".", null, null, null, "general", MuralCategory.Generic, MuralWeight.Low, null, -1L, true); } catch (Exception) { }
             return true;

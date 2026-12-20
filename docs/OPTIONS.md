@@ -50,6 +50,14 @@ both, the item art and the player and NPC equipment.
 
 Turning it off stops herbs, formula slips and other economy goods from being generated in zones, containers and shops created afterwards, and closes the **Alt+A** menu. Items, learned formulae and refinements you already have keep working; the option never deletes or grants anything. See [CULTIVATION_ECONOMY.md](CULTIVATION_ECONOMY.md).
 
+## Human cultivation (new in 0.9.0)
+
+| Option | ID | Values | Default |
+|---|---|---|---|
+| Human cultivation (realms, Qi absorption, breakthroughs and realm power) | `OptionQebHumanCultivation` | Yes / No | Yes |
+
+Turned off, a Human Cultivator plays as an ordinary human: nothing is multiplied, Cultivate and breakthroughs refuse, and the Cultivation screen only explains that the feature is off. Every saved value (stage, progress, spiritual energy, scripture, talent) is kept and works again when the option is turned on. The option never changes characters that are not Human Cultivators. See [HUMAN_CULTIVATION.md](HUMAN_CULTIVATION.md).
+
 ## Cultivation Sects (new in 0.8.0; behaviour confirmed in 0.8.1)
 
 Verified on the real game: switching it off hides services and stops patrols without deleting anything (membership, rank, merit, compounds stay), the way back from a realm stays open, and switching it on restores everything without duplicates.
