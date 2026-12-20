@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.8.1** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.8.2** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -148,3 +148,130 @@ A checked box means the feature has shipped. Checked boxes marked *(partly obser
 - [x] Sects tied into factions, combat, hunting and the economy.
 - [x] Player freedom and Monster evolution preserved (joining is optional, nothing grants or removes a mutation).
 - [x] An interconnected cultivation world without compromising game stability *(no native world generation is replaced; see the limitations)*.
+
+<!-- BEGIN CYCLE-HC -->
+## Human Cultivation roadmap (planned)
+
+Next: a playable Human Cultivator path beside the Monster evolution, built up over the milestones below. Only the milestones marked Released have shipped; the rest is planned and may change.
+
+| Version | Release | Status |
+|---|---|---|
+| 0.8.2 | Latest Game Update Compatibility | In development |
+| 0.9.0 | Human Cultivation Foundations | In development |
+| 0.9.1 | Cultivation Scriptures | Planned |
+| 0.9.2 | Spiritual Martial Arts | Planned |
+| 0.9.3 | Living Cultivator World | Planned |
+| 0.9.4 | Body Cultivation | Planned |
+| 0.9.5 | Spiritual Arsenal | Planned |
+| 0.9.6 | Ancient Inheritances | Planned |
+| 0.9.7 | The Great Cultivation Overhaul | Planned |
+| 1.0.0 | Caves of Cultivation | Planned |
+
+### 0.8.2 - Latest Game Update Compatibility
+
+Status: **In development** · Builds on: 0.8.1
+
+- [ ] Verify the current Steam branch, build, game version, Unity version and DLC state.
+- [ ] Correct mod compilation, runtime and integration incompatibilities.
+- [ ] Protect newly introduced native content.
+- [ ] Maintain optional Diaspora support.
+- [ ] Update version compatibility documentation.
+
+### 0.9.0 - Human Cultivation Foundations
+
+Status: **In development** · Builds on: 0.8.2
+
+- [ ] Add a distinct playable Human Cultivator character type.
+- [ ] Implement mortal inheritance, wandering cultivator and outer disciple origins.
+- [ ] Integrate all seven existing cultivation sects into disciple character creation.
+- [ ] Implement four spiritual talent grades.
+- [ ] Implement the Cultivation skill and active spiritual energy absorption.
+- [ ] Establish cultivation scripture data structures and basic starter scriptures.
+- [ ] Implement all seven major cultivation realms and their four minor realms.
+- [ ] Implement exponential realm-based power progression.
+- [ ] Provide a dedicated cultivation interface.
+- [ ] Implement save-safe progression.
+- [ ] Produce original art for all new content.
+- [ ] Redesign the public README.
+
+### 0.9.1 - Cultivation Scriptures
+
+Status: **Planned** · Builds on: 0.9.0
+
+- [ ] Complete the cultivation scripture catalogue.
+- [ ] Provide at least one scripture of each grade for every existing cultivation sect.
+- [ ] Provide at least sixteen independent scriptures covering different elements, specialisations and grades.
+- [ ] Give scriptures meaningful identities, benefits, requirements and progression.
+- [ ] Implement learning, changing and mastering scriptures.
+- [ ] Integrate scripture acquisition into sect libraries, merchants, exploration, inheritances and hidden realms.
+- [ ] Connect appropriate existing pills, spiritual cores, herbs and cultivation resources to advancement.
+- [ ] Ensure higher-grade scriptures possess objectively superior cultivation capabilities.
+- [ ] Provide original manual icons, illustrations and descriptions.
+
+### 0.9.2 - Spiritual Martial Arts
+
+Status: **Planned** · Builds on: 0.9.1
+
+- [ ] Implement offensive, defensive, evasive and movement spiritual techniques, each with an elemental or conceptual affinity that influences its mechanics.
+- [ ] At least eight techniques per existing cultivation sect, every category and grade represented in each sect library.
+- [ ] At least thirty-two additional techniques obtainable independently throughout the world.
+- [ ] Mortal, Earth, Sky and Heaven quality grades; higher grades categorically superior; strength grows substantially with realm.
+- [ ] Spiritual energy costs, mastery, cooldowns, acquisition, appropriate targeting and counterplay.
+- [ ] Reuse the Celestial Effects architecture; distinctive animations where needed.
+
+### 0.9.3 - Living Cultivator World
+
+Status: **Planned** · Builds on: 0.9.2
+
+- [ ] Add wild and civilised human cultivator NPCs: wandering cultivators, outer and inner disciples, elders, sect masters, rogue cultivators and independent specialists.
+- [ ] Integrate them into territories, settlements, wilderness encounters and sect populations; population rarity decreases steeply with realm.
+- [ ] Use the player cultivation rules for NPC combat; realm-aware combat decisions and technique AI.
+- [ ] Suitable scriptures, techniques, equipment, talents and faction relations; no high-realm concentrations in early regions.
+- [ ] Original NPC sprites, portraits and equipment artwork.
+
+### 0.9.4 - Body Cultivation
+
+Status: **Planned** · Builds on: 0.9.3
+
+- [ ] A parallel physical cultivation system: spiritual, body and dual cultivators.
+- [ ] Graded body refinement methods, body tempering stages and materials; strength, toughness, regeneration, stamina and resistance.
+- [ ] Integrate beast blood, medicinal baths, pills and existing hunting materials.
+- [ ] The Iron Mountain Body Temple becomes a major centre of body cultivation; dual cultivation balanced by investment, not prohibition.
+- [ ] Visual effects and interface panels.
+
+### 0.9.5 - Spiritual Arsenal
+
+Status: **Planned** · Builds on: 0.9.4
+
+- [ ] At least sixty spiritual weapons, artifacts and treasures (swords, spears, sabres, defensive treasures, talismans, flying swords, specialised tools).
+- [ ] Quality grades and realm-dependent effectiveness; activation, spiritual energy use and requirements.
+- [ ] Expand forging and refinement and the cultivation economy while preserving profitability for alchemists, refiners and artifact makers.
+- [ ] Original inventory icons, equipped sprites, descriptions and animations.
+
+### 0.9.6 - Ancient Inheritances
+
+Status: **Planned** · Builds on: 0.9.5
+
+- [ ] At least eight original hidden realms (tombs, elemental sanctuaries, ruined sects, forbidden lands, legendary inheritances) across difficulty ranges; all existing realms preserved.
+- [ ] Guardians, rare scriptures, techniques, treasures and unique rewards; realm requirements, discovery mechanisms and safe return paths.
+- [ ] The most valuable inheritances are challenging and rare.
+- [ ] Original environmental artwork, guardians and visual identities.
+
+### 0.9.7 - The Great Cultivation Overhaul
+
+Status: **Planned** · Builds on: 0.9.6
+
+- [ ] Integrate human cultivation, monster evolution, body cultivation, techniques, sects, hunting, artifacts and the economy.
+- [ ] Review relative human and monster power, rarity, accessibility, advancement speed and resource consumption; improve high-realm combat and visual integration.
+- [ ] Resolve cross-system defects; improve interface readability and onboarding; carefully scoped integration verification.
+
+### 1.0.0 - Caves of Cultivation
+
+Status: **Planned** · Builds on: 0.9.7
+
+- [ ] Final release preparation; resolve release-blocking defects; review game-update compatibility.
+- [ ] Complete public player guides and installation documentation.
+- [ ] Professional showcase and feature presentation.
+- [ ] Publish a reproducible release with accurate compatibility and testing claims.
+
+<!-- END CYCLE-HC -->

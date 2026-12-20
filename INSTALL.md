@@ -1,7 +1,7 @@
 # Installing Caves of Cultivation
 
 Caves of Cultivation is an unofficial fan mod. You need your own copy of Caves of Qud (tested build
-**2.0.213.22** on the opt-in `diaspora` Steam branch, with or without the Diaspora DLC; on the default branch the
+**2.0.213.26** on the opt-in `diaspora` Steam branch, with or without the Diaspora DLC; on the default branch the
 mod runs the 0.6.1 rules (checked against that build, not run in game); Windows). Nothing here replaces or patches a game file.
 
 ## 1. Before you start
@@ -62,7 +62,7 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 1. Start Caves of Qud.
 2. **Options → Mods**: tick **Enable mods** and **Allow scripting mods** (the game warns that scripting mods may
    contain code; all three mods of this project are C# mods that the game compiles at start-up). Restart if asked.
-3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.8.1), and
+3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.8.2), and
    if you want them *QEB Celestial Effects* (0.5.4), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.7.0).
 4. Restart the game. If a mod shows a compile error, see "Troubleshooting".
 5. **New Game → Monster**, then choose a species.
@@ -99,6 +99,8 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 Quit the game, back up your saves, delete the old `Mods/QudEvolutionBenchmark` folder (and the optional folders
 you update), and extract the new ZIPs. Never merge old and new files. Read the [CHANGELOG](CHANGELOG.md) for save
 notes before loading an existing Monster character.
+
+Updating to 0.8.2: replace `Mods/QudEvolutionBenchmark` with the 0.8.2 folder (the companions are unchanged). Saves load unchanged. To go back, restore the 0.8.1 folder from the Releases page, outside a hidden realm and after backing up saves.
 
 Updating to 0.8.1: replace `Mods/QudEvolutionBenchmark` with the 0.8.1 folder (the companions are unchanged). Saves load unchanged. To go back, restore the 0.8.0 folder from the Releases page, outside a hidden realm and after backing up saves.
 

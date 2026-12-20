@@ -9,8 +9,10 @@ supernatural abilities, Dao Domains and elemental shader animations.
 
 <p align="center"><img src="mods/QudEvolutionBenchmark/Title/QebTitleCavesOfCultivation.png" alt="Caves of Cultivation title art" width="720"></p>
 
-> **Status: release 0.8.1.** It passed automated engine checks and scripted in-game checks on Windows.
+> **Status: release 0.8.2.** It passed automated engine checks and scripted in-game checks on Windows.
 > Back up your saves before installing.
+>
+> **0.8.2 is a compatibility release** for the Diaspora feature patch of 17 December 2026 (Caves of Qud 2.0.213.26, playable spiders). It changes no content; saves load unchanged.
 >
 > **0.8.1 is a corrective release for 0.8.0**: sect patrols now really appear on the surface inside their territory, sect people can no longer be drawn as random strangers by the game's own encounter generators, and the remaining 0.8.0 checks (the Azure Sword Tomb and the Nine Springs Hollow entered and left through their gates, a save made inside a realm and loaded again after a full restart, regional influence, a profitable sect trade, the legendary windup, the option switched off and on, a Diaspora-off run) were completed on the real game. Nothing new was added. See the [CHANGELOG](CHANGELOG.md).
 >
@@ -130,6 +132,7 @@ releases for the game's Diaspora update and did not change this plan):
 | 0.7.1 | Cultivation Professions and Economic Rebalancing | profitable alchemy, artifact making and refinement within the native trade rules (intermediate release) | **Released** |
 | 0.8.0 | Cultivation Sects | orthodox, demonic and independent sects with territories, ranks and services; hidden realms and legendary encounters | **Released** |
 | 0.8.1 | Final Integration and Reliability | corrective release: surface patrols, sect people excluded from random encounters, remaining native verification (no new features) | **Released** (intermediate release) |
+| 0.8.2 | Latest Game Update Compatibility | compatibility with Caves of Qud 2.0.213.26 (no new features) | **Released** (intermediate release) |
 
 The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
 
@@ -141,7 +144,7 @@ The full feature checklist of each milestone is in [ROADMAP.md](ROADMAP.md).
 
 | Folder | Mod (install folder name) | Required? |
 |---|---|---|
-| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.8.1 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
+| `mods/QudEvolutionBenchmark/` | the gameplay mod, version 0.8.2 (mod ID `qeb.mod.evolutionbenchmark`) | **yes** |
 | `mods/QebCelestialFx/` | Celestial Effects, the elemental shader animations, version 0.5.4.1 (`qeb.fx.celestial`) | optional; needs Qud Shader Library |
 | `mods/QebXuanhuanVisual/` | Xuanhuan Visual Overhaul, version 0.7.0 (`qeb.visual.xuanhuan`) | optional |
 | `fx/` | shader sources of the effects mod and the Unity editor script that builds its shader bundle | for building only |
@@ -176,7 +179,7 @@ Effects simply stays idle and the gameplay mod plays its own simpler tile effect
 
 ## Compatibility and limitations
 
-- Tested with **Caves of Qud 2.0.213.22** (game version 1.2, the opt-in `diaspora` Steam branch) on **Windows
+- Tested with **Caves of Qud 2.0.213.26** (game version 1.2, the opt-in `diaspora` Steam branch) on **Windows
   10**, with the game's **Direct3D 11** renderer, with the Diaspora DLC enabled and disabled. On the default branch
   (game version 1.0, 2.0.211.58) the mods run the 0.6.1 rules for everything game-specific; the code was reviewed
   against that build's decompiled sources, but **0.6.1.6, 0.6.2, 0.6.3, 0.6.3.1, 0.6.4 and 0.6.5 were not compiled or run there** (on that branch the 0.6.3 combat AI and the 0.6.4 societies are compiled out and wild creatures behave as in 0.6.2).

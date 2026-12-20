@@ -4,7 +4,7 @@
 
 | Caves of Qud | Steam branch | Caves of Cultivation code | Tested |
 |---|---|---|---|
-| **2.0.213.22** (game version 1.2) | `diaspora` (opt-in) | 2.0.213 code path | yes: Diaspora DLC enabled, DLC disabled, companions absent |
+| **2.0.213.26** (game version 1.2) | `diaspora` (opt-in) | 2.0.213 code path | yes: Diaspora DLC enabled, DLC disabled, companions absent |
 | 2.0.211.58 (game version 1.0) | default | the 0.6.1 code for everything game-specific; the Spiritual Hunting code (0.6.2) has no version-specific branch; the Cultivation Combat AI (0.6.3) is compiled out there (inert stub) | reviewed against that build's decompiled sources only. **Not compiled and not run in game**: 0.6.1.5 did not compile there, and neither the fix in 0.6.1.6 nor 0.6.2 has been verified on this build |
 | anything else | — | — | untested |
 
@@ -14,6 +14,8 @@ is always off on 1.0) are shared. Platform: Windows 10, Direct3D 11 (the shader
 animations are Windows-only).
 
 ## The Diaspora DLC
+
+*0.8.2:* the Diaspora feature patch of 17 December 2026 (game 2.0.213.26, Steam build 27485304) added playable spiders, presets and mutation changes. No change to Caves of Cultivation was needed: it compiles with the DLC on and off, every game member it calls still exists, and the spider genotype (a native Diaspora genotype) is left as the game ships it, with its own player art. Checked in the real game with a Monster character, a spider character, and with the DLC disabled.
 
 *0.8.1:* two data files changed. The patrol slot is now also merged into six surface population tables (hills and desert canyon sectors, salt desert sector, flower fields, jungle and salt marsh zone globals), all in the base game and not in the DLC; the sect people's blueprints now inherit the base game's own "exclude from dynamic encounters" tag. A complete run (new game, sect services, realm, save, restart) was made with the Diaspora DLC switched off in a disposable profile; the ordinary profile was not used for tests.
 

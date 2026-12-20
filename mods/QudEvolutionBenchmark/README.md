@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.8.1
+# Caves of Cultivation 0.8.2
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,10 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.8.2 - Compatibility with Caves of Qud 2.0.213.26
+
+A compatibility release for the Diaspora feature patch of 17 December 2026 (Steam build 27485304, game 2.0.213.26, which adds playable spiders, new preset characters and mutation changes). It adds and changes no content and no rule: the native spider genotype, its subtypes and art, the new presets and the new items stay exactly as the game ships them, every native genotype stays available, and the Diaspora DLC remains optional. The mod compiled against the new game without a source change; this release records that result, and the new build was checked in the real game (Monster and Diaspora spider characters, DLC on and off). Saves of 0.8.1 and earlier load unchanged.
 
 ## 0.8.1 - Final integration and reliability
 

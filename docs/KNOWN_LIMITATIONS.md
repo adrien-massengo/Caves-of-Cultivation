@@ -1,8 +1,12 @@
 # Known limitations
 
-Tested setup: Caves of Qud **2.0.213.22** (`diaspora` branch, Diaspora DLC on and off), Windows 10, the game's Direct3D 11 renderer, mods installed in a
+Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on and off), Windows 10, the game's Direct3D 11 renderer, mods installed in a
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
+
+## Version 0.8.2
+
+- **Compatibility only.** 0.8.2 was checked against Caves of Qud 2.0.213.26 with scripted runs (two launches: DLC on with a Monster and a spider character, DLC off). Spider characters are the game's own and are not part of Monster evolution; the mod does not add anything to them. The default 2.0.211 branch is not verified. Disabling the Diaspora DLC makes the game itself log some blueprint binding errors at start-up (identical with and without this mod).
 
 ## Version 0.8.1
 
