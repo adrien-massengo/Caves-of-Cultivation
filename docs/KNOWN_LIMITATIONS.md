@@ -4,6 +4,20 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.2
+
+- **No human play-test.** Everything was checked with scripted runs of the real game (seven launches: new characters, every technique cast natively, libraries, study, tables, real 0.9.1 saves and a complete restart) and with deterministic checks (unit assertions, static checks, a combat simulation over every grade and realm). Balance has not been judged by a person; the numbers are consistent, not tuned by play.
+- **Saves written by 0.9.2 are not meant to be opened by 0.9.1.** Going back is not supported and was not tested; unknown parts are dropped by the game. Back up your saves before updating. Saves from 0.9.1 and earlier load in 0.9.2.
+- **Hidden realms were not entered in the scripted runs.** The game's own stocking hooks for the guardian and coffer manuals were called directly and verified; the walk through each realm is not part of this release's evidence.
+- **Technique abilities target by the game's usual picker for the player.** Non-player cultivators do not use techniques yet (0.9.3 plans that); the engine takes any actor but has only been run for the player.
+- **Harmful side effects are ordinary negative effects**, so the realm resistance of 0.9.1 applies to them: a creature of a higher realm shrugs them off more often. The strike itself always lands as damage.
+- **An existing character without a technique** (a 0.9.1 save) is offered the starting technique on its first turn; dismissing that pop-up asks again on the next turn.
+- **An injury stops a study silently.** A hurt stops the study and keeps its progress (checked in game), but the game printed no "you stop studying" line in the scripted run; an approaching enemy does print its message.
+- **Blink may cross a see-through obstacle.** A blink needs a visible destination or a clear line; a visible cell behind a see-through solid object (glass, for example) is accepted. The destination itself is always validated (no gate, door, stairs, hazard or zone edge). Not exercised in game.
+- **A technique that is not on the loadout has no cooldown** (the cooldown lives on the ability bar entry); taking it off and putting it back keeps the cooldown that was left.
+- **Four independent Heaven techniques are very rare.** They are offered only by the legendary stock of a hero scribe (3% each when that stock is rolled); they are reachable but you may play a long time without meeting them.
+- **Not verified in game:** the default 2.0.211 branch, a long play-through, techniques combined with other mods that change damage, movement or ability bars.
+
 ## Version 0.9.1
 
 - **No human play-test.** Everything was checked with scripted runs of the real game (five launches: new characters, real 0.9.0 saves, and a complete restart with a new save) and with deterministic checks (864 unit assertions, 54 static checks). Balance is *calibrated*, not play-tested: study times, mastery thresholds, grade multipliers and the chances in the scripture ledger may change.

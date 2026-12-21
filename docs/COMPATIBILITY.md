@@ -45,6 +45,7 @@ animations are Windows-only).
 
 ## Saves
 
+- 0.9.2 adds a companion part (`QebMartial`) for the techniques a character knows, its loadout, mastery and study progress, a part on each technique manual, and small effect classes for active guards and the like. No saved field of an existing part changed (compared with the released 0.9.1 archive by an automated check); a 0.9.1 save has no martial part and receives one on its first turn. Going back to 0.9.1 with a 0.9.2 save is not supported.
 - 0.6.4 stores the list of discovered societies (one string), up to twelve small gain counters and one flag on each creature that has been counted; faction visibility is the game's own saved field. Older saves load with the societies hidden and the reputation values untouched (an idempotent migration runs on load). Going back to 0.6.3.1 leaves discovered societies listed in the reputation screen with their standing; nothing else remains.
 - 0.6.3.1 adds nothing to saves (it changes only how combat actions are executed and who may be harmed).
 - 0.6.3 adds no save field of its own: the only new stored data is one int property (`QebNpcAtt`) on a wild creature that has joined a fight; the techniques it uses are ordinary mutation parts of this mod. Wild creatures from older saves attach them on their first fight. Switching the option off or removing the mod leaves nothing else behind.

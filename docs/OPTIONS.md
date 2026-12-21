@@ -58,6 +58,14 @@ Turning it off stops herbs, formula slips and other economy goods from being gen
 
 Turned off, a Human Cultivator plays as an ordinary human: nothing is multiplied, Cultivate and breakthroughs refuse, and the Cultivation screen only explains that the feature is off. Every saved value (stage, progress, spiritual energy, scripture, talent) is kept and works again when the option is turned on. The option never changes characters that are not Human Cultivators. See [HUMAN_CULTIVATION.md](HUMAN_CULTIVATION.md).
 
+## Spiritual martial arts (new in 0.9.2)
+
+| Option | ID | Values | Default |
+|---|---|---|---|
+| Spiritual Martial Arts (techniques, manuals, the martial arts screen) | `OptionQebSpiritualMartialArts` | Yes / No | Yes |
+
+Included in the Integrated preset. Turned off, techniques refuse to be used (the abilities stay on the bar with the reason), the Spiritual martial arts screen only explains that the option is off, and manuals cannot be studied; learned techniques, mastery and manuals in your pack are kept and work again when the option is turned back on. It needs *Human cultivation* to be on. Details: [MARTIAL_ARTS.md](MARTIAL_ARTS.md).
+
 ## Cultivation Sects (new in 0.8.0; behaviour confirmed in 0.8.1)
 
 Verified on the real game: switching it off hides services and stops patrols without deleting anything (membership, rank, merit, compounds stay), the way back from a realm stays open, and switching it on restores everything without duplicates.

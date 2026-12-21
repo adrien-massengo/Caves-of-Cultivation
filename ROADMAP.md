@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.9.1** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.9.2** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -159,7 +159,7 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 | 0.8.2 | Latest Game Update Compatibility | **Released** |
 | 0.9.0 | Human Cultivation Foundations | **Released** |
 | 0.9.1 | Cultivation Scriptures | **Released** |
-| 0.9.2 | Spiritual Martial Arts | Planned |
+| 0.9.2 | Spiritual Martial Arts | **Released** |
 | 0.9.3 | Living Cultivator World | Planned |
 | 0.9.4 | Body Cultivation | Planned |
 | 0.9.5 | Spiritual Arsenal | Planned |
@@ -210,14 +210,14 @@ Status: **Released** · Builds on: 0.9.0
 
 ### 0.9.2 - Spiritual Martial Arts
 
-Status: **Planned** · Builds on: 0.9.1
+Status: **Released** · Builds on: 0.9.1
 
-- [ ] Implement offensive, defensive, evasive and movement spiritual techniques, each with an elemental or conceptual affinity that influences its mechanics.
-- [ ] At least eight techniques per existing cultivation sect, every category and grade represented in each sect library.
-- [ ] At least thirty-two additional techniques obtainable independently throughout the world.
-- [ ] Mortal, Earth, Sky and Heaven quality grades; higher grades categorically superior; strength grows substantially with realm.
-- [ ] Spiritual energy costs, mastery, cooldowns, acquisition, appropriate targeting and counterplay.
-- [ ] Reuse the Celestial Effects architecture; distinctive animations where needed.
+- [x] Implement offensive, defensive, evasive and movement spiritual techniques, each with an elemental or conceptual affinity that influences its mechanics.
+- [x] At least eight techniques per existing cultivation sect, every category and grade represented in each sect library.
+- [x] At least thirty-two additional techniques obtainable independently throughout the world.
+- [x] Mortal, Earth, Sky and Heaven quality grades; higher grades categorically superior; strength grows substantially with realm.
+- [x] Spiritual energy costs, mastery, cooldowns, acquisition, appropriate targeting and counterplay.
+- [x] Reuse the Celestial Effects architecture; distinctive animations where needed.
 
 ### 0.9.3 - Living Cultivator World
 

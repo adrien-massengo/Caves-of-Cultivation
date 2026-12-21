@@ -249,7 +249,7 @@ namespace XRL.World.Parts
 
         public override bool HandleEvent(AfterGameLoadedEvent E)
         {
-            try { if (Started) { Migrate(); Setup(); ApplyEffects(); } } catch (Exception x) { MetricsManager.LogError("QebCultivation.Loaded: " + x); }
+            try { if (Started) { Migrate(); Setup(); ApplyEffects(); if (QebMa.Peek(ParentObject) != null) QebMa.Sync(ParentObject); } } catch (Exception x) { MetricsManager.LogError("QebCultivation.Loaded: " + x); }
             return base.HandleEvent(E);
         }
 
@@ -260,6 +260,8 @@ namespace XRL.World.Parts
                 try { QebCvStart.Run(this); }
                 catch (Exception x) { MetricsManager.LogError("QebCvStart.Run: " + x); Started = true; StartNote = "start sequence failed: " + x.Message; }
             }
+            try { if (Started && ParentObject.IsPlayer() && QebMa.Enabled() && ParentObject.CurrentCell != null && !ParentObject.CurrentZone.IsWorldMap() && (QebMa.Peek(ParentObject) == null || !QebMa.Peek(ParentObject).HasGrant("ma.start"))) QebMa.StartGrants(ParentObject); }
+            catch (Exception x) { MetricsManager.LogError("QebMa.StartGrants: " + x); }
             return base.HandleEvent(E);
         }
 
@@ -272,7 +274,7 @@ namespace XRL.World.Parts
 
         public override bool HandleEvent(TookDamageEvent E)
         {
-            try { if (ParentObject.IsPlayer() && (AutoAct.Action is QebCvCultivating || AutoAct.Action is QebCvStudying)) AutoAct.Interrupt("you were hurt"); } catch (Exception) { }
+            try { if (ParentObject.IsPlayer() && (AutoAct.Action is QebCvCultivating || AutoAct.Action is QebCvStudying || AutoAct.Action is QebMaStudying)) { var ms = AutoAct.Action as QebMaStudying; if (ms != null) ms.Why = "you were hurt"; AutoAct.Interrupt("you were hurt"); } } catch (Exception) { }
             return base.HandleEvent(E);
         }
 

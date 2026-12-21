@@ -89,18 +89,23 @@ namespace QudEvolutionBenchmark
                 opts.Add("{{W|Attempt breakthrough}}\n{{y|Spend spiritual energy to enter the next stage.}}"); keys.Add('b');
                 opts.Add("{{W|Realm ladder}}\n{{y|All 28 stages: power, cost and where you stand.}}"); keys.Add('r');
                 opts.Add("{{W|Scripture}}\n{{y|Your scripture and its mastery, learned scriptures, books you carry (study, take up) and the catalogue.}}"); keys.Add('s');
+                bool ma = QebMa.Enabled();
+                if (ma) { opts.Add("{{W|Spiritual martial arts}}\n{{y|Your techniques, their mastery, the loadout, and the techniques you can learn.}}"); keys.Add('m'); }
                 opts.Add("{{W|How cultivation works}}"); keys.Add('h');
-                var icons = new List<IRenderable> { Tile("fx_absorb"), Tile("fx_breakthrough"), RealmIcon(Math.Min(cv.Major + 1, 6)), Tile(cv.ScriptureDef == null ? "skill_qi" : "scr_" + cv.ScriptureDef.Id), Tile("skill_cultivation") };
+                var icons = new List<IRenderable> { Tile("fx_absorb"), Tile("fx_breakthrough"), RealmIcon(Math.Min(cv.Major + 1, 6)), Tile(cv.ScriptureDef == null ? "skill_qi" : "scr_" + cv.ScriptureDef.Id) };
+                if (ma) icons.Add(QebMaUi.Tile("skill_martial"));
+                icons.Add(Tile("skill_cultivation"));
                 int pick = Popup.PickOption("Cultivation", Status(cv), Options: opts, Hotkeys: keys, Icons: icons, IntroIcon: RealmIcon(cv.Major), AllowEscape: true, RespectOptionNewlines: true, DefaultSelected: last, MaxWidth: 90);
                 if (pick < 0) return;
                 last = pick;
-                switch (pick)
+                switch (keys[pick])
                 {
-                    case 0: cv.StartCultivating(); return;
-                    case 1: Breakthrough(cv); break;
-                    case 2: Ladder(cv); break;
-                    case 3: Scriptures(cv); if (XRL.World.Capabilities.AutoAct.IsActive()) return; break;
-                    case 4: Help(); break;
+                    case 'c': cv.StartCultivating(); return;
+                    case 'b': Breakthrough(cv); break;
+                    case 'r': Ladder(cv); break;
+                    case 's': Scriptures(cv); if (XRL.World.Capabilities.AutoAct.IsActive()) return; break;
+                    case 'm': QebMaUi.Open(cv.ParentObject); if (XRL.World.Capabilities.AutoAct.IsActive()) return; break;
+                    case 'h': Help(); break;
                 }
             }
         }

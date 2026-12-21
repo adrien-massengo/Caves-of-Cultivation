@@ -110,6 +110,10 @@
   <option ID="OptionQebHumanCultivation" DisplayText="Human cultivation (realms, Qi absorption, breakthroughs and realm power)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Makes the Human Cultivator genotype work: the Cultivate action and screen, breakthroughs through 28 stages, and the realm combat multiplier. Turned off, a Human Cultivator plays as an ordinary human: nothing is multiplied and Cultivate does nothing, but nothing is deleted, and turning it on again resumes exactly where you left off. It never changes Monster characters or any other genotype.</helptext>
   </option>
+  <!-- Spiritual Martial Arts (v0.9.2) -->
+  <option ID="OptionQebSpiritualMartialArts" DisplayText="Spiritual martial arts (techniques, manuals, mastery and the technique loadout)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Turns on the 88 spiritual techniques of Human Cultivators: manuals to study, the technique loadout in the Cultivation screen, and the abilities they make. Needs Human cultivation. Turned off, techniques already learned are kept but cannot be used, and no manuals are given, sold or found; nothing is lost.</helptext>
+  </option>
   <!-- Creature Indicators -->
   <option ID="OptionQebSectionIndicators" DisplayText="=== Creature Indicators ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
     <helptext>Creature indicators: speech bubbles, health bars and red/green rings drawn over creatures you can see.</helptext>

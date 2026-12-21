@@ -107,8 +107,10 @@ namespace QudEvolutionBenchmark
                     opts.Add("{{W|" + s.Name + "}}  " + state + "\n{{y|" + M.Grades[s.Grade].Name + ", " + s.Element + ", " + M.Specs[s.Spec].Label + "}}");
                     icons.Add(new ConsoleLib.Console.Renderable(s.Tile, " ", "&y", null, 'W'));
                 }
+                bool ma = QebMa.Enabled(); if (ma) { opts.Add("{{W|Martial techniques}}\n{{y|The fighting arts of the house: manuals, what each needs, and who may be taught.}}"); icons.Add(QebMaUi.Tile("skill_martial")); }
                 opts.Add("{{c|Leave the library}}");
                 int pick = Popup.PickOption(sect.Name + " - the library", "\"What the house knows, it teaches those who have earned it. Ask, and I will tell you what is still wanting.\"", Options: opts, Icons: icons, AllowEscape: true, RespectOptionNewlines: true, MaxWidth: 90);
+                if (pick >= list.Count && ma && pick == list.Count) { QebMaAcquire.Library(p, sect); continue; }
                 if (pick < 0 || pick >= list.Count) return;
                 var sc = list[pick];
                 var sb = new StringBuilder(QebCvUi.Describe(sc, 1)); sb.Append("\n\n{{W|The house asks that you:}}\n");
@@ -129,6 +131,7 @@ namespace QudEvolutionBenchmark
                 foreach (var a in QebCv.Model.Acq)
                     if (a.Type == "realm_cache" && a.Realm == realm && Stat.Random(1, 10000) <= (int)Math.Round(a.Chance * 100))
                     { var b = QebCvStart.MakeScripture(a.Scripture, 1); if (b != null) chest.ReceiveObject(b); }
+                QebMaAcquire.Stock(chest, realm, "realm_cache");
             }
             catch (Exception x) { MetricsManager.LogError("QebCvAcquire.StockCache: " + x); }
         }
@@ -140,6 +143,7 @@ namespace QudEvolutionBenchmark
                 foreach (var a in QebCv.Model.Acq)
                     if (a.Type == "realm_boss" && a.Realm == realm && Stat.Random(1, 10000) <= (int)Math.Round(a.Chance * 100))
                     { var b = QebCvStart.MakeScripture(a.Scripture, 1); if (b != null) boss.ReceiveObject(b); }
+                QebMaAcquire.Stock(boss, realm, "realm_boss");
             }
             catch (Exception x) { MetricsManager.LogError("QebCvAcquire.StockBoss: " + x); }
         }

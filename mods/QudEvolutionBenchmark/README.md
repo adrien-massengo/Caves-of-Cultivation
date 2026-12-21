@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.9.1
+# Caves of Cultivation 0.9.2
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,16 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.9.2 - Spiritual Martial Arts
+
+Spiritual techniques become a system for the Human Cultivator (Monsters and every other genotype are untouched; the new option "Spiritual Martial Arts", on by default, turns it off without deleting anything).
+
+- 88 original techniques: 56 taught by the seven sects (eight each) and 32 independent, in four categories (Offensive, Defensive, Evasive, Movement) and four grades (Mortal, Earth, Sky, Heaven). Every sect library and the independent set contain all four categories and all four grades.
+- Techniques spend the same spiritual energy as cultivation; each has its own mastery, cooldown, targeting and realm scaling (realm power is applied once, by the game's existing hook).
+- Technique manuals are items of their own; they are taught by a house, sold, found, or won in the four hidden realms, and are studied as a real, interruptible action. Press Alt+C, then Spiritual martial arts, for the loadout (eight slots), the known techniques, the manuals and the catalogue.
+- Saves of 0.9.1 load unchanged; all new state lives in new companion parts.
+- The Celestial Effects companion (unchanged) animates techniques from the data in `MartialFx.xml`; without it a plain fallback is drawn.
 
 ## 0.9.1 - Cultivation Scriptures
 

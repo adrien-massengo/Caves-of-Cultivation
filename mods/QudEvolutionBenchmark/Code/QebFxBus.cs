@@ -497,6 +497,20 @@ namespace QudEvolutionBenchmark
             catch (Exception x) { QebFxBus.Fault(QebFxKind.TechniqueResolved, x); return QebFxTake.None; }
         }
 
+        // v0.9.2: a spiritual martial-arts technique. The ability id qeb.ma.<technique id> keys the recipe rows of MartialFx.xml.
+        internal static QebFxTake CastMartial(GameObject actor, QebMaTech t, int stage, int mastery, Cell from, Cell aim, ApexShape shape, List<GameObject> hit)
+        {
+            try
+            {
+                var e = new QebFxTechnique { Engine = QebFxEngine.Legacy, Ability = "qeb.ma." + t.Id, Slot = "", Type = t.Family, Lineage = "martial", Alignment = AlignmentOf(actor), Element = t.Element, Stage = stage, Mastery = mastery };
+                Fill(e, actor);
+                Point(from ?? actor.CurrentCell, out e.OriginX, out e.OriginY, out e.OriginVisible); Point(aim, out e.AimX, out e.AimY, out e.AimVisible);
+                e.Cells = shape != null && shape.Cells.Count > 0 ? Cells(shape) : One(aim, ApexShape.Main); e.Struck = Where(hit);
+                return QebFxBus.Raise(e);
+            }
+            catch (Exception x) { QebFxBus.Fault(QebFxKind.TechniqueResolved, x); return QebFxTake.None; }
+        }
+
         // ---------------- H02-H04 Domains ----------------
         // H02 and H05 store the answer themselves: FxSeen = the overlay epoch the record was announced under,
         // FxOverlay = the ownership token. replay: announced again by LawSync / ApexSync, same id.

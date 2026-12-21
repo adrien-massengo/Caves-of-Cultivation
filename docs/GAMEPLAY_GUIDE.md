@@ -159,6 +159,10 @@ skill for the lineage's remnant material. Since 0.7.0 the items are ingredients 
 
 A Human Cultivator knows scriptures, not just one: find or earn a manual (sect library, merchant, hidden realm, inheritance), *study* it (it takes real turns, stops when a hostile appears or you are hurt, and resumes with the progress kept), then take it up from the Cultivation screen (Alt+C, *Scripture*) or from the manual's inventory action. Switching takes one turn and the new scripture settles for 60 turns of cultivation. Mastery (five stages) is earned only by cultivating with the scripture. See [SCRIPTURES.md](SCRIPTURES.md).
 
+## Spiritual martial arts (0.9.2)
+
+A Human Cultivator also learns techniques: strikes, guards, sidesteps and leaps that spend spiritual energy and appear on the ability bar. Find a technique manual (sect library, merchant, exploration, hidden realm), study it (real turns, interrupted by enemies or injury), then equip it from Alt+C, *Spiritual martial arts*, *Loadout*. Higher grades are stronger and need a higher realm; every technique grows with your realm. Read the [Martial Arts guide](MARTIAL_ARTS.md).
+
 ## Options
 
 See [OPTIONS.md](OPTIONS.md) and [INSTALL.md](../INSTALL.md#6-options).
