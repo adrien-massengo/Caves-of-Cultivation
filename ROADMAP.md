@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.9.2** (Cultivation Sects, the last milestone of this roadmap; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.9.3** (Living Cultivator World; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -160,7 +160,7 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 | 0.9.0 | Human Cultivation Foundations | **Released** |
 | 0.9.1 | Cultivation Scriptures | **Released** |
 | 0.9.2 | Spiritual Martial Arts | **Released** |
-| 0.9.3 | Living Cultivator World | Planned |
+| 0.9.3 | Living Cultivator World | **Released** |
 | 0.9.4 | Body Cultivation | Planned |
 | 0.9.5 | Spiritual Arsenal | Planned |
 | 0.9.6 | Ancient Inheritances | Planned |
@@ -221,13 +221,13 @@ Status: **Released** · Builds on: 0.9.1
 
 ### 0.9.3 - Living Cultivator World
 
-Status: **Planned** · Builds on: 0.9.2
+Status: **Released** · Builds on: 0.9.2
 
-- [ ] Add wild and civilised human cultivator NPCs: wandering cultivators, outer and inner disciples, elders, sect masters, rogue cultivators and independent specialists.
-- [ ] Integrate them into territories, settlements, wilderness encounters and sect populations; population rarity decreases steeply with realm.
-- [ ] Use the player cultivation rules for NPC combat; realm-aware combat decisions and technique AI.
-- [ ] Suitable scriptures, techniques, equipment, talents and faction relations; no high-realm concentrations in early regions.
-- [ ] Original NPC sprites, portraits and equipment artwork.
+- [x] Add wild and civilised human cultivator NPCs: wandering cultivators, outer and inner disciples, elders, sect masters, rogue cultivators and independent specialists.
+- [x] Integrate them into territories, settlements, wilderness encounters and sect populations; population rarity decreases steeply with realm.
+- [x] Use the player cultivation rules for NPC combat; realm-aware combat decisions and technique AI.
+- [x] Suitable scriptures, techniques, equipment, talents and faction relations; no high-realm concentrations in early regions.
+- [x] Original NPC sprites, portraits and equipment artwork.
 
 ### 0.9.4 - Body Cultivation
 

@@ -128,7 +128,7 @@ namespace QudEvolutionBenchmark
         // A combatant is a living wild cultivation creature that is NOT controlled by the player.
         public static bool IsCombatant(GameObject o)
         {
-            return o != null && !o.IsPlayer() && o.HasPart<QebWildForm>() && !o.IsPlayerControlled() && !o.IsTemporary;
+            return o != null && !o.IsPlayer() && (o.HasPart<QebWildForm>() || o.HasPart<QebCvNpc>()) && !o.IsPlayerControlled() && !o.IsTemporary;   // v0.9.3: human cultivator NPCs are combatants too
         }
         // Gate used by organ ticks: false cancels Domains/windups of NPCs (option off, domination, death).
         public static bool Active(GameObject o) { return Enabled() && IsCombatant(o) && ApexCombat.Alive(o); }

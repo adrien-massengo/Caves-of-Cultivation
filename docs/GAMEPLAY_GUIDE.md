@@ -205,3 +205,7 @@ Seven houses keep walled compounds on the overland map; see the [sect guide](SEC
 ### Cultivation Economy (0.7.0; professions 0.7.1)
 
 Press **Alt+A** (the key at the A position of a QWERTY keyboard) to open the cultivation menu: alchemy, spiritual medicine, treasure forging, equipment and artifact refinement, and recipe information. Study jade slips to learn formulae, gather herbs, minerals and fungi in the wild and from apothecaries and tinkers, and spend beast cores, lineage materials and essences from hunting. Pills and treasures give temporary boons (two at a time at most); refinement improves an item you own in place. Since 0.7.1 what you make is worth more than what it cost to make, so alchemy, treasure forging and refinement can be a trade (merchants pay `value x P` and sell at `value / P`; P grows with Ego, reputation and Persuasion). Everything is explained in [CULTIVATION_ECONOMY.md](CULTIVATION_ECONOMY.md).
+
+## Living Cultivator World (0.9.3)
+
+Human cultivators now walk the world. Look at one to read their title and their realm compared with yours. Most are not hostile: wanderers and independent specialists keep to themselves, and sect members treat you according to your standing with their house. Rogue cultivators attack on sight, and stronger ones live only in more dangerous regions. A cultivator of a much higher realm is a mortal threat, so look before you fight. They use their techniques when they have the spiritual energy and a clear shot, and guard, evade or retreat when hurt.

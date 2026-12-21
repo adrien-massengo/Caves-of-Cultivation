@@ -152,9 +152,14 @@ namespace QudEvolutionBenchmark
     {
         public string Id; public int Done;
         public string Why;
+        int lastHp = -1; bool told;      // v0.9.3 (A1): see QebMaStudying
+        static QebCvStudying last; static long lastTurn;
+        public static void Hurt() { var a = last; last = null; try { if (a != null && !a.told && The.Game != null && The.Game.Turns - lastTurn <= 1) { a.told = true; QebCv.Say("{{r|Your study is interrupted: you were hurt. What you have understood is kept.}}"); } } catch (Exception) { } }
+        // - the game cancels the action on injury without a reason, so it is found here and told once
+        public QebCvStudying() { try { lastHp = The.Player == null ? -1 : The.Player.hitpoints; } catch (Exception) { } }
         public override string GetDescription() { return "studying"; }
         public override bool ShouldHostilesInterrupt() { return true; }
-        public override string GetInterruptBecause() { return Why; }
+        public override string GetInterruptBecause() { return null; }
         public override bool Continue()
         {
             var p = The.Player; var cv = p == null ? null : p.GetPart<XRL.World.Parts.QebCultivation>();
@@ -162,12 +167,19 @@ namespace QudEvolutionBenchmark
             string block = cv.StudyTurnBlock(Id);
             if (block != null) { Why = block; return false; }
             cv.StudyTurn(Id); Done++; QebCv.StudyTurnsRun++;
-            p.UseEnergy(1000, "Study");
+            p.UseEnergy(1000, "Study"); lastHp = p.hitpoints;
             return true;
         }
         public override bool CanComplete() { var p = The.Player; var cv = p == null ? null : p.GetPart<XRL.World.Parts.QebCultivation>(); return cv == null || cv.StudyDone(Id); }
         public override void Complete() { var p = The.Player; var cv = p == null ? null : p.GetPart<XRL.World.Parts.QebCultivation>(); if (cv != null) cv.FinishStudy(Id); }
-        public override void Interrupt() { if (!string.IsNullOrEmpty(Why)) QebCv.Say("{{r|Your study is interrupted: " + Why + ". What you have understood is kept.}}"); }
+        public override void Interrupt()
+        {
+            var p = The.Player; if (p == null || told) return;
+            try { last = this; lastTurn = The.Game.Turns; } catch (Exception) { }
+            string why = Why; if (string.IsNullOrEmpty(why) && lastHp >= 0 && p.hitpoints < lastHp) why = "you were hurt";
+            if (string.IsNullOrEmpty(why)) return;
+            told = true; QebCv.Say("{{r|Your study is interrupted: " + why + ". What you have understood is kept.}}");
+        }
     }
 }
 
@@ -274,7 +286,7 @@ namespace XRL.World.Parts
 
         public override bool HandleEvent(TookDamageEvent E)
         {
-            try { if (ParentObject.IsPlayer() && (AutoAct.Action is QebCvCultivating || AutoAct.Action is QebCvStudying || AutoAct.Action is QebMaStudying)) { var ms = AutoAct.Action as QebMaStudying; if (ms != null) ms.Why = "you were hurt"; AutoAct.Interrupt("you were hurt"); } } catch (Exception) { }
+            try { if (ParentObject.IsPlayer() && (AutoAct.Action is QebCvCultivating || AutoAct.Action is QebCvStudying || AutoAct.Action is QebMaStudying)) { var ms = AutoAct.Action as QebMaStudying; if (ms != null) ms.Why = "you were hurt"; AutoAct.Interrupt("you were hurt"); } else if (ParentObject.IsPlayer()) { QebMaStudying.Hurt(); QebCvStudying.Hurt(); } } catch (Exception) { }
             return base.HandleEvent(E);
         }
 

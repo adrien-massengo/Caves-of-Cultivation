@@ -4,6 +4,15 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.3
+
+- **Only new areas get wandering cultivators.** Areas you have already visited are never rebuilt; existing sect members take up cultivation on their next turn.
+- **Saves written by 0.9.3 are not meant to be opened by 0.9.2.** Going back is not supported; back up your saves before updating. Saves from 0.9.2 load unchanged.
+- **Cultivators recover spiritual energy passively**, not by the same Cultivate action you use.
+- **A cultivator will not use an area technique when a non-enemy would be caught in it**, so crowded fights are fought more with ordinary attacks.
+- **High realms are very rare by design**; you may play a long time without meeting one.
+- **The frozen-liquid fix is applied when the game starts or loads.** Developer tools that reload the game's data in the middle of a session drop it until the next load.
+
 ## Version 0.9.2
 
 - **No human play-test.** Everything was checked with scripted runs of the real game (seven launches: new characters, every technique cast natively, libraries, study, tables, real 0.9.1 saves and a complete restart) and with deterministic checks (unit assertions, static checks, a combat simulation over every grade and realm). Balance has not been judged by a person; the numbers are consistent, not tuned by play.

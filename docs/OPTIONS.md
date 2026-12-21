@@ -58,6 +58,16 @@ Turning it off stops herbs, formula slips and other economy goods from being gen
 
 Turned off, a Human Cultivator plays as an ordinary human: nothing is multiplied, Cultivate and breakthroughs refuse, and the Cultivation screen only explains that the feature is off. Every saved value (stage, progress, spiritual energy, scripture, talent) is kept and works again when the option is turned on. The option never changes characters that are not Human Cultivators. See [HUMAN_CULTIVATION.md](HUMAN_CULTIVATION.md).
 
+## Human cultivators in the world (new in 0.9.3)
+
+| Option | ID | Values | Default |
+|---|---|---|---|
+| Human cultivators in the world (wanderers, sect members and rogues) | `OptionQebHumanCultivatorWorld` | Yes / No | Yes |
+| Human cultivator frequency | `OptionQebHumanCultivatorDensity` | Rare / Standard / Abundant | Standard |
+| Human cultivator combat AI | `OptionQebHumanCultivatorAI` | Yes / No | Yes |
+
+The population option needs *Human cultivation*; the other two need the population option. Turning the population off creates no new cultivators; existing ones stay, stop recovering spiritual energy and fight only with their weapons. The frequency applies to areas created afterwards and does not change the share of each realm. Nothing is deleted.
+
 ## Spiritual martial arts (new in 0.9.2)
 
 | Option | ID | Values | Default |

@@ -37,6 +37,7 @@ namespace XRL.World.ZoneBuilders
                 for (int x = Math.Max(0, ox - 4); x < Math.Min(Z.Width, ox + W + 4); x++)
                     for (int y = Math.Max(0, oy - 2); y < Math.Min(Z.Height, oy + H + 2); y++) Z.GetCell(x, y).Clear(null, true, true, true, null);
                 var realm = string.IsNullOrEmpty(s.Realm) ? null : QebSects.Realm(s.Realm);
+                int discN = 0;   // v0.9.3: the disciple cells of the layout are filled with the sect's disciple roles in turn (the layout itself is unchanged)
                 for (int ry = 0; ry < H; ry++)
                     for (int rx = 0; rx < W; rx++)
                     {
@@ -48,7 +49,7 @@ namespace XRL.World.ZoneBuilders
                             case 'G': Put(cell, "DirtPath"); Put(cell, "QEB_SectGate_" + s.Orientation); break;
                             case 'B': Put(cell, "DirtPath"); Put(cell, "QEB_SectBanner_" + s.Id); break;
                             case 'W': Put(cell, "DirtPath"); Put(cell, "QEB_Sect_" + s.Id + "_warden"); break;
-                            case 'D': Put(cell, "DirtPath"); Put(cell, "QEB_Sect_" + s.Id + "_disciple"); break;
+                            case 'D': Put(cell, "DirtPath"); Put(cell, QebCvNpcWorld.DiscipleBlueprint(s.Id, discN++)); break;
                             case 'S': Put(cell, "DirtPath"); Put(cell, "QEB_Sect_" + s.Id + "_steward"); break;
                             case 'E': Put(cell, "DirtPath"); Put(cell, "QEB_Sect_" + s.Id + "_elder"); break;
                             case 'M': Put(cell, "DirtPath"); Put(cell, "QEB_Sect_" + s.Id + "_master"); break;

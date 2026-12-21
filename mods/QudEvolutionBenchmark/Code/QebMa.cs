@@ -97,8 +97,12 @@ namespace QudEvolutionBenchmark
             if (cv.SE + 1e-9 < s.SE) return "not enough spiritual energy (" + (long)cv.SE + " of " + (long)s.SE + ").";
             if (checkCooldown)
             {
+                // v0.9.3 (A3): a technique is used through its native activated ability, so only an EQUIPPED technique (one that has an ability and therefore a native cooldown) can be used - by the player
+                // (who can only reach it through that ability) and by an NPC (whose fixed loadout is equipped once). An unequipped technique has no ability to cool down, which would make taking it off
+                // and putting it back a way around its cooldown; the cooldown left on an unequipped technique is kept (Sync/Cd) and comes back with it.
                 var g = mart.AbilityOf(t.Id);
-                if (g != Guid.Empty && actor.IsActivatedAbilityCoolingDown(g)) return "the technique has not recovered yet.";
+                if (g == Guid.Empty) return "the technique is not in the loadout.";
+                if (actor.IsActivatedAbilityCoolingDown(g)) return "the technique has not recovered yet.";
             }
             if (!ApexCombat.Alive(actor)) return "you cannot act.";
             return null;
@@ -190,7 +194,10 @@ namespace QudEvolutionBenchmark
                     }
                 case "blink": case "leap":
                     {
-                        if (f.Id == "leap" ? !ApexGeo.Clear(o, aim) : !(aim.IsVisible() || ApexGeo.Clear(o, aim))) return QebMaPlan.Refuse("there is no clear line.");
+                        // v0.9.3 (A2): blink used to accept any destination the PLAYER could see (Cell.IsVisible), so it crossed a see-through solid (a window, glass, a barred gate) and, for an NPC, checked
+                        // the wrong viewer. Contract now: spatial techniques pass over creatures and low hazards but never through a solid structure; the route must be clear of solids and forcefields
+                        // and the destination valid (MoveRefusal: zone edge, thresholds, realm gates, shut doors, hazards).
+                        if (!ApexGeo.Clear(o, aim)) return QebMaPlan.Refuse("there is no clear line.");
                         string why = MoveRefusal(actor, aim); if (why != null) return QebMaPlan.Refuse(why);
                         if (QebMove.ForcefieldBetween(o, aim)) return QebMaPlan.Refuse("a forcefield bars the way.");
                         p.Dest = aim; p.Shape = new ApexShape(z, 40); ApexGeo.Segment(p.Shape, o, aim, ApexShape.Main); return p;

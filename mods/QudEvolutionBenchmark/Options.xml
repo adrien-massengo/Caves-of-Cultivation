@@ -114,6 +114,16 @@
   <option ID="OptionQebSpiritualMartialArts" DisplayText="Spiritual martial arts (techniques, manuals, mastery and the technique loadout)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>Turns on the 88 spiritual techniques of Human Cultivators: manuals to study, the technique loadout in the Cultivation screen, and the abilities they make. Needs Human cultivation. Turned off, techniques already learned are kept but cannot be used, and no manuals are given, sold or found; nothing is lost.</helptext>
   </option>
+  <!-- Living Cultivator World (v0.9.3) -->
+  <option ID="OptionQebHumanCultivatorWorld" DisplayText="Human cultivators in the world (wanderers, sect members and rogues)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Fills areas created from now on with human cultivators: wandering practitioners, members of the seven sects in their own lands, and rogues. They use the same realms, spiritual energy, scriptures and martial techniques as you do. Sect members already in your game take up the same cultivation. Needs Human cultivation. Turned off, no new cultivators appear and the existing ones stay where they are, stop recovering spiritual energy and fight only with their weapons; nothing is deleted.</helptext>
+  </option>
+  <option ID="OptionQebHumanCultivatorDensity" Requires="OptionQebHumanCultivatorWorld==Yes" DisplayText="Human cultivator frequency" Category="Caves of Cultivation" Type="Combo" Values="Rare,Standard,Abundant" Default="Standard">
+    <helptext>How often a wilderness, cave or ruin encounter is a human cultivator in areas created from now on. Standard is the balanced setting; Rare halves it again; Abundant doubles it. The share of each realm does not change: strong cultivators stay rare at every setting.</helptext>
+  </option>
+  <option ID="OptionQebHumanCultivatorAI" Requires="OptionQebHumanCultivatorWorld==Yes" DisplayText="Human cultivator combat AI" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Human cultivators fight with their equipped martial techniques, using the same costs, cooldowns and rules as you. Turned off, they fight with their weapons and native abilities only; their techniques are not used and nothing about their loot or your progression changes. Dominated or player-controlled creatures never use these techniques.</helptext>
+  </option>
   <!-- Creature Indicators -->
   <option ID="OptionQebSectionIndicators" DisplayText="=== Creature Indicators ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
     <helptext>Creature indicators: speech bubbles, health bars and red/green rings drawn over creatures you can see.</helptext>

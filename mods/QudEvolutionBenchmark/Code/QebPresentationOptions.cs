@@ -140,6 +140,8 @@ namespace QudEvolutionBenchmark
             { "OptionQebCultivationEconomy", "Yes" },                // v0.7.0 (default Yes anyway)
             { "OptionQebCultivationSects", "Yes" },                  // v0.8.0 (default Yes anyway)
             { "OptionQebSpiritualMartialArts", "Yes" },              // v0.9.2 (default Yes anyway)
+            { "OptionQebHumanCultivatorWorld", "Yes" },              // v0.9.3 (default Yes anyway)
+            { "OptionQebHumanCultivatorAI", "Yes" },                 // v0.9.3 (default Yes anyway)
         };
 
         public static void Apply(string[,] preset)

@@ -64,3 +64,8 @@ animations are Windows-only).
 The maintainers keep a read-only checker that compares a new game build with the last verified one (game data, our
 dependencies, and every game function the mods call) and lists the in-game tests to repeat. A game update is never
 assumed compatible because a version number matches.
+
+## 0.9.3
+
+- Adds human cultivator NPCs through new population, faction, blueprint and conversation data, one companion part per cultivator and 43 tiles. Existing sect blueprints only gain that part (a merge). No saved field of an existing part changed. No Harmony patch.
+- Fills in the missing frozen appearance of blood, salt and algae in memory at start and on load.

@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.9.2
+# Caves of Cultivation 0.9.3
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,19 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.9.3 - Living Cultivator World
+
+The world is now inhabited by human cultivators who follow the same rules as the Human Cultivator player. Monsters and every other genotype are untouched. New options (all in the "Caves of Cultivation" section): "Human Cultivator population" (on by default; new zones get cultivators, existing ones are never rebuilt), "Cultivator density" (Rare / Standard / Abundant) and "Cultivator combat AI" (on by default). Turning them off deletes nothing.
+
+- **78 role profiles**: nine in each of the seven sects (outer disciple, disciple, core disciple, gate warden, steward, a specialist of the house, travelling envoy, elder, sect master) and fifteen independents (wanderer, apprentice, seeker, martialist, healer, alchemist, artisan, ascetic, talisman bearer, sword hermit, rogue blade, rogue adept, rogue lord, hermit, ancient). All seven realms and 28 stages occur.
+- **Same rules as the player**: realm and minor stage, talent, scripture, mastery, spiritual energy with the player's capacity formula, learned and equipped techniques with their own cooldowns. Realm power is applied exactly once. No hidden hit-point multiplier, no infinite energy.
+- **A steep pyramid** that depends on the region's tier: mostly Mortals and Qi Gatherers, very few Nascent Soul or higher. Hostile rogue cultivators are capped by tier (none above Mortal in the first regions). Nothing scales to your level.
+- **Placement**: roads and wilds on the surface, underground, sect territory (in proportion to a house's influence), the sect compounds (outer, inner, core and specialist members stand beside the wardens, stewards, elders and masters). Existing sect members of an older save keep their identity and inventory and gain their cultivation on their next turn.
+- **Combat**: cultivators use their techniques through the game's own AI, spend their own spiritual energy, respect cooldowns, spare bystanders and fall back to the game's normal fighting when they have nothing to cast. Independent cultivators are not all hostile; rogue cultivators are, and start no faction wars.
+- **No free manuals**: cultivators carry weapons, armour and a few spirit stones. A hermit, ancient or rogue lord of Nascent Soul or higher may rarely carry one of four Heaven techniques as an inheritance, and each hidden realm's coffer now has a small chance of holding one of the four (v0.9.2 correction).
+- **v0.9.2 corrections**: the game says once why a technique study was interrupted by an injury; blink needs a clear line like leap; only equipped techniques of a cultivator can run.
+- 43 original sprites for the new roles. Saves of 0.9.2 load unchanged; all new state lives in a new companion part.
 
 ## 0.9.2 - Spiritual Martial Arts
 

@@ -96,9 +96,17 @@ namespace QudEvolutionBenchmark
     public class QebMaStudying : OngoingAction
     {
         public string Id; public int Done; public string Why;
+        int lastHp = -1; bool told;
+        // The game's own damage code interrupts the action BEFORE the hit points are lowered and before TookDamage: Interrupt() remembers the action, and the TookDamage handler of the player's QebCultivation tells the reason (Hurt) in the same turn.
+        static QebMaStudying last; static long lastTurn;
+        public static void Hurt() { var a = last; last = null; try { if (a != null && !a.told && The.Game != null && The.Game.Turns - lastTurn <= 1) { a.told = true; XRL.Messages.MessageQueue.AddPlayerMessage(InterruptLine("you were hurt")); } } catch (Exception) { } }
+        public QebMaStudying() { try { lastHp = The.Player == null ? -1 : The.Player.hitpoints; } catch (Exception) { } }
         public override string GetDescription() { return "studying a technique"; }
         public override bool ShouldHostilesInterrupt() { return true; }
-        public override string GetInterruptBecause() { return Why; }
+        // v0.9.3 (A1): the game's own damage handler cancels the action BEFORE any part sees the injury, with no stated reason, so the reason is worked out here from the hit points
+        // seen at the previous tick. Native prints nothing (null here); Interrupt() prints the one line, once.
+        public override string GetInterruptBecause() { return null; }
+        public static string InterruptLine(string why) { return "{{r|Your study is interrupted: " + why + ". What you have understood is kept.}}"; }
         public static int Need(GameObject p, QebMaTech t) { var cv = p.GetPart<QebCultivation>(); return QebMa.Model.StudyTurns(t, p.GetStatValue("Intelligence", 10), cv == null ? 0 : Math.Max(0, t.G.MinMajor - cv.Major)); }
         public override bool Continue()
         {
@@ -106,11 +114,20 @@ namespace QudEvolutionBenchmark
             if (mart == null || t == null) { Why = "you can no longer study"; return false; }
             if (p.AreHostilesNearby()) { Why = "an enemy is near"; return false; }
             mart.SetStudy(Id, mart.StudyDone(Id) + 1); Done++; p.UseEnergy(1000, "Study");
+            lastHp = p.hitpoints;
             return true;
         }
         public override bool CanComplete() { var p = The.Player; var mart = p == null ? null : QebMa.Peek(p); var t = QebMa.Model.Tech(Id); return mart == null || t == null || mart.StudyDone(Id) >= Need(p, t); }
         public override void Complete() { var p = The.Player; var t = QebMa.Model.Tech(Id); if (p != null && t != null) { var mart = QebMa.Of(p); mart.SetStudy(Id, 0); QebMa.Learn(p, Id, true); } }
-        public override void Interrupt() { if (!string.IsNullOrEmpty(Why) && The.Player != null) XRL.Messages.MessageQueue.AddPlayerMessage("{{r|Your study is interrupted: " + Why + ". What you have understood is kept.}}"); }
+        public override void Interrupt()
+        {
+            var p = The.Player; if (p == null || told) return;
+            try { last = this; lastTurn = The.Game.Turns; } catch (Exception) { }
+            string why = Why;
+            if (string.IsNullOrEmpty(why) && lastHp >= 0 && p.hitpoints < lastHp) why = "you were hurt";    // injured since the last tick
+            if (string.IsNullOrEmpty(why)) return;                                                           // an enemy coming into view is announced by the game itself
+            told = true; XRL.Messages.MessageQueue.AddPlayerMessage(InterruptLine(why));
+        }
     }
 }
 

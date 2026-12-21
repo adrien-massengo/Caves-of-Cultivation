@@ -144,4 +144,8 @@
   <acq Technique="free.spirit_double" Type="realm_boss" Realm="nine_springs_hollow" Chance="100" />
   <acq Technique="free.short_fold" Type="realm_cache" Realm="azure_sword_tomb" Chance="20" />
   <acq Technique="free.star_drop" Type="realm_boss" Realm="frozen_star_sanctum" Chance="100" />
+  <acq Technique="free.void_tide" Type="realm_cache" Realm="nine_springs_hollow" Chance="6" />
+  <acq Technique="free.star_bulwark" Type="realm_cache" Realm="jade_spirit_garden" Chance="6" />
+  <acq Technique="free.hollow_deflection" Type="realm_cache" Realm="azure_sword_tomb" Chance="6" />
+  <acq Technique="free.ray_dash" Type="realm_cache" Realm="frozen_star_sanctum" Chance="6" />
 </qebMartial>

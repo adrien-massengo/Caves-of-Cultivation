@@ -26,6 +26,7 @@ namespace XRL.World.Parts
         {
             try { if (QebSects.Enabled() && !QebSects.IsKnown(Sect) && ParentObject.IsVisible()) QebSects.Discover(Sect, "sighting"); }
             catch (Exception ex) { MetricsManager.LogError("QebSectNpc.EndTurn: " + ex); }
+            if (!ParentObject.HasPart<QebCvNpc>()) QebCvNpcWorld.Adopt(ParentObject);       // v0.9.3: a sect member of an older save takes up its cultivator profile once (no field of this part changed)
             return base.HandleEvent(E);
         }
 
