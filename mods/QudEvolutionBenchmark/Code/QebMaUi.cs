@@ -44,7 +44,7 @@ namespace QudEvolutionBenchmark
                 var s = QebMa.StatsFor(actor, t); var cv = actor.GetPart<QebCultivation>();
                 sb.Append("\n{{W|For you now}}: costs ").Append(N(s.SE)).Append(" spiritual energy (you hold ").Append(N(cv.SE)).Append("), recovers in ").Append(s.Cd).Append(" turns");
                 if (s.Range > 0) sb.Append(", reaches ").Append(s.Range).Append(" cells"); if (s.Radius > 0) sb.Append(", radius ").Append(s.Radius); sb.Append(".\n");
-                if (s.Amount > 0) sb.Append("Each blow: about ").Append(N(s.Amount)).Append(" ").Append(s.DType.ToLowerInvariant()).Append(" damage before your realm multiplies it (").Append(QebCvMath.RealmNames[cv.Major]).Append(": x").Append(cv.OffenceG().ToString("0.#")).Append(" against ordinary creatures).\n");
+                if (s.Amount > 0) sb.Append("Each blow: about ").Append(N(s.Amount)).Append(" ").Append(s.DType.ToLowerInvariant()).Append(" damage before your realm multiplies it (").Append(QebCvMath.RealmNames[cv.Major]).Append(": x").Append(cv.OffenceG(QebBodyCore.Bodily(s.DType)).ToString("0.#")).Append(" against ordinary creatures).\n");
                 if (s.PoolFrac > 0) sb.Append("Absorbs up to ").Append(Pct(s.PoolFrac)).Append(" of your hit points for ").Append(s.Dur).Append(" turns.\n");
                 if (s.ReducePct > 0) sb.Append("Blows are reduced by ").Append((int)s.ReducePct).Append("% for ").Append(s.Dur).Append(" turns.\n");
                 if (s.ResistPct > 0) sb.Append((int)s.ResistPct).Append("% resistance to ").Append(s.Ward).Append(" harm for ").Append(s.Dur).Append(" turns.\n");

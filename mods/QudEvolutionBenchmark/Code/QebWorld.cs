@@ -11,7 +11,7 @@ using XRL.World.Parts;
 // ---------------- public API summary (for the Domain / law integrator) ----------------
 //  enum QebPolicy { Indiscriminate, Discriminating, Precise, Protective }   ParsePolicy("Discriminating", fallback)
 //  QebBudget b = QebBudget.Beat();              per-beat budget (temps 48, ignitions/freezes 12, damage 96,
-//                                               structural 12, spawns 4, pushes 6, explosions 1); pass by ref.
+//                                               structural 12, spawns 4, pushes 6); pass by ref.
 //  Affects(actor, obj, policy)                  THE targeting predicate (caster never, except Protective).
 //  Protected(obj, destructive)                  DL-05 hard exclusions (X1-X4, X6 always; X2 important, X9 heritage
 //                                               only when destructive). Terrain border/tier rules live in Terrain().
@@ -30,8 +30,6 @@ using XRL.World.Parts;
 //  Terrain(actor, cell, tier, type, amount, policy, ref b)              native TakeDamage on terrain of tier 1..tier.
 //                                               Skips zone-edge walls (X7) and owned objects unless Indiscriminate (X10).
 //  Budgets: the per-turn ceiling (ZoneTemps...) is keyed on XRLCore.CurrentTurn and shared by every caller.
-//  Explode(actor, cell, force, policy, ref b[, terrainTier, seedRadius, bonusDamage])  Physics.ApplyExplosion,
-//                                               Local, with a pre-seeded Hit skip list (owner, protected, allies...).
 //  Push(actor, target, direction, force, maxDistance, policy, ref b)    native Physics.Push.
 //  Snapshot(cell) / Release(list)               pooled deterministic cell snapshot (always Release in finally).
 //  Busy / Depth                                 re-entrancy guard: helpers called from inside a native dispatch of
@@ -56,17 +54,17 @@ namespace QudEvolutionBenchmark
 {
     public enum QebPolicy { Indiscriminate, Discriminating, Precise, Protective }
     // K-2: one name per budget counter for QebWorld.Charge / Can.
-    public enum QebCharge : byte { Temps, Ignites, Damage, Structural, Spawns, Pushes, Explosions, Relocations, Effects, Liquids }
+    public enum QebCharge : byte { Temps, Ignites, Damage, Structural, Spawns, Pushes, Relocations, Effects, Liquids }
 
     // Value type: copy-free when passed by ref, no allocation. Each beat starts from Beat().
     public struct QebBudget
     {
-        public int Temps, Ignites, Damage, Structural, Spawns, Pushes, Explosions, Skipped;
+        public int Temps, Ignites, Damage, Structural, Spawns, Pushes, Skipped;
         // K-2 (MECHANICS_LIBRARY section 3): library counters. Never serialized (only transient fields hold budgets).
         public int Relocations, Effects, Liquids;
         public static QebBudget Beat()
         {
-            QebBudget b; b.Temps = 48; b.Ignites = 12; b.Damage = 96; b.Structural = 12; b.Spawns = 4; b.Pushes = 6; b.Explosions = 1; b.Skipped = 0;
+            QebBudget b; b.Temps = 48; b.Ignites = 12; b.Damage = 96; b.Structural = 12; b.Spawns = 4; b.Pushes = 6; b.Skipped = 0;
             b.Relocations = 8; b.Effects = 64; b.Liquids = 16; return b;
         }
         // Percent scaling for lighter/heavier pulses (aura uses a fraction of a beat). Never below 1 of each.
@@ -84,7 +82,7 @@ namespace QudEvolutionBenchmark
     {
         public const int MaxAmount = 20000;
         // Zone ceiling per game turn (HYP defaults, R3 4.2; shared by every caster in the zone).
-        public const int ZoneTemps = 192, ZoneIgnites = 32, ZoneDamage = 256, ZoneStructural = 24, ZoneSpawns = 12, ZonePushes = 24, ZoneExplosions = 2;
+        public const int ZoneTemps = 192, ZoneIgnites = 32, ZoneDamage = 256, ZoneStructural = 24, ZoneSpawns = 12, ZonePushes = 24;
         public const int ZoneRelocations = 32, ZoneEffects = 256, ZoneLiquids = 48;   // K-2
         public static int Skipped, Refused, Deferred, Dropped, Writes, Packets, Crossings;
         public static int Depth;
@@ -206,13 +204,13 @@ namespace QudEvolutionBenchmark
         // Keyed on the game turn only (XRLCore.CurrentTurn): alternating zones inside one turn shares, never resets,
         // the ceiling. Only the active zone normally runs mod reactions, so sharing is the strict, cheap choice.
         static long ceilTurn = long.MinValue; static XRLGame ceilGame;
-        static int zTemps, zIgnites, zDamage, zStructural, zSpawns, zPushes, zExplosions, zRelocations, zEffects, zLiquids;
+        static int zTemps, zIgnites, zDamage, zStructural, zSpawns, zPushes, zRelocations, zEffects, zLiquids;
         static void Roll(Zone z)
         {
             long t = XRLCore.CurrentTurn;
             if (t == ceilTurn && ceilGame == The.Game) return;
             ceilTurn = t; ceilGame = The.Game;
-            zTemps = ZoneTemps; zIgnites = ZoneIgnites; zDamage = ZoneDamage; zStructural = ZoneStructural; zSpawns = ZoneSpawns; zPushes = ZonePushes; zExplosions = ZoneExplosions;
+            zTemps = ZoneTemps; zIgnites = ZoneIgnites; zDamage = ZoneDamage; zStructural = ZoneStructural; zSpawns = ZoneSpawns; zPushes = ZonePushes;
             zRelocations = ZoneRelocations; zEffects = ZoneEffects; zLiquids = ZoneLiquids;
         }
         static Zone ZoneOf(GameObject a, GameObject b) { var c = a?.CurrentCell ?? b?.CurrentCell; return c?.ParentZone; }
@@ -236,7 +234,6 @@ namespace QudEvolutionBenchmark
                 case QebCharge.Structural: return Take(ref b.Structural, ref zStructural, ref b);
                 case QebCharge.Spawns: return Take(ref b.Spawns, ref zSpawns, ref b);
                 case QebCharge.Pushes: return Take(ref b.Pushes, ref zPushes, ref b);
-                case QebCharge.Explosions: return Take(ref b.Explosions, ref zExplosions, ref b);
                 case QebCharge.Relocations: return Take(ref b.Relocations, ref zRelocations, ref b);
                 case QebCharge.Effects: return Take(ref b.Effects, ref zEffects, ref b);
                 case QebCharge.Liquids: return Take(ref b.Liquids, ref zLiquids, ref b);
@@ -254,7 +251,6 @@ namespace QudEvolutionBenchmark
                 case QebCharge.Structural: return Has(b.Structural, zStructural);
                 case QebCharge.Spawns: return Has(b.Spawns, zSpawns);
                 case QebCharge.Pushes: return Has(b.Pushes, zPushes);
-                case QebCharge.Explosions: return Has(b.Explosions, zExplosions);
                 case QebCharge.Relocations: return Has(b.Relocations, zRelocations);
                 case QebCharge.Effects: return Has(b.Effects, zEffects);
                 case QebCharge.Liquids: return Has(b.Liquids, zLiquids);
@@ -593,44 +589,7 @@ namespace QudEvolutionBenchmark
             return ok;
         }
 
-        // ---------------- explosion and forced movement ----------------
-        static readonly List<GameObject> hit = new List<GameObject>(64);
-        public static bool Explode(GameObject actor, Cell cell, int force, QebPolicy policy, ref QebBudget b, int terrainTier = 1, int seedRadius = 8, string bonusDamage = null)
-        {
-            policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
-            if (Depth > 0) { Refused++; return false; }
-            if (cell == null || force <= 0 || policy == QebPolicy.Protective || cell.OnWorldMap() || cell.ParentZone == null) return false;
-            var z = cell.ParentZone; Roll(z);
-            if (!Take(ref b.Explosions, ref zExplosions, ref b)) return false;
-            hit.Clear(); if (actor != null) hit.Add(actor);
-            int r = Math.Max(1, Math.Min(10, seedRadius));
-            for (int y = Math.Max(0, cell.Y - r); y <= Math.Min(z.Height - 1, cell.Y + r); y++)
-                for (int x = Math.Max(0, cell.X - r); x <= Math.Min(z.Width - 1, cell.X + r); x++)
-                {
-                    var c = z.GetCell(x, y); if (c == null) continue;
-                    bool edge = c.IsEdge(); var objs = c.Objects;
-                    for (int i = 0, n = objs.Count; i < n; i++)
-                    {
-                        var o = objs[i]; if (o == actor) continue;
-                        bool seed;
-                        if (Protected(o, true)) seed = true;
-                        else
-                        {
-                            int t = TerrainTier(o);
-                            if (t >= 0) seed = t == 0 || t > terrainTier || (t >= 2 && edge) || policy == QebPolicy.Precise;
-                            else if (o.Brain != null) seed = policy == QebPolicy.Precise ? !Hostile(actor, o) : policy == QebPolicy.Discriminating && Ally(actor, o);
-                            else seed = policy != QebPolicy.Indiscriminate; // loose items and liquids: exposed only to catastrophes
-                        }
-                        if (seed) hit.Add(o);
-                    }
-                }
-            Depth++;
-            try { Physics.ApplyExplosion(cell, Math.Min(force, 12000), null, hit, Local: true, Show: true, Owner: actor, BonusDamage: bonusDamage); }
-            finally { Depth--; hit.Clear(); }
-            Packets++;
-            if (QebFxBus.Active) QebFxEmit.World(actor, cell, QebFxWorldChanged.Explosion, Math.Min(force, 12000), 1, null);   // H18
-            return true;
-        }
+        // ---------------- forced movement ----------------
         public static bool Push(GameObject actor, GameObject target, string direction, int force, int maxDistance, QebPolicy policy, ref QebBudget b)
         {
             policy = NpcPolicy(actor, policy);   // v0.6.3: wild NPC casters never use the player-only Indiscriminate rule
@@ -698,7 +657,7 @@ namespace QudEvolutionBenchmark
         public static void Reset()
         {
             for (int i = 0; i < queue.Length; i++) queue[i] = default(Pending);
-            qHead = 0; qCount = 0; qGame = The.Game; Depth = 0; poolTop = 0; hit.Clear(); family = FamNone;
+            qHead = 0; qCount = 0; qGame = The.Game; Depth = 0; poolTop = 0; family = FamNone;
             ceilTurn = long.MinValue; ceilGame = null;
         }
         public static string Diagnostics()

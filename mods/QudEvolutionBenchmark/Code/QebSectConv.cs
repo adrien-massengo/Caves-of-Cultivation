@@ -93,6 +93,10 @@ namespace XRL.World.Conversations.Parts
                         }
                     case "library":
                         QebCvAcquire.Library(p, s); return base.HandleEvent(E);
+                    case "bodyteach":
+                        QebBodyAcquire.Teach(p, s); return base.HandleEvent(E);      // v0.9.4: the checks and refusals are the action's own
+                    case "bodyhall":
+                        QebBodyAcquire.Hall(p, s); return base.HandleEvent(E);
                     case "lore":
                         {
                             var pr = (Arg ?? "").Split('|'); var r = QebSects.Realm(pr[0]);

@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.9.3.2
+# Caves of Cultivation 0.9.4
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,13 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.9.4 - Body Cultivation
+
+A second path for Human Cultivators: seven realms of the body, training, 21 body methods with manuals, five body arts, beast blood,
+medicinal baths and pills. Cultivate body, spirit or both; dual cultivators are distinctly stronger. The Iron Mountain Body Temple is the
+centre. Ability descriptions of Monsters now say what the abilities do, and abilities whose main effect was missing work again. Saves of
+0.9.3.2 and older load unchanged. One option turns Body Cultivation off without deleting anything.
 
 ## 0.9.3.2 - Maintenance release
 

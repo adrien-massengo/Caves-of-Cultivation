@@ -244,6 +244,7 @@
       <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
       <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
       <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebBodyTeach" Target="Start" Ordinal="31" IfQebSect="member"><text>I ask to be taught how the house tempers the body.</text><part Name="QebSectAct" Do="bodyteach" /></choice>
       <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
       <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
       <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
@@ -280,6 +281,7 @@
       <text>The master receives you without ceremony. "The body is the first and last tool. Temper it, and no other tool will fail you; neglect it, and every other tool is borrowed."</text>
       <text IfQebSect="member" Priority="1">"You wear the token. Then you know what the house asks. Ask me what you will."</text>
       <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebBodyHall" Target="Start" Ordinal="15" IfQebSect="member"><text>I ask for the Tempering Hall.</text><part Name="QebSectAct" Do="bodyhall" /></choice>
       <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
     </node>
   </conversation>

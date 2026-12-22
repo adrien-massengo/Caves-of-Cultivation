@@ -125,9 +125,9 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("ledger", Ledger, QebMechFlags.Harmful | QebMechFlags.Beneficial);
-            QebMechanics.Register("kill-credit", KillCredit, QebMechFlags.Harmful | QebMechFlags.Beneficial);
-            QebMechanics.Register("judge", Judge, QebMechFlags.Harmful | QebMechFlags.Damage);
+            QebMechanics.Register("ledger", Ledger, QebMechFlags.Harmful | QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("kill-credit", KillCredit, QebMechFlags.Harmful | QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("judge", Judge, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Notes);
             QebMechanics.AddHook(QebMechHookKind.Load, Watch);
             QebMechanics.AddHook(QebMechHookKind.Evolve, Watch);
             QebMechanics.AddHook(QebMechHookKind.ZoneChange, Forget);
@@ -148,19 +148,27 @@ namespace QudEvolutionBenchmark
         {
             int window = QebMx.Clamp(QebMx.Num(c, a, "window", 10), 1, 50);
             string record = c.Str(a, "record", "allies"), mark = MarkName(c, a);
-            int markTurns = QebMx.Clamp(QebMx.Num(c, a, "mark_turns", window), 1, 50);
+            int markTurns = QebMx.Clamp(QebMx.Num(c, a, "mark_turns", window), 1, 50), watch = QebMx.Clamp(QebMx.Num(c, a, "watch_turns", window), 1, 50);
+            if (c.Facts != null)
+            {
+                int share = QebMx.Clamp(QebMx.Pct(c, a, "ledger_fraction", QebMx.Pct(c, a, "deed_return_pct", QebMx.Pct(c, a, "bonus_pct", 0))), 0, 200); var row = c.Tech.Params;
+                string own = c.Phase != QebMechPhase.Cast ? null : row.Has("witnessed_turns") ? "Witnessed" : row.Has("verdict_turns") ? "Verdict" : null, key = own == "Witnessed" ? "witnessed" : "verdict";
+                if (own == null) return c.Note("turns", window, "watch", watch, "mark_turns", mark == null ? 0 : markTurns, "bonus", mark == null ? 0 : QebNamedMark.DefaultBonus(mark), "share", c.Phase == QebMechPhase.Cast ? share : 0, "most", share > 0 && c.Phase == QebMechPhase.Cast ? QebMx.Clamp(QebMx.Num(c, a, "bonus_cap", 10 + 5 * c.Stage), 1, 500) : 0);
+                int plain = QebMx.Clamp(row.At(key + "_bonus_pct", c.Stage, QebNamedMark.DefaultBonus(own)), 0, 100);
+                return c.Note("turns", window, "mark_turns", QebMx.Clamp(row.At(key + "_turns", c.Stage, markTurns), 1, 50), "bonus", plain, "guilty", Math.Max(plain, QebMx.Clamp(row.At("guilty_bonus_pct", c.Stage, plain), 0, 100)));
+            }
             QebKillWatch.Ensure(c.Actor);
             if (c.Phase == QebMechPhase.Passive) return QebLedgerWatch.Grant(c.Actor, c.Actor, c.Tech.Id, window, record, mark, markTurns, 0) ? 1 : 0;
             int n = 0;
             // install the watch on the protected side (the caster only for record=caster)
-            if (record == "caster") { if (c.Charge(QebCharge.Effects) && QebLedgerWatch.Grant(c.Actor, c.Actor, c.Tech.Id, window, record, mark, markTurns, window)) n++; }
+            if (record == "caster") { if (c.Charge(QebCharge.Effects) && QebLedgerWatch.Grant(c.Actor, c.Actor, c.Tech.Id, window, record, mark, markTurns, watch)) n++; }
             else
             {
                 var fr = QebMx.Friends(c);
                 for (int i = 0; i < fr.Count && i < c.Cap + 8; i++)
                 {
                     var f = fr[i]; if (!QebMx.Help(c, f) || !c.Charge(QebCharge.Effects)) continue;
-                    if (QebLedgerWatch.Grant(f, c.Actor, c.Tech.Id, window, record, mark, markTurns, window)) n++;
+                    if (QebLedgerWatch.Grant(f, c.Actor, c.Tech.Id, window, record, mark, markTurns, watch)) n++;
                 }
             }
             // read: victims already in the ledger are marked, and a reader technique deals its bonus (consumes the entry)
@@ -198,11 +206,12 @@ namespace QudEvolutionBenchmark
         static readonly List<GameObject> ring = new List<GameObject>(16);
         static int KillCredit(QebMechContext c, QebMechAtom a)
         {
-            QebKillWatch.Ensure(c.Actor);
+            if (c.Facts == null) QebKillWatch.Ensure(c.Actor);
             int window = QebMx.Clamp(QebMx.Num(c, a, "window", 3), 1, 20);
             string reward = c.Str(a, "reward", c.Str(a, "row", "heal"));
             int amount = Math.Max(1, QebMx.Num(c, a, "amount", 1)), heal = c.Scale(QebMx.Num(c, a, "heal", QebMx.Num(c, a, "heal_per_kill", 3 + c.Stage)));
             if (c.Phase == QebMechPhase.Passive) return 0;
+            if (c.Facts != null) return c.Note("turns", window, "gain", RowReward(reward) ? amount : 0, "heal", RowReward(reward) ? 0 : heal);
             int n = 0;
             // kills earlier in this same cast (pruned from Victims before this atom): credit them now, once per target
             QebLedger.KillsSince(c.Actor, XRLCore.CurrentTurn, ring);
@@ -217,10 +226,11 @@ namespace QudEvolutionBenchmark
             }
             return n;
         }
+        static bool RowReward(string reward) { return !string.IsNullOrEmpty(reward) && reward != "heal" && char.IsUpper(reward[0]); }   // points of a counter row, else a heal
         public static void Grant(GameObject owner, string reward, int amount, int heal)
         {
             if (!ApexCombat.Alive(owner)) return;
-            if (!string.IsNullOrEmpty(reward) && reward != "heal" && char.IsUpper(reward[0])) QebMechanics.CounterAdd(owner, reward, amount);
+            if (RowReward(reward)) QebMechanics.CounterAdd(owner, reward, amount);
             else QebVital.Heal(owner, owner, heal);
         }
 
@@ -237,6 +247,7 @@ namespace QudEvolutionBenchmark
             // damaging resolver, which is still empty when that resolver itself runs (run mech-b1: nothing was judged).
             var list = c.AtomIndex == 0 && c.Phase == QebMechPhase.Cast ? c.Foes : c.Victims;
             string ds = c.Str(a, "damage", null); bool dice = QebTps.DiceAt(ds) >= 0; int deedCap = 20 + 8 * c.Stage;   // "up to 60 at rank 5"
+            if (c.Facts != null) return c.Note("damage", dice ? QebTps.Spread(ds, c.Rank, c.Stage) : c.Span(lo, hi), "most", deedCap, "threshold", dice ? 0 : threshold);
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h, true)) continue;

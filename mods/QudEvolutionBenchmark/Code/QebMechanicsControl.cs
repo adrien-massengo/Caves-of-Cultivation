@@ -39,17 +39,17 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("root", Root, QebMechFlags.Harmful);
-            QebMechanics.Register("anchor-lock", AnchorLock, QebMechFlags.Harmful);
-            QebMechanics.Register("stall", Stall, QebMechFlags.Harmful);
-            QebMechanics.Register("silence", Silence, QebMechFlags.Harmful);
-            QebMechanics.Register("cooldown-shift", CooldownShift, QebMechFlags.Harmful);
-            QebMechanics.Register("stabilize", Stabilize, QebMechFlags.Harmful);
-            QebMechanics.Register("veto", Veto, QebMechFlags.Beneficial);
-            QebMechanics.Register("beguile", Beguile, QebMechFlags.Harmful);
-            QebMechanics.Register("pacify", Pacify, QebMechFlags.Harmful);
-            QebMechanics.Register("rust", Rust, QebMechFlags.Harmful);
-            QebMechanics.Register("proscription", Proscription, QebMechFlags.Harmful);
+            QebMechanics.Register("root", Root, QebMechFlags.Harmful | QebMechFlags.Notes, null, RootCheck);
+            QebMechanics.Register("anchor-lock", AnchorLock, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("stall", Stall, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("silence", Silence, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("cooldown-shift", CooldownShift, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("stabilize", Stabilize, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("veto", Veto, QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("beguile", Beguile, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("pacify", Pacify, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("rust", Rust, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("proscription", Proscription, QebMechFlags.Harmful | QebMechFlags.Notes);
             QebMechanics.AddHook(QebMechHookKind.ZoneChange, EndCharm);
             QebMechanics.AddHook(QebMechHookKind.Death, EndCharm);
         }
@@ -59,6 +59,13 @@ namespace QudEvolutionBenchmark
         static bool PlayerShield(QebMechContext c, GameObject h) { return h.IsPlayer() && QebWorld.Ally(c.Actor, h); }
 
         // ---------------- root ----------------
+        // v0.9.4, only for a row that crushes or needs a thread; every other binding row is cast as before.
+        static string RootCheck(QebMechContext c, QebMechAtom a, Cell cursor)
+        {
+            if (a.Index != 0 || c.Phase != QebMechPhase.Cast || !(a.Params.Has("needs_thread") || a.Params.Has("crush_tick"))) return null;
+            foreach (var h in ApexCombat.Creatures(cursor, c.Actor)) if (QebWorld.Ally(c.Actor, h)) return "choose a creature that is not your ally.";
+            return !a.Params.Has("needs_thread") || QebLattice.Beside(c.Actor, cursor) ? null : "choose a creature on or beside one of your threads.";
+        }
         static int Root(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
@@ -66,12 +73,15 @@ namespace QudEvolutionBenchmark
             string mode = c.Str(a, "mode", null);
             int brk = Math.Max(0, QebMx.Num(c, a, "break_damage", 0)), coil = mode == "bind" ? QebMx.Clamp(QebMx.Num(c, a, "coil_pct", 15), 0, 50) : 0;
             int cap = Math.Max(1, QebMx.Num(c, a, "max_bound", c.Cap + 8)), n = 0; var list = c.Victims;
+            int crush = QebMx.Num(c, a, "crush_tick", 0), dv = Math.Abs(QebMx.Num(c, a, "bound_dv", 0)); bool full;   // v0.9.4 (draconic coil): the coils tighten every turn of the bond
+            if (c.Facts != null) return c.Note("turns", turns, "break", brk, "coil", coil, "dc", QebMx.Dc(c, a, "Strength", 14 + c.Stage), "crush", crush > 0 ? c.Scale(crush) : 0, "dv", -dv);
             for (int i = 0; i < list.Count && n < cap; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h) || PlayerShield(c, h) || h.IsFlying) continue;   // fliers are immune unless grounded
                 if (QebMx.Saves(c, a, h, "Strength", 14 + c.Stage)) continue;
                 if (!c.Charge(QebCharge.Effects)) break;
-                if (QebRooted.Grant(h, c.Actor, c.Tech.Id, turns, brk, coil, mode)) n++;
+                if (!QebRooted.Grant(h, c.Actor, c.Tech.Id, turns, brk, coil, mode)) continue;
+                n++; if (crush > 0 && c.Charge(QebCharge.Effects)) QebAffliction.Add(h, c.Actor, c.Tech.Id, "crushed", 1, 1, turns, dv, c.Scale(crush), c.Scale(crush), "Shear", c.Stage, c.Rank, out full);
             }
             return n;
         }
@@ -81,6 +91,7 @@ namespace QudEvolutionBenchmark
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
             int turns = QebMx.Clamp(QebMx.Num(c, a, "turns", 3 + c.Stage / 2), 1, 20), n = 0; var list = c.Victims;
+            if (c.Facts != null) return c.Note("turns", turns);
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h, true) || h.IsPlayer() && !QebWorld.Hostile(c.Actor, h)) continue;
@@ -98,6 +109,7 @@ namespace QudEvolutionBenchmark
             int turns = QebMx.Clamp(QebMx.Num(c, a, "turns", QebMx.Num(c, a, "stall_turns", 1)), 1, 3);
             int lockout = Math.Max(3, QebMx.Num(c, a, "per_target_lockout_turns", 3)), dc = QebMx.Num(c, a, "dc", 14 + c.Stage) + QebScale.DcBonus(c.Rank), n = 0;
             var list = c.Victims;
+            if (c.Facts != null) return c.Note("turns", turns, "lockout", lockout, "dc", QebMx.Dc(c, a, "Willpower", 14 + c.Stage));
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h) || PlayerShield(c, h)) continue;
@@ -119,6 +131,7 @@ namespace QudEvolutionBenchmark
             int turns = QebMx.Clamp(QebMx.Num(c, a, "turns", QebMx.Num(c, a, "silence_turns", 2)), 1, 4);
             string scope = c.Str(a, "scope", "abilities"), allow = c.Str(a, "allow", "");
             int n = 0; var list = c.Victims;
+            if (c.Facts != null) return c.Note("turns", turns, "dc", QebMx.Dc(c, a, null, 14 + c.Stage));
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h, true) || PlayerShield(c, h)) continue;
@@ -143,6 +156,7 @@ namespace QudEvolutionBenchmark
             bool steal = c.Str(a, "mode", "lengthen") == "steal";
             int rounds = QebMx.Clamp(Math.Abs(QebMx.Num(c, a, "delta", QebMx.Num(c, a, "cooldown_add_rounds", QebMx.Num(c, a, "steal_cooldown_rounds", 2)))), 1, 10);
             int count = QebMx.Clamp(QebMx.Num(c, a, "count", 2), 1, 6), lockout = Math.Max(0, QebMx.Num(c, a, "per_target_lockout_turns", 0));
+            if (c.Facts != null) return c.Note("rounds", rounds, "abilities", count, "lockout", lockout, "back", steal ? Math.Max(1, QebMx.Num(c, a, "self_cooldown_reduction_cap", 6)) : 0, "dc", QebMx.Dc(c, a, null, 14 + c.Stage));
             int stolen = 0, n = 0; var list = c.Victims;
             for (int i = 0; i < list.Count; i++)
             {
@@ -196,6 +210,7 @@ namespace QudEvolutionBenchmark
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
             int turns = QebMx.Clamp(QebMx.Num(c, a, "turns", QebMx.Num(c, a, "stabilize_turns", 2)), 1, 10), n = 0; var list = c.Victims;
+            if (c.Facts != null) return c.Note("turns", turns);
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h, true)) continue;
@@ -221,6 +236,7 @@ namespace QudEvolutionBenchmark
             int charges = QebMx.Clamp(QebMx.Num(c, a, "charges", QebMx.Num(c, a, "vetoes_per_ally", 2)), 1, 10);
             int turns = c.Phase == QebMechPhase.Passive ? 0 : QebMx.Clamp(QebMx.Num(c, a, "turns", QebMx.Num(c, a, "duration_turns", 10)), 1, 100);
             int dc = QebMx.Num(c, a, "dc", 14 + c.Stage) + QebScale.DcBonus(c.Rank), once = QebMx.Clamp(QebMx.Num(c, a, "once_per_turns", 3), 1, 20);
+            if (c.Facts != null) return c.Note("charges", charges, "turns", turns, "every", once, "dc", dc);
             if (c.Phase == QebMechPhase.Passive) return QebVeto.Grant(c.Actor, c.Actor, c.Tech.Id, mode, allow, bits, charges, dc, once, 0) ? 1 : 0;
             int n = 0, cap = c.Tech.Geometry == QebMechGeo.Self && c.Radius == 0 ? 1 : c.Cap + 4; var list = QebMx.Friends(c);
             for (int i = 0; i < list.Count && n < cap; i++)
@@ -238,6 +254,7 @@ namespace QudEvolutionBenchmark
             if (c.Phase == QebMechPhase.Passive) return 0;
             int turns = QebMx.Clamp(QebMx.Num(c, a, "turns", 2 + c.Stage / 2), 1, 30), over = QebMx.Num(c, a, "max_level", 2);
             string stat = QebMx.SaveStat(c.Str(a, "save", null), null);
+            if (c.Facts != null) return c.Note("turns", turns, "levels", over, "dc", QebMx.Dc(c, a, null, 14 + c.Stage));
             var list = c.Victims;
             for (int i = 0; i < list.Count; i++)
             {
@@ -257,6 +274,7 @@ namespace QudEvolutionBenchmark
             if (c.Phase == QebMechPhase.Passive) return 0;
             int turns = QebMx.Clamp(QebMx.Num(c, a, "turns", 3 + c.Stage / 2), 1, 20), n = 0;
             string stat = QebMx.SaveStat(c.Str(a, "save", null), null); var list = c.Victims;
+            if (c.Facts != null) return c.Note("turns", turns, "dc", QebMx.Dc(c, a, null, 14 + c.Stage));
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h, true) || h.IsImportant() || h.IsPlayer() || h.Brain == null) continue;
@@ -275,6 +293,7 @@ namespace QudEvolutionBenchmark
             if (c.Phase == QebMechPhase.Passive) return 0;
             int count = QebMx.Clamp(QebMx.Num(c, a, "count", 1), 1, 4), chance = QebMx.Clamp(QebMx.Num(c, a, "rust_chance_pct", 100), 0, 100), n = 0;
             var list = c.Victims;
+            if (c.Facts != null) return c.Note("items", count, "chance", chance, "dc", QebMx.Dc(c, a, null, 13 + c.Stage));
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i];
@@ -311,6 +330,7 @@ namespace QudEvolutionBenchmark
             if (hi <= 0) QebMx.Range(c, a, "damage", 6 + 2 * c.Stage, 10 + 3 * c.Stage, out lo, out hi);
             string type = QebWorld.KnownType(c.Str(a, "type", null) ?? "") ? c.Str(a, "type", null) : "Disintegration";
             int n = 0; var list = c.Victims;
+            if (c.Facts != null) return c.Note("turns", turns, "damage", c.Span(lo, hi));
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h, true)) continue;
@@ -419,7 +439,7 @@ namespace XRL.World.Effects
             var fx = E.Effect;
             if (Duration > 0 && fx != null && fx != this && fx.ClassName.StartsWith("Qeb", StringComparison.Ordinal))
             {
-                int t = fx.GetEffectType();
+                int t = QebMx.Bits(fx);
                 if ((t & TYPE_NEGATIVE) == 0 && (t & (TYPE_TEMPORAL | TYPE_DIMENSIONAL)) != 0) return false;
             }
             return base.HandleEvent(E);
@@ -465,7 +485,7 @@ namespace XRL.World.Effects
     // C-EFFECT veto (4.3): refuses NEGATIVE effects on application (ApplyEffectEvent). Modes: contest (a Willpower save
     // against the next listed control effect, then a once_per_turns lockout), charges (N listed effects blocked, then it
     // expires), bits (effects carrying the type bits, e.g. bloodless RESPIRATORY|CIRCULATORY; innate when Passive).
-    // Never blocks a beneficial (non-NEGATIVE) effect.
+    // Mode bits never blocks a beneficial (non-NEGATIVE) effect; the other two block what their list names.
     [Serializable]
     public class QebVeto : QebMechFx
     {
@@ -503,8 +523,8 @@ namespace XRL.World.Effects
             var fx = E.Effect;
             if (Duration > 0 && fx != null && fx != this)
             {
-                int t = fx.GetEffectType();
-                if ((t & TYPE_NEGATIVE) != 0 && Blocked(fx, t, E.Actor))
+                int t = QebMx.Bits(fx);   // the lists name control effects; the game calls three of them (Beguiled, Dominated, Proselytized) not negative
+                if ((Mode != "bits" || (t & TYPE_NEGATIVE) != 0) && Blocked(fx, t, E.Actor))
                 {
                     if (Object.IsPlayer()) XRL.Messages.MessageQueue.AddPlayerMessage("Your " + DisplayName + " turns aside " + fx.DisplayNameStripped + ".");
                     return false;
@@ -516,7 +536,7 @@ namespace XRL.World.Effects
         {
             switch (Mode)
             {
-                case "bits": return (t & Bits & TYPES_MECHANISM) != 0;
+                case "bits": return (t & Bits & TYPES_MECHANISM) != 0 && (t & TYPE_DISEASE) == 0;      // an illness of the game is a task of its own
                 case "charges":
                     if (Charges <= 0 || !QebMx.ListHas(Allow, fx.ClassName)) return false;
                     if (--Charges <= 0) Duration = 0;

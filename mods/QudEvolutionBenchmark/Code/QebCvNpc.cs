@@ -135,6 +135,7 @@ namespace QudEvolutionBenchmark
                 }
                 cv.SE = Math.Round(cv.Capacity() * spec.SeFrac);
                 try { cv.ApplyEffects(); } catch (Exception) { }
+                if (fresh) { try { Temper(o, prof, spec.Stage); } catch (Exception ex) { MetricsManager.LogWarning("QebCvNpcWorld.body: " + ex.Message); } }
                 var mart = QebMa.Of(o);
                 if (mart != null)
                 {
@@ -155,6 +156,16 @@ namespace QudEvolutionBenchmark
             catch (Exception ex) { LastInitError = ex.Message; part.Note = "init failed: " + ex.Message; MetricsManager.LogError("QebCvNpcWorld.Apply(" + part.Profile + "): " + ex); return false; }   // not done: tried again next turn, at most MaxTries times until the game is loaded again
             part.Done = true;
             return true;
+        }
+
+        // v0.9.4: a newly made cultivator of a house that tempers the body carries a body stage, the data's number of realms from the spiritual one (never below 0, no
+        // method). Cultivators that already exist are not changed.
+        static void Temper(GameObject o, QebNpcProfile prof, int spirit)
+        {
+            if (string.IsNullOrEmpty(prof.Sect) || !QebBodyCore.Enabled() || QebBodyCore.LoadError != null) return;
+            var n = QebBodyCore.Model.Npc(prof.Sect, prof.Role); int stage = n == null ? 0 : QebCvMath.Clamp(spirit + n.Offset * QebCvMath.MinorsPer);
+            if (stage <= 0) return;
+            var body = QebBody.Require(o); body.Stage = stage; body.Vigor = body.VigorCap(); body.ApplyBonuses();
         }
 
         static void FitOut(GameObject o, QebNpcSpec spec, QebNpcProfile prof, ref QebNpcRng rng)
@@ -336,7 +347,7 @@ namespace QudEvolutionBenchmark
         {
             aim = null; var R = Model.Rules; var S = QebMa.StatsFor(actor, t); var tc = target.CurrentCell;
             double cap = Math.Max(1, cv.Capacity()); double reserve = cap * R.ReserveFrac; bool emergency = hp < R.RetreatHp;
-            int realmGap = cv.Major - QebCv.LikelyMajor(target);
+            int realmGap = QebCv.MajorOf(cv.ParentObject) - QebCv.LikelyMajor(target);      // v0.9.4: the higher of spirit and body on both sides
             double catW = sty.Cat[t.Cat == 'O' ? 0 : t.Cat == 'D' ? 1 : t.Cat == 'E' ? 2 : 3]; double catBias = catW / 25.0;       // 0.4..2.2
             switch (t.Fam.Id)
             {
@@ -499,9 +510,9 @@ namespace QudEvolutionBenchmark
                 if (mine == null || !mine.Started) sb.Append("\n{{c|Realm:}} you cannot read the depth of a cultivator.");
                 else
                 {
-                    int gap = cv.Major - mine.Major;
-                    if (gap <= 0) sb.Append("\n{{c|Realm:}} ").Append(cv.StageName).Append('.');
-                    else if (gap < Model.Rules.HideRealmGap) sb.Append("\n{{c|Realm:}} ").Append(QebCvMath.RealmNames[cv.Major]).Append(" (you cannot tell how far).");
+                    int gap = QebCv.MajorOf(o) - QebCv.MajorOf(me); var flesh = QebBodyCore.Folding(o); string realm = flesh != null && flesh.Major > cv.Major ? QebBodyCore.Model.Realms[flesh.Major].Name + " of the body" : QebCvMath.RealmNames[cv.Major];
+                    if (gap <= 0) sb.Append("\n{{c|Realm:}} ").Append(cv.StageName).Append(flesh == null ? "." : "; body: " + flesh.StageName + ".");
+                    else if (gap < Model.Rules.HideRealmGap) sb.Append("\n{{c|Realm:}} ").Append(realm).Append(" (you cannot tell how far).");
                     else sb.Append("\n{{c|Realm:}} you cannot gauge it; it is like standing at the foot of a mountain.");
                 }
                 var mart = QebMa.Peek(o);

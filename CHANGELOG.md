@@ -4,6 +4,28 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.9.4 "Body Cultivation" (2026-12-22)
+
+Gameplay mod 0.9.4; QEB Xuanhuan Visual Overhaul 0.7.1 and QEB Celestial Effects 0.5.4.2 are the unchanged archives.
+
+**Body Cultivation**, a second path for Human Cultivators beside the spiritual one. See the [guide](docs/BODY_CULTIVATION.md).
+
+- **Seven realms of the body** with 28 steps, trained turn by turn, with Temper, Essence and Vigor of their own.
+- **Body, spirit or both:** a dual cultivator is about 40 to 60 % stronger than one of a single path at the same step. The body drives blows, thrown weapons and bows that draw on Strength.
+- **21 body methods** in four grades with their own manuals, five specializations and five body arts.
+- **Medicine of the body:** refined beast blood, medicinal baths and tendon-tempering pills in four grades, twelve recipes; body cores from hunting can be absorbed raw.
+- **The Iron Mountain Body Temple** teaches body methods, opens its Tempering Hall to members and trains its own cultivators in the body.
+- 50 original icons, a page in the Cultivation screen, and the option *Body cultivation*.
+
+**Abilities of Monsters**
+
+- **Descriptions say what abilities do.** About 400 texts of abilities, innates and organs were corrected. Where they name damage, healing, duration or range, the numbers come from the same calculation as the ability itself, at your stage and mastery. Damage over time that comes with mastery is named.
+- **Abilities whose main effect was missing work again**, among them the void vessel's blow, the coils that crush, the soul torn out of a rended creature, lightning that heals the demonic thunder kirin, the drones' shared protection, and the supports of the dragons that spend Years and Hoard.
+- **Cleansing, dispelling and warding work on effects of the game again** (poison, bleeding, confusion and others). Since the Diaspora update of the game they reached only effects of this mod. Diseases stay a task of their own.
+- One Domain of time held allies still instead of enemies; now it holds enemies.
+
+**Saves:** saves of 0.9.3.2 and older load unchanged; the state of the body is new data that appears only when you begin the path. Going back to 0.9.3.2 with a save of 0.9.4 is not supported.
+
 ## 0.9.3.2 maintenance release (2026-12-22)
 
 Gameplay mod 0.9.3.2, QEB Xuanhuan Visual Overhaul 0.7.1 and QEB Celestial Effects 0.5.4.2. Corrections and internal order only: no new content, no changed balance values.

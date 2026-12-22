@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using XRL;
 using XRL.Core;
@@ -82,7 +83,7 @@ namespace QudEvolutionBenchmark
             int[] v = Fractions(s); if (v == null) return p.Lead(key, def);
             return v[QebMx.Clamp(p.StageIndex(v.Length, c.Stage, 4), 0, v.Length - 1)];
         }
-        static readonly Dictionary<string, int[]> fractions = new Dictionary<string, int[]>(StringComparer.Ordinal);
+        static readonly ConcurrentDictionary<string, int[]> fractions = new ConcurrentDictionary<string, int[]>(StringComparer.Ordinal);
         static int[] Fractions(string s)
         {
             int[] r; if (fractions.TryGetValue(s, out r)) return r;
@@ -240,7 +241,7 @@ namespace QudEvolutionBenchmark
         public static int GroupCap(string group) { int c; return group != null && groupCaps.TryGetValue(group, out c) ? c : 4; }
 
         // Variant blueprint ("qeb.spawn.shade" + ".bound"), cached per (kind, variant); base blueprint when absent.
-        static readonly Dictionary<string, Dictionary<string, string>> variantCache = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
+        static readonly ConcurrentDictionary<string, ConcurrentDictionary<string, string>> variantCache = new ConcurrentDictionary<string, ConcurrentDictionary<string, string>>(StringComparer.Ordinal);
         static readonly Dictionary<string, string> variantNames = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             { "kin-mote", "kinmote" }, { "watch-bead", "watchbead" }, { "shell-knot", "shellknot" }, { "sap-spitter", "sapspitter" }, { "lancer", "lancer" },
@@ -255,8 +256,8 @@ namespace QudEvolutionBenchmark
         {
             if (k == null) return null;
             if (string.IsNullOrEmpty(variant)) return BlueprintExists(k.Blueprint) ? k.Blueprint : null;
-            Dictionary<string, string> byVariant; string bp;
-            if (!variantCache.TryGetValue(k.Id, out byVariant)) variantCache[k.Id] = byVariant = new Dictionary<string, string>(StringComparer.Ordinal);
+            ConcurrentDictionary<string, string> byVariant; string bp;
+            if (!variantCache.TryGetValue(k.Id, out byVariant)) variantCache[k.Id] = byVariant = new ConcurrentDictionary<string, string>(StringComparer.Ordinal);
             if (byVariant.TryGetValue(variant, out bp)) return bp;   // allocation-free once warm
             string suffix; if (!variantNames.TryGetValue(variant, out suffix)) suffix = variant;
             string stem = k.Id == "drone" ? "qeb.spawn.drone." : k.Blueprint + ".";
@@ -512,7 +513,7 @@ namespace QudEvolutionBenchmark
             return pick < n0 ? r0[pick] : r2[pick - n0];
         }
         // Role roster prose split once per distinct string (cached: the beat path never allocates).
-        static readonly Dictionary<string, string[]> roleCache = new Dictionary<string, string[]>(StringComparer.Ordinal);
+        static readonly ConcurrentDictionary<string, string[]> roleCache = new ConcurrentDictionary<string, string[]>(StringComparer.Ordinal);
         static string[] Roles(string s)
         {
             if (string.IsNullOrEmpty(s)) return null; string[] r;
@@ -618,15 +619,29 @@ namespace QudEvolutionBenchmark
         static int Hp(QebMechContext c, QebMechAtom a)
         {
             if (QebMechRead.Has(c, a, "hp")) { int v = QebMechRead.Num(c, a, "hp", 0); if (v > 0) return v; }
-            string s = QebMechRead.Text(c, a, "echo_hp");
-            if (s != null && s.IndexOf('%') >= 0)
-            {
-                int pct = QebParam.Linear(s, 0, c.Rank, c.Stage, 0); var hp = c.Actor.GetStat("Hitpoints");
-                if (pct > 0 && hp != null) return Math.Max(1, hp.BaseValue * Math.Min(100, pct) / 100);
-            }
-            s = QebMechRead.Text(c, a, "shade_stats");
+            int pct = HpShare(c, a); var hp = pct <= 0 || c.Actor == null ? null : c.Actor.GetStat("Hitpoints");
+            if (hp != null) return Math.Max(1, hp.BaseValue * pct / 100);
+            string s = QebMechRead.Text(c, a, "shade_stats");
             if (s != null) { int at = s.IndexOf("HP ", StringComparison.Ordinal); if (at >= 0) { int v = QebParam.Linear(s, at + 3, c.Rank, c.Stage, 0); if (v > 0) return Math.Min(120, v); } }
             return 0;   // blueprint HP
+        }
+        // Percent of the caster's max HP that an echo has; 0 = not stated that way.
+        static int HpShare(QebMechContext c, QebMechAtom a)
+        {
+            string s = QebMechRead.Text(c, a, "echo_hp"); return s == null || s.IndexOf('%') < 0 ? 0 : Math.Max(0, Math.Min(100, QebParam.Linear(s, 0, c.Rank, c.Stage, 0)));
+        }
+        static void Power(QebMechContext c, QebMechAtom a, QebSpawnKind k, out int low, out int high)
+        {
+            low = high = 0;
+            for (int i = 0; i < DamageKeys.Length; i++) if (QebMechRead.Range(c, a, DamageKeys[i], out low, out high)) break;
+            if (high <= 0)
+            {
+                if (k.Behaviour == "burst") { low = 6 + 2 * c.Stage; high = 10 + 3 * c.Stage; }
+                else if (k.Behaviour == "bolt") { low = 4 + c.Stage; high = 6 + 2 * c.Stage; }
+                else if (k.Behaviour == "regen") { low = high = Math.Max(1, QebMechRead.Num(c, a, "regen", 2 + c.Stage / 2)); }
+                else { low = 3 + c.Stage; high = 6 + 2 * c.Stage; }
+            }
+            if (k.Behaviour != "regen") { low = c.Scale(low); high = Math.Max(low, c.Scale(high)); }
         }
         static string OnExpire(QebMechContext c, QebMechAtom a)
         {
@@ -642,6 +657,7 @@ namespace QudEvolutionBenchmark
         {
             var actor = c.Actor; var tp = c.Tech.Params; var k = KindFor(c, a);
             int r = QebMx.Clamp(tp.At("recall_radius", c.Stage, 6), 1, 12), each = QebMx.Clamp(tp.At("heal_per_ball", c.Stage, 8), 0, 40), feed = QebMx.Clamp(tp.At("portent_per_ball", c.Stage, 1), 0, 3);
+            if (c.Facts != null) return c.Note("reach", r, "heal", each, "gain", feed);
             QebMechanics.SpawnLive(actor, live); int n = 0;
             for (int i = live.Count - 1; i >= 0; i--)
             {
@@ -657,8 +673,8 @@ namespace QudEvolutionBenchmark
         }
         internal static int Handler(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Origin == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
-            if (c.Policy == QebPolicy.Protective && LawPhase(c) && c.Friends.Count == 0) return 0;
+            var actor = c.Actor; if (c.Facts == null && (actor == null || c.Origin == null) || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
+            if (c.Facts == null && c.Policy == QebPolicy.Protective && LawPhase(c) && c.Friends.Count == 0) return 0;
             bool law = LawPhase(c);
             // M7e (run mech-a12, kirin thunder.demonic support "Swallow the Lightning"): a row that states a heal per
             // ball recalls the caster's own spawns of that kind instead of making one.
@@ -667,6 +683,11 @@ namespace QudEvolutionBenchmark
             if (Blueprint(k, variant0) == null) return Fail(c, "the " + k.Name + " cannot take shape (missing blueprint " + k.Blueprint + ").");
             int cap = CapFor(c, a, k); if (cap <= 0) return Fail(c, "you cannot hold a " + k.Name + " yet.");
             int want = Want(c, a); if (want <= 0) return 0;
+            int cost = QebMechRead.First(c, a, CostKeys, 0);
+            int turns = Turns(c, a, k), hp = Hp(c, a), low, high, radius = QebMechRead.First(c, a, RadiusKeys, k.Behaviour == "dread" || k.Behaviour == "regen" ? 2 : 0); Power(c, a, k, out low, out high);
+            if (c.Facts != null)
+                return c.Note("count", Math.Min(want, law ? Math.Max(1, QebMechRead.First(c, a, PerBeatKeys, 2)) : cap), "most", Math.Min(want, cap), "cap", cap, "turns", turns, "hp", hp, "hp_share", HpShare(c, a), "damage", k.Behaviour == "regen" ? new QebSpan(0, 0) : new QebSpan(low, high), "regen", k.Behaviour == "regen" ? low : 0,
+                    "reach", radius, "cost", cost, "cooldown", Math.Max(0, QebMechRead.Num(c, a, "cooldown_by_rank", -1)), "bolt_range", k.Behaviour == "bolt" ? Math.Max(1, QebMechRead.Num(c, a, "bolt_range", 3)) : 0, "bolt_every", k.Behaviour == "bolt" ? Math.Max(1, QebMechRead.Num(c, a, "bolt_every_turns", 2)) : 0);
             QebMechanics.SpawnLive(actor, live);
             int inGroup = 0, byTech = 0;
             for (int i = 0; i < live.Count; i++)
@@ -677,7 +698,6 @@ namespace QudEvolutionBenchmark
             if (law) want = Math.Min(Math.Min(want - byTech, cap - inGroup), Math.Max(1, QebMechRead.First(c, a, PerBeatKeys, 2)));   // top up, never evict
             else want = Math.Min(want, cap);
             want = Math.Min(want, Math.Max(0, c.Budget.Spawns));
-            int cost = QebMechRead.First(c, a, CostKeys, 0);
             if (cost > 0) want = Math.Min(want, QebMechanics.CounterGet(actor, "Brood") / cost);
             if (want <= 0) { live.Clear(); return law ? 0 : Fail(c, cost > 0 ? "needs " + cost + " Brood." : "no " + k.Name + " can rise now."); }
             var cells = c.Cells; cells.Clear();
@@ -692,16 +712,6 @@ namespace QudEvolutionBenchmark
                 for (int i = 0; i < over; i++) { var old = Oldest(live, null); if (old == null) break; live.Remove(old); Expire(old, false); }
             }
             live.Clear();
-            int turns = Turns(c, a, k), hp = Hp(c, a), low = 0, high = 0, radius = QebMechRead.First(c, a, RadiusKeys, k.Behaviour == "dread" || k.Behaviour == "regen" ? 2 : 0);
-            for (int i = 0; i < DamageKeys.Length; i++) if (QebMechRead.Range(c, a, DamageKeys[i], out low, out high)) break;
-            if (high <= 0)
-            {
-                if (k.Behaviour == "burst") { low = 6 + 2 * c.Stage; high = 10 + 3 * c.Stage; }
-                else if (k.Behaviour == "bolt") { low = 4 + c.Stage; high = 6 + 2 * c.Stage; }
-                else if (k.Behaviour == "regen") { low = high = Math.Max(1, QebMechRead.Num(c, a, "regen", 2 + c.Stage / 2)); }
-                else { low = 3 + c.Stage; high = 6 + 2 * c.Stage; }
-            }
-            if (k.Behaviour != "regen") { low = c.Scale(low); high = Math.Max(low, c.Scale(high)); }
             int pen = c.Pen(4); string type = k.Behaviour == "burst" || k.Behaviour == "bolt" ? (c.Tech.Damage == "" || c.Tech.Damage == "None" || c.Tech.Damage == "Physical" ? "Electric" : c.DamageType(a)) : c.DamageType(a);
             string expire = OnExpire(c, a);
             int made = 0, serial = QebMechanics.CounterGet(actor, "Brood") + (int)(XRLCore.CurrentTurn & 0xFFFF);
@@ -764,13 +774,14 @@ namespace QudEvolutionBenchmark
         }
         internal static int Registry(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Origin == null) return 0;
-            if (RegistryMode(c, a) != "reabsorb") return 0;   // registry service: existence support is native (QebSpawnAnchor)
+            var actor = c.Actor; if (c.Facts == null && (actor == null || c.Origin == null)) return 0;
+            if (RegistryMode(c, a) != "reabsorb") return c.Facts != null ? c.Note() : 0;   // registry service: existence support is native (QebSpawnAnchor)
             if (c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
             int reach = ReabsorbReach(c, a); bool all = c.Str(a, "select", "nearest") == "all";
-            QebMechanics.SpawnLive(actor, live);
             int n = 0, refund = Math.Max(0, QebMechRead.Num(c, a, "refund", 1));
             int healPct = Math.Max(0, Math.Min(100, QebMechRead.Num(c, a, "heal_core", 0)));
+            if (c.Facts != null) return c.Note("reach", reach, "gain", refund, "heal", healPct);
+            QebMechanics.SpawnLive(actor, live);
             string row = c.Str(a, "row", "Brood");
             for (int guard = 0; guard < 24; guard++)
             {
@@ -797,8 +808,8 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("spawn", QebSpawnFactory.Handler, QebMechFlags.Spawns, QebSpawnFactory.Shape, QebSpawnFactory.Check);
-            QebMechanics.Register("spawn.registry", QebSpawnFactory.Registry, QebMechFlags.Spawns | QebMechFlags.Beneficial, null, QebSpawnFactory.RegistryCheck);
+            QebMechanics.Register("spawn", QebSpawnFactory.Handler, QebMechFlags.Spawns | QebMechFlags.Notes, QebSpawnFactory.Shape, QebSpawnFactory.Check);
+            QebMechanics.Register("spawn.registry", QebSpawnFactory.Registry, QebMechFlags.Spawns | QebMechFlags.Beneficial | QebMechFlags.Notes, null, QebSpawnFactory.RegistryCheck);
             QebMechanics.AddHook(QebMechHookKind.Evolve, QebSpawnFactory.OnEvolve);
             QebMechanics.AddHook(QebMechHookKind.Death, QebSpawnFactory.OnDeath);
         }
@@ -899,7 +910,7 @@ namespace XRL.World.Parts
             if (last && !Fired && !string.IsNullOrEmpty(OnExpire)) { Fired = true; Expire(o, me, ref b); }
             if (last && QebFxBus.Active) QebFxEmit.Spawn(false, o, me, QebSpawnFactory.KindOf(me), null, 0, null, false, here);   // H15 (v0.5.2): the timer ends this turn
         }
-        static GameObject Nearest(GameObject owner, GameObject self, Cell from, int r, bool hostileOnly, QebPolicy policy)
+        internal static GameObject Nearest(GameObject owner, GameObject self, Cell from, int r, bool hostileOnly, QebPolicy policy)
         {
             GameObject best = null; int bd = int.MaxValue; var z = from.ParentZone;
             for (int dy = -r; dy <= r; dy++)

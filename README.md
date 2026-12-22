@@ -8,7 +8,7 @@ absorbs Qi and breaks through seven realms.
 > **Unofficial fan mod.** Caves of Cultivation is not made, endorsed or supported by Freehold Games or the game's publisher, and it is
 > not a Freehold Games product. You need your own copy of **Caves of Qud**. No file of the game is included here.
 
-**Download:** [the latest release](../../releases/latest) (version 0.9.3.2). **Install:** [INSTALL.md](INSTALL.md).
+**Download:** [the latest release](../../releases/latest) (version 0.9.4). **Install:** [INSTALL.md](INSTALL.md).
 Back up your saves first. All checks so far are automated and scripted runs on Windows; nobody has play-tested it by hand yet.
 
 ## Overview
@@ -29,6 +29,9 @@ hidden realms, an economy of herbs, pills and forged treasures, Xuanhuan names f
 
 ## Features
 
+- **Body Cultivation** (0.9.4): a second path for Human Cultivators. Temper your body through seven realms with training, body methods, beast
+  blood, medicinal baths and pills, and learn body arts. Cultivate body, spirit or both; dual cultivators are distinctly stronger. The Iron
+  Mountain Body Temple is its centre. See the [Body Cultivation guide](docs/BODY_CULTIVATION.md).
 - **Living Cultivator World** (0.9.3): the world is inhabited by human cultivators who follow your rules: wanderers, specialists, members of
   all seven sects and hostile rogues, from common Mortals to very rare high realms. They fight with their own spiritual martial techniques.
   Population, frequency and combat AI have their own options.
@@ -83,22 +86,22 @@ Details, the optional companions and troubleshooting: [INSTALL.md](INSTALL.md).
 
 ## Compatibility
 
-Tested on **Caves of Qud 2.0.213.26** (game version 1.2, the `diaspora` Steam branch), Windows 10, Direct3D 11, with the DLC on and
-off. The default branch (2.0.211) is not supported: 0.9.0 to 0.9.3 do not compile there, and later versions have not been tried on it. macOS and Linux are untested. Other mods that change
+Tested on **Caves of Qud 2.0.213.26** (game version 1.2, the `diaspora` Steam branch), Windows 10, Direct3D 11, with the DLC on
+(earlier versions also with it off). The default branch (2.0.211) is not supported: 0.9.0 to 0.9.3 do not compile there, and later versions have not been tried on it. macOS and Linux are untested. Other mods that change
 genotypes, mutations or the character sheet may conflict. Existing characters keep loading and are never converted; Monster and Human
 Cultivator saves need the gameplay mod. Monster saves made on the default branch lose their mutation data when the game upgrades them on
 2.0.213: start a new Monster there. Details: [COMPATIBILITY.md](docs/COMPATIBILITY.md) and [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## Roadmap
 
-Released: 0.5.4 to 0.8.2 (see [CHANGELOG.md](CHANGELOG.md)), 0.9.0 Human Cultivation Foundations, 0.9.1 Cultivation Scriptures, 0.9.2 Spiritual Martial Arts, 0.9.3 Living Cultivator World and 0.9.3.1 (maintenance). Planned
-next: **0.9.4** Body Cultivation, **0.9.5** Spiritual Arsenal,
+Released: 0.5.4 to 0.8.2 (see [CHANGELOG.md](CHANGELOG.md)), 0.9.0 Human Cultivation Foundations, 0.9.1 Cultivation Scriptures, 0.9.2 Spiritual Martial Arts, 0.9.3 Living Cultivator World with two maintenance releases, and 0.9.4 Body Cultivation. Planned
+next: **0.9.5** Spiritual Arsenal,
 **0.9.6** Ancient Inheritances, **0.9.7** The Great Cultivation Overhaul, **1.0.0** the complete Caves of Cultivation. No dates are
 promised. The full checklist is in [ROADMAP.md](ROADMAP.md).
 
 ## Documentation and links
 
-[Human Cultivator guide](docs/HUMAN_CULTIVATION.md) | [Scriptures](docs/SCRIPTURES.md) | [Martial Arts](docs/MARTIAL_ARTS.md) | [Gameplay guide](docs/GAMEPLAY_GUIDE.md) | [Options](docs/OPTIONS.md) | [Sects](docs/SECTS.md) |
+[Human Cultivator guide](docs/HUMAN_CULTIVATION.md) | [Body Cultivation](docs/BODY_CULTIVATION.md) | [Scriptures](docs/SCRIPTURES.md) | [Martial Arts](docs/MARTIAL_ARTS.md) | [Gameplay guide](docs/GAMEPLAY_GUIDE.md) | [Options](docs/OPTIONS.md) | [Sects](docs/SECTS.md) |
 [Economy](docs/CULTIVATION_ECONOMY.md) | [Factions](docs/FACTIONS.md) | [Building](docs/BUILDING.md) | [Releases](../../releases) |
 [Issues](../../issues)
 

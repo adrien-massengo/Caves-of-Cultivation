@@ -634,7 +634,10 @@ namespace QudEvolutionBenchmark
         static readonly int[] radii = { 6, 8, 10 }, caps = { 32, 48, 72 }, beats = { 6, 8, 10 };
         public const int EnhancedRadius = 13, EnhancedCap = 96, EnhancedBeats = 12, PassiveRadius = 5;
         public const int AssistedUltimateRadius = 15, SoloUltimateRadius = 9, SoloUltimateTargets = 32, AssistedUltimateTargets = 64, EnhancedAssistedExtraTargets = 16;
-        public const int TerrainCellsPerBeat = 24, TetherSlack = 2, ScanSlack = 2, TrackCap = 96, BodyPercent = 75, BasePercent = 50;
+        public const int TerrainCellsPerBeat = 24, TetherSlack = 2, ScanSlack = 2, TrackCap = 96, BodyPercent = 75, BasePercent = 50, RefugeTurns = 2;
+        // A beat's amount on base ground, and at a node or crossing.
+        public static int Ground(int amount) { return Math.Max(1, ApexModes.Percent(amount, BodyPercent)); }
+        public static int Crossing(int amount) { return amount * 5 / 4; }
         // Passive aura and ultimate target caps (raised from v0.4 2-3 / 14-20; HYPOTHESIS until P-02 measures them).
         public const int PassiveTargets = 4, MarkCap = 96;
         static int T(int tier) { return Math.Max(0, Math.Min(2, tier - 3)); }

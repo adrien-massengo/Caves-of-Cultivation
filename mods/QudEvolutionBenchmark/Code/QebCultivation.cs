@@ -92,19 +92,24 @@ namespace QudEvolutionBenchmark
 
         public static void Say(string msg) { try { MessageQueue.AddPlayerMessage(msg); } catch (Exception) { } }
 
-        /// <summary>Major realm of any creature: a cultivator's own, the stage equivalent a creature carries, else 0 (ordinary).</summary>
+        /// <summary>Major realm of any creature: a cultivator's own (the higher of spirit and body), the stage equivalent a creature carries, else 0 (ordinary).</summary>
         public static int MajorOf(GameObject o)
         {
             if (o == null) return 0;
-            var cv = o.GetPart<XRL.World.Parts.QebCultivation>(); if (cv != null) return cv.Major;
+            var cv = o.GetPart<XRL.World.Parts.QebCultivation>(); if (cv != null) return HighMajor(cv);
             int st = o.GetIntProperty(RealmProperty, 0); return st <= 0 ? 0 : QebCvMath.Major(st);
         }
 
         /// <summary>How strong a cultivator judges another creature to be, for its decisions only (never for damage): the realm of one who has begun, else the realm its level would suit.</summary>
         public static int LikelyMajor(GameObject o)
         {
-            var cv = o.GetPart<XRL.World.Parts.QebCultivation>(); if (cv != null && cv.Started) return cv.Major;
+            var cv = o.GetPart<XRL.World.Parts.QebCultivation>(); if (cv != null && cv.Started) return HighMajor(cv);
             int m = 0; for (int i = 1; i < R.LevelReq.Length; i++) if (o.Level >= R.LevelReq[i]) m = i; return m;
+        }
+
+        static int HighMajor(XRL.World.Parts.QebCultivation cv)
+        {
+            var body = QebBodyCore.Folding(cv.ParentObject); return body == null ? cv.Major : Math.Max(cv.Major, body.Major);
         }
 
         /// <summary>Artisan thrift: units the actor's active scripture saves on the largest ingredient of an alchemy or refinement operation (0 or 1; bounded by the data).</summary>
@@ -299,7 +304,7 @@ namespace XRL.World.Parts
 
         public override bool HandleEvent(TookDamageEvent E)
         {
-            try { if (ParentObject.IsPlayer() && (AutoAct.Action is QebCvCultivating || AutoAct.Action is QebCvStudying || AutoAct.Action is QebMaStudying)) { var ms = AutoAct.Action as QebMaStudying; if (ms != null) ms.Why = "you were hurt"; AutoAct.Interrupt("you were hurt"); } else if (ParentObject.IsPlayer()) { QebMaStudying.Hurt(); QebCvStudying.Hurt(); } } catch (Exception) { }
+            try { if (ParentObject.IsPlayer() && (AutoAct.Action is QebCvCultivating || AutoAct.Action is QebCvStudying || AutoAct.Action is QebMaStudying || AutoAct.Action is QebBodyAction)) { var ms = AutoAct.Action as QebMaStudying; if (ms != null) ms.Why = "you were hurt"; var ba = AutoAct.Action as QebBodyAction; if (ba != null) ba.Why = "you were hurt"; AutoAct.Interrupt("you were hurt"); } else if (ParentObject.IsPlayer()) { QebMaStudying.Hurt(); QebCvStudying.Hurt(); QebBodyAction.Hurt(); } } catch (Exception) { }
             return base.HandleEvent(E);
         }
 
@@ -334,8 +339,25 @@ namespace XRL.World.Parts
         }
         public double Prop(string id) { var sc = ScriptureDef; return sc == null ? 0.0 : sc.Prop(id); }
         public int MasteryIdx() { var sc = ScriptureDef; return sc == null ? 0 : M.MasteryStage(sc.Grade, ActivePts); }
-        public double OffenceG() { return QebCvMath.Growth(R, Stage) * Multipliers().Spec.Offense; }
-        public double DefenceG() { return QebCvMath.Growth(R, Stage) * Multipliers().Spec.Durability; }
+        // The realm factor is decided here and nowhere else. Body Cultivation is folded in by maximum, with the dual harmony (QebBody.FoldOffence), never multiplied on.
+        public double OffenceG() { return OffenceG(false); }
+        /// <summary>bodily: a packet the body itself drives (QebBodyCore.Bodily).</summary>
+        public double OffenceG(bool bodily)
+        {
+            double g = QebCvMath.Growth(R, Stage) * Multipliers().Spec.Offense;
+            var body = QebBodyCore.Folding(ParentObject); return body == null ? g : body.FoldOffence(Stage, g, bodily);
+        }
+        /// <summary>The same for one packet: what it is made of is looked at only when the body counts.</summary>
+        double PacketG(IDamageEvent e)
+        {
+            double g = QebCvMath.Growth(R, Stage) * Multipliers().Spec.Offense;
+            var body = QebBodyCore.Folding(ParentObject); return body == null ? g : body.FoldOffence(Stage, g, QebBodyCore.Bodily(e.Damage, e.Weapon, e.Projectile));
+        }
+        public double DefenceG()
+        {
+            double g = QebCvMath.Growth(R, Stage) * Multipliers().Spec.Durability;
+            var body = QebBodyCore.Folding(ParentObject); return body == null ? g : body.FoldDefence(Stage, g);
+        }
         public double Capacity() { return QebCvMath.Capacity(R, Stage, Multipliers().Capacity); }
         public double Need() { return QebCvMath.Need(R, Stage); }
         public double Cost() { return QebCvMath.BreakCost(R, Stage, Capacity()); }
@@ -717,7 +739,7 @@ namespace XRL.World.Parts
             try
             {
                 if (Started && QebCv.Enabled() && E.Actor == ParentObject && E.Object != null && E.Object != ParentObject && E.Damage != null && E.Damage.Amount > 0)
-                    E.Damage.Amount = QebCvMath.ScaleDamage(R, E.Damage.Amount, OffenceG(), QebCv.G(E.Object, true), ref Carry);
+                    E.Damage.Amount = QebCvMath.ScaleDamage(R, E.Damage.Amount, PacketG(E), QebCv.G(E.Object, true), ref Carry);
             }
             catch (Exception x) { MetricsManager.LogError("QebCultivation.Attack: " + x); }
             return base.HandleEvent(E);
@@ -747,7 +769,8 @@ namespace XRL.World.Parts
                 var src = E.Actor;   // the effect's owner (ApplyEffect(effect, Owner)): null for the environment
                 if (src == ParentObject) return base.HandleEvent(E);   // self-inflicted: never resisted
                 int sm = (src != null && src.IsCreature) ? QebCv.MajorOf(src) : -1;
-                double pct = QebCvMath.ResistPercent(R, M.Realms[Math.Min(Major, M.Realms.Count - 1)].ResistPct, Major, sm);
+                int mine = QebCv.MajorOf(ParentObject);
+                double pct = QebCvMath.ResistPercent(R, M.Realms[Math.Min(mine, M.Realms.Count - 1)].ResistPct, mine, sm);
                 QebCv.ResistChecks++;
                 if (pct > 0 && Stat.Random(1, 10000) <= (int)Math.Round(pct * 100))
                 {

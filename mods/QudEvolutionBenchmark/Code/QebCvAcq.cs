@@ -113,9 +113,12 @@ namespace QudEvolutionBenchmark
                     icons.Add(new ConsoleLib.Console.Renderable(s.Tile, " ", "&y", null, 'W'));
                 }
                 bool ma = QebMa.Enabled(); if (ma) { opts.Add("{{W|Martial techniques}}\n{{y|The fighting arts of the house: manuals, what each needs, and who may be taught.}}"); icons.Add(QebMaUi.Tile("skill_martial")); }
+                bool tempering = QebBodyCore.Enabled() && QebBodyAcquire.OfHouse(sect.Id).Count > 0; int bodyAt = list.Count + (ma ? 1 : 0);
+                if (tempering) { opts.Add("{{W|Body methods}}\n{{y|How the house tempers the body: manuals, what each needs, and who may be taught.}}"); icons.Add(QebBodyUi.Tile("skill_body")); }
                 opts.Add("{{c|Leave the library}}");
                 int pick = Popup.PickOption(sect.Name + " - the library", "\"What the house knows, it teaches those who have earned it. Ask, and I will tell you what is still wanting.\"", Options: opts, Icons: icons, AllowEscape: true, RespectOptionNewlines: true, MaxWidth: 90);
                 if (pick >= list.Count && ma && pick == list.Count) { QebMaAcquire.Library(p, sect); continue; }
+                if (tempering && pick == bodyAt) { QebBodyAcquire.Teach(p, sect); continue; }
                 if (pick < 0 || pick >= list.Count) return;
                 var sc = list[pick];
                 var sb = new StringBuilder(QebCvUi.Describe(sc, 1)); sb.Append("\n\n{{W|The house asks that you:}}\n");
@@ -137,6 +140,7 @@ namespace QudEvolutionBenchmark
                     if (a.Type == "realm_cache" && a.Realm == realm && Stat.Random(1, 10000) <= (int)Math.Round(a.Chance * 100))
                     { var b = QebCvStart.MakeScripture(a.Scripture, 1); if (b != null) chest.ReceiveObject(b); }
                 QebMaAcquire.Stock(chest, realm, "realm_cache");
+                QebBodyAcquire.Stock(chest, realm, "realm_cache");      // v0.9.4: after the older stock, which is rolled as before
             }
             catch (Exception x) { MetricsManager.LogError("QebCvAcquire.StockCache: " + x); }
         }
@@ -149,6 +153,7 @@ namespace QudEvolutionBenchmark
                     if (a.Type == "realm_boss" && a.Realm == realm && Stat.Random(1, 10000) <= (int)Math.Round(a.Chance * 100))
                     { var b = QebCvStart.MakeScripture(a.Scripture, 1); if (b != null) boss.ReceiveObject(b); }
                 QebMaAcquire.Stock(boss, realm, "realm_boss");
+                QebBodyAcquire.Stock(boss, realm, "realm_boss");
             }
             catch (Exception x) { MetricsManager.LogError("QebCvAcquire.StockBoss: " + x); }
         }
@@ -167,10 +172,13 @@ namespace XRL.World.Parts
         public override bool HandleEvent(GetInventoryActionsEvent E)
         {
             if (IsCore() && E.Actor != null && E.Actor.HasPart<QebCultivation>()) E.AddAction("QebCvInsight", "draw insight", Cmd, Key: 'n', FireOnActor: false);
+            // v0.9.4: the body's own use of a core. An action here, not a new part: a part more would stop new cores stacking with older ones (GameObject.SameAs counts parts).
+            if (QebBodyMedicines.IsBodyCore(ParentObject) && E.Actor != null && E.Actor.HasPart<QebCultivation>() && QebBodyCore.Enabled()) E.AddAction("QebBodyAbsorb", "absorb into the body", QebBodyMedicines.CoreCmd, Key: 'b', FireOnActor: false);
             return base.HandleEvent(E);
         }
         public override bool HandleEvent(InventoryActionEvent E)
         {
+            if (E.Command == QebBodyMedicines.CoreCmd) { E.RequestInterfaceExit(); QebBodyMedicines.UseItem(E.Actor, ParentObject); return false; }
             if (E.Command != Cmd) return base.HandleEvent(E);
             E.RequestInterfaceExit();
             var cv = E.Actor == null ? null : E.Actor.GetPart<QebCultivation>(); if (cv == null || !cv.Started || !IsCore()) return false;

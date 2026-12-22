@@ -42,15 +42,15 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("phase", Phase, QebMechFlags.Beneficial | QebMechFlags.Moves, null, PhaseCheck);
-            QebMechanics.Register("phase.anchor", Anchor, QebMechFlags.Passive | QebMechFlags.Beneficial);
-            QebMechanics.Register("phase.strike", PhaseStrike, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Moves, null, StrikeCheck);
-            QebMechanics.Register("phase.pass", PhasePass, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Moves, null, PassCheck);
-            QebMechanics.Register("phase.other", PhaseOther, QebMechFlags.Harmful | QebMechFlags.Beneficial);
-            QebMechanics.Register("entomb", Entomb, QebMechFlags.Harmful);
-            QebMechanics.Register("possess", Possess, QebMechFlags.Harmful, null, PossessCheck);
-            QebMechanics.Register("spirit-vulnerability", SpiritVulnerability, QebMechFlags.Passive);
-            QebMechanics.Register("indwell", Indwell, QebMechFlags.Beneficial | QebMechFlags.Moves, null, IndwellCheck);
+            QebMechanics.Register("phase", Phase, QebMechFlags.Beneficial | QebMechFlags.Moves | QebMechFlags.Notes, null, PhaseCheck);
+            QebMechanics.Register("phase.anchor", Anchor, QebMechFlags.Passive | QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("phase.strike", PhaseStrike, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Moves | QebMechFlags.Notes, null, StrikeCheck);
+            QebMechanics.Register("phase.pass", PhasePass, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Moves | QebMechFlags.Notes, null, PassCheck);
+            QebMechanics.Register("phase.other", PhaseOther, QebMechFlags.Harmful | QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("entomb", Entomb, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("possess", Possess, QebMechFlags.Harmful | QebMechFlags.Notes, null, PossessCheck);
+            QebMechanics.Register("spirit-vulnerability", SpiritVulnerability, QebMechFlags.Passive | QebMechFlags.Notes);
+            QebMechanics.Register("indwell", Indwell, QebMechFlags.Beneficial | QebMechFlags.Moves | QebMechFlags.Notes, null, IndwellCheck);
             QebMechanics.AddHook(QebMechHookKind.ZoneChange, OnZoneOrDeath);
             QebMechanics.AddHook(QebMechHookKind.Death, OnZoneOrDeath);
             QebMechanics.AddHook(QebMechHookKind.Cancel, OnZoneOrDeath);
@@ -83,24 +83,25 @@ namespace QudEvolutionBenchmark
         }
         static int Phase(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Actor == null && c.Facts == null) return 0;
+            bool sustained = c.Stage >= QebTps.Num(c, a, "sustained_from_stage", 2); int ended = QebMx.Clamp(QebTps.Num(c, a, "cooldown_from_stage_2", 10), 0, 200), early = QebTps.Has(c, a, "cooldown_stage_0_1") ? Math.Max(40, 103 - 3 * c.Rank) : -1;
+            int turns = sustained ? Effect.DURATION_INDEFINITE : QebMx.Clamp(QebTps.Num(c, a, "duration_stage_0_1", QebTps.Num(c, a, "turns", 7 + c.Rank)), 1, 60);
+            if (c.Facts != null) return c.Note("turns", sustained ? 0 : turns, "cooldown", Math.Max(0, sustained ? ended : early), "from_stage", QebTps.Num(c, a, "sustained_from_stage", 2));
             var o = c.Actor;
             var g = QebTpsFx.Find<QebVeilGuard>(o, null);
             if (g != null && g.CasterID == o.ID)
             {
                 if (!g.Manifest()) return QebTps.Fail(c, "there is no open ground within " + g.Radius + " to manifest on.");
-                c.Cooldown = c.Stage >= QebTps.Num(c, a, "sustained_from_stage", 2) ? QebMx.Clamp(QebTps.Num(c, a, "cooldown_from_stage_2", 10), 0, 200) : -1;
+                c.Cooldown = sustained ? ended : -1;
                 return 1;
             }
             if (o.HasEffect<Phased>()) return QebTps.Fail(c, "the veil you wear is not your own.");
-            bool sustained = c.Stage >= QebTps.Num(c, a, "sustained_from_stage", 2);
-            int turns = sustained ? Effect.DURATION_INDEFINITE : QebMx.Clamp(QebTps.Num(c, a, "duration_stage_0_1", QebTps.Num(c, a, "turns", 7 + c.Rank)), 1, 60);
             var anchor = QebTpsFx.Find<QebVeilAnchor>(o, null);
             int radius = anchor != null ? anchor.Radius : QebMx.Clamp(QebTps.Num(c, a, "search_radius", 3), 1, 6);
             if (QebVeilGuard.Grant(o, o, c.Tech.Id, "self", turns, radius) == null) return QebTps.Fail(c, "the veil will not take you.");
             // Stage 0-1: native Phasing cooldown max(40, 103-3E); from the sustained stage the veil is dropped at will, so
             // raising it costs no cooldown and dropping it costs cooldown_from_stage_2.
-            c.Cooldown = sustained ? 0 : QebTps.Has(c, a, "cooldown_stage_0_1") ? Math.Max(40, 103 - 3 * c.Rank) : -1;
+            c.Cooldown = sustained ? 0 : early;
             return 1;
         }
 
@@ -109,8 +110,9 @@ namespace QudEvolutionBenchmark
         // fallback manifest cell. Library (cast/rider): Omniphase on phased hostiles so in-phase attacks reach them.
         static int Anchor(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive) return QebVeilAnchor.Ensure(c.Actor, c.Tech.Id, QebMx.Clamp(QebTps.Num(c, a, "search_radius", 3), 1, 6)) != null ? 1 : 0;
-            int turns = QebMx.Clamp(QebTps.Num(c, a, "turns", 2), 1, 5), n = 0; var list = c.Victims;
+            int turns = QebMx.Clamp(QebTps.Num(c, a, "turns", 2), 1, 5), n = 0, near = QebMx.Clamp(QebTps.Num(c, a, "search_radius", 3), 1, 6); var list = c.Victims;
+            if (c.Facts != null) return c.Phase == QebMechPhase.Passive ? c.Note("reach", near) : c.Note("turns", turns);
+            if (c.Phase == QebMechPhase.Passive) return QebVeilAnchor.Ensure(c.Actor, c.Tech.Id, near) != null ? 1 : 0;
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h, true) || !h.HasEffect<Phased>() || h.HasEffect<Omniphase>()) continue;
@@ -163,6 +165,7 @@ namespace QudEvolutionBenchmark
         static int PhaseStrike(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
+            const string usual = "2d6+E"; if (c.Facts != null) return c.Note("damage", QebTps.AmountSpan(c, a, "damage", usual), "step", QebTps.Has(c, a, "move") ? QebMx.Clamp(QebTps.Num(c, a, "step_range", 2), 1, 4) : 0);
             var o = c.Actor; bool ambush = QebTps.Has(c, a, "ambush") && QebTps.SolidAt(o.CurrentCell);
             string type = c.DamageType(QebTps.Src(c, a, "type"));
             var list = c.AtomIndex == 0 ? c.Foes : c.Victims; int cap = Math.Max(1, c.Cap), n = 0;
@@ -175,7 +178,7 @@ namespace QudEvolutionBenchmark
                     var dest = Beside(o, h, QebMx.Clamp(QebTps.Num(c, a, "step_range", 2), 1, 4));
                     if (dest != null) QebMove.Teleport(c, o, dest, false);
                 }
-                int amount = QebTps.Amount(c, a, "damage", QebTps.Dice("2d6+E", c.Rank, c.Stage, 6));
+                int amount = QebTps.Amount(c, a, "damage", QebTps.Dice(usual, c.Rank, c.Stage, 6));
                 if (ambush) amount = amount * 3 / 2;
                 int dealt = StrikeAcross(c, h, type, amount);
                 if (dealt > 0 && ambush) QebMechShift.Grant(h, o, QebTps.Key(c, ".offguard"), "{{r|off guard}}", "DV", -4, 1);
@@ -227,20 +230,21 @@ namespace QudEvolutionBenchmark
         static int PhasePass(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase != QebMechPhase.Cast || c.AtomIndex != 0) return 0;   // a resolver of its own (Moves): never a rider
+            string spec = QebTps.Str(c, a, "strike") ?? QebTps.Str(c, a, "damage"); const string usual = "1d6+E/2";
+            bool chill = QebTps.Has(c, a, "chill"); int dread = QebTps.Num(c, a, "dread", 0), n = 0;
+            if (c.Facts != null) return c.Note("damage", QebTps.DiceAt(spec) >= 0 ? QebTps.Spread(spec, c.Rank, c.Stage) : QebTps.AmountSpan(c, a, "damage", usual), "dread", dread);
             string why; var end = Plan(c, a, c.Cursor, out why);
             if (why != null && end == null && QebTps.Mentions(c, a, "reach", "adjacent")) return QebTps.Fail(c, why);
             var o = c.Actor; var oc = c.Origin; var z = oc.ParentZone;
             int dx = Math.Sign(c.Cursor.X - oc.X), dy = Math.Sign(c.Cursor.Y - oc.Y);
             int far = end == null ? 1 : ApexGeo.Dist(oc, end);
             string type = c.DamageType(QebTps.Src(c, a, "type"));
-            string spec = QebTps.Str(c, a, "strike") ?? QebTps.Str(c, a, "damage");
-            bool chill = QebTps.Has(c, a, "chill"); int dread = QebTps.Num(c, a, "dread", 0), n = 0;
             for (int step = 1; step <= far; step++)
             {
                 var cell = ApexGeo.At(z, oc.X + dx * step, oc.Y + dy * step); if (cell == null) break;
                 var h = QebMove.CreatureOn(o, cell); if (h == null || !QebMx.Harm(c, h)) continue;
                 if (!QebMechanics.Gate(o, QebMechanics.KMove, h, 1, 0x7E11)) continue;   // each creature passed is hit once
-                int amount = QebTps.DiceAt(spec) >= 0 ? QebTps.Dice(spec, c.Rank, c.Stage, 3) : QebTps.Amount(c, a, "damage", QebTps.Dice("1d6+E/2", c.Rank, c.Stage, 3));
+                int amount = QebTps.DiceAt(spec) >= 0 ? QebTps.Dice(spec, c.Rank, c.Stage, 3) : QebTps.Amount(c, a, "damage", QebTps.Dice(usual, c.Rank, c.Stage, 3));
                 if (StrikeAcross(c, h, type, amount) > 0)
                 {
                     if (chill && h.Physics != null) { int floor = h.Physics.BrittleTemperature + 1; QebWorld.Heat(o, h, -20, floor, null, c.Policy, ref c.Budget); }
@@ -265,10 +269,10 @@ namespace QudEvolutionBenchmark
             if (QebTps.Has(c, a, "turns") || QebTps.Has(c, a, "duration")) turns = QebTps.Num(c, a, "turns", QebTps.Num(c, a, "duration", 2 + c.Stage / 2));
             else turns = QebTps.Has(c, a, "allies") ? (c.Stage >= 5 ? 8 : 3 + c.Stage) : 2 + c.Stage / 2;
             turns = QebMx.Clamp(turns, 1, 12);
-            int n = 0;
+            int n = 0, cap = QebTps.Has(c, a, "escort_cap") ? QebMx.Clamp(QebTps.Num(c, a, "escort_cap", 8), 1, 8) + 1 : 2 + c.Stage / 2;
+            if (c.Facts != null) return c.Note("turns", turns, "allies", mode == "escort" ? cap - 1 : 0);
             if (mode == "escort")
             {
-                int cap = QebTps.Has(c, a, "escort_cap") ? QebMx.Clamp(QebTps.Num(c, a, "escort_cap", 8), 1, 8) + 1 : 2 + c.Stage / 2;
                 var list = QebMx.Friends(c);
                 for (int i = 0; i < list.Count && n < cap; i++)
                 {
@@ -305,6 +309,7 @@ namespace QudEvolutionBenchmark
             int turns = QebMx.Clamp(QebTps.Num(c, a, "turns", 1 + c.Stage / 2), 1, maxT);
             string crush = QebTps.Str(c, a, "damage"); if (QebTps.DiceAt(crush) < 0) crush = "2d6+E";
             string release = QebTps.Str(c, a, "release"); if (QebTps.DiceAt(release) < 0) release = "3d6+E";
+            if (c.Facts != null) return c.Note("turns", turns, "damage", QebTps.Spread(crush, c.Rank, c.Stage), "release", QebTps.Spread(release, c.Rank, c.Stage), "dc", QebTps.Mentions(c, a, "penetration", "QebMental") ? 0 : QebMx.Dc(c, QebTps.Src(c, a, "save"), null, 14 + c.Stage));
             bool mental = QebTps.Mentions(c, a, "penetration", "QebMental") || !QebTps.Has(c, a, "save");
             var list = c.Victims; int cap = Math.Max(1, c.Cap), n = 0;
             if (QebTps.LawPhase(c))
@@ -354,23 +359,21 @@ namespace QudEvolutionBenchmark
         static int Possess(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase != QebMechPhase.Cast) return 0;   // a cast of its own: never a law beat or reaction
+            int max = QebMx.Clamp(QebTps.Num(c, a, "max_turns", 10), 1, 10);
+            int turns = QebMx.Clamp(QebTps.Num(c, a, "duration_cap_by_rank", QebTps.Num(c, a, "turns", max)), 1, max);
+            bool drain = QebTps.Str(c, a, "variant") == "drain";
+            string evict = drain ? (QebTps.DiceAt(QebTps.Str(c, a, "eviction")) >= 0 ? QebTps.Str(c, a, "eviction") : "3d8+2*E") : "";
+            int k = QebTps.Mentions(c, a, "level_cap", "3*S") ? 3 : 2;
+            if (c.Facts != null) return c.Note("turns", turns, "levels", QebTps.Has(c, a, "level_cap") ? k * Math.Max(1, c.Stage) : 0, "drain", drain ? 2 + c.Stage : 0, "eviction", QebTps.Spread(evict, c.Rank, c.Stage));
             var o = c.Actor;
             GameObject h = c.Target; if (h == null && c.Foes.Count > 0) h = c.Foes[0];
             if (h == null || !QebMx.Harm(c, h, true)) return QebTps.Fail(c, "choose a hostile creature.");
             if (h.IsPlayer() || h.IsImportant() || h.Brain == null || !h.HasStat("Level") || h.HasTagOrProperty("Noclone") || h.HasEffect<Dominated>() || h.HasEffect<Beguiled>())
                 return QebTps.Fail(c, "that will cannot be worn.");
-            if (QebTps.Has(c, a, "level_cap"))
-            {
-                int k = QebTps.Mentions(c, a, "level_cap", "3*S") ? 3 : 2;
-                if (h.Level > o.Level + k * Math.Max(1, c.Stage)) return QebTps.Fail(c, "that will is too strong for you.");
-            }
-            int max = QebMx.Clamp(QebTps.Num(c, a, "max_turns", 10), 1, 10);
-            int turns = QebMx.Clamp(QebTps.Num(c, a, "duration_cap_by_rank", QebTps.Num(c, a, "turns", max)), 1, max);
+            if (QebTps.Has(c, a, "level_cap") && h.Level > o.Level + k * Math.Max(1, c.Stage)) return QebTps.Fail(c, "that will is too strong for you.");
             // The thrall itself: the registered beguile mechanic (late bound; its own mental contest, one charm per caster).
             int r = QebMx.RunOn(c, QebMx.Synth(a, 0, "beguile", "turns", "10", "max_level", "99"), h);
             if (r <= 0 || !QebPossession.BeguiledBy(h, o)) { ApexCombat.Note(o, c.Label + ": " + h.t() + " resists you."); return 0; }
-            bool drain = QebTps.Str(c, a, "variant") == "drain";
-            string evict = drain ? (QebTps.DiceAt(QebTps.Str(c, a, "eviction")) >= 0 ? QebTps.Str(c, a, "eviction") : "3d8+2*E") : "";
             if (!QebPossession.Grant(o, h, c, turns, drain ? 2 + c.Stage : 0, evict, drain && QebTps.Has(c, a, "on_host_death")))
             {
                 QebPossession.Release(h, o); return QebTps.Fail(c, "the thread will not hold.");
@@ -387,6 +390,9 @@ namespace QudEvolutionBenchmark
         }
         static int SpiritVulnerability(QebMechContext c, QebMechAtom a)
         {
+            if (c.Facts != null && c.Phase == QebMechPhase.Passive)
+                return QebTps.Has(c, a, "bonus_pct") ? c.Note("bonus", QebMx.Clamp(QebTps.Num(c, a, "bonus_pct", 25), 0, 100))
+                    : c.Note("soul", Mult(c, a, "soul_and_psionic_multiplier", 125) - 100, "holy", Mult(c, a, "holy_multiplier.primary", 150) - 100, "holy_if_demonic", Mult(c, a, "holy_multiplier.demonic", 150) - 100, "holy_if_holy", Mult(c, a, "holy_multiplier.holy", 150) - 100);
             if (c.Phase != QebMechPhase.Passive || c.Actor == null) return 0;
             int soul, holy;
             if (QebTps.Has(c, a, "bonus_pct")) { soul = holy = 100 + QebMx.Clamp(QebTps.Num(c, a, "bonus_pct", 25), 0, 100); }
@@ -424,14 +430,16 @@ namespace QudEvolutionBenchmark
             {
                 // Design (haunt.holy): the Ghost stands behind one ally (or itself); holy rider on the ally's melee hits;
                 // the ward and the mental shield are the row's ward and veto riders; tether ends it.
-                var t = c.Target ?? (c.Cursor == c.Origin ? c.Actor : null);
-                if (t == null || !QebMx.Help(c, t)) return QebTps.Fail(c, "choose an ally (or yourself).");
                 int tether = QebMx.Clamp(QebTps.Num(c, a, "range", 3), 1, 9);
                 string holy = QebTps.Str(c, a, "holy_rider"); if (QebTps.DiceAt(holy) < 0) holy = "1d6+S";
+                if (c.Facts != null) return c.Note("turns", turns, "tether", tether, "damage", QebTps.Spread(holy, c.Rank, c.Stage));
+                var t = c.Target ?? (c.Cursor == c.Origin ? c.Actor : null);
+                if (t == null || !QebMx.Help(c, t)) return QebTps.Fail(c, "choose an ally (or yourself).");
                 return QebIndwell.Grant(t, c, turns, tether, holy) ? 1 : 0;
             }
             // Library object mode: the Ghost slips into a tier-1 furniture object (never destroyed), veiled, +DV; leaving
             // (expiry or toggle) is a guarded manifest onto a free adjacent cell.
+            const int hidden = 4; if (c.Facts != null) return c.Note("turns", turns, "dv", hidden);
             var cell = c.Cursor; var host = Furniture(cell);
             if (host == null) return QebTps.Fail(c, "choose furniture or a statue to dwell in.");
             if (c.Policy != QebPolicy.Indiscriminate && host.Physics != null && !string.IsNullOrEmpty(host.Physics.Owner)) return QebTps.Fail(c, "that belongs to someone.");
@@ -441,7 +449,7 @@ namespace QudEvolutionBenchmark
                 string fail = QebMove.Teleport(c, c.Actor, cell, false);
                 if (fail != null) { var g = QebTpsFx.Find<QebVeilGuard>(c.Actor, c.Tech.Id); if (g != null) g.Manifest(); return QebTps.Fail(c, fail); }
             }
-            QebMechShift.Grant(c.Actor, c.Actor, QebTps.Key(c, ".indwell"), "{{K|indwelling}}", "DV", 4, turns);
+            QebMechShift.Grant(c.Actor, c.Actor, QebTps.Key(c, ".indwell"), "{{K|indwelling}}", "DV", hidden, turns);
             return 1;
         }
     }

@@ -304,6 +304,62 @@
       <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
       <in Slot="signature" Match="kind=signature;theme=draconic|vital;grade&gt;=1" Qty="1" />
     </recipe>
+    <recipe Id="body.blood.1" Cat="medicine" Name="mortal-grade refined beast blood" Tier="1" Standing="0" Unlock="basic" Out="QEB_Body_Blood1" OutQty="2" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="remains" Match="kind=remains|remnant" Qty="2" />
+    </recipe>
+    <recipe Id="body.bath.1" Cat="medicine" Name="mortal-grade medicinal bath" Tier="1" Standing="0" Unlock="basic" Out="QEB_Body_Bath1" OutQty="2" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=1" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="remains" Match="kind=remains|remnant" Qty="1" />
+    </recipe>
+    <recipe Id="body.pill.1" Cat="pill" Name="mortal-grade tendon-tempering pill" Tier="1" Standing="0" Unlock="basic" Out="QEB_Body_Pill1" OutQty="3" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="body.blood.2" Cat="medicine" Name="earth-grade refined beast blood" Tier="2" Standing="1" Unlock="basic" Out="QEB_Body_Blood2" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=1" Qty="2" />
+    </recipe>
+    <recipe Id="body.bath.2" Cat="medicine" Name="earth-grade medicinal bath" Tier="2" Standing="1" Unlock="basic" Out="QEB_Body_Bath2" OutQty="1" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=2" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=1" Qty="2" />
+    </recipe>
+    <recipe Id="body.pill.2" Cat="pill" Name="earth-grade tendon-tempering pill" Tier="2" Standing="1" Unlock="basic" Out="QEB_Body_Pill2" OutQty="3" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=2" Qty="2" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="body.blood.3" Cat="medicine" Name="sky-grade refined beast blood" Tier="3" Standing="2" Unlock="basic" Out="QEB_Body_Blood3" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=2" Qty="2" />
+    </recipe>
+    <recipe Id="body.bath.3" Cat="medicine" Name="sky-grade medicinal bath" Tier="3" Standing="2" Unlock="basic" Out="QEB_Body_Bath3" OutQty="1" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=2" Qty="2" />
+    </recipe>
+    <recipe Id="body.pill.3" Cat="pill" Name="sky-grade tendon-tempering pill" Tier="3" Standing="2" Unlock="basic" Out="QEB_Body_Pill3" OutQty="3" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="2" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+    </recipe>
+    <recipe Id="body.blood.4" Cat="medicine" Name="heaven-grade refined beast blood" Tier="4" Standing="3" Unlock="basic" Out="QEB_Body_Blood4" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=2" Qty="3" />
+    </recipe>
+    <recipe Id="body.bath.4" Cat="medicine" Name="heaven-grade medicinal bath" Tier="4" Standing="3" Unlock="basic" Out="QEB_Body_Bath4" OutQty="1" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="3" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=2" Qty="2" />
+    </recipe>
+    <recipe Id="body.pill.4" Cat="pill" Name="heaven-grade tendon-tempering pill" Tier="4" Standing="3" Unlock="basic" Out="QEB_Body_Pill4" OutQty="3" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="3" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+    </recipe>
   </recipes>
   <paths>
     <path Id="armor.bastion" Applies="armor" Name="Bastion" Gist="physical reinforcement" Align="" MaxTier="3">

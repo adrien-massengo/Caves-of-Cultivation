@@ -99,13 +99,14 @@ namespace XRL.World.Parts.Mutation
         // ---------------- descriptions ----------------
         public override string GetDescription()
         {
-            if (LawMode) return DescribeLaw(Profile, Stage);
+            int e = ParentObject == null ? 0 : E;
+            if (LawMode) return DescribeLaw(Profile, Stage, e);
             var lines = new List<string>(8);
             try { lines.Add(QebAbilityData.Mutation(OrganId).GetAttribute("Passive")); } catch { lines.Add("Fixed starter organ."); }
             if (TechniqueError != null) lines.Add("(this organ is disabled: " + techError + ")");
             int s = ParentObject == null ? 0 : Stage; var list = Techniques;
-            if (list != null) for (int i = 0; i < list.Length; i++) lines.Add((s >= list[i].Unlock ? "" : "[stage " + list[i].Unlock + "] ") + list[i].Name + " - " + Describe(list[i], s));
-            if (IsCore) { var l = Lineage; for (int i = 0; i < l.Innates.Length; i++) lines.Add("Innate: " + l.Innates[i].Name + " - " + l.Innates[i].Effect); }
+            if (list != null) for (int i = 0; i < list.Length; i++) lines.Add((s >= list[i].Unlock ? "" : "[stage " + list[i].Unlock + "] ") + list[i].Name + " - " + Describe(list[i], s, e));
+            if (IsCore) { var l = Lineage; for (int i = 0; i < l.Innates.Length; i++) lines.Add("Innate: " + l.Innates[i].Name + " - " + QebAbilityText.Effect(l.Innates[i], s, e)); }
             return string.Join("\n", lines.ToArray());
         }
         public override string GetLevelText(int level)
@@ -121,22 +122,25 @@ namespace XRL.World.Parts.Mutation
         // damage family and the row's low/high/save/dc params) and the handler flags each atom registered
         // (QebMechanics.Info: Harmful/Beneficial/Damage/Moves/Spawns/Terrain/Passive). Nothing is claimed that the row or
         // a registered flag does not carry; an atom without a handler is named dormant. UI/description path only.
-        public static string Describe(QebMechTech t, int stage)
+        // v0.9.4: e is the effective rank of the creature described (0 = a preview). A text with tokens (QebAbilityText)
+        // states its amounts itself, so the row's base numbers are not repeated behind it.
+        public static string Describe(QebMechTech t, int stage, int e = 0)
         {
             if (t == null) return "";
-            int s = Math.Max(0, stage); var sb = new StringBuilder(240);
-            string effect = string.IsNullOrEmpty(t.Effect) ? t.Name : t.Effect.Trim();
-            sb.Append(effect); if (!effect.EndsWith(".", StringComparison.Ordinal)) sb.Append('.');
+            int s = Math.Max(0, stage), rank = e; var sb = new StringBuilder(240); bool numbers = QebAbilityText.Templated(t);
+            string effect = string.IsNullOrEmpty(t.Effect) ? t.Name : QebAbilityText.Effect(t, s, e).Trim();
+            if (numbers) QebAbilityText.Basis(t, ref s, ref rank);
+            sb.Append(effect); if (!effect.EndsWith(".", StringComparison.Ordinal) && !effect.EndsWith(".)", StringComparison.Ordinal)) sb.Append('.');
             string off = QebBoon.Inactive(t); if (off != null) sb.Append(' ').Append(off);   // M7f: never promise a boon this version does not apply
-            sb.Append(" Area: ").Append(Area(t, s)).Append('.');
-            string amounts = Amounts(t, s); if (amounts != null) sb.Append(' ').Append(amounts);
+            sb.Append(" Area: ").Append(Area(t, s, rank)).Append('.');
+            string amounts = numbers ? null : Amounts(t, s); if (amounts != null) sb.Append(' ').Append(amounts);
             sb.Append(" Works by: ").Append(Riders(t)).Append('.');
-            if (!t.Passive) sb.Append(" Energy ").Append(t.Energy).Append(", cooldown ").Append(t.CooldownAt(Math.Max(3, s))).Append('.');
+            if (!t.Passive) sb.Append(" Energy ").Append(t.Energy).Append(", cooldown ").Append(QebAbilityText.Cooldown(t, s, rank)).Append('.');
             return sb.ToString();
         }
-        public static string Area(QebMechTech t, int s)
+        public static string Area(QebMechTech t, int s, int e = 0)
         {
-            int reach = t.Range(s), radius = t.Radius(s), cap = t.Cap(s); string a;
+            int reach = t.Range(s), radius = t.Radius(s), cap = t.Cap(s) + (t.Law && t.Slot == "s" ? QebScale.TargetBonus(e) : 0); string a;
             switch (t.Geometry)
             {
                 case QebMechGeo.Self: a = radius > 0 ? "a radius-" + radius + " disc around you" : "yourself"; break;
@@ -163,7 +167,7 @@ namespace XRL.World.Parts.Mutation
             bool damage = false;
             for (int i = 0; i < t.Atoms.Length && !damage; i++) { var info = t.Atoms[i].Info; damage = info != null && info.Has(QebMechFlags.Damage); }
             var sb = new StringBuilder(80);
-            if (lo >= 0 && hi >= 0) sb.Append("Base ").Append(lo).Append('-').Append(hi).Append(damage && !string.IsNullOrEmpty(t.Damage) ? " " + t.Damage.ToLowerInvariant() + " damage" : "").Append(" (scaled by stage and mastery).");
+            if (lo >= 0 && hi >= 0) sb.Append("Base ").Append(lo).Append('-').Append(hi).Append(damage && !string.IsNullOrEmpty(t.Damage) ? " " + t.Damage.ToLowerInvariant().Replace(" ", " and ") + " damage" : "").Append(" (scaled by stage and mastery).");
             if (!string.IsNullOrEmpty(save)) { if (sb.Length > 0) sb.Append(' '); sb.Append(save).Append(" save").Append(dc > 0 ? " DC " + dc : "").Append('.'); }
             return sb.Length == 0 ? null : sb.ToString();
         }
@@ -192,17 +196,17 @@ namespace XRL.World.Parts.Mutation
         }
         // Law mode: the kernel text of QebLawOrgan.Describe with every mechanic row's raw "[mechanic; ...]" summary and
         // raw "Law riders each beat/front: a+b+c" suffix replaced by the plain text above (same rows, same numbers).
-        public static string DescribeLaw(LawProfile p, int stage)
+        public static string DescribeLaw(LawProfile p, int stage, int e = 0)
         {
-            string text = QebLawOrgan.Describe(p, stage);
+            string text = QebLawOrgan.Describe(p, stage, e);
             if (p == null) return text;
-            for (int i = 0; i < p.Techniques.Length; i++) text = LawRowText(p.Techniques[i], stage, text);
+            for (int i = 0; i < p.Techniques.Length; i++) text = LawRowText(p.Techniques[i], stage, e, text);
             return text;
         }
-        static string LawRowText(LawTechnique t, int stage, string text)
+        static string LawRowText(LawTechnique t, int stage, int e, string text)
         {
             if (t == null || t.Mech == null || string.IsNullOrEmpty(text)) return text;
-            if (t.Slot == "s" || t.Slot == "p") return text.Replace(QebMechanics.Describe(t.Mech, stage), Describe(t.Mech, stage));
+            if (t.Slot == "s" || t.Slot == "p") return text.Replace(QebMechanics.Describe(t.Mech, stage, e), Describe(t.Mech, stage, e));
             if (t.Slot == "d" || t.Slot == "u")
             {
                 string beat = t.Slot == "d" ? "beat" : "front";
@@ -210,16 +214,13 @@ namespace XRL.World.Parts.Mutation
             }
             return text;
         }
-        // Ability tooltips of a mech law organ (QebLawOrgan.Sync wrote the kernel text): the same replacement per row.
-        void SyncLawDescriptions(GameObject owner)
+        // Ability tooltips of a mech law organ: the same replacement per row.
+        protected override string LawText(LawProfile p, LawTechnique t, int stage, int e) { return LawRowText(t, stage, e, base.LawText(p, t, stage, e)); }
+        protected override void WriteTexts(GameObject owner, int stage, int e)
         {
-            var p = Profile; if (p == null || owner == null) return; int stage = Stage;
-            for (int i = 0; i < 4; i++)
-            {
-                var t = p.Techniques[i]; if (t == null || t.Mech == null) continue;
-                var id = HandleFor(LawData.Slots[i]); var entry = id == Guid.Empty ? null : owner.GetActivatedAbility(id);
-                if (entry != null) entry.Description = LawRowText(t, stage, entry.Description);
-            }
+            if (LawMode) { base.WriteTexts(owner, stage, e); return; }
+            var list = Techniques; if (list == null) return;
+            for (int i = 0; i < list.Length; i++) { if (list[i].Passive) continue; var id = Handle(owner, i); var en = id == Guid.Empty ? null : owner.GetActivatedAbility(id); if (en != null) en.Description = Describe(list[i], stage, e); }
         }
 
         // ---------------- native lifecycle ----------------
@@ -281,7 +282,7 @@ namespace XRL.World.Parts.Mutation
         public override void Sync(GameObject owner, bool settle)
         {
             owner = owner ?? ParentObject; if (owner == null) return;
-            if (LawMode) { base.Sync(owner, settle); SyncLawDescriptions(owner); } else SyncStarter(owner, settle);
+            if (LawMode) base.Sync(owner, settle); else SyncStarter(owner, settle);
             if (InTransaction(owner)) return;
             int serial = QebMechanics.Observe(owner);   // first: a pending Evolve hook clears own self effects before re-apply
             if (ApplyPassives(owner)) { passiveKnown = true; passiveSerial = serial; }
@@ -289,7 +290,7 @@ namespace XRL.World.Parts.Mutation
         void SyncStarter(GameObject owner, bool settle)
         {
             var list = Techniques; if (list == null) return;
-            int stage = Stage; var aa = owner.GetPart<ActivatedAbilities>();
+            int stage = Stage, rank = E; var aa = owner.GetPart<ActivatedAbilities>();
             for (int i = 0; i < list.Length; i++)
             {
                 var t = list[i]; if (t.Passive) continue;
@@ -298,11 +299,11 @@ namespace XRL.World.Parts.Mutation
                 {
                     if (id == Guid.Empty)
                     {
-                        id = AddMyActivatedAbility(t.Name, t.Command, "Monster Evolution", Description: Describe(t, stage), Icon: "*", AffectedByWillpower: false, TickPerTurn: true, AIDisable: true, who: owner, UITileDefault: ConsoleLib.Console.Renderable.UITile(t.Icon));
+                        id = AddMyActivatedAbility(t.Name, t.Command, "Monster Evolution", Description: Describe(t, stage, rank), Icon: "*", AffectedByWillpower: false, TickPerTurn: true, AIDisable: true, who: owner, UITileDefault: ConsoleLib.Console.Renderable.UITile(t.Icon));
                         handles[i] = id;
                         if (settle && stage > 0 && id != Guid.Empty) CooldownMyActivatedAbility(id, Math.Min(10, t.CooldownAt(stage)), owner);
                     }
-                    else { var e = owner.GetActivatedAbility(id); if (e != null) e.Description = Describe(t, stage); }
+                    else { var e = owner.GetActivatedAbility(id); if (e != null) e.Description = Describe(t, stage, rank); }
                 }
                 else if (id != Guid.Empty) { RemoveMyActivatedAbility(ref id, owner); handles[i] = Guid.Empty; }
                 // Stray duplicates of this command (a lost handle after an interrupted transaction) are removed.
@@ -358,12 +359,7 @@ namespace XRL.World.Parts.Mutation
         {
             int serial = QebMechanics.Observe(owner);
             if (passiveKnown && serial == passiveSerial) return;
-            if (ApplyPassives(owner)) { passiveKnown = true; passiveSerial = serial; if (!LawMode) SyncDescriptions(owner); }
-        }
-        void SyncDescriptions(GameObject owner)
-        {
-            var list = Techniques; if (list == null) return; int stage = Stage;
-            for (int i = 0; i < list.Length; i++) { if (list[i].Passive) continue; var id = Handle(owner, i); var en = id == Guid.Empty ? null : owner.GetActivatedAbility(id); if (en != null) en.Description = Describe(list[i], stage); }
+            if (ApplyPassives(owner)) { passiveKnown = true; passiveSerial = serial; if (!LawMode) WriteTexts(owner, Stage, E); }
         }
 
         // ---------------- activation (starter mode) ----------------

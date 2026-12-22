@@ -64,9 +64,10 @@ namespace QudEvolutionBenchmark
             if (cv.Boost > 0) sb.Append("\n{{C|Spirit stone: " + cv.Boost + " turns of doubled absorption left.}}");
             sb.Append("\n\nAbsorbing " + X(abs) + " Qi per turn here (place x" + X(env) + "); refining up to " + X(refine) + " per turn at " + X(m.Refine / Math.Max(0.0001, m.Spec.Refine)) + " efficiency.");
             if (QebCvMath.StrainEff(R, cv.Strain, 1.0 + cv.Prop("fatigue") / 100.0) < 1.0) sb.Append("\n{{r|You are fatigued from long cultivation (x" + X(QebCvMath.StrainEff(R, cv.Strain, 1.0 + cv.Prop("fatigue") / 100.0)) + "). Rest and it passes.}}");
-            double go = cv.OffenceG(), gd = cv.DefenceG();
-            sb.Append("\n\nPower: against an ordinary creature your blows land x" + X(go) + " as hard, and its blows land x" + X(QebCvMath.Ratio(R, 1.0, gd)) + " as hard.");
-            int rp = M.Realms[cv.Major].ResistPct; if (rp > 0) sb.Append("\nYour Qi turns aside up to " + rp + "% of harmful afflictions from creatures of a lower realm (half from equals, none from higher realms, a quarter from the environment).");
+            double go = cv.OffenceG(true), gd = cv.DefenceG(), other = cv.OffenceG();
+            sb.Append("\n\nPower: against an ordinary creature your blows land x" + X(go) + " as hard, and its blows land x" + X(QebCvMath.Ratio(R, 1.0, gd)) + " as hard."
+                + (go > other ? " Harm the body does not drive lands x" + X(other) + "." : ""));
+            int rp = M.Realms[Math.Min(QebCv.MajorOf(cv.ParentObject), M.Realms.Count - 1)].ResistPct; if (rp > 0) sb.Append("\nYour Qi turns aside up to " + rp + "% of harmful afflictions from creatures of a lower realm (half from equals, none from higher realms, a quarter from the environment).");
             sb.Append("\n\n");
             if (cv.Stage >= QebCvMath.LastStage) sb.Append("{{Y|You have reached the Peak of Mahayana.}} No stage lies beyond it.");
             else
@@ -91,9 +92,12 @@ namespace QudEvolutionBenchmark
                 opts.Add("{{W|Scripture}}\n{{y|Your scripture and its mastery, learned scriptures, books you carry (study, take up) and the catalogue.}}"); keys.Add('s');
                 bool ma = QebMa.Enabled();
                 if (ma) { opts.Add("{{W|Spiritual martial arts}}\n{{y|Your techniques, their mastery, the loadout, and the techniques you can learn.}}"); keys.Add('m'); }
+                bool tempering = QebBodyCore.Enabled() && QebBodyCore.LoadError == null;
+                if (tempering) { opts.Add("{{W|Body cultivation}}\n{{y|Temper your body beside your spirit: training, medicine, breakthrough and body methods.}}"); keys.Add('o'); }
                 opts.Add("{{W|How cultivation works}}"); keys.Add('h');
                 var icons = new List<IRenderable> { Tile("fx_absorb"), Tile("fx_breakthrough"), RealmIcon(Math.Min(cv.Major + 1, 6)), Tile(cv.ScriptureDef == null ? "skill_qi" : "scr_" + cv.ScriptureDef.Id) };
                 if (ma) icons.Add(QebMaUi.Tile("skill_martial"));
+                if (tempering) icons.Add(QebBodyUi.Tile("skill_body"));
                 icons.Add(Tile("skill_cultivation"));
                 int pick = Popup.PickOption("Cultivation", Status(cv), Options: opts, Hotkeys: keys, Icons: icons, IntroIcon: RealmIcon(cv.Major), AllowEscape: true, RespectOptionNewlines: true, DefaultSelected: last, MaxWidth: 90);
                 if (pick < 0) return;
@@ -105,6 +109,7 @@ namespace QudEvolutionBenchmark
                     case 'r': Ladder(cv); break;
                     case 's': Scriptures(cv); if (XRL.World.Capabilities.AutoAct.IsActive()) return; break;
                     case 'm': QebMaUi.Open(cv.ParentObject); if (XRL.World.Capabilities.AutoAct.IsActive()) return; break;
+                    case 'o': if (QebBodyUi.Open(cv.ParentObject)) return; break;
                     case 'h': Help(); break;
                 }
             }
@@ -120,7 +125,7 @@ namespace QudEvolutionBenchmark
                 + "\nYour level, skills and equipment are not changed.";
             if (Popup.ShowYesNo(q) != DialogResult.Yes) return;
             string text; bool ok = cv.TryBreakthrough(out text);
-            if (ok && major) Notice("Breakthrough", text + "\n\nYou have entered the {{W|" + QebCv.Model.Realms[cv.Major].Name + "}} realm. Your blows land x" + X(cv.OffenceG()) + " as hard on ordinary creatures.", "fx_breakthrough");
+            if (ok && major) Notice("Breakthrough", text + "\n\nYou have entered the {{W|" + QebCv.Model.Realms[cv.Major].Name + "}} realm. Your blows land x" + X(cv.OffenceG(true)) + " as hard on ordinary creatures.", "fx_breakthrough");
             else if (ok) Notice("Breakthrough", text, "fx_breakthrough");
             else Notice("Breakthrough failed", text, "fx_absorb");
         }

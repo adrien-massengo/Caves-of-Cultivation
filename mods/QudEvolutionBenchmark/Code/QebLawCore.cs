@@ -58,7 +58,23 @@ namespace QudEvolutionBenchmark
         public int Tier(int[] values, int stage) { return values[Math.Max(0, Math.Min(values.Length - 1, stage - 3))]; }
         public int SaveDC(int stage) { return DC[Math.Max(0, Math.Min(DC.Length - 1, stage - 3))]; }
         public string Command(int slot) { return Commands[slot]; }   // cached at load (R8 H13)
+        // The numbers of this law's Domain at a stage and effective rank; the cast and its descriptions read the same ones.
+        // C-02 (SCALING.md row 3): K2 already enlarged the disc/targets/beats by tier, so E adds a modest DomainPct on the
+        // beat roll, at most +3 beats and at most +3 save DC (no second stage multiplier).
+        public LawDomainNumbers DomainAt(int stage, int e)
+        {
+            int tier = Math.Max(3, Math.Min(5, stage)), g = Math.Min(4, Math.Max(0, e - 1)), pct = QebScale.DomainPct(e); bool enhanced = stage >= 5;
+            var d = new LawDomainNumbers
+            {
+                Tier = tier, Enhanced = enhanced, Low = ApexModes.Percent(Tier(Low, tier) + g, pct), High = ApexModes.Percent(Tier(High, tier) + g, pct), DC = SaveDC(tier) + QebScale.DcBonus(e),
+                Beats = Math.Max(Tier(Beats, tier) + (enhanced ? ApexModes.EnhancedExtraBeats : 0), QebDomain.Beats(tier, enhanced)) + QebScale.DomainBeats(e),
+                Cap = Math.Max(Tier(Caps, tier) + (enhanced ? ApexModes.EnhancedExtraTargets : 0), QebDomain.Cap(tier, enhanced)), Radius = QebDomain.Radius(tier, enhanced), Refuge = ApexModes.Percent(3 + tier, pct)
+            };
+            if (enhanced) { d.Low = ApexModes.Percent(d.Low, ApexModes.EnhancedDamagePercent); d.High = ApexModes.Percent(d.High, ApexModes.EnhancedDamagePercent); }
+            return d;
+        }
     }
+    public struct LawDomainNumbers { public int Tier, Low, High, Beats, Cap, Radius, DC, Refuge; public bool Enhanced; }
 
     public static class LawData
     {
@@ -395,14 +411,20 @@ namespace QudEvolutionBenchmark
             if (!ApexCombat.Alive(target) || target.IsImportant() || QebWorld.NpcSpares(actor, target)) return false;   // v0.6.3.1: re-validated when the rider resolves
             if (Save(actor, target, p.Save, p.SaveDC(Math.Max(3, stage)) + bonusDC, p.Name)) return false;
             string kind = (p.Holy ? "Sealed by " : p.Demonic ? "Indebted to " : "Bound by ") + label;
-            bool seal = p.Has("seal");
+            int move, dv, av, ma; Bind(p, out move, out dv, out av, out ma);
+            return ApexCombat.Hinder(actor, target, kind, 1, move, dv, av, ma);
+        }
+        // What a law's control takes away, by its save.
+        internal static void Bind(LawProfile p, out int move, out int dv, out int av, out int ma)
+        {
+            move = dv = av = ma = 0; bool seal = p.Has("seal");
             switch (p.Save)
             {
-                case "Agility": return ApexCombat.Hinder(actor, target, kind, 1, move: seal ? 35 : 25);
-                case "Strength": return ApexCombat.Hinder(actor, target, kind, 1, av: -2, move: 10);
-                case "Toughness": return ApexCombat.Hinder(actor, target, kind, 1, av: -2, dv: seal ? -1 : 0);
-                case "Willpower": return ApexCombat.Hinder(actor, target, kind, 1, ma: -2, dv: seal ? -1 : 0);
-                default: return ApexCombat.Hinder(actor, target, kind, 1, dv: -2);
+                case "Agility": move = seal ? 35 : 25; break;
+                case "Strength": av = -2; move = 10; break;
+                case "Toughness": av = -2; dv = seal ? -1 : 0; break;
+                case "Willpower": ma = -2; dv = seal ? -1 : 0; break;
+                default: dv = -2; break;
             }
         }
         // Flight policy: grounded laws never touch airborne actors; directed laws may damage

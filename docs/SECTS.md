@@ -6,7 +6,7 @@ Seven houses keep compounds in the wilderness of the Joppa world map. Each is a 
 |---|---|---|
 | Azure Cloud Sword Pavilion | orthodox, sword discipline | the Azure Sword Tomb (rank 2) |
 | Jade Spring Medicine Hall | orthodox, alchemy and healing | the Jade Spirit Garden (rank 1; also open to members of Still Water and Myriad Forge) |
-| Iron Mountain Body Temple | orthodox, body tempering | none |
+| Iron Mountain Body Temple | orthodox, body tempering; the centre of [Body Cultivation](BODY_CULTIVATION.md) | none |
 | Blood Lotus Hall | demonic, predatory cultivation | none |
 | Nine Springs Ghost Court | demonic, soul and tomb arts | the Nine Springs Hollow (rank 2; also open to Blood Lotus members) |
 | Myriad Forge Guild | independent, artisans | none |

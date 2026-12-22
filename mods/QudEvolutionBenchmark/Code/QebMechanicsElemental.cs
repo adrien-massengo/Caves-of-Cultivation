@@ -109,17 +109,17 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("breath", Breath, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Terrain, BreathShape);
-            QebMechanics.Register("discharge", Discharge, QebMechFlags.Harmful | QebMechFlags.Damage);
-            QebMechanics.Register("radiance", Radiance, QebMechFlags.Harmful);
-            QebMechanics.Register("flight", Flight, QebMechFlags.Beneficial);
-            QebMechanics.Register("thermal.cycle", ThermalCycle, QebMechFlags.Harmful | QebMechFlags.Beneficial);
-            QebMechanics.Register("heat-theft", HeatTheft, QebMechFlags.Harmful);
-            QebMechanics.Register("liquid", Liquid, QebMechFlags.Spawns | QebMechFlags.Terrain, null, LiquidCheck);
-            QebMechanics.Register("swim", Swim, QebMechFlags.Beneficial);
-            QebMechanics.Register("quake", Quake, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Terrain);
-            QebMechanics.Register("spire", Spire, QebMechFlags.Harmful | QebMechFlags.Spawns | QebMechFlags.Terrain | QebMechFlags.Moves);
-            QebMechanics.Register("darkness", Darkness, QebMechFlags.Harmful | QebMechFlags.Spawns);
+            QebMechanics.Register("breath", Breath, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Terrain | QebMechFlags.Notes, BreathShape);
+            QebMechanics.Register("discharge", Discharge, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Notes);
+            QebMechanics.Register("radiance", Radiance, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("flight", Flight, QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("thermal.cycle", ThermalCycle, QebMechFlags.Harmful | QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("heat-theft", HeatTheft, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("liquid", Liquid, QebMechFlags.Spawns | QebMechFlags.Terrain | QebMechFlags.Notes, null, LiquidCheck);
+            QebMechanics.Register("swim", Swim, QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("quake", Quake, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Terrain | QebMechFlags.Notes);
+            QebMechanics.Register("spire", Spire, QebMechFlags.Harmful | QebMechFlags.Spawns | QebMechFlags.Terrain | QebMechFlags.Moves | QebMechFlags.Notes);
+            QebMechanics.Register("darkness", Darkness, QebMechFlags.Harmful | QebMechFlags.Spawns | QebMechFlags.Notes);
             // M4-followups: Mountain Vein (dragon.burrow), reached only through <pathdelta> burrow_mechanic (the kernel's
             // path-delta reader resolves it as a Passive row after every evolution and load).
             QebMechanics.Register("burrow", Burrow, QebMechFlags.Passive | QebMechFlags.Moves);
@@ -171,6 +171,7 @@ namespace QudEvolutionBenchmark
             int pen = c.Pen(QebMx.Num(c, a, "pen", 4)), cap = Math.Max(1, c.Cap + 8), n = 0;
             int burnBonus = QebElem.Num(c, a, "burning_bonus_pct", 0), burnHeal = QebElem.Num(c, a, "heal_pct_from_burning", 0), burnDealt = 0;
             int step = QebMx.Clamp(QebElem.Num(c, a, "temperature", 30 + 15 * c.Stage), 10, 400);
+            if (c.Facts != null) return c.Note("damage", c.Span(lo, hi), "dc", QebMx.Dc(c, a, null, 14 + c.Stage), "degrees", heat || cold ? step : 0, "burning", QebMx.Clamp(burnBonus, 0, 200), "share", QebMx.Clamp(burnHeal, 0, 100), "most", burnHeal > 0 ? QebElem.Num(c, a, "heal_cap", 20) : 0);
             for (int i = 0; i < list.Count && n < cap; i++)
             {
                 var h = list[i]; if (h == c.Actor || !ApexCombat.Alive(h)) continue;
@@ -217,7 +218,7 @@ namespace QudEvolutionBenchmark
             if (c.Phase == QebMechPhase.Passive) return 0;
             bool rider = c.AtomIndex > 0;
             var list = rider ? c.Victims : c.Foes;
-            if (list.Count == 0) return rider ? 0 : QebElem.Fail(c, "nothing there can carry the charge.");
+            if (list.Count == 0 && c.Facts == null) return rider ? 0 : QebElem.Fail(c, "nothing there can carry the charge.");
             int lo, hi, pen = c.Pen(QebMx.Num(c, a, "pen", 4)), n = 0;
             if (!rider || a.Params.Has("damage")) QebMx.Range(c, a, "damage", 4 + c.Stage, 8 + 2 * c.Stage, out lo, out hi);
             else
@@ -228,6 +229,9 @@ namespace QudEvolutionBenchmark
                 lo = Math.Max(1, lo * pct / 100); hi = Math.Max(lo, hi * pct / 100);
             }
             int voltage = QebMx.Clamp(QebElem.Num(c, a, "voltage", 1), 1, 3);
+            int jumps = QebMx.Clamp(QebElem.Num(c, a, "jumps", rider ? 0 : voltage - 1), 0, 4), jumpPct = QebMx.Clamp(QebMx.Pct(c, QebElem.Src(c, a, "jump_pct"), "jump_pct", 50), 10, 100);
+            int radius = QebMx.Clamp(QebElem.Num(c, a, "arc_radius", 2), 1, 4), arcs = QebElem.Num(c, a, "arc_targets", 2);
+            if (c.Facts != null) return c.Note("damage", c.Span(lo, hi), "arcs", rider ? Math.Max(1, arcs) : 0, "jumps", jumps, "share", jumps > 0 ? jumpPct : 0, "radius", radius, "dc", rider ? 0 : QebMx.Dc(c, a, null, 14 + c.Stage));
             var first = list[0];
             bool native = !rider && ApexCombat.Alive(first) && first != c.Actor &&
                 (c.Policy == QebPolicy.Indiscriminate || (c.Policy == QebPolicy.Precise && QebMx.Single(c)));
@@ -254,9 +258,7 @@ namespace QudEvolutionBenchmark
                 c.Dealt += Math.Max(0, dealt); if (!c.Struck.Contains(first)) c.Struck.Add(first);
                 return 1;
             }
-            int cap = Math.Max(1, rider ? QebElem.Num(c, a, "arc_targets", 2) : c.Cap + 4);
-            int jumps = QebMx.Clamp(QebElem.Num(c, a, "jumps", rider ? 0 : voltage - 1), 0, 4), jumpPct = QebMx.Clamp(QebMx.Pct(c, QebElem.Src(c, a, "jump_pct"), "jump_pct", 50), 10, 100);
-            int radius = QebMx.Clamp(QebElem.Num(c, a, "arc_radius", 2), 1, 4);
+            int cap = Math.Max(1, rider ? arcs : c.Cap + 4);
             scratch.Clear();
             for (int i = 0; i < list.Count && scratch.Count < 16; i++) scratch.Add(list[i]);
             try
@@ -313,6 +315,11 @@ namespace QudEvolutionBenchmark
             bool damage = !law && (c.AtomIndex == 0 || a.Params.Has("damage"));
             int lo, hi; QebMx.Range(c, a, "damage", 3 + c.Stage, 6 + 2 * c.Stage, out lo, out hi);
             string ds = c.Str(a, "damage", null); bool dice = QebTps.DiceAt(ds) >= 0;
+            int light = QebElem.Num(c, a, "light_radius", "light", 0), lightTurns = QebMx.Clamp(QebElem.Num(c, a, "light_turns", 5), 1, 50);
+            if (c.Facts != null && QebElem.Flag(c, a, "blind")) QebElem.Inline(c, QebMx.Synth(a, 1, "blind"));
+            if (c.Facts != null)
+                return c.Note("damage", !damage ? new QebSpan(0, 0) : dice ? QebTps.Spread(ds, c.Rank, c.Stage) : c.Span(lo, hi), "spirit_damage", damage ? new QebSpan(0, 0) : new QebSpan(Math.Max(1, c.Scale(lo) / 4), Math.Max(1, c.Scale(hi) / 4)),
+                    "dc", damage ? QebMx.Dc(c, a, null, 14 + c.Stage) : 0, "light", light > 0 ? QebMx.Clamp(light, 1, 6) : 0, "light_turns", light > 0 ? lightTurns : 0);
             int pen = c.Pen(QebMx.Num(c, a, "pen", 4)), cap = Math.Max(1, c.Cap + 8), n = 0;
             for (int i = 0; i < list.Count && n < cap; i++)
             {
@@ -333,8 +340,7 @@ namespace QudEvolutionBenchmark
                 }
                 else n++;
             }
-            int light = QebElem.Num(c, a, "light_radius", "light", 0);
-            if (light > 0 && QebMechLight.Grant(c.Actor, c.Actor, c.Tech.Id, QebMx.Clamp(light, 1, 6), QebMx.Clamp(QebElem.Num(c, a, "light_turns", 5), 1, 50))) n++;
+            if (light > 0 && QebMechLight.Grant(c.Actor, c.Actor, c.Tech.Id, QebMx.Clamp(light, 1, 6), lightTurns)) n++;
             if (QebElem.Flag(c, a, "blind")) n += QebElem.Inline(c, QebMx.Synth(a, 1, "blind"));
             return n;
         }
@@ -375,6 +381,8 @@ namespace QudEvolutionBenchmark
         }
         static int Flight(QebMechContext c, QebMechAtom a)
         {
+            int bonus = QebMx.Clamp(QebElem.Num(c, a, "flight_level_bonus", 1), 1, 3), turns = QebMx.Clamp(QebElem.Num(c, a, "turns", 10), 1, 50);
+            if (c.Facts != null) return c.Phase == QebMechPhase.Cast ? c.Note("levels", bonus, "turns", turns) : c.Note();
             if (c.Actor == null) return 0;
             if (c.Phase == QebMechPhase.Passive)
             {
@@ -384,7 +392,6 @@ namespace QudEvolutionBenchmark
             if (QebElem.Law(c) || c.Phase == QebMechPhase.Reaction) return 0;
             // Cast rider: a temporary bonus to an existing organ-bound flight (ground fallback: nothing to raise).
             var part = c.Actor.GetPart<QebMechFlight>(); if (part == null || part.Level <= 0) return 0;
-            int bonus = QebMx.Clamp(QebElem.Num(c, a, "flight_level_bonus", 1), 1, 3), turns = QebMx.Clamp(QebElem.Num(c, a, "turns", 10), 1, 50);
             part.Bonus = bonus; QebMechanics.Lock(c.Actor, QebMechFlight.BonusLock, turns);
             return 1;
         }
@@ -398,14 +405,15 @@ namespace QudEvolutionBenchmark
         // =============================================================================================================
         static int ThermalCycle(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Actor == null && c.Facts == null) return 0;
             int step = QebMx.Clamp(QebElem.Num(c, a, "temperature", 25 + 10 * c.Stage), 10, 300), n = 0;
             if (c.AtomIndex == 0 && c.Phase == QebMechPhase.Cast)
             {
-                bool day = !QebElem.Day(c.Actor);   // flip
-                c.Actor.SetIntProperty(QebElem.EyeProp, day ? 1 : 2);
                 int lo, hi; QebMx.Range(c, a, "pulse_damage", 6, 15, out lo, out hi);
-                int radius = QebMx.Clamp(QebElem.Num(c, a, "pulse_radius", 2 + c.Stage / 2), 1, 5), pen = c.Pen(4);
+                int radius = QebMx.Clamp(QebElem.Num(c, a, "pulse_radius", 2 + c.Stage / 2), 1, 5), lr = QebMx.Clamp(QebElem.Num(c, a, "day.light_radius", 3), 1, 6), dv = QebMx.Clamp(QebElem.Num(c, a, "night.owner_dv", 2 + c.Stage / 2), 0, 8);
+                if (c.Facts != null) return c.Note("damage", c.Span(lo, hi), "radius", radius, "light", lr, "dv", dv, "degrees", step);
+                bool day = !QebElem.Day(c.Actor);   // flip
+                c.Actor.SetIntProperty(QebElem.EyeProp, day ? 1 : 2); int pen = c.Pen(4);
                 string type = day ? "Heat" : "Cold"; var o = c.Origin;
                 for (int dy = -radius; dy <= radius && o != null; dy++)
                     for (int dx = -radius; dx <= radius; dx++)
@@ -417,11 +425,12 @@ namespace QudEvolutionBenchmark
                     }
                 // C-WINDOW: day light / night DV on the caster (passive while the eye stays; replaced on the next flip).
                 QebMechLight.RemoveSource(c.Actor, c.Tech.Id); QebMechShift.RemoveSource(c.Actor, c.Tech.Id);
-                if (day) { int lr = QebMx.Clamp(QebElem.Num(c, a, "day.light_radius", 3), 1, 6); QebMechLight.Grant(c.Actor, c.Actor, c.Tech.Id, lr, 0); }
-                else { int dv = QebMx.Clamp(QebElem.Num(c, a, "night.owner_dv", 2 + c.Stage / 2), 0, 8); if (dv > 0) QebMechShift.Grant(c.Actor, c.Actor, c.Tech.Id, day ? "noon" : "dusk", "DV", dv, 0); }
+                if (day) QebMechLight.Grant(c.Actor, c.Actor, c.Tech.Id, lr, 0);
+                else { if (dv > 0) QebMechShift.Grant(c.Actor, c.Actor, c.Tech.Id, day ? "noon" : "dusk", "DV", dv, 0); }
                 QebMx.Note(c.Actor, day ? "The eye opens: noon." : "The eye closes: night.");
                 return n + 1;
             }
+            if (c.Facts != null) return c.Note("degrees", step);
             // Riders and law beats: victims drift toward the eye, allies are clamped toward ambient.
             bool toward = QebElem.Day(c.Actor);
             if (c.Policy != QebPolicy.Protective)
@@ -455,6 +464,10 @@ namespace QudEvolutionBenchmark
             bool law = QebElem.Law(c);
             int step = QebMx.Clamp(QebElem.Num(c, a, "kelvin", "temperature", 30 + 15 * c.Stage), 10, 400), n = 0, heal = 0;
             int per = QebMx.Clamp(QebElem.Num(c, a, "heat_theft_per_beat", "gain", 2), 0, 10);
+            int fcap = QebMx.Clamp(QebElem.Num(c, a, "fires_eaten_cap", 10), 0, 10), each = QebMx.Clamp(QebElem.Num(c, a, "heal_per_fire", 1), 0, 5), hcap = QebElem.Num(c, a, law ? "heal_cap_per_beat" : "heal_cap", law ? 24 : 10);
+            int pct = QebMx.Clamp(QebMx.Pct(c, QebElem.Src(c, a, "owner_heal_pct"), "owner_heal_pct", QebMx.Pct(c, QebElem.Src(c, a, "drain_pct"), "drain_pct", 0)), 0, 50);
+            if (c.Facts != null && QebElem.Has(c, a, "chilled")) QebElem.Inline(c, QebMx.Synth(a, 1, "afflict", "variant", "chilled"));
+            if (c.Facts != null) return c.Note("degrees", step, "heal", per, "fires", c.AtomIndex == 0 && !law ? fcap : 0, "per_fire", c.AtomIndex == 0 && !law ? each : 0, "share", pct, "most", Math.Max(0, hcap));
             var list = c.Victims;
             for (int i = 0; i < list.Count && i < 32; i++)
             {
@@ -465,7 +478,6 @@ namespace QudEvolutionBenchmark
             int fires = 0;
             if (c.AtomIndex == 0 && !law && c.Shape != null)
             {
-                int fcap = QebMx.Clamp(QebElem.Num(c, a, "fires_eaten_cap", 10), 0, 10), each = QebMx.Clamp(QebElem.Num(c, a, "heal_per_fire", 1), 0, 5);
                 for (int i = 0; i < c.Shape.Cells.Count && fires < fcap; i++)
                 {
                     var objs = c.Shape.Cells[i].Objects;
@@ -476,8 +488,7 @@ namespace QudEvolutionBenchmark
                     }
                 }
             }
-            if (c.Dealt > 0) { int pct = QebMx.Clamp(QebMx.Pct(c, QebElem.Src(c, a, "owner_heal_pct"), "owner_heal_pct", QebMx.Pct(c, QebElem.Src(c, a, "drain_pct"), "drain_pct", 0)), 0, 50); heal += c.Dealt * pct / 100; }
-            int hcap = QebElem.Num(c, a, law ? "heal_cap_per_beat" : "heal_cap", law ? 24 : 10);
+            if (c.Dealt > 0) heal += c.Dealt * pct / 100;
             heal = Math.Min(heal, Math.Max(0, hcap));
             if (heal > 0) QebVital.Heal(c.Actor, c.Actor, heal);
             if (QebElem.Has(c, a, "chilled") && n > 0) QebElem.Inline(c, QebMx.Synth(a, 1, "afflict", "variant", "chilled"));
@@ -506,21 +517,26 @@ namespace QudEvolutionBenchmark
         }
         static int Liquid(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null || c.Origin == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Facts == null && (c.Actor == null || c.Origin == null)) return 0;
             string mode = Mode(c, a); bool law = QebElem.Law(c); int n = 0; string why = null;
             bool flood = mode.IndexOf("flood", StringComparison.Ordinal) >= 0, rain = mode.IndexOf("rain", StringComparison.Ordinal) >= 0;
+            if (c.Facts != null && mode == "drink") return c.Note("cells", DrinkCells(c, a), "heal", DrinkHeal(c, a), "reach", DrinkReach(c), "damage", c.AtomIndex == 0 && !law ? c.Scale(QebElem.Num(c, a, "damage_to_occupant", 0)) : 0);
+            if (c.Facts != null && rain) QebElem.Inline(c, Soaking(a));
+            if (c.Facts != null && !flood && mode != "spring") return c.Note();
             if (rain) n += Rain(c, a);
             if (flood)
             {
                 int want = QebMx.Clamp(QebElem.Num(c, a, "floodwater_cells", "cells", 2 + c.Stage / 2), 1, 8);
                 if (law) want = Math.Min(want, Math.Min(1, QebElem.Num(c, a, "floodwater_spawns_per_beat", "floodwater_per_front", 1)));
                 int turns = QebMx.Clamp(QebElem.Num(c, a, "floodwater_turns", "turns", 10), 2, 40);
+                if (c.Facts != null) return c.Note("cells", want, "turns", turns);
                 n += Water(c, "floodwater", want, turns, ref why);
             }
             if (mode == "spring")
             {
                 int want = QebMx.Clamp(QebElem.Num(c, a, "springs", 1), 1, 2); if (law) want = 1;
                 int turns = QebMx.Clamp(QebElem.Num(c, a, "spring_turns", "turns", 20), 2, 60);
+                if (c.Facts != null) return c.Note("cells", want, "turns", turns);
                 n += Water(c, "spring", want, turns, ref why);
             }
             if (mode == "drink") n += Drink(c, a);
@@ -536,10 +552,11 @@ namespace QudEvolutionBenchmark
             if (n < want) n += QebElem.Water(c, kind, c.Cursor ?? c.Origin, want - n, turns, ref why);
             return n;
         }
+        static QebMechAtom Soaking(QebMechAtom a) { return QebMx.Synth(a, 2, "afflict", "variant", "soaked"); }
         static int Rain(QebMechContext c, QebMechAtom a)
         {
             int n = 0;
-            if (c.Policy != QebPolicy.Protective && c.Victims.Count > 0) n += QebElem.Inline(c, QebMx.Synth(a, 2, "afflict", "variant", "soaked"));
+            if (c.Policy != QebPolicy.Protective && c.Victims.Count > 0) n += QebElem.Inline(c, Soaking(a));
             // Fires in the shape (or on friends) go out.
             if (c.Shape != null)
                 for (int i = 0; i < c.Shape.Cells.Count && i < 48; i++)
@@ -599,10 +616,13 @@ namespace QudEvolutionBenchmark
             soaked.Clear();
             return n;
         }
+        static int DrinkCells(QebMechContext c, QebMechAtom a) { return QebElem.Has(c, a, "cells_drunk") ? QebMx.Clamp(QebElem.Num(c, a, "cells_drunk", 3), 1, 8) : 8; }
+        static int DrinkHeal(QebMechContext c, QebMechAtom a) { return QebMx.Clamp(QebElem.Num(c, a, "heal_per_cell", 4), 0, 20); }
+        static int DrinkReach(QebMechContext c) { return Math.Max(1, Math.Min(4, c.Radius > 0 ? c.Radius : 2)); }
         static int Sip(QebMechContext c, QebMechAtom a)
         {
-            int want = QebElem.Has(c, a, "cells_drunk") ? QebMx.Clamp(QebElem.Num(c, a, "cells_drunk", 3), 1, 8) : 8, each = QebMx.Clamp(QebElem.Num(c, a, "heal_per_cell", 4), 0, 20), n = 0;
-            bool native = QebElem.Kirin(c); var o = c.Origin; int r = Math.Max(1, Math.Min(4, c.Radius > 0 ? c.Radius : 2));
+            int want = DrinkCells(c, a), each = DrinkHeal(c, a), n = 0;
+            bool native = QebElem.Kirin(c); var o = c.Origin; int r = DrinkReach(c);
             for (int d = 0; d <= r && n < want; d++)
                 for (int dy = -d; dy <= d && n < want; dy++)
                     for (int dx = -d; dx <= d && n < want; dx++)
@@ -642,10 +662,11 @@ namespace QudEvolutionBenchmark
         // =============================================================================================================
         static int Swim(QebMechContext c, QebMechAtom a)
         {
-            if (c.Actor == null) return 0;
             string mode = a.Params.Str("mode") ?? QebElem.Str(c, a, "mode") ?? "speed"; if (mode != "stride") mode = "speed";
-            if (c.Phase == QebMechPhase.Passive) return QebMechSwim.Grant(c.Actor, c.Actor, c.Tech.Id, mode, 0) ? 1 : 0;
             int turns = QebMx.Clamp(QebElem.Num(c, a, "waterstride_turns", "turns", 10), 1, 60), n = 0;
+            if (c.Facts != null) return c.Note("move", mode == "stride" ? 40 : 25, "turns", c.Phase == QebMechPhase.Passive ? 0 : turns);
+            if (c.Actor == null) return 0;
+            if (c.Phase == QebMechPhase.Passive) return QebMechSwim.Grant(c.Actor, c.Actor, c.Tech.Id, mode, 0) ? 1 : 0;
             var fr = QebMx.Friends(c);
             for (int i = 0; i < fr.Count && i < 16; i++)
             {
@@ -665,6 +686,8 @@ namespace QudEvolutionBenchmark
             if (c.Phase == QebMechPhase.Passive) return 0;
             var list = c.AtomIndex == 0 ? c.Foes : c.Victims;
             int lo, hi; QebMx.Range(c, a, "damage", 6 + 2 * c.Stage, 10 + 3 * c.Stage, out lo, out hi);
+            if (c.Facts != null && QebElem.Has(c, a, "prone")) QebElem.Inline(c, QebMx.Synth(a, 1, "stall", "turns", "1"));
+            if (c.Facts != null) return c.Note("damage", c.Span(lo, hi), "dc", QebMx.Dc(c, a, null, 14 + c.Stage), "dug", QebMx.Clamp(QebElem.Num(c, a, "excavate_cells", 6), 0, 12));
             string type = c.DamageType(a); int pen = c.Pen(QebMx.Num(c, a, "pen", 4)), cap = Math.Max(1, c.Cap + 8), n = 0;
             for (int i = 0; i < list.Count && n < cap; i++)
             {
@@ -693,13 +716,14 @@ namespace QudEvolutionBenchmark
         static readonly List<Cell> spireCells = new List<Cell>(8);
         static int Spire(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null || c.Origin == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Facts == null && (c.Actor == null || c.Origin == null)) return 0;
             bool law = QebElem.Law(c);
             int want = QebElem.Num(c, a, "spires", QebElem.Num(c, a, "pillars", QebElem.Num(c, a, "stones", QebElem.Num(c, a, "spire_nodes", 2))));
             want = QebMx.Clamp(want, 1, 4);
             if (law) want = Math.Min(want, QebMx.Clamp(QebElem.Num(c, a, "spires_per_beat", 1), 1, 1));
             int turns = QebMx.Clamp(QebElem.Num(c, a, "spire_turns", "stone_turns", 20), 3, 40), n = 0; string why = null;
-            int lo = 0, hi = 0; bool dmg = a.Params.Has("damage"); if (dmg) QebMx.Range(c, a, "damage", 4 + c.Stage, 8 + 2 * c.Stage, out lo, out hi);
+            int lo = 2 + c.Stage, hi = 4 + 2 * c.Stage; if (a.Params.Has("damage")) QebMx.Range(c, a, "damage", 4 + c.Stage, 8 + 2 * c.Stage, out lo, out hi);
+            if (c.Facts != null) return c.Note("count", want, "turns", turns, "damage", c.Span(lo, hi));
             if (c.Policy != QebPolicy.Protective)
             {
                 var list = law ? c.Victims : c.Foes;
@@ -712,7 +736,7 @@ namespace QudEvolutionBenchmark
                     string r; var s = QebSpawnFactory.Create(c.Actor, "spire", from, turns, c.Policy, ref c.Budget, out r, c.Tech.Id);
                     if (s == null) { why = why ?? r; continue; }
                     n++;
-                    c.Strike(h, "Physical", dmg ? c.Roll(lo, hi) : c.Roll(2 + c.Stage, 4 + 2 * c.Stage), c.Pen(4));
+                    c.Strike(h, "Physical", c.Roll(lo, hi), c.Pen(4));
                 }
             }
             if (n < want && (!law || n == 0))
@@ -741,10 +765,11 @@ namespace QudEvolutionBenchmark
         static readonly List<GameObject> live = new List<GameObject>(24);
         static int Darkness(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null || c.Origin == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Facts == null && (c.Actor == null || c.Origin == null)) return 0;
             bool law = QebElem.Law(c);
             int r = QebMx.Clamp(QebElem.Num(c, a, "blackout_radius", "radius", 2 + c.Stage / 2), 1, 9);
             int turns = QebMx.Clamp(QebElem.Num(c, a, "turns", 8), 2, 40);
+            if (c.Facts != null) return c.Note("radius", r, "turns", turns, "dv", OwnerDv(c, a));
             var player = The.Player; bool guard = player != null && (c.Actor == player || QebWorld.Ally(player, c.Actor)) && player.CurrentZone == c.Origin.ParentZone;
             // Existing own emitters: refresh (law beats always; casts when the cap of 2 is reached).
             QebMechanics.SpawnLive(c.Actor, live); GameObject oldest = null; int own = 0, oldestBorn = int.MaxValue;
@@ -790,9 +815,10 @@ namespace QudEvolutionBenchmark
             if (!guard || at == null || player == null || player.CurrentCell == null) return r;
             return Math.Min(r, ApexGeo.Dist(at, player.CurrentCell) - 2);
         }
+        static int OwnerDv(QebMechContext c, QebMechAtom a) { return QebMx.Clamp(QebElem.Num(c, a, "owner_dv", 0), 0, 8); }
         static void Owner(QebMechContext c, QebMechAtom a, int turns)
         {
-            int dv = QebMx.Clamp(QebElem.Num(c, a, "owner_dv", 0), 0, 8);
+            int dv = OwnerDv(c, a);
             if (dv > 0) QebMechShift.Grant(c.Actor, c.Actor, c.Tech.Id, "long night", "DV", dv, turns);
         }
 

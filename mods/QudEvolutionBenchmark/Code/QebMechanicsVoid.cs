@@ -32,10 +32,10 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("annihilate", QebVoid.Annihilate, QebMechFlags.Harmful | QebMechFlags.Damage);
-            QebMechanics.Register("dissolve", QebVoid.Dissolve, QebMechFlags.Terrain);
-            QebMechanics.Register("counterfeit", QebVoid.Counterfeit, QebMechFlags.Harmful);
-            QebMechanics.Register("entropy-contagion", QebVoid.Contagion, QebMechFlags.Harmful);
+            QebMechanics.Register("annihilate", QebVoid.Annihilate, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Notes);
+            QebMechanics.Register("dissolve", QebVoid.Dissolve, QebMechFlags.Terrain | QebMechFlags.Notes);
+            QebMechanics.Register("counterfeit", QebVoid.Counterfeit, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("entropy-contagion", QebVoid.Contagion, QebMechFlags.Harmful | QebMechFlags.Notes);
         }
     }
 
@@ -60,7 +60,7 @@ namespace QudEvolutionBenchmark
         static readonly string[] DamageKeys = { "damage" };
         internal static int Annihilate(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Phase == QebMechPhase.Passive) return 0;
+            var actor = c.Actor; if (actor == null && c.Facts == null || c.Phase == QebMechPhase.Passive) return 0;
             int lo, hi;
             if (!QebHvs.Damage(c, a, DamageKeys, out lo, out hi))
             {
@@ -71,6 +71,11 @@ namespace QudEvolutionBenchmark
             string type = c.DamageType(a); if (type == "Physical" && c.Tech.Damage != "Disintegration") type = "Disintegration";
             int pen = c.Pen(4);
             int cfMult = Mult(c, a, "counterfeit_multiplier"), inMult = Mult(c, a, "indicted_multiplier");
+            if (c.Facts != null)
+            {
+                int reserve = c.AtomIndex == 0 && a.Params.Has("reserve_spend_max") ? Math.Max(0, QebHvs.Num(c, a, "reserve_spend_max", 0)) : 0;
+                return c.Note("damage", c.Span(lo, hi), "reserve", reserve, "reserve_each", reserve > 0 ? Math.Min(reserve, Math.Max(0, QebHvs.Num(c, a, "reserve_bonus_cap_per_target", reserve))) : 0, "counterfeit", cfMult, "indicted", inMult);
+            }
             // Reserve spend (resolver only; an absorb.intake resolver in spend mode owns its own spending).
             int spend = 0, perCap = int.MaxValue; bool firstOnly = false;
             if (c.AtomIndex == 0 && a.Params.Has("reserve_spend_max"))
@@ -108,13 +113,14 @@ namespace QudEvolutionBenchmark
         // ---------------- dissolve ----------------
         internal static int Dissolve(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
-            var s = c.Shape; if (s == null || s.Cells.Count == 0) return 0;
+            var actor = c.Actor; if (actor == null && c.Facts == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
+            var s = c.Shape; if (c.Facts == null && (s == null || s.Cells.Count == 0)) return 0;
             int drams = QebMx.Clamp(QebHvs.Num(c, a, "drams_per_cell", 8), 1, 64);
             int cellCap = QebMx.Clamp(QebHvs.Num(c, a, "liquid_cells", 24), 1, 48);
             string what = (QebHvs.Text(c, a, "dissolves") ?? "") + " " + (QebHvs.Text(c, a, "spec") ?? "");
             bool corpses = QebHvs.Num(c, a, "corpses", 0) > 0 || what.IndexOf("corpse", StringComparison.OrdinalIgnoreCase) >= 0;
             int corpseCap = QebMx.Clamp(QebHvs.Num(c, a, "corpse_cap", 4), 0, 6), eaten = 0, cells = 0, n = 0;
+            if (c.Facts != null) return c.Note("drams", drams, "cells", cellCap, "corpses", corpses ? corpseCap : 0);
             for (int i = 0; i < s.Cells.Count && cells < cellCap; i++)
             {
                 var cell = s.Cells[i]; if (cell == null || cell.ParentZone != c.Zone || !s.Sees(cell)) continue;
@@ -154,13 +160,14 @@ namespace QudEvolutionBenchmark
         // ---------------- counterfeit (excise, release) ----------------
         internal static int Counterfeit(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Phase == QebMechPhase.Passive) return 0;
+            var actor = c.Actor; if (actor == null && c.Facts == null || c.Phase == QebMechPhase.Passive) return 0;
             string mode = c.Str(a, "mode", null) ?? (a.Raw == "release" ? "release" : a.Raw == "excise" ? "expire" : "expire");
             if (QebMx.ListHas(mode, "release")) return Release(c, a);
             bool annihilate = QebMx.ListHas(mode, "annihilate");
             int cap = Math.Max(1, QebHvs.Law(c) ? QebHvs.Num(c, a, "counterfeit_per_beat", c.Cap) : c.Cap), n = 0;
             int pct = QebHvs.Num(c, a, "counterfeit_expire_at_hp_pct", 100);
             int lo, hi; if (!QebHvs.Damage(c, a, DamageKeys, out lo, out hi)) { lo = 4 + c.Stage; hi = 8 + 2 * c.Stage; }
+            if (c.Facts != null) return c.Note("threshold", pct, "removed", annihilate ? 3 : 1, "damage", annihilate ? c.Span(lo, hi) : new QebSpan(0, 0), "each_beat", QebHvs.Law(c) ? cap : 0);
             var list = c.AtomIndex == 0 ? c.Foes : c.Victims;
             for (int i = 0; i < list.Count && n < cap; i++)
             {
@@ -193,6 +200,7 @@ namespace QudEvolutionBenchmark
         // release: strip a charm another creature holds over a creature in the hit set (cleanse charm-strip semantics).
         static int Release(QebMechContext c, QebMechAtom a)
         {
+            if (c.Facts != null) return c.Note();
             var actor = c.Actor; int n = 0, cap = Math.Max(1, c.Cap);
             var list = c.AtomIndex == 0 ? c.Foes : c.Victims;
             for (int i = 0; i < list.Count && n < cap; i++)
@@ -209,11 +217,12 @@ namespace QudEvolutionBenchmark
         // ---------------- entropy-contagion ----------------
         internal static int Contagion(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
+            var actor = c.Actor; if (actor == null && c.Facts == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
             int stacks = QebMx.Clamp(QebHvs.Num(c, a, "stacks_spread", QebHvs.Num(c, a, "wavefront_stacks", 1)), 1, 4);
             int targets = QebMx.Clamp(QebHvs.Num(c, a, "contagion_targets", 1), 1, 4);
             int range = QebMx.Clamp(QebHvs.Num(c, a, "spread_radius", QebHvs.Num(c, a, "contagion_range", 2)), 1, 5);
             int chain = QebMx.Clamp(QebHvs.Num(c, a, "contagion_chain_cap", 6), 1, 16);
+            if (c.Facts != null) return c.Note("stacks", stacks, "targets_each", targets, "reach", range, "chain", chain);
             var list = c.AtomIndex == 0 ? c.Foes : c.Victims; int n = 0, cap = Math.Max(1, c.Cap + 8);
             for (int i = 0; i < list.Count && n < cap; i++)
             {
@@ -226,12 +235,7 @@ namespace QudEvolutionBenchmark
             }
             return n;
         }
-        internal static bool HasUnravelling(GameObject h)
-        {
-            var fx = h.Effects;
-            for (int i = 0, n = fx.Count; i < n; i++) { var x = fx[i] as QebAffliction; if (x != null && x.Variant == "unravelling") return true; }
-            return false;
-        }
+        internal static bool HasUnravelling(GameObject h) { return QebAffliction.On(h, "unravelling") != null; }
     }
 }
 

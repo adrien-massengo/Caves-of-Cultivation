@@ -24,6 +24,9 @@
   <option ID="OptionQebAlwaysAwardXP" DisplayText="Always Award XP" Category="Caves of Cultivation" Type="Checkbox" Default="No">
     <helptext>Eligible creature kills always provide a minimum experience reward of 1 XP, including kills that would otherwise award zero experience because of the level difference. Rewards that are already positive are never reduced, nothing is awarded twice, and quest, exploration and other experience is unchanged. Applies to you and to your companions. Off restores the game's own rule at once.</helptext>
   </option>
+  <option ID="OptionQebBodyCultivation" DisplayText="Body cultivation (tempering the body beside the spirit)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>A second path for Human Cultivators: training, medicine, seven body realms, body methods and body arts, beside spiritual cultivation. Turned off, or with Human cultivation off, the body gives nothing and its actions do nothing. Nothing is deleted: realm, Temper, Essence, methods and mastery are kept, and turning it on again gives them back exactly as they were. It never changes Monster characters.</helptext>
+  </option>
 
   <!-- World and Tiles -->
   <option ID="OptionQebSectionWorld" DisplayText="=== World and Tile Presentation ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">

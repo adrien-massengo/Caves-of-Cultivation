@@ -19,6 +19,7 @@
 // The player option "OptionQebSpendReserves" (default Yes) turns all spending off; creatures other than the player
 // always spend.
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using XRL.UI;
@@ -40,7 +41,7 @@ namespace QudEvolutionBenchmark
         static readonly string[] ReachKeys = { "line_length", "length", "range", "reach", "cone_length", "hedge_length" };
         static readonly string[] CountKeys = { "plants", "balls", "springs", "count" };
         static readonly string[] RadiusKeys = { "radius", "consecrated_radius", "pit_radius" };
-        static readonly Dictionary<QebMechParams, Clause[]> cache = new Dictionary<QebMechParams, Clause[]>();
+        static readonly ConcurrentDictionary<QebMechParams, Clause[]> cache = new ConcurrentDictionary<QebMechParams, Clause[]>();
         static readonly Clause[] none = new Clause[0];
         static readonly Regex head = new Regex(@"^\s*spend\s+(all|up to\s+(\d+)|(\d+))[^:]*:\s*(.*)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         static readonly Regex pctPer = new Regex(@"\+(\d+)% (?:damage )?(?:per|each)|\+(\d+)% damage each", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);

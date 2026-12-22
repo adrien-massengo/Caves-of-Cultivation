@@ -277,11 +277,11 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("barrier", QebSpace.Barrier, QebMechFlags.Spawns, QebSpace.BarrierShape);
-            QebMechanics.Register("pocket", QebSpace.Pocket, QebMechFlags.Harmful | QebMechFlags.Spawns);
-            QebMechanics.Register("portal", QebSpace.Portal, QebMechFlags.Moves | QebMechFlags.Spawns, null, QebSpace.PortalCheck);
-            QebMechanics.Register("sever", QebSpace.Sever, QebMechFlags.Harmful | QebMechFlags.Damage);
-            QebMechanics.Register("reach-strike", QebSpace.ReachStrike, QebMechFlags.Beneficial);
+            QebMechanics.Register("barrier", QebSpace.Barrier, QebMechFlags.Spawns | QebMechFlags.Notes, QebSpace.BarrierShape);
+            QebMechanics.Register("pocket", QebSpace.Pocket, QebMechFlags.Harmful | QebMechFlags.Spawns | QebMechFlags.Notes);
+            QebMechanics.Register("portal", QebSpace.Portal, QebMechFlags.Moves | QebMechFlags.Spawns | QebMechFlags.Notes, null, QebSpace.PortalCheck);
+            QebMechanics.Register("sever", QebSpace.Sever, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Notes);
+            QebMechanics.Register("reach-strike", QebSpace.ReachStrike, QebMechFlags.Beneficial | QebMechFlags.Notes);
             QebMechanics.AddHook(QebMechHookKind.Evolve, QebSpace.OnEvolve);
             QebMechanics.AddHook(QebMechHookKind.Death, QebSpace.OnDeath);
             QebMechanics.AddHook(QebMechHookKind.ZoneChange, QebSpace.OnZone);
@@ -319,6 +319,11 @@ namespace QudEvolutionBenchmark
             return cursor;
         }
         static int CellCap(QebMechContext c, QebMechAtom a) { return QebMx.Clamp(QebHvs.Num(c, a, "seam_cells_cap", QebField.MaxGroupCells), 1, QebField.MaxGroupCells); }
+        static int RingRadius(QebMechContext c, QebMechAtom a) { return QebMx.Clamp(QebHvs.First(c, a, RingKeys, 1), 1, 9); }
+        static int LineCells(QebMechContext c, QebMechAtom a, byte form)
+        {
+            return form == FormAlong ? QebMx.Clamp(QebHvs.First(c, a, LengthKeys, 5), 1, Math.Min(CellCap(c, a), 16)) : QebMx.Clamp(QebHvs.Num(c, a, "cells", 3 + (c.Stage >= 5 ? 2 : 0)), 1, Math.Min(CellCap(c, a), 11));
+        }
         static bool Allies(QebMechContext c, QebMechAtom a)
         {
             string p = QebHvs.Text(c, a, "passage"); if (p == "0" || p == "false") return false;
@@ -342,7 +347,7 @@ namespace QudEvolutionBenchmark
             if (form == FormRing)
             {
                 var center = radiusOverride > 0 ? (cursor ?? o) : RingCenter(c, cursor); if (center == null) return form;
-                int r = radiusOverride > 0 ? radiusOverride : QebMx.Clamp(QebHvs.First(c, a, RingKeys, 1), 1, 9);
+                int r = radiusOverride > 0 ? radiusOverride : RingRadius(c, a);
                 var z = center.ParentZone;
                 for (int dy = -r; dy <= r && into.Count < cap; dy++)
                     for (int dx = -r; dx <= r && into.Count < cap; dx++)
@@ -359,7 +364,7 @@ namespace QudEvolutionBenchmark
             if (cursor == null || cursor == o) return form;
             if (form == FormAlong)
             {
-                int len = QebMx.Clamp(QebHvs.First(c, a, LengthKeys, 5), 1, Math.Min(cap, 16));
+                int len = LineCells(c, a, form);
                 double ang = ApexGeo.Angle(o, cursor);
                 for (int i = 1; i <= len; i++)
                 {
@@ -373,7 +378,7 @@ namespace QudEvolutionBenchmark
                 return form;
             }
             // across: n cells centred on the cursor, perpendicular to the caster -> cursor direction
-            int n = QebMx.Clamp(QebHvs.Num(c, a, "cells", 3 + (c.Stage >= 5 ? 2 : 0)), 1, Math.Min(cap, 11));
+            int n = LineCells(c, a, form);
             int sx = Math.Sign(cursor.X - o.X), sy = Math.Sign(cursor.Y - o.Y), px = -sy, py = sx;
             var zz = cursor.ParentZone;
             for (int i = 0; i < n; i++)
@@ -407,10 +412,12 @@ namespace QudEvolutionBenchmark
         // ---------------- barrier ----------------
         internal static int Barrier(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Origin == null) return 0;
+            var actor = c.Actor; if (c.Facts == null && (actor == null || c.Origin == null)) return 0;
             if (c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;   // seamkin: the field rules are built in
             bool law = QebHvs.Law(c);
             int turns = QebMx.Clamp(QebHvs.First(c, a, TurnKeys, 5 + c.Stage), 1, 30);
+            const int beatCells = 3, beatTurns = 3;
+            if (c.Facts != null) { byte f = Form(c, a); return law ? c.Note("cells", beatCells, "turns", Math.Min(turns, beatTurns)) : c.Note("cells", f == FormRing ? 0 : LineCells(c, a, f), "ring", f == FormRing ? RingRadius(c, a) : 0, "turns", turns); }
             int oldest; int groups = QebField.Groups(actor, out oldest);
             if (law)
             {
@@ -428,8 +435,8 @@ namespace QudEvolutionBenchmark
                     var mid = ApexGeo.Step(c.Origin, ApexGeo.Angle(c.Origin, foe.CurrentCell), Math.Max(1, bd / 2));
                     if (mid == null) return 0;
                     Plan(c, a, mid, FormAcross, 0, plan, null);
-                    if (plan.Count > 3) plan.RemoveRange(3, plan.Count - 3);
-                    turns = Math.Min(turns, 3);
+                    if (plan.Count > beatCells) plan.RemoveRange(beatCells, plan.Count - beatCells);
+                    turns = Math.Min(turns, beatTurns);
                 }
             }
             else Plan(c, a, c.Cursor ?? c.Origin, Form(c, a), 0, plan, null);
@@ -458,7 +465,7 @@ namespace QudEvolutionBenchmark
         static readonly string[] CloseKeys = { "initial", "damage_on_close", "damage" };
         internal static int Pocket(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
+            var actor = c.Actor; if (actor == null && c.Facts == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
             bool law = QebHvs.Law(c), mass = QebHvs.Mode(c, a, "mass");
             int turns = QebMx.Clamp(QebHvs.First(c, a, TurnKeys, 3), 1, 8);
             int clo, chi, klo, khi;
@@ -467,6 +474,7 @@ namespace QudEvolutionBenchmark
             int pen = c.Pen(4); string type = QebHvs.ArmorRule(c, a, "Physical", false, ref pen);
             int drain = QebMx.Clamp(QebHvs.Pct(c, a, "owner_drain_pct", 0), 0, 50);
             int cap = law ? QebMx.Clamp(QebHvs.Num(c, a, "oubliettes_per_beat", 1), 1, 8) : mass ? Math.Min(48, c.Cap) : 1;
+            if (c.Facts != null) return c.Note("turns", turns, "damage", law ? new QebSpan(0, 0) : c.Span(clo, chi), "crush", crush ? c.Span(klo, khi) : new QebSpan(0, 0), "share", drain, "count", cap, "dc", law || QebMx.SaveStat(QebHvs.Text(c, a, "save"), null) == null ? 0 : QebMx.Dc(c, a, null, 14 + c.Stage));
             var list = law ? c.Victims : c.Foes; int n = 0;
             if (!law && !mass && c.Target != null && !list.Contains(c.Target) && QebMx.Harm(c, c.Target)) list.Insert(0, c.Target);
             for (int i = 0; i < list.Count && n < cap; i++)
@@ -536,17 +544,21 @@ namespace QudEvolutionBenchmark
         }
         internal static int Portal(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Origin == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
+            var actor = c.Actor; if (c.Facts == null && (actor == null || c.Origin == null) || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
             if (QebHvs.Law(c)) return 0;   // a gate pair is opened by an explicit cast only
-            var k = QebSpawnFactory.Kind("fold-gate"); if (k == null) return QebHvs.Fail(c, "the fold cannot open.");
             int nearR = QebMx.Clamp(QebHvs.Num(c, a, "near_gate_range", 2), 1, 4);
+            int turns = QebMx.Clamp(QebHvs.First(c, a, TurnKeys, 8), 1, 30), pairs = QebMx.Clamp(QebHvs.Num(c, a, "pairs", 1), 1, 2);
+            int lo, hi; if (!QebHvs.Damage(c, a, SwallowKeys, out lo, out hi)) { lo = 0; hi = 0; }
+            int uses = QebMx.Clamp(QebHvs.Num(c, a, "uses", 0), 0, 99), drain = QebMx.Clamp(QebHvs.Pct(c, a, "owner_drain_pct", 0), 0, 50);
+            int wardPool = c.Scale(QebHvs.Num(c, a, "ally_ward_pool", 0)), wardTurns = QebMx.Clamp(QebHvs.Num(c, a, "ward_turns", 4), 1, 10);
+            if (c.Facts != null) return c.Note("turns", turns, "pairs", pairs, "near", nearR, "damage", hi > 0 ? c.Span(lo, hi) : new QebSpan(0, 0), "uses", uses, "share", drain, "ward", QebHvs.Num(c, a, "ally_ward_pool", 0) > 0 ? wardPool : 0, "ward_turns", wardTurns);
+            var k = QebSpawnFactory.Kind("fold-gate"); if (k == null) return QebHvs.Fail(c, "the fold cannot open.");
             Cell first, second;
             if (c.Second != null) { first = c.Cursor; second = c.Second; }
             else { second = c.Cursor ?? c.Origin; first = c.Origin; }
             var ca = GateCell(c, k, first, first == c.Origin ? nearR : 1, null);
             var cb = GateCell(c, k, second, 2, ca);
             if (ca == null || cb == null || ca == cb) return QebHvs.Fail(c, "there is no room for both gates.");
-            int turns = QebMx.Clamp(QebHvs.First(c, a, TurnKeys, 8), 1, 30), pairs = QebMx.Clamp(QebHvs.Num(c, a, "pairs", 1), 1, 2);
             // pair cap per technique: at the cap, this technique's gates close first
             QebMechanics.SpawnLive(actor, gates); int mine = 0;
             for (int i = 0; i < gates.Count; i++) if (QebSpawnFactory.KindOf(gates[i]) == k && gates[i].GetStringProperty(QebSpawnFactory.TechProp) == c.Tech.Id) mine++;
@@ -557,11 +569,8 @@ namespace QudEvolutionBenchmark
             if (ga == null) return QebHvs.Fail(c, why ?? "the fold will not open.");
             var gb = QebSpawnFactory.Create(actor, "fold-gate", cb, turns, c.Policy, ref c.Budget, out why, c.Tech.Id);
             if (gb == null) { QebSpawnFactory.Expire(ga, true); return QebHvs.Fail(c, why ?? "the fold will not open."); }
-            int lo, hi; bool maw = QebHvs.Mode(c, a, "maw") || QebHvs.Num(c, a, "one_way", 0) > 0;
-            if (!QebHvs.Damage(c, a, SwallowKeys, out lo, out hi)) { lo = 0; hi = 0; }
+            bool maw = QebHvs.Mode(c, a, "maw") || QebHvs.Num(c, a, "one_way", 0) > 0;
             string mode = QebHvs.Mode(c, a, "consecrated") ? "consecrated" : maw ? "maw" : "open";
-            int uses = QebMx.Clamp(QebHvs.Num(c, a, "uses", 0), 0, 99), drain = QebMx.Clamp(QebHvs.Pct(c, a, "owner_drain_pct", 0), 0, 50);
-            int wardPool = c.Scale(QebHvs.Num(c, a, "ally_ward_pool", 0)), wardTurns = QebMx.Clamp(QebHvs.Num(c, a, "ward_turns", 4), 1, 10);
             ga.AddPart(new QebPortalGate { PartnerID = gb.ID, Mode = mode, Mouth = true, Uses = uses, Low = c.Scale(lo), High = c.Scale(hi), Drain = drain, Policy = (int)c.Policy, Stage = c.Stage, Rank = c.Rank, Ward = wardPool, WardTurns = wardTurns });
             gb.AddPart(new QebPortalGate { PartnerID = ga.ID, Mode = mode, Mouth = !maw, Uses = uses, Low = c.Scale(lo), High = c.Scale(hi), Drain = drain, Policy = (int)c.Policy, Stage = c.Stage, Rank = c.Rank, Ward = wardPool, WardTurns = wardTurns });
             if (c.AtomIndex == 0) c.Message = c.Label + ": a fold opens between two points.";
@@ -600,7 +609,7 @@ namespace QudEvolutionBenchmark
         static readonly List<GameObject> severed = new List<GameObject>(48);
         internal static int Sever(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Phase == QebMechPhase.Passive) return 0;
+            var actor = c.Actor; if (actor == null && c.Facts == null || c.Phase == QebMechPhase.Passive) return 0;
             int lo, hi; bool weapon = false;
             string dtext = QebHvs.Text(c, a, "damage");
             if (dtext != null && dtext.IndexOf("roll", StringComparison.OrdinalIgnoreCase) >= 0) { weapon = true; lo = 1; hi = 4; }
@@ -609,12 +618,15 @@ namespace QudEvolutionBenchmark
             int mult = QebHvs.Pct(c, a, "accused_multiplier", 0);
             int gapped = QebMx.Clamp(QebHvs.First(c, a, GappedKeys, 0), 0, 4);
             bool accusedMode = QebHvs.Mode(c, a, "accused_in_sight");
-            int cap = Math.Min(48, Math.Max(1, c.Cap)), n = 0;
+            int cap = Math.Min(48, Math.Max(1, c.Cap)), n = 0, tl = 1 + c.Stage / 2, th = 2 + c.Stage; const int bleed = 4;
+            int alo = 0, ahi = 0, ulo = 0, uhi = 0;
+            if (accusedMode) { QebHvs.Damage(c, a, AccusedKeys, out alo, out ahi); QebHvs.Damage(c, a, UnaccusedKeys, out ulo, out uhi); }
+            if (c.Facts != null)
+                return accusedMode ? c.Note("accused", c.Span(alo, ahi), "others", uhi > 0 ? c.Span(ulo, uhi) : new QebSpan(0, 0), "stacks", gapped, "turns", gapped > 0 ? bleed : 0, "tick", c.Span(tl, th))
+                    : c.Note("damage", weapon ? new QebSpan(0, 0) : c.Span(lo, hi), "accused_share", mult > 100 ? mult : 0, "stacks", gapped, "turns", gapped > 0 ? bleed : 0, "tick", gapped > 0 ? c.Span(tl, th) : new QebSpan(0, 0));
             severed.Clear();
             if (accusedMode) GatherSight(c, 12, cap);
             else { var list = c.AtomIndex == 0 ? c.Foes : c.Victims; for (int i = 0; i < list.Count && severed.Count < cap; i++) if (!severed.Contains(list[i])) severed.Add(list[i]); }
-            int alo = 0, ahi = 0, ulo = 0, uhi = 0;
-            if (accusedMode) { QebHvs.Damage(c, a, AccusedKeys, out alo, out ahi); QebHvs.Damage(c, a, UnaccusedKeys, out ulo, out uhi); }
             for (int i = 0; i < severed.Count; i++)
             {
                 var h = severed[i]; if (!QebMx.Harm(c, h)) continue;
@@ -631,8 +643,8 @@ namespace QudEvolutionBenchmark
                 n++;
                 if (gapped > 0 && ApexCombat.Alive(h) && c.Charge(QebCharge.Effects))
                 {
-                    bool capped; int tl = 1 + c.Stage / 2, th = 2 + c.Stage;
-                    QebAffliction.Add(h, actor, c.Tech.Id, "gapped", gapped, 6, 4, 0, c.Scale(tl), c.Scale(th), "Shear", c.Stage, c.Rank, out capped);
+                    bool capped;
+                    QebAffliction.Add(h, actor, c.Tech.Id, "gapped", gapped, 6, bleed, 0, c.Scale(tl), c.Scale(th), "Shear", c.Stage, c.Rank, out capped);
                 }
             }
             severed.Clear();
@@ -654,11 +666,12 @@ namespace QudEvolutionBenchmark
         // ---------------- reach-strike ----------------
         internal static int ReachStrike(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction || QebHvs.Law(c)) return 0;
+            var actor = c.Actor; if (actor == null && c.Facts == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction || QebHvs.Law(c)) return 0;
             int turns = QebMx.Clamp(QebHvs.First(c, a, TurnKeys, 5), 1, 20);
             int reach = QebMx.Clamp(QebHvs.Num(c, a, "reach", 3), 2, 6);
             int heal = QebMx.Clamp(QebHvs.Pct(c, a, "on_hit_heal_pct", 0), 0, 50), gap = QebMx.Clamp(QebHvs.Num(c, a, "on_hit_gapped", 0), 0, 3);
             int charges = QebMx.Clamp(QebHvs.Num(c, a, "charges", turns), 1, 20);
+            if (c.Facts != null) return c.Note("reach", reach, "turns", turns, "charges", charges, "share", heal, "gapped", gap);
             if (!c.Charge(QebCharge.Effects)) return QebHvs.Fail(c, "the working is spent for now.");
             if (!QebReachEdge.Grant(actor, c.Tech.Id, turns, charges, reach, heal, gap, c.Stage, c.Rank, (int)c.Family)) return QebHvs.Fail(c, "the edge will not lengthen.");
             if (c.AtomIndex == 0) c.Message = c.Label + ": your edge reaches " + reach + " cells for " + turns + " turns.";

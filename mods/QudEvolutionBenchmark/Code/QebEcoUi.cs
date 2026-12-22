@@ -78,7 +78,7 @@ namespace QudEvolutionBenchmark
                 Lists++;
                 var rows = new List<QebEcoRecipe>(); var labels = new List<string>();
                 var all = new List<QebEcoRecipe>();
-                foreach (var r in QebEco.Recipes) if (r.Cat == cat || (cat == "treasure" && r.Cat == "refill")) all.Add(r);
+                foreach (var r in QebEco.Recipes) if ((r.Cat == cat || (cat == "treasure" && r.Cat == "refill")) && !QebBodyCore.RecipeHidden(actor, r.Id)) all.Add(r);
                 all.Sort((a, b) => { int t = a.Tier.CompareTo(b.Tier); return t != 0 ? t : string.CompareOrdinal(a.Name, b.Name); });
                 foreach (var r in all)
                 {
@@ -240,7 +240,7 @@ namespace QudEvolutionBenchmark
             foreach (string cat in new[] { "pill", "medicine", "treasure", "refill" })
             {
                 sb.Append("{{W|").Append(cat == "pill" ? "Pills" : cat == "medicine" ? "Spiritual medicine" : cat == "treasure" ? "Treasures" : "Vessels").Append("}}\n");
-                foreach (var r in QebEco.Recipes) if (r.Cat == cat) sb.Append("  ").Append(QebEco.IsUnlocked(r.Unlock) ? "{{g|known}}  " : "{{K|unknown}}").Append(" ").Append(r.Name).Append("  (tier ").Append(r.Tier).Append(QebEco.IsUnlocked(r.Unlock) ? "" : "; slip: " + r.Unlock).Append(")\n");
+                foreach (var r in QebEco.Recipes) if (r.Cat == cat && !QebBodyCore.RecipeHidden(actor, r.Id)) sb.Append("  ").Append(QebEco.IsUnlocked(r.Unlock) ? "{{g|known}}  " : "{{K|unknown}}").Append(" ").Append(r.Name).Append("  (tier ").Append(r.Tier).Append(QebEco.IsUnlocked(r.Unlock) ? "" : "; slip: " + r.Unlock).Append(")\n");
             }
             sb.Append("\n{{W|Refinement paths}}\n");
             foreach (var p in QebEco.Paths)

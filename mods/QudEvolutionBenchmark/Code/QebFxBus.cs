@@ -511,6 +511,20 @@ namespace QudEvolutionBenchmark
             catch (Exception x) { QebFxBus.Fault(QebFxKind.TechniqueResolved, x); return QebFxTake.None; }
         }
 
+        // v0.9.4: a body art on its own user. The ability id qeb.body.<art id> keys the recipe rows of BodyFx.xml.
+        internal static QebFxTake CastBody(GameObject actor, string art, string spec, string element, int stage, int mastery)
+        {
+            try
+            {
+                var e = new QebFxTechnique { Engine = QebFxEngine.Legacy, Ability = "qeb.body." + art, Slot = "", Type = spec, Lineage = "body", Alignment = AlignmentOf(actor), Element = element, Stage = stage, Mastery = mastery };
+                Fill(e, actor);
+                var at = actor.CurrentCell; Point(at, out e.OriginX, out e.OriginY, out e.OriginVisible); Point(at, out e.AimX, out e.AimY, out e.AimVisible);
+                e.Cells = One(at, ApexShape.Main); e.Struck = NoCells;
+                return QebFxBus.Raise(e);
+            }
+            catch (Exception x) { QebFxBus.Fault(QebFxKind.TechniqueResolved, x); return QebFxTake.None; }
+        }
+
         // ---------------- H02-H04 Domains ----------------
         // H02 and H05 store the answer themselves: FxSeen = the overlay epoch the record was announced under,
         // FxOverlay = the ownership token. replay: announced again by LawSync / ApexSync, same id.

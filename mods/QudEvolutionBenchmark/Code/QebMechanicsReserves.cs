@@ -50,10 +50,14 @@ namespace QudEvolutionBenchmark
                 o.SetIntProperty(PHarm, 1);
                 if (!victim.IsHostileTowards(o)) o.SetIntProperty(PWrong, 1);
             }
-            else if (weapon != null && !projectile && weapon.IsNatural() && o.GetIntProperty(PHit, 0) == 0)
-            {
-                o.SetIntProperty(PHit, 1); Add(o, "Pearl", 1);
-            }
+            else if (weapon != null && !projectile && weapon.IsNatural()) NoteBite(o, 1);
+        }
+        // A dragon's landed bite: `n` Pearls, for the first bite of its turn only. Also called by a leap whose row states `pearl_on_hit`
+        // (draconic.spine, v0.9.4): that bite is a kernel strike without a weapon, so the rule above never saw it.
+        public static void NoteBite(GameObject o, int n)
+        {
+            if (n <= 0 || Lineage(o) != "draconic" || o.GetIntProperty(PHit, 0) != 0) return;
+            o.SetIntProperty(PHit, 1); Add(o, "Pearl", n);
         }
         public static void NoteKill(GameObject o, GameObject dying)
         {
@@ -64,11 +68,22 @@ namespace QudEvolutionBenchmark
             bool hostile; try { hostile = dying.IsHostileTowards(o); } catch { hostile = false; }
             if (hostile) Add(o, "Auspice", 1);
         }
+        // `years_in_liquid` on the support of a law organ (draconic.jiao, v0.9.4): Years for a turn that ends in open liquid. Until then
+        // the only Years of that dragon were the ones its own support gave instead of spending them.
+        static void Wade(GameObject o)
+        {
+            var cell = o.CurrentCell; var m = cell == null || !cell.HasOpenLiquidVolume() ? null : o.GetPart<XRL.World.Parts.Mutations>(); if (m == null) return;
+            foreach (var x in m.MutationList)
+            {
+                var law = x as XRL.World.Parts.Mutation.QebLawOrgan; var t = law == null || law.Profile == null ? null : law.Profile.Techniques[1].Mech;
+                int n = t == null ? 0 : t.Params.At("years_in_liquid", law.Stage, 0); if (n > 0) Add(o, "Years", n);
+            }
+        }
         // End of the creature's turn (EndTurnEvent).
         public static void EndTurn(GameObject o)
         {
             if (o == null) return; string l = Lineage(o); if (l == null) return;
-            if (l == "draconic") { if (o.GetIntProperty(PHit, 0) != 0) o.RemoveIntProperty(PHit); return; }
+            if (l == "draconic") { if (o.GetIntProperty(PHit, 0) != 0) o.RemoveIntProperty(PHit); Wade(o); return; }
             bool wrong = o.GetIntProperty(PWrong, 0) != 0, harm = o.GetIntProperty(PHarm, 0) != 0;
             if (wrong) o.RemoveIntProperty(PWrong); if (harm) o.RemoveIntProperty(PHarm);
             if (DemonicKirin(o))

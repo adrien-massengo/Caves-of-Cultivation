@@ -337,7 +337,9 @@ namespace QudEvolutionBenchmark
                 {
                     if (hp >= 75 && !r.Npc.NpcBusy) { planWhy = "healthy: support not needed"; return 0; }
                     if (dist > 5) { planWhy = "target too far"; return 0; }
-                    aim = ac; return 35 + (75 - Math.Min(75, hp)) / 2;
+                    var at = r.Npc.NpcShape(r.Slot, tc, out refusal);   // only a support that needs a creature answers here
+                    if (refusal != null) { planWhy = "refused: " + refusal; return 0; }
+                    aim = at == null ? ac : tc; return 35 + (75 - Math.Min(75, hp)) / 2;
                 }
                 default: return PlanBasic(actor, target, r, hp, dist, out aim);
             }

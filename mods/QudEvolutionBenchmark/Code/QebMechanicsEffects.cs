@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using XRL;
@@ -71,10 +72,28 @@ namespace QudEvolutionBenchmark
             return c.Friends;
         }
 
+        // The type bits of any effect. Game 2.0.213 natives state them in Effect.Type only; GetEffectType() answers 1 for them. The mod's own come through either way.
+        public static int Bits(Effect e)
+        {
+#if VERSION_1_0
+            return e.GetEffectType();
+#else
+            return (int)e.Type;
+#endif
+        }
+        // May a working end or shorten this effect? The mod's own classes decide by their bits alone. Any other needs the game's Removable bit,
+        // and stays when it is a disease, comes from equipment or has no end.
+        public static bool Loose(Effect e, int bits)
+        {
+            return e.GetType().Assembly == typeof(QebMx).Assembly || ((bits & Effect.TYPE_REMOVABLE) != 0 && (bits & (Effect.TYPE_DISEASE | Effect.TYPE_EQUIPMENT)) == 0 && e.Duration < Effect.DURATION_INDEFINITE);
+        }
+
         // Numbers: a stage-indexed int (QebMechParams.At), else a prose value's leading integer, else def.
         public static int Num(QebMechContext c, QebMechAtom a, string key, int def) { return QebParam.Num(c, a, key, def, QebRow.Never, QebProse.Lead); }
         public static int Num(QebMechContext c, QebMechAtom a, string k1, string k2, int def) { return Num(c, a, k1, Num(c, a, k2, def)); }
         public static int Clamp(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
+        // The family scaling of a cast (QebMechContext.Scale) for what an effect does turns later.
+        public static int Scaled(QebMechFamily family, int stage, int rank, int v) { return new QebMechContext { Family = family, Stage = stage, Rank = Math.Max(1, rank) }.Scale(v); }
         public static int Pct(QebMechContext c, QebMechAtom a, string key, int def) { return QebParam.Pct(c, a, key, def, QebRow.Never); }
         public static int StageIndex(QebMechParams p, int n, int stage) { return p.StageIndex(n, stage, 4); }
         // Damage range: low/high params, else a "damage" pair or stage list of pairs ("12,18", "20,28|28,38|38,52",
@@ -95,7 +114,7 @@ namespace QudEvolutionBenchmark
             int n = v.Length / 2, i = n == 1 ? 0 : Clamp(StageIndex(p, n, c.Stage), 0, n - 1);
             lo = v[2 * i]; hi = Math.Max(lo, v[2 * i + 1]);
         }
-        static readonly Dictionary<string, int[]> pairs = new Dictionary<string, int[]>(StringComparer.Ordinal);
+        static readonly ConcurrentDictionary<string, int[]> pairs = new ConcurrentDictionary<string, int[]>(StringComparer.Ordinal);
         static int[] Pairs(string s)
         {
             int[] r; if (pairs.TryGetValue(s, out r)) return r;
@@ -128,9 +147,10 @@ namespace QudEvolutionBenchmark
         public static bool Saves(QebMechContext c, QebMechAtom a, GameObject h, string defStat, int defDc)
         {
             string stat = SaveStat(c.Str(a, "save", null), defStat); if (stat == null) return false;
-            int dc = Num(c, a, "dc", defDc) + QebScale.DcBonus(c.Rank);
-            return LawCombat.Save(c.Actor, h, stat, dc, c.Label);
+            return LawCombat.Save(c.Actor, h, stat, Dc(c, a, defStat, defDc), c.Label);
         }
+        // The save difficulty Saves uses; 0 = this row grants no save.
+        public static int Dc(QebMechContext c, QebMechAtom a, string defStat, int defDc) { return SaveStat(c.Str(a, "save", null), defStat) == null ? 0 : Num(c, a, "dc", defDc) + QebScale.DcBonus(c.Rank); }
         // '|' or ',' separated name list membership without allocation.
         public static bool ListHas(string list, string name)
         {
@@ -180,7 +200,7 @@ namespace QudEvolutionBenchmark
             finally { QebMechanics.End(n); }
         }
         // A synthetic atom (id + params copied from a parent atom, then overrides), built once per (parent, id).
-        static readonly Dictionary<QebMechAtom, QebMechAtom[]> synth = new Dictionary<QebMechAtom, QebMechAtom[]>();
+        static readonly ConcurrentDictionary<QebMechAtom, QebMechAtom[]> synth = new ConcurrentDictionary<QebMechAtom, QebMechAtom[]>();
         public static QebMechAtom Synth(QebMechAtom parent, int slot, string id, string k1 = null, string v1 = null, string k2 = null, string v2 = null)
         {
             QebMechAtom[] arr;
@@ -208,11 +228,11 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("afflict", Afflict, QebMechFlags.Harmful);
-            QebMechanics.Register("cleanse", Cleanse, QebMechFlags.Beneficial);
-            QebMechanics.Register("dispel", Dispel, QebMechFlags.Harmful);
-            QebMechanics.Register("duration-shift", DurationShift, QebMechFlags.Harmful | QebMechFlags.Beneficial);
-            QebMechanics.Register("mark.named", NamedMark, QebMechFlags.Harmful);
+            QebMechanics.Register("afflict", Afflict, QebMechFlags.Harmful | QebMechFlags.Notes, null, SeedCheck);
+            QebMechanics.Register("cleanse", Cleanse, QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("dispel", Dispel, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("duration-shift", DurationShift, QebMechFlags.Harmful | QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("mark.named", NamedMark, QebMechFlags.Harmful | QebMechFlags.Notes);
             QebMechanics.AddHook(QebMechHookKind.Evolve, OnEvolve);
             QebMechanics.AddHook(QebMechHookKind.Load, OnLoad);
         }
@@ -224,9 +244,7 @@ namespace QudEvolutionBenchmark
         // ---------------- afflict ----------------
         static readonly string[] variants = { "dread", "soaked", "rime", "pressure", "aged", "gapped", "stretched", "contracted", "unravelling", "frostbite",
             "cracked", "drowning", "seeded", "parched", "buried", "proclaimed", "lagging", "staggered", "encrusted", "rung", "corroded", "mired", "chilled" };
-        static readonly string[] textNames = { "Dread", "Soaked", "Rime", "Pressure", "Aged", "Gapped", "Stretched", "Contracted", "Unravelling", "Frostbite",
-            "Cracked", "Drowning", "Seeded", "Parched", "Buried", "Proclaimed", "Lagging", "Staggered", "Encrusted", "Rung", "Corroded", "Mired", "Chilled" };
-        static readonly Dictionary<QebMechAtom, string> variantCache = new Dictionary<QebMechAtom, string>();
+        static readonly ConcurrentDictionary<QebMechAtom, string> variantCache = new ConcurrentDictionary<QebMechAtom, string>();
         public static string Normalize(string v)
         {
             if (string.IsNullOrEmpty(v)) return null;
@@ -253,8 +271,8 @@ namespace QudEvolutionBenchmark
             for (int i = 0; i < variants.Length; i++) if (variants[i] == v) return v;
             return null;
         }
-        // variant param, else a variant-keyed param (aged_stacks, stretch_movespeed, unravelling ...), else the first
-        // variant word named in the technique's Effect text. Cached per atom (catalog-lifetime objects).
+        // variant param, else a variant-keyed param (aged_stacks, stretch_movespeed, unravelling ...). The player text is never read
+        // (v0.9.4: the 34 rows that named the affliction only there carry the param). Cached per atom (catalog-lifetime objects).
         static string Variant(QebMechContext c, QebMechAtom a)
         {
             string v;
@@ -268,18 +286,28 @@ namespace QudEvolutionBenchmark
                 else if (a.Params.Has("contract_movespeed")) v = "contracted";
                 else if (a.Params.Has("seeded_turns")) v = "seeded";
             }
-            if (v == null && c.Tech != null && !string.IsNullOrEmpty(c.Tech.Effect))
-            {
-                int best = int.MaxValue; string text = c.Tech.Effect;
-                for (int i = 0; i < textNames.Length; i++) { int at = text.IndexOf(textNames[i], StringComparison.Ordinal); if (at >= 0 && at < best) { best = at; v = variants[i]; } }
-            }
             if (v == null) QebMechanics.Warn((c.Tech == null ? "?" : c.Tech.Id) + ": afflict has no variant; the rider does nothing.");
             variantCache[a] = v;
             return v;
         }
-        static readonly Dictionary<string, string[]> vkeys = new Dictionary<string, string[]>(StringComparer.Ordinal);
+        static readonly ConcurrentDictionary<string, string[]> vkeys = new ConcurrentDictionary<string, string[]>(StringComparer.Ordinal);
         static string[] VKeys(string v) { string[] k; if (!vkeys.TryGetValue(v, out k)) vkeys[v] = k = new[] { v + "_stacks", v + "_turns" }; return k; }
 
+        // v0.9.4: a row whose seed hatches (`hatch_on_death`) needs one living creature that is no ally.
+        static string SeedCheck(QebMechContext c, QebMechAtom a, Cell cursor)
+        {
+            if (a.Index != 0 || c.Phase != QebMechPhase.Cast || !a.Params.Has("hatch_on_death")) return null;
+            foreach (var h in ApexCombat.Creatures(cursor, c.Actor)) if (QebMx.Harm(c, h) && QebVital.Drainable(h)) return null;
+            return "choose a living creature that is not your ally.";
+        }
+        // The damage an affliction of this row deals at each turn of its bearer. A row without a tick of its own has a base of 0,
+        // and scaling adds the mastery term to it: nothing at effective rank 1, some damage from then on. Used by the cast and the texts.
+        static QebSpan Tick(QebMechContext c, QebMechAtom a, string v)
+        {
+            int lo, hi; QebMx.Range(c, a, "tick", 0, 0, out lo, out hi);
+            if (lo <= 0 && (v == "gapped" || v == "drowning")) { lo = 1 + c.Stage / 2; hi = 2 + c.Stage; }
+            return c.Span(lo, hi);
+        }
         static int Afflict(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
@@ -288,25 +316,31 @@ namespace QudEvolutionBenchmark
             var keys = VKeys(v);
             int stacks = QebMx.Clamp(QebMx.Num(c, a, "stacks", QebMx.Num(c, a, "stacks_per_hit", QebMx.Num(c, a, keys[0], 1))), 1, 10);
             int max = QebMx.Clamp(QebMx.Num(c, a, "max_stacks", QebMx.Num(c, a, "max_stacks_by_stage", QebAffliction.DefaultMax(v))), 1, 20);
+            int held = Math.Min(max - 1, QebMx.Num(c, a, "most_by_hits", 0));   // v0.9.4 (void touch): hits alone stop here, below the cap, which stays with the techniques
             int turns = QebMx.Num(c, a, "turns", QebMx.Num(c, a, "duration", QebMx.Num(c, a, keys[1], QebAffliction.DefaultTurns(v))));
             if (!beneficial) turns += QebScale.SeverityTurns(c.Stage, c.Rank);
             turns = QebMx.Clamp(turns, 1, 60);
             int mag = v == "stretched" ? QebMx.Num(c, a, "stretch_movespeed", 25 + 5 * Math.Max(0, c.Stage - 2)) : v == "contracted" ? QebMx.Num(c, a, "contract_movespeed", -25) : v == "chilled" ? QebMx.Num(c, a, "speed", 6) : 0;
-            int tlo, thi; QebMx.Range(c, a, "tick", 0, 0, out tlo, out thi);
-            if (tlo <= 0 && (v == "gapped" || v == "drowning")) { tlo = 1 + c.Stage / 2; thi = 2 + c.Stage; }
-            string ttype = v == "drowning" || v == "gapped" ? "Shear" : c.DamageType(a);
+            var tick = Tick(c, a, v); string ttype = v == "drowning" || v == "gapped" ? "Shear" : c.DamageType(a);
             bool halve = c.Str(a, "save_effect", null) != null;
             int cap = Math.Max(1, c.Int(a, "afflict_targets", c.Cap + 8)), n = 0;
+            if (c.Facts != null) { c.Facts.Ticks.Add(QebAffliction.TickText(v, tick, ttype, turns)); return c.Note("stacks", stacks, "most", held > 0 ? held : max, "turns", turns, "move", mag, "tick", tick, "dc", QebMx.Dc(c, a, null, 14 + c.Stage), "unmake", v == "unravelling" ? UnmakePct(c, a) : 0, "burst", v == "seeded" && a.Params.Has("survive_damage") ? c.Scale(a.Params.At("survive_damage", c.Stage, 0)) : 0, "motes", v == "seeded" ? a.Params.At("hatch_on_death", c.Stage, 0) : 0); }
             var list = beneficial ? QebMx.Friends(c) : c.Victims;
             for (int i = 0; i < list.Count && n < cap; i++)
             {
                 var h = list[i];
                 if (beneficial ? !QebMx.Help(c, h) : !QebMx.Harm(c, h)) continue;
-                int add = stacks;
+                int add = stacks, low = tick.Low, high = tick.High; string of = ttype;
                 if (!beneficial && QebMx.Saves(c, a, h, null, 14 + c.Stage)) { if (!halve) continue; add = stacks / 2; if (add <= 0) continue; }
+                if (held > 0) { var on = QebAffliction.On(h, v); if (on != null)
+                {   // hits never lengthen what only a technique can lay, and never weaken the harm a technique put on the stacks
+                    int most = Math.Min(held, on.Max - 1); if (on.Stacks > most) continue;
+                    add = Math.Max(0, Math.Min(add, most - on.Stacks));   // 0: the stacks last longer
+                    if (on.TickLow + on.TickHigh > low + high) { low = on.TickLow; high = on.TickHigh; of = on.TickType; }
+                } }
                 if (!c.Charge(QebCharge.Effects)) break;
                 bool capped;
-                var fx = QebAffliction.Add(h, c.Actor, c.Tech.Id, v, add, max, turns, mag, c.Scale(tlo), c.Scale(thi), ttype, c.Stage, c.Rank, out capped);
+                var fx = QebAffliction.Add(h, c.Actor, c.Tech.Id, v, add, max, turns, mag, low, high, of, c.Stage, c.Rank, out capped);
                 if (fx == null) continue;
                 n++;
                 if (capped) OnCap(c, a, h, fx);
@@ -316,6 +350,7 @@ namespace QudEvolutionBenchmark
         // At the cap, once per affliction instance: unravelling -> execute, buried -> root, pressure -> dragon.crush (late
         // bound: skipped while that id is unregistered), or an explicit on_cap id. Runs through QebMx.RunOn (depth-guarded,
         // shared budget, one target).
+        static int UnmakePct(QebMechContext c, QebMechAtom a) { return Math.Max(1, QebMx.Num(c, a, "unmake_hp_pct", QebMx.Num(c, a, "execute_pct", 15))); }
         static void OnCap(QebMechContext c, QebMechAtom a, GameObject h, QebAffliction fx)
         {
             if (fx.CapFired) return;
@@ -324,7 +359,7 @@ namespace QudEvolutionBenchmark
             if (id == null || id == "afflict") return;
             fx.CapFired = true;
             QebMechAtom s;
-            if (id == "execute") s = QebMx.Synth(a, 0, "execute", "threshold_pct", Math.Max(1, QebMx.Num(c, a, "unmake_hp_pct", QebMx.Num(c, a, "execute_pct", 15))).ToString());
+            if (id == "execute") s = QebMx.Synth(a, 0, "execute", "threshold_pct", UnmakePct(c, a).ToString());
             else s = QebMx.Synth(a, 0, id);
             QebMx.RunOn(c, s, h);
         }
@@ -337,6 +372,7 @@ namespace QudEvolutionBenchmark
             int count = QebMx.Clamp(QebMx.Num(c, a, "count", QebMx.Num(c, a, "cleanse_max", QebMx.Num(c, a, "cleanse_per_ally", QebMx.Num(c, a, "max_removed", 1 + c.Stage / 2)))), 1, 8);
             bool charm = c.Str(a, "mode", null) == "charm-strip";
             string deny = c.Str(a, "deny", null);
+            if (c.Facts != null) return c.Note("count", count);
             int n = 0; var list = QebMx.Friends(c);
             for (int i = 0; i < list.Count; i++)
             {
@@ -359,8 +395,8 @@ namespace QudEvolutionBenchmark
             {
                 if (i >= fx.Count) continue;
                 var e = fx[i]; if (e == null) continue;
-                int t = e.GetEffectType();
-                if ((t & Effect.TYPE_NEGATIVE) == 0 || (t & Effect.TYPE_REMOVABLE) == 0 || (t & Effect.TYPE_VOLUNTARY) != 0) continue;
+                int t = QebMx.Bits(e);
+                if ((t & Effect.TYPE_NEGATIVE) == 0 || (t & Effect.TYPE_REMOVABLE) == 0 || (t & Effect.TYPE_VOLUNTARY) != 0 || !QebMx.Loose(e, t)) continue;
                 if (mask != 0 && (t & mask & Effect.TYPES_MECHANISM) == 0) continue;
                 if (Denied(e, deny) || OwnControl(e, cleanser)) continue;
                 if (f.RemoveEffect(e)) removed++;
@@ -402,6 +438,7 @@ namespace QudEvolutionBenchmark
             if (c.Phase == QebMechPhase.Passive) return 0;
             int mask = QebMx.Num(c, a, "mask", 0);
             int count = QebMx.Clamp(QebMx.Num(c, a, "count", QebMx.Num(c, a, "dispel_max", 1)), 1, 6);
+            if (c.Facts != null) return c.Note("count", count, "dc", QebMx.Dc(c, a, null, 13 + c.Stage));
             string deny = c.Str(a, "deny", null); int n = 0; var list = c.Victims;
             for (int i = 0; i < list.Count; i++)
             {
@@ -420,8 +457,8 @@ namespace QudEvolutionBenchmark
             {
                 if (i >= fx.Count) continue;
                 var e = fx[i]; if (e == null || e.Duration <= 0 || e.Duration >= Effect.DURATION_INDEFINITE) continue;
-                int t = e.GetEffectType();
-                if ((t & (Effect.TYPE_NEGATIVE | Effect.TYPE_VOLUNTARY)) != 0) continue;
+                int t = QebMx.Bits(e);
+                if ((t & (Effect.TYPE_NEGATIVE | Effect.TYPE_VOLUNTARY)) != 0 || !QebMx.Loose(e, t)) continue;
                 if (mask != 0 && (t & mask & Effect.TYPES_MECHANISM) == 0) continue;
                 var m = e as QebMechFx; if (m != null && m.Passive) continue;
                 if (Denied(e, deny)) continue;
@@ -435,8 +472,13 @@ namespace QudEvolutionBenchmark
         static readonly ConditionalWeakTable<Effect, Box> originals = new ConditionalWeakTable<Effect, Box>();
         static int DurationShift(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive) return 0;
             string sel = c.Str(a, "selector", "hostile-beneficial");
+            if (c.Phase == QebMechPhase.Passive)   // each turn: QebDripRecord
+            {
+                if (sel != "self-negative-temporal") return 0;
+                int extra = QebMx.Clamp(QebMx.Num(c, a, "extra_tick_per_turn", 0), 0, 5); if (c.Facts != null) return c.Note("turns", extra);
+                return QebDripRecord.OwnHours(c.Actor, c.Tech.Id, extra) ? 1 : 0;
+            }
             int delta = c.Int(a, "delta", int.MinValue);
             if (delta == int.MinValue) { int minus = QebMx.Num(c, a, "duration_minus", QebMx.Num(c, a, "fast_forward_turns", 2 + c.Stage / 2)); delta = -Math.Abs(minus); }
             delta = QebMx.Clamp(delta, -30, 30);
@@ -447,34 +489,40 @@ namespace QudEvolutionBenchmark
             // M7 (run mech-a6): a friendly row may also mend ("each heals 12-18 at stage 2": `heal`, a range by stage).
             // The parameter was parsed but never applied, so "Ripen the Mending" did nothing to a merely wounded ally.
             int hlo = 0, hhi = 0; if (!hostile && c.Str(a, "heal", null) != null) QebMx.Range(c, a, "heal", 0, 0, out hlo, out hhi);
+            if (c.Facts != null) return c.Note("turns", Math.Abs(delta), "heal", c.Span(hlo, hhi));
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i];
                 if (hostile ? !QebMx.Harm(c, h, true) : self ? h != c.Actor : !QebMx.Help(c, h)) continue;
                 if (!c.Charge(QebCharge.Effects)) break;
                 bool mended = hhi > 0 && QebVital.Heal(c.Actor, h, c.Roll(hlo, hhi)) > 0;
-                int touched = 0; var fx = h.Effects;
-                for (int j = 0; j < fx.Count; j++)
-                {
-                    var e = fx[j]; if (e == null || e.Duration <= 0 || e.Duration >= Effect.DURATION_INDEFINITE) continue;   // permanent: untouched
-                    int t = e.GetEffectType(); bool neg = (t & Effect.TYPE_NEGATIVE) != 0;
-                    if (neg != wantNeg || (t & Effect.TYPE_VOLUNTARY) != 0) continue;
-                    if (temporal && (t & Effect.TYPE_TEMPORAL) == 0) continue;
-                    if (Denied(e, null)) continue;
-                    int d = delta;
-                    if (d > 0 && (neg && !hostile)) continue;   // never extends a negative effect on an ally or self
-                    if (d > 0)
-                    {
-                        Box b; if (!originals.TryGetValue(e, out b)) { b = new Box { Original = e.Duration }; originals.Add(e, b); }
-                        d = Math.Min(d, Math.Max(0, 2 * b.Original - e.Duration));   // never beyond 2x the original duration
-                        if (d <= 0) continue;
-                    }
-                    int next = Math.Max(Math.Min(e.Duration, floor), e.Duration + d);
-                    if (next != e.Duration) { e.Duration = next; touched++; }
-                }
-                if (touched > 0 || mended) n++;
+                if (Shift(h, delta, floor, hostile, wantNeg, temporal) > 0 || mended) n++;
             }
             return n;
+        }
+        // Finite effects of one creature, good or bad ones, last delta turns longer or shorter. Returns how many changed.
+        public static int Shift(GameObject h, int delta, int floor, bool hostile, bool wantNeg, bool temporal)
+        {
+            int touched = 0; var fx = h.Effects;
+            for (int j = 0; j < fx.Count; j++)
+            {
+                var e = fx[j]; if (e == null || e.Duration <= 0 || e.Duration >= Effect.DURATION_INDEFINITE) continue;   // permanent: untouched
+                int t = QebMx.Bits(e); bool neg = (t & Effect.TYPE_NEGATIVE) != 0;
+                if (neg != wantNeg || (t & Effect.TYPE_VOLUNTARY) != 0 || !QebMx.Loose(e, t)) continue;
+                if (temporal && (t & Effect.TYPE_TEMPORAL) == 0) continue;
+                if (Denied(e, null)) continue;
+                int d = delta;
+                if (d > 0 && (neg && !hostile)) continue;   // never extends a negative effect on an ally or self
+                if (d > 0)
+                {
+                    Box b; if (!originals.TryGetValue(e, out b)) { b = new Box { Original = e.Duration }; originals.Add(e, b); }
+                    d = Math.Min(d, Math.Max(0, 2 * b.Original - e.Duration));   // never beyond 2x the original duration
+                    if (d <= 0) continue;
+                }
+                int next = Math.Max(Math.Min(e.Duration, floor), e.Duration + d);
+                if (next != e.Duration) { e.Duration = next; touched++; }
+            }
+            return touched;
         }
 
         // ---------------- mark.named ----------------
@@ -484,6 +532,7 @@ namespace QudEvolutionBenchmark
             string name = QebNamedMark.NormalizeName(c.Str(a, "name", c.Str(a, "mark", null))) ?? "Named";
             int turns = QebMx.Clamp(QebMx.Num(c, a, "turns", QebMx.Num(c, a, "accuse_turns", 10)), 1, 100);
             int bonus = QebMx.Clamp(QebMx.Num(c, a, "bonus", QebNamedMark.DefaultBonus(name)), 0, 100);
+            if (c.Facts != null) return c.Note("turns", turns, "bonus", bonus);
             int n = 0; var list = c.Victims;
             for (int i = 0; i < list.Count; i++)
             {
@@ -572,6 +621,7 @@ namespace XRL.World.Effects
         [NonSerialized] long tickTurn = long.MinValue;
         public QebAffliction() { DisplayName = "afflicted"; Duration = 1; }
 
+        public static QebAffliction On(GameObject h, string variant) { var fx = h.Effects; for (int i = 0; i < fx.Count; i++) { var a = fx[i] as QebAffliction; if (a != null && a.Variant == variant) return a; } return null; }
         public static bool Beneficial(string v) { return v == "contracted"; }
         public static int DefaultMax(string v)
         {
@@ -593,7 +643,7 @@ namespace XRL.World.Effects
                 case "aged": return "{{y|aged}}"; case "gapped": return "{{m|gapped}}"; case "stretched": return "{{m|stretched}}"; case "contracted": return "{{G|contracted}}";
                 case "unravelling": return "{{K|unravelling}}"; case "frostbite": return "{{C|frostbitten}}"; case "cracked": return "{{y|cracked}}"; case "drowning": return "{{B|drowning}}";
                 case "seeded": return "{{g|seeded}}"; case "parched": return "{{w|parched}}"; case "buried": return "{{w|buried}}"; case "proclaimed": return "{{Y|proclaimed}}";
-                case "lagging": return "{{c|lagging}}"; case "corroded": return "{{r|corroded}}"; case "chilled": return "{{C|chilled}}";
+                case "lagging": return "{{c|lagging}}"; case "corroded": return "{{r|corroded}}"; case "chilled": return "{{C|chilled}}"; case "crushed": return "{{w|crushed}}";
                 default: return v;
             }
         }
@@ -613,8 +663,15 @@ namespace XRL.World.Effects
             }
             return Beneficial(Variant) ? fam : fam | TYPE_NEGATIVE | TYPE_REMOVABLE;
         }
+        // One sentence for an ability that places this affliction, and the amount as both it and the tooltip write it; null/"" without damage.
+        internal static string TickText(string v, QebSpan tick, string type, int turns)
+        {
+            return tick.High <= 0 ? null : "While " + v + " lasts (" + turns + (turns == 1 ? " turn" : " turns") + "), it deals " + Amount(tick, type) + " each turn" + (v == "gapped" ? " per stack" : v == "drowning" ? " spent in liquid" : "") + ".";
+        }
+        static string Amount(QebSpan tick, string type) { return tick + (string.IsNullOrEmpty(type) ? "" : " " + type.ToLowerInvariant()) + " damage"; }
         public override string GetDetails()
         {
+            int times = Variant == "gapped" ? Math.Max(1, Stacks) : 1; string harm = Amount(new QebSpan(TickLow * times, TickHigh * times), TickType) + " per turn";
             string s = Display(Variant) + (Max > 1 ? " x" + Stacks + "/" + Max : "") + ": ";
             switch (Variant)
             {
@@ -623,14 +680,15 @@ namespace XRL.World.Effects
                 case "rime": s += "MoveSpeed +" + 10 * Stacks + ", DV -" + Stacks; break;
                 case "pressure": s += "Strength -" + Stacks + ", MoveSpeed +" + 5 * Stacks; break;
                 case "aged": s += "Strength, Agility and Toughness -" + Stacks; break;
-                case "gapped": case "drowning": s += TickLow + "-" + TickHigh + " damage per turn" + (Variant == "drowning" ? " while in liquid" : ""); break;
+                case "gapped": case "drowning": s += harm + (Variant == "drowning" ? " while in liquid" : ""); break;
+                case "crushed": s += TickLow + " damage per turn in the coils, DV -" + Magnitude; break;
                 case "unravelling": s += "healing received -" + 10 * Stacks + "%"; break;
                 case "frostbite": s += "max HP -" + 2 * Stacks + "%"; break;
                 case "parched": s += "no natural regeneration"; break;
                 case "lagging": s += "the next action costs 50 more energy"; break;
                 default: s += "hindered"; break;
             }
-            return s + ".";
+            return s + (TickHigh > 0 && Variant != "gapped" && Variant != "drowning" ? ", " + harm : "") + ".";
         }
         // Add stacks (or create). capped = the cap was reached by this call for the first time.
         public static QebAffliction Add(GameObject h, GameObject caster, string source, string variant, int stacks, int max, int turns, int mag, int tickLow, int tickHigh, string tickType, int stage, int rank, out bool capped)
@@ -697,6 +755,7 @@ namespace XRL.World.Effects
                 case "staggered": Shift("DV", -3); Shift("MoveSpeed", 10); break;
                 case "encrusted": Shift("DV", -s); Shift("MoveSpeed", 10 * s); break;
                 case "rung": Shift("DV", -3); Shift("Willpower", -2); break;
+                case "crushed": Shift("DV", -Magnitude); break;
                 case "mired": Shift("MoveSpeed", 20); Shift("DV", -2); break;
                 case "buried": Shift("DV", -2 * s); Shift("MoveSpeed", 20 * s); break;
                 case "chilled":
@@ -746,6 +805,7 @@ namespace XRL.World.Effects
                 tickTurn = now;
                 // v0.6.3.1: a harmful variant cast by an NPC ends (and stops ticking) when its caster must now spare the bearer.
                 if (!Beneficial(Variant) && SparedByCaster) { Duration = 0; return base.HandleEvent(E); }
+                if (Variant == "crushed" && !InCoils(o)) { Duration = 0; return base.HandleEvent(E); }
                 if (Variant == "soaked") { var p = o.Physics; if (p != null && p.IsAflame()) QebWorld.Extinguish(LiveCaster, o, QebPolicy.Indiscriminate, ref QudEvolutionBenchmark.QebMx.TickBudget()); }
                 if (TickHigh > 0 && (Variant != "drowning" || InLiquid(o)))
                 {
@@ -756,9 +816,23 @@ namespace XRL.World.Effects
                     try { QebWorld.Strike(caster, o, TickType, amount, 0, DisplayName, caster == null ? QebPolicy.Indiscriminate : QebPolicy.Precise, ref QudEvolutionBenchmark.QebMx.TickBudget()); }
                     finally { QebScale.Exit(scope); }
                 }
+                if (Variant == "seeded" && Duration == 1) Outgrow(o);
             }
             return base.HandleEvent(E);
         }
+        // Last turn of a seed whose row states `survive_damage` (v0.9.4): one more bite, and what lives through it lets one mote out.
+        // A bearer that dies of the bite died seeded: the death hatch below answers, never both.
+        void Outgrow(GameObject o)
+        {
+            var t = QudEvolutionBenchmark.QebMechCatalog.Tech(Source); int v = t == null ? 0 : t.Params.At("survive_damage", Stage, 0);
+            var caster = LiveCaster; if (v <= 0 || caster == null || !ApexCombat.Alive(o) || o.CurrentCell == null) return;
+            var scope = QebScale.Enter(Stage, Rank);
+            try { QebWorld.Strike(caster, o, TickType, QebMx.Scaled(QudEvolutionBenchmark.QebMechFamily.Support, Stage, Rank, v), 0, DisplayName, QebPolicy.Precise, ref QudEvolutionBenchmark.QebMx.TickBudget()); }
+            finally { QebScale.Exit(scope); }
+            if (ApexCombat.Alive(o) && o.CurrentCell != null) QueueHatch(caster, Source, o.CurrentCell, Stage, Rank, 1);
+        }
+        // The bond is there (on its last turn it has already counted down to 0) and its binder is beside the bearer.
+        bool InCoils(GameObject o) { var r = Find<QebRooted>(o, null); var c = LiveCaster; return r != null && c != null && c.ID == r.CasterID && ApexGeo.Dist(c.CurrentCell, o.CurrentCell) <= 1; }
         static bool InLiquid(GameObject o) { var c = o.CurrentCell; return c != null && c.HasObjectWithPart("LiquidVolume"); }
         // cracked: the next Heat packet after Cold (or the reverse) deals +25% once.
         public override bool HandleEvent(BeforeTookDamageEvent E)
@@ -784,18 +858,18 @@ namespace XRL.World.Effects
         // seeded: the death queues one hatch (spawn, late bound) in the corpse's cell; refused across zones (G-ZONE).
         public override bool HandleEvent(BeforeDeathRemovalEvent E)
         {
-            if (Variant == "seeded" && E.Dying == Object) { var caster = LiveCaster; var cell = Object.CurrentCell; if (caster != null && cell != null) QueueHatch(caster, Source, cell, Stage, Rank); }
+            if (Variant == "seeded" && E.Dying == Object) { var caster = LiveCaster; var cell = Object.CurrentCell; if (caster != null && cell != null) { var t = QudEvolutionBenchmark.QebMechCatalog.Tech(Source); QueueHatch(caster, Source, cell, Stage, Rank, t == null ? 0 : t.Params.At("hatch_on_death", Stage, 0)); } }
             return base.HandleEvent(E);
         }
 
         // ---------------- seeded hatch queue (8 slots, drained at the end of the player turn) ----------------
-        struct Hatch { public GameObject Caster; public string Source; public Cell Cell; public int Stage, Rank; public long Turn; }
+        struct Hatch { public GameObject Caster; public string Source; public Cell Cell; public int Stage, Rank, Motes; public long Turn; }
         static readonly Hatch[] hatches = new Hatch[8]; static int hatchCount; static XRLGame hatchGame;
-        static void QueueHatch(GameObject caster, string source, Cell cell, int stage, int rank)
+        static void QueueHatch(GameObject caster, string source, Cell cell, int stage, int rank, int motes)
         {
             if (hatchGame != The.Game) { ResetPending(); hatchGame = The.Game; }
             if (hatchCount >= hatches.Length) return;
-            hatches[hatchCount++] = new Hatch { Caster = caster, Source = source, Cell = cell, Stage = stage, Rank = rank, Turn = XRLCore.CurrentTurn };
+            hatches[hatchCount++] = new Hatch { Caster = caster, Source = source, Cell = cell, Stage = stage, Rank = rank, Motes = motes, Turn = XRLCore.CurrentTurn };
         }
         public static void ResetPending() { for (int i = 0; i < hatches.Length; i++) hatches[i] = default(Hatch); hatchCount = 0; }
         internal static void DrainHatches(XRLCore core)
@@ -807,6 +881,7 @@ namespace XRL.World.Effects
             {
                 var h = hatches[i]; hatches[i] = default(Hatch);
                 if (now - h.Turn > 2 || h.Cell == null || !ApexCombat.Alive(h.Caster) || h.Caster.CurrentZone != h.Cell.ParentZone) continue;   // G-ZONE
+                if (h.Motes > 0) { Motes(h.Caster, h.Source, h.Cell, h.Motes); continue; }
                 var tech = QudEvolutionBenchmark.QebMechCatalog.Tech(h.Source); var info = QudEvolutionBenchmark.QebMechanics.Info("spawn");
                 if (tech == null || info == null || info.Handler == null || QudEvolutionBenchmark.QebMechanics.Depth >= QudEvolutionBenchmark.QebMechanics.MaxDepth) continue;
                 var c = QudEvolutionBenchmark.QebMechanics.Begin(h.Caster, tech, null, h.Stage, h.Rank, QudEvolutionBenchmark.QebMechPhase.Reaction, QudEvolutionBenchmark.QebMechFamily.Starter);
@@ -820,6 +895,17 @@ namespace XRL.World.Effects
                 }
                 catch (Exception e) { QudEvolutionBenchmark.QebMechanics.Faults++; MetricsManager.LogWarning("QEB seeded hatch failed: " + e.Message); }
                 finally { QudEvolutionBenchmark.QebMechanics.End(c); }
+            }
+        }
+        // A stated number of motes in and around the cell, under the brood's own cap (v0.9.4).
+        static void Motes(GameObject caster, string source, Cell cell, int n)
+        {
+            string why;
+            for (int i = 0; i < 9 && n > 0; i++)
+            {
+                int k = i == 0 ? 4 : i <= 4 ? i - 1 : i;   // the cell itself first, then the eight around it
+                var at = ApexGeo.At(cell.ParentZone, cell.X + k % 3 - 1, cell.Y + k / 3 - 1); if (at == null) continue;
+                if (QudEvolutionBenchmark.QebSpawnFactory.Create(caster, "drone", at, 20, QebPolicy.Discriminating, ref QudEvolutionBenchmark.QebMx.TickBudget(), out why, source) != null) n--;
             }
         }
         static QudEvolutionBenchmark.QebMechAtom droneAtom, plantAtom;

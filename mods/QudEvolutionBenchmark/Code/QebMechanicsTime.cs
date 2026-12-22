@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using XRL;
@@ -79,6 +80,12 @@ namespace QudEvolutionBenchmark
             int lo, hi; if (Range(c, a, key, out lo, out hi)) return c.Roll(lo, hi);
             return def;
         }
+        // Everything Amount(c, a, key, def) can give, `usual` being the dice of def.
+        internal static QebSpan AmountSpan(QebMechContext c, QebMechAtom a, string key, string usual = null)
+        {
+            string t = Str(c, a, key); int lo, hi;
+            return DiceAt(t) >= 0 ? Spread(t, c.Rank, c.Stage) : Range(c, a, key, out lo, out hi) ? c.Span(lo, hi) : Spread(usual, c.Rank, c.Stage);
+        }
         // Index of the first "NdM" in s, or -1. Allocation-free.
         public static int DiceAt(string s)
         {
@@ -90,12 +97,20 @@ namespace QudEvolutionBenchmark
         static int Digits(string s, ref int i) { int n = 0; while (i < s.Length && s[i] >= '0' && s[i] <= '9') { if (n < 100000) n = n * 10 + (s[i] - '0'); i++; } return n; }
         static int Var(char v, int e, int stage) { return v == 'S' ? stage : e; }
         // Rolls the first "NdM" with trailing "+k", "+E", "+S", "+E/2", "+2*E" terms (N <= 20, M <= 100). def when none.
-        public static int Dice(string s, int e, int stage, int def)
+        public static int Dice(string s, int e, int stage, int def) { return Sum(s, e, stage, def, 0); }
+        // The least and the most the same dice text can give (for the ability texts); a text without dice is one number.
+        public static QebSpan Spread(string s, int e, int stage)
+        {
+            if (DiceAt(s) < 0) { int n = QebParam.Linear(s, 0, e, stage, 0); return new QebSpan(n, n); }
+            return new QebSpan(Sum(s, e, stage, 0, -1), Sum(s, e, stage, 0, 1));
+        }
+        // side: 0 rolls, -1 every die shows 1, 1 every die shows its highest face.
+        static int Sum(string s, int e, int stage, int def, int side)
         {
             int at = DiceAt(s); if (at < 0) return def;
             int i = at, n = Digits(s, ref i); i++; int m = Digits(s, ref i);
             n = Math.Max(1, Math.Min(20, n)); m = Math.Max(1, Math.Min(100, m));
-            int total = 0; for (int k = 0; k < n; k++) total += Stat.Random(1, m);
+            int total = 0; for (int k = 0; k < n; k++) total += side == 0 ? Stat.Random(1, m) : side < 0 ? 1 : m;
             while (i < s.Length)
             {
                 while (i < s.Length && s[i] == ' ') i++;
@@ -120,11 +135,11 @@ namespace QudEvolutionBenchmark
             return Math.Max(0, total);
         }
         // Cached "<tech id><suffix>" source keys (per cast; never on a per-turn path).
-        static readonly Dictionary<string, Dictionary<string, string>> keyCache = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
+        static readonly ConcurrentDictionary<string, ConcurrentDictionary<string, string>> keyCache = new ConcurrentDictionary<string, ConcurrentDictionary<string, string>>(StringComparer.Ordinal);
         public static string Key(QebMechContext c, string suffix)
         {
             string tech = c.Tech == null ? "qeb" : c.Tech.Id;
-            Dictionary<string, string> d; if (!keyCache.TryGetValue(suffix, out d)) keyCache[suffix] = d = new Dictionary<string, string>(StringComparer.Ordinal);
+            ConcurrentDictionary<string, string> d; if (!keyCache.TryGetValue(suffix, out d)) keyCache[suffix] = d = new ConcurrentDictionary<string, string>(StringComparer.Ordinal);
             string k; if (!d.TryGetValue(tech, out k)) d[tech] = k = tech + suffix;
             return k;
         }
@@ -319,16 +334,16 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("haste", Haste, QebMechFlags.Beneficial);
-            QebMechanics.Register("slow", Slow, QebMechFlags.Harmful);
-            QebMechanics.Register("speed-theft", SpeedTheft, QebMechFlags.Harmful, null, SpeedTheftCheck);
-            QebMechanics.Register("energy-grant", EnergyGrant, QebMechFlags.Beneficial, null, EnergyCheck);
-            QebMechanics.Register("stasis", Stasis, QebMechFlags.Harmful | QebMechFlags.Beneficial | QebMechFlags.Spawns);
-            QebMechanics.Register("stasis.hold", StasisHold, QebMechFlags.Harmful);
-            QebMechanics.Register("deferred", Deferred, QebMechFlags.Harmful | QebMechFlags.Beneficial);
-            QebMechanics.Register("consequence", Consequence, QebMechFlags.Harmful);
-            QebMechanics.Register("snapshot", Snapshot, QebMechFlags.Beneficial | QebMechFlags.Passive);
-            QebMechanics.Register("rewind", Rewind, QebMechFlags.Beneficial | QebMechFlags.Moves, null, RewindCheck);
+            QebMechanics.Register("haste", Haste, QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("slow", Slow, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("speed-theft", SpeedTheft, QebMechFlags.Harmful | QebMechFlags.Notes, null, SpeedTheftCheck);
+            QebMechanics.Register("energy-grant", EnergyGrant, QebMechFlags.Beneficial | QebMechFlags.Notes, null, EnergyCheck);
+            QebMechanics.Register("stasis", Stasis, QebMechFlags.Harmful | QebMechFlags.Beneficial | QebMechFlags.Spawns | QebMechFlags.Notes);
+            QebMechanics.Register("stasis.hold", StasisHold, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("deferred", Deferred, QebMechFlags.Harmful | QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("consequence", Consequence, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("snapshot", Snapshot, QebMechFlags.Beneficial | QebMechFlags.Passive | QebMechFlags.Notes);
+            QebMechanics.Register("rewind", Rewind, QebMechFlags.Beneficial | QebMechFlags.Moves | QebMechFlags.Notes, null, RewindCheck);
             // One Evolve hook removes every QebTpsFx the creature cast on itself (Time, Phase and Soul effects; passive
             // rows are re-applied post-commit by the organ). The ledger follows ZoneChange/Death/Load.
             QebMechanics.AddHook(QebMechHookKind.Evolve, OnEvolve);
@@ -353,9 +368,11 @@ namespace QudEvolutionBenchmark
             if (c.AtomIndex == 0 && QebTps.Has(c, a, "extra_turns_per_drop"))
             {
                 int per = QebTps.Num(c, a, "extra_turns_per_drop", 1), max = QebMx.Clamp(QebTps.Num(c, a, "max_drops", 10), 0, 10);
+                if (c.Facts != null) return c.Note("speed", speed, "turns", turns, "per_drop", per, "drops", max);
                 int have = Math.Min(max, QebMechanics.CounterGet(c.Actor, "Drops"));
                 if (have > 0 && QebMechanics.CounterSpend(c.Actor, "Drops", have)) { spent = have; turns = Math.Min(30, turns + per * have); }
             }
+            if (c.Facts != null) return c.Note("speed", speed, "turns", turns);
             QebTime.Note(c, spent, 0);
             // Resolver: the gathered friends (self, or allies of a Protective disc). Rider: the caster, or the friends of a
             // Protective technique (beneficial inversion rule).
@@ -381,6 +398,7 @@ namespace QudEvolutionBenchmark
             int turns = QebTps.Num(c, a, "slow_turns", QebTps.Num(c, a, "amber_turns", QebTps.Num(c, a, "turns", 4)));
             if (QebTps.LawPhase(c) && !QebTps.Has(c, a, "slow_turns")) turns = 2;   // Domain: "slowed while inside", refreshed per beat
             bool halveOnSave = QebTps.Has(c, a, "save_effect");
+            if (c.Facts != null) return c.Note("percent", pct <= 0 ? 0 : QebMx.Clamp(pct, 5, 90), "turns", QebMx.Clamp(turns, 1, 20), "dc", QebMx.Dc(c, QebTps.Src(c, a, "save"), null, 14 + c.Stage));
             int n = 0; var list = c.Victims;
             for (int i = 0; i < list.Count; i++)
             {
@@ -432,6 +450,7 @@ namespace QudEvolutionBenchmark
                 // Moments: creatures near the caster that it has slowed (or pressed, Soul); +per moment, capped (G-SPEED).
                 int r = QebMx.Clamp(QebTps.Num(c, a, "radius", 5), 1, 9), per = QebMx.Clamp(QebTps.Num(c, a, "speed_per_moment", 3), 1, 10);
                 int cap = QebMx.Clamp(QebTps.Num(c, a, "speed_cap", 18), 1, 60), turns = QebMx.Clamp(QebTps.Num(c, a, "turns", 4), 1, 20);
+                if (c.Facts != null) return c.Note("speed", per, "most", cap, "turns", turns, "radius", r);
                 var o = c.Origin; var z = c.Zone; int moments = 0; GameObject first = null;
                 for (int dy = -r; dy <= r; dy++)
                     for (int dx = -r; dx <= r; dx++)
@@ -447,6 +466,7 @@ namespace QudEvolutionBenchmark
             int amount = QebMx.Clamp(QebTps.Num(c, a, "speed_stolen", QebTps.Num(c, a, "amount", 6)), 1, 30);
             int t2 = QebMx.Clamp(QebTps.Num(c, a, "steal_turns", QebTps.Num(c, a, "turns", 5)), 1, 20);
             int capPair = QebMx.Clamp(QebTps.Num(c, a, "speed_cap", 60), 1, 60);
+            if (c.Facts != null) return c.Note("speed", amount, "most", capPair, "turns", t2, "dc", QebMx.Dc(c, QebTps.Src(c, a, "save"), null, 14 + c.Stage));
             int n = 0; var list = c.Victims;
             for (int i = 0; i < list.Count; i++)
             {
@@ -470,6 +490,9 @@ namespace QudEvolutionBenchmark
         static int EnergyGrant(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase == QebMechPhase.Passive || c.Tech == null || c.Tech.Energy <= 0) return 0;   // G-ENERGY: never free
+            if (c.Facts != null)
+                return c.Note("energy", QebMx.Clamp(QebTps.Num(c, a, "energy_grant", QebTps.Num(c, a, "energy_grant.amount", QebTps.Num(c, a, "amount", 500))), 1, 1000), "rank", QebTps.Num(c, a, "energy_grant.unlock_rank", 0),
+                    "drops", QebTps.Num(c, a, "energy_grant.requires_drops", 0), "moments", QebTps.Num(c, a, "energy_grant.requires_moments", 0));
             int unlock = QebTps.Num(c, a, "energy_grant.unlock_rank", 0); if (unlock > 0 && c.Rank < unlock) return 0;
             int drops = QebTps.Num(c, a, "energy_grant.requires_drops", 0); if (drops > 0 && QebTime.Drops(c) < drops) return 0;
             int moments = QebTps.Num(c, a, "energy_grant.requires_moments", 0); if (moments > 0 && QebTime.Moments(c) < moments) return 0;
@@ -494,6 +517,7 @@ namespace QudEvolutionBenchmark
             int selfRank = QebTps.Num(c, a, "self_allowed_from_rank", 99);
             bool hold = QebTps.HasAtom(c.Tech, "stasis.hold");
             int cap = Math.Max(1, QebTps.LawPhase(c) ? 1 : c.Cap), n = 0;
+            if (c.Facts != null) return c.Note("ally_turns", QebMx.Clamp(baseTurns, 1, 2), "player_turns", 1, "turns", QebMx.Clamp(baseTurns, 1, 3), "held", cap, "heal", QebTps.AmountSpan(c, a, "release_heal"), "self_rank", selfRank, "dc", QebMx.Dc(c, QebTps.Src(c, a, "save"), "Willpower", 14 + c.Stage));
             for (int pass = 0; pass < 2 && n < cap; pass++)
             {
                 // pass 0: allies (ally/any modes); pass 1: hostiles (encase/hostile/any modes)
@@ -512,7 +536,7 @@ namespace QudEvolutionBenchmark
                     }
                     else
                     {
-                        if (!QebMx.Harm(c, h)) continue;
+                        if (!QebMx.Harm(c, h, mode == "hostile")) continue;   // "hostile": no strangers either
                         if (QebMx.Saves(c, QebTps.Src(c, a, "save"), h, "Willpower", 14 + c.Stage)) continue;
                     }
                     int turns = QebMx.Clamp(baseTurns, 1, allyPass ? (h.IsPlayer() ? 1 : 2) : 3);
@@ -543,6 +567,7 @@ namespace QudEvolutionBenchmark
         static int StasisHold(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
+            if (c.Facts != null) return c.Note("most", XRL.World.Effects.QebStasisHold.CapOf(c, a), "share", XRL.World.Effects.QebStasisHold.MultOf(c, a), "burst", QebTps.AmountSpan(c, a, "release_burst"));
             int n = 0;
             for (int pass = 0; pass < 2; pass++)
             {
@@ -564,12 +589,13 @@ namespace QudEvolutionBenchmark
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
             string mode = QebTps.Str(c, a, "mode", c.Policy == QebPolicy.Protective ? "forgive" : "compound");
-            if (mode == "resolve") return QebTimeLedger.ResolveNow(c.Actor);
+            if (mode == "resolve") return c.Facts != null ? c.Note() : QebTimeLedger.ResolveNow(c.Actor);
             if (mode == "forgive")
             {
                 int pct = QebMx.Clamp(QebTps.Pct(c, a, "ally_forgive_percent", QebTps.Pct(c, a, "forgive_percent", QebTps.Pct(c, a, "pct", 25))), 0, 90);
                 int delay = QebMx.Clamp(QebTps.Num(c, a, "ally_defer_turns", QebTps.Num(c, a, "defer_turns", QebTps.Num(c, a, "delay", 2))), 1, 6);
                 int turns = QebMx.Clamp(QebTps.Num(c, a, "turns", 3), 1, 10), n = 0;
+                if (c.Facts != null) return c.Note("forgiven", pct, "delay", delay, "turns", turns);
                 var list = QebMx.Friends(c);
                 for (int i = 0; i < list.Count; i++)
                 {
@@ -585,6 +611,7 @@ namespace QudEvolutionBenchmark
             {
                 int turns = QebMx.Clamp(QebTps.Num(c, a, "mark_turns", 3), 1, 10), n = 0; var marked = c.Victims;
                 int keep = QebMx.Clamp(QebTps.Pct(c, a, "stay_percent", 50), 10, 90), late = QebMx.Clamp(QebTps.Num(c, a, "stay_delay", 1), 1, 6);
+                if (c.Facts != null) return c.Note("share", keep, "delay", late, "turns", turns);
                 for (int i = 0; i < marked.Count; i++)
                 {
                     var h = marked[i]; if (!QebMx.Harm(c, h)) continue;
@@ -597,19 +624,25 @@ namespace QudEvolutionBenchmark
             int lo, hi; bool dice = QebTps.DiceAt(QebTps.Str(c, a, "debt_base")) >= 0 || QebTps.DiceAt(QebTps.Str(c, a, "damage")) >= 0;
             bool have = QebTps.Range(c, a, "debt_base", out lo, out hi) || QebTps.Range(c, a, "damage", out lo, out hi) || QebTps.Range(c, a, "release", out lo, out hi);
             if (!have && !dice) return 0;
+            string owed = dice ? QebTps.DiceAt(QebTps.Str(c, a, "debt_base")) >= 0 ? "debt_base" : "damage" : null;
             int dly = QebMx.Clamp(QebTps.Num(c, a, "delay", QebTps.Num(c, a, "amber_turns", QebTps.Num(c, a, "countdown_turns", QebTps.Num(c, a, "defer_turns", 2)))), 1, 10);
             int per = QebTps.Pct(c, a, "compound_per_turn", QebTps.Pct(c, a, "deferred_compound_per_beat", QebTps.Pct(c, a, "compound_per_beat", 0)));
             bool compound = mode == "compound";
             int cap = QebMx.Clamp(QebTps.Num(c, a, "deferred_cap_per_target", QebTps.Num(c, a, "debt_cap_per_target", 200)), 1, 400);
             // "You heal x% of what is paid" (time stilled.demonic): only rows that carry a drain atom heal from the debt.
             int heal = QebTps.HasAtom(c.Tech, "drain") ? QebMx.Clamp(QebTps.Pct(c, a, "heal_fraction", 0), 0, 50) : 0;
+            if (c.Facts != null)
+            {
+                var debt = dice ? QebTps.AmountSpan(c, a, owed) : c.Span(lo, hi); if (compound && per <= 0) debt = new QebSpan(debt.Low * 125 / 100, debt.High * 125 / 100);
+                return c.Note("damage", debt, "delay", dly, "growth", compound ? per : 0, "most", cap, "share", heal, "dc", QebMx.Dc(c, QebTps.Src(c, a, "save"), null, 14 + c.Stage));
+            }
             string type = c.DamageType(QebTps.Src(c, a, "type"));
             bool halve = QebTps.Has(c, a, "save_effect");
             int count = 0; var victims = c.Victims;
             for (int i = 0; i < victims.Count; i++)
             {
                 var h = victims[i]; if (!QebMx.Harm(c, h)) continue;
-                int amount = dice ? QebTps.Amount(c, a, QebTps.DiceAt(QebTps.Str(c, a, "debt_base")) >= 0 ? "debt_base" : "damage", 0) : c.Roll(lo, hi);
+                int amount = dice ? QebTps.Amount(c, a, owed, 0) : c.Roll(lo, hi);
                 int grow = compound ? per : 0;
                 if (compound && per <= 0) amount = amount * 125 / 100;   // library compound: x1.25 at resolution
                 if (QebMx.Saves(c, QebTps.Src(c, a, "save"), h, null, 14 + c.Stage)) { if (!halve) continue; grow = 0; amount /= 2; }   // "debt not compounding"
@@ -634,6 +667,7 @@ namespace QudEvolutionBenchmark
             if (trigger != null)
             {
                 int turns = QebMx.Clamp(QebTps.Num(c, a, "turns", 3), 1, 10);
+                if (c.Facts != null) return c.Note("damage", dice ? new QebSpan(0, 0) : c.Span(lo, hi), "turns", turns);
                 for (int i = 0; i < list.Count; i++)
                 {
                     var h = list[i]; if (!QebMx.Harm(c, h)) continue;
@@ -644,6 +678,11 @@ namespace QudEvolutionBenchmark
             }
             int frac = QebMx.Clamp(QebTps.Pct(c, a, "consequence_fraction", 50), 10, 100);
             int delay = QebMx.Clamp(QebTps.Num(c, a, "consequence_delay_turns", QebTps.Num(c, a, "delay", 2)), 1, 10);
+            if (c.Facts != null)
+            {
+                var full = dice ? QebTps.AmountSpan(c, a, "damage") : c.Span(lo, hi);
+                return c.Note("damage", new QebSpan(full.Low * frac / 100, full.High * frac / 100), "share", frac, "delay", delay, "dc", QebMx.Dc(c, QebTps.Src(c, a, "save"), null, 14 + c.Stage));
+            }
             long due = XRLCore.CurrentTurn + delay;
             for (int i = 0; i < list.Count; i++)
             {
@@ -659,8 +698,9 @@ namespace QudEvolutionBenchmark
         // ---------------- snapshot ----------------
         static int Snapshot(QebMechContext c, QebMechAtom a)
         {
-            if (c.Actor == null) return 0;
             int buffer = QebMx.Clamp(QebTps.Num(c, a, "buffer_turns", 3), 1, 5);
+            if (c.Facts != null) return c.Note("turns", buffer);
+            if (c.Actor == null) return 0;
             bool passive = c.Phase == QebMechPhase.Passive;
             var rec = QebDripRecord.Ensure(c.Actor, c.Tech.Id, buffer, passive, passive ? 0 : QebMx.Clamp(QebTps.Num(c, a, "turns", 10), 1, 50));
             if (rec == null) return 0;
@@ -678,16 +718,17 @@ namespace QudEvolutionBenchmark
         }
         static int Rewind(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null) return 0;
-            var rec = QebTpsFx.Find<QebDripRecord>(c.Actor, null);
+            if (c.Phase == QebMechPhase.Passive || c.Actor == null && c.Facts == null) return 0;
             bool self = QebTps.Has(c, a, "self_rewind");
             int back = QebMx.Clamp(QebTps.Num(c, a, "lookback_turns", self ? 3 : 2), 1, 5);
             if (self && QebTps.Mentions(c, a, "self_rewind", "lookback 3")) back = 3;
+            int cap = QebMx.Clamp(QebTps.Num(c, a, "hp_cap", 8 + 2 * c.Rank), 1, 400);
+            if (self && QebTps.Mentions(c, a, "self_rewind", "doubled")) cap *= 2;
+            if (c.Facts != null) return c.Note("turns", back, "most", cap);
+            var rec = QebTpsFx.Find<QebDripRecord>(c.Actor, null);
             int slot; if (rec == null || !rec.Get(back, out slot)) return QebTps.Fail(c, "no drop has been counted yet.");
             var o = c.Actor; var z = o.CurrentZone;
             if (z == null || rec.ZoneOf(slot) != z.ZoneID) return QebTps.Fail(c, "the record does not reach across zones.");
-            int cap = QebMx.Clamp(QebTps.Num(c, a, "hp_cap", 8 + 2 * c.Rank), 1, 400);
-            if (self && QebTps.Mentions(c, a, "self_rewind", "doubled")) cap *= 2;
             int done = 0;
             // HP: up to the recorded value, capped (manual use: no 25% reaction cap, never above the record).
             var hp = o.GetStat("Hitpoints");
@@ -856,10 +897,11 @@ namespace XRL.World.Effects
             if (healHigh > 0) { e.HealLow = healLow; e.HealHigh = healHigh; }
             return e;
         }
+        internal static int CapOf(QudEvolutionBenchmark.QebMechContext c, QudEvolutionBenchmark.QebMechAtom a) { return QudEvolutionBenchmark.QebMx.Clamp(QudEvolutionBenchmark.QebTps.Num(c, a, "ledger_cap_per_target", QudEvolutionBenchmark.QebTps.Num(c, a, "store", 200)), 1, 200); }
+        internal static int MultOf(QudEvolutionBenchmark.QebMechContext c, QudEvolutionBenchmark.QebMechAtom a) { return QudEvolutionBenchmark.QebMx.Clamp(QudEvolutionBenchmark.QebTps.Pct(c, a, "ledger_release_multiplier", 100), 50, 150); }
         public void Configure(QudEvolutionBenchmark.QebMechContext c, QudEvolutionBenchmark.QebMechAtom a)
         {
-            Cap = QudEvolutionBenchmark.QebMx.Clamp(QudEvolutionBenchmark.QebTps.Num(c, a, "ledger_cap_per_target", QudEvolutionBenchmark.QebTps.Num(c, a, "store", 200)), 1, 200);
-            MultPct = QudEvolutionBenchmark.QebMx.Clamp(QudEvolutionBenchmark.QebTps.Pct(c, a, "ledger_release_multiplier", 100), 50, 150);
+            Cap = CapOf(c, a); MultPct = MultOf(c, a);
             int lo, hi; if (QudEvolutionBenchmark.QebTps.Range(c, a, "release_burst", out lo, out hi)) Burst = c.Roll(lo, hi);
         }
         public override bool WantEvent(int ID, int cascade)
@@ -1024,7 +1066,13 @@ namespace XRL.World.Effects
         public const int Ring = 6;
         public int Buffer = 3;
         [NonSerialized] int[] hp, xs, ys; [NonSerialized] string[] zones; [NonSerialized] List<Effect>[] negs;
-        [NonSerialized] int head = -1, count; [NonSerialized] long lastTurn = long.MinValue;
+        [NonSerialized] int head = -1, count, hurry; [NonSerialized] long lastTurn = long.MinValue;
+        // v0.9.4 (time.innate.own_hours): time effects that harm the bearer lose n more turns at each of its turns. Not saved: the organ applies its passive rows again after a load.
+        public static bool OwnHours(GameObject o, string source, int n)
+        {
+            var e = n <= 0 ? null : Find<QebDripRecord>(o, null) ?? Ensure(o, source, 3, true, 0); if (e == null) return false;
+            e.hurry = n; return true;
+        }
         public QebDripRecord() { DisplayName = "{{c|counting drops}}"; Duration = 1; }
         public static QebDripRecord Ensure(GameObject o, string source, int buffer, bool passive, int turns)
         {
@@ -1054,7 +1102,7 @@ namespace XRL.World.Effects
             var st = o.GetStat("Hitpoints"); hp[head] = st == null ? 0 : st.Value;
             xs[head] = o.CurrentCell.X; ys[head] = o.CurrentCell.Y; zones[head] = zid;
             var l = negs[head]; l.Clear(); var fx = o.Effects;
-            for (int i = 0, n = fx.Count; i < n; i++) { var e = fx[i]; int t = e.GetEffectType(); if ((t & TYPE_NEGATIVE) != 0 && (t & TYPE_REMOVABLE) != 0) l.Add(e); }
+            for (int i = 0, n = fx.Count; i < n; i++) { var e = fx[i]; int t = QebMx.Bits(e); if ((t & TYPE_NEGATIVE) != 0 && (t & TYPE_REMOVABLE) != 0) l.Add(e); }
         }
         // The entry `back` turns old (0 = start of this turn), or the oldest kept within Buffer.
         public bool Get(int back, out int slot)
@@ -1072,13 +1120,13 @@ namespace XRL.World.Effects
             var o = Object; if (o == null) return 0; var had = negs[slot]; var fx = o.Effects; int n = 0;
             for (int i = fx.Count - 1; i >= 0; i--)
             {
-                if (i >= fx.Count) continue; var e = fx[i]; int t = e.GetEffectType();
-                if ((t & TYPE_NEGATIVE) == 0 || (t & TYPE_REMOVABLE) == 0 || (t & TYPE_VOLUNTARY) != 0 || had.Contains(e)) continue;
+                if (i >= fx.Count) continue; var e = fx[i]; int t = QebMx.Bits(e);
+                if ((t & TYPE_NEGATIVE) == 0 || (t & TYPE_REMOVABLE) == 0 || (t & TYPE_VOLUNTARY) != 0 || !QebMx.Loose(e, t) || had.Contains(e)) continue;
                 o.RemoveEffect(e); n++;
             }
             return n;
         }
         public override bool WantEvent(int ID, int cascade) { return ID == BeforeBeginTakeActionEvent.ID || base.WantEvent(ID, cascade); }
-        public override bool HandleEvent(BeforeBeginTakeActionEvent E) { Record(false); return base.HandleEvent(E); }
+        public override bool HandleEvent(BeforeBeginTakeActionEvent E) { Record(false); if (hurry > 0) QebEffectsModule.Shift(Object, -hurry, 1, false, true, true); return base.HandleEvent(E); }
     }
 }

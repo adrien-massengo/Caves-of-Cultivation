@@ -43,7 +43,7 @@ namespace QudEvolutionBenchmark
         static List<string> Steps(QebCvOrigin origin)
         {
             var l = new List<string> { "choose" };
-            if (origin.Sect.Length > 0) { l.Add("enrol"); l.Add("place"); } else if (origin.Id == "heir") { l.Add("pendant"); l.Add("book"); }
+            if (origin.Sect.Length > 0) { l.Add("enrol"); l.Add("place"); if (origin.Sect == QebBodyCore.TempleSect && QebBodyCore.Enabled()) l.Add("bodybook"); } else if (origin.Id == "heir") { l.Add("pendant"); l.Add("book"); }
             l.Add("effects"); return l;
         }
 
@@ -120,7 +120,7 @@ namespace QudEvolutionBenchmark
         }
 
         const string NoHouse = "Sect: {{r|none. Cultivation sects are not active in this game, so your path begins without a house, its token or its seat.}}";
-        static string StepName(string step) { switch (step) { case "choose": return "talent and scripture"; case "enrol": case "join": return "the place in your sect"; case "place": return "the journey to its gates"; case "pendant": return "the jade pendant"; case "book": return "the family scripture"; default: return "the effects of your stage"; } }
+        static string StepName(string step) { switch (step) { case "choose": return "talent and scripture"; case "enrol": case "join": return "the place in your sect"; case "place": return "the journey to its gates"; case "pendant": return "the jade pendant"; case "book": return "the family scripture"; case "bodybook": return "the first body manual"; default: return "the effects of your stage"; } }
 
         /// <summary>One step; false or an exception = still open. last: the final try, which settles for less instead of failing (fate chooses, goods lie at the feet).</summary>
         static bool Do(string step, QebCultivation cv, GameObject p, QebCvModel M, QebCvOrigin origin, List<string> open, bool last, List<string> note, ref bool fated)
@@ -144,6 +144,9 @@ namespace QudEvolutionBenchmark
                     bool ok; string where = Place(p, def, out ok); if (ok || last) note.Add("placed: " + where); return ok;
                 case "pendant": return QebGoods.Give(p, () => GameObject.Create("QEB_Cv_JadePendant"), "QEB_Cv_JadePendant", last);
                 case "book": var s = cv.ScriptureDef; return s != null && QebGoods.Give(p, () => MakeScripture(s.Id, 2), s.Blueprint, last);
+                case "bodybook":      // v0.9.4: a new outer disciple of the Temple receives the first body manual
+                    if (!QebBodyCore.Enabled() || def == null || QebSects.Member() != def.Id) return !open.Contains("enrol");
+                    return QebBodyAcquire.GiveStart(p, cv, last);
                 default: if (cv.Talent < 0) return false; cv.ApplyEffects(); return true;
             }
         }

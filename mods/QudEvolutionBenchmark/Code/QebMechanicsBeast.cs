@@ -31,16 +31,16 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("kirin.hoofprint", Hoofprint, QebMechFlags.Spawns | QebMechFlags.Beneficial);
-            QebMechanics.Register("kirin.pyrefeed", Pyrefeed, QebMechFlags.Harmful | QebMechFlags.Beneficial);
-            QebMechanics.Register("kirin.consecrate", Consecrate, QebMechFlags.Beneficial);
-            QebMechanics.Register("kirin.footing", Footing, QebMechFlags.Beneficial);
-            QebMechanics.Register("kirin.av-theft", AvTheft, QebMechFlags.Harmful, null, AvTheftCheck);
+            QebMechanics.Register("kirin.hoofprint", Hoofprint, QebMechFlags.Spawns | QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("kirin.pyrefeed", Pyrefeed, QebMechFlags.Harmful | QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("kirin.consecrate", Consecrate, QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("kirin.footing", Footing, QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("kirin.av-theft", AvTheft, QebMechFlags.Harmful | QebMechFlags.Notes, null, AvTheftCheck);
             QebMechanics.Register("kirin.grazenot", Grazenot, QebMechFlags.Passive | QebMechFlags.Beneficial);
-            QebMechanics.Register("kirin.peace", Peace, QebMechFlags.Harmful);
-            QebMechanics.Register("dragon.tide", Tide, QebMechFlags.Harmful | QebMechFlags.Moves);
-            QebMechanics.Register("dragon.crush", Crush, QebMechFlags.Harmful);
-            QebMechanics.Register("dragon.interpose", Interpose, QebMechFlags.Beneficial | QebMechFlags.Moves);
+            QebMechanics.Register("kirin.peace", Peace, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("dragon.tide", Tide, QebMechFlags.Harmful | QebMechFlags.Moves | QebMechFlags.Notes);
+            QebMechanics.Register("dragon.crush", Crush, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("dragon.interpose", Interpose, QebMechFlags.Beneficial | QebMechFlags.Moves | QebMechFlags.Notes);
             QebMechanics.AddHook(QebMechHookKind.Evolve, OnEvolve);
             QebMechanics.AddHook(QebMechHookKind.ZoneChange, OnZone);
             QebMechanics.AddHook(QebMechHookKind.Death, OnZone);
@@ -83,11 +83,12 @@ namespace QudEvolutionBenchmark
         }
         static int Hoofprint(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null || c.Origin == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Facts == null && (c.Actor == null || c.Origin == null)) return 0;
             bool law = QebElem.Law(c);
             int turns = QebMx.Clamp(QebElem.Num(c, a, "ember_turns", "turns", 4 + c.Stage), 2, 20);
             int want = QebMx.Clamp(QebElem.Num(c, a, "embers", QebElem.Num(c, a, "ember_nodes", 3)), 1, 6);
             if (law) want = 1;   // U-22: one spawn per beat
+            if (c.Facts != null) return c.Note("count", want, "turns", turns);
             string mode = PrintMode(c, a); int n = 0;
             if (c.Shape != null)
                 for (int i = 0; i < c.Shape.Cells.Count && n < want; i++)
@@ -108,10 +109,11 @@ namespace QudEvolutionBenchmark
         // =============================================================================================================
         static int Pyrefeed(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null || c.Shape == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Facts == null && (c.Actor == null || c.Shape == null)) return 0;
             bool law = QebElem.Law(c), resolver = c.AtomIndex == 0 && !law;
             string row = QebElem.Demonic(c) ? "Portent" : "Auspice";
-            int fcap = QebMx.Clamp(QebElem.Num(c, a, "fires_eaten_cap", 10), 0, 10), each = QebMx.Clamp(QebElem.Num(c, a, "heal_per_fire", 3), 0, 6);
+            int fcap = QebMx.Clamp(QebElem.Num(c, a, "fires_eaten_cap", 10), 0, 10), each = QebMx.Clamp(QebElem.Num(c, a, "heal_per_fire", 3), 0, 6), bd = QebElem.Num(c, a, "burning_creature_damage", 0);
+            if (c.Facts != null) return c.Note("fires", resolver ? fcap : 0, "heal", resolver ? each : 0, "damage", resolver && bd > 0 ? c.Scale(bd) + c.Rank : 0);
             int gain = 0, fires = 0, heal = 0;
             for (int i = 0; i < c.Shape.Cells.Count && i < 128; i++)
             {
@@ -127,7 +129,7 @@ namespace QudEvolutionBenchmark
                             // M7 (run mech-b3): "Burning hostiles and neutrals ... are extinguished, take 10-24 plus your
                             // effective rank in Heat, and you heal half of it." Before, the fire was put out for the
                             // plant heal and a strike rider burned every hostile in the disc, burning or not.
-                            fires++; int bd = QebElem.Num(c, a, "burning_creature_damage", 0);
+                            fires++;
                             if (bd <= 0) heal += each;
                             else { int dealt = c.Strike(o, "Heat", c.Roll(bd, bd) + c.Rank, c.Pen(0)); if (dealt > 0) heal += dealt / 2; }
                         }
@@ -148,13 +150,14 @@ namespace QudEvolutionBenchmark
         // =============================================================================================================
         static int Consecrate(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null || c.Origin == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Facts == null && (c.Actor == null || c.Origin == null)) return 0;
             bool law = QebElem.Law(c);
             var center = c.Tech.SelfCentred ? c.Origin : (c.Cursor ?? c.Origin);
             if (law && c.Shape != null && c.Shape.Center != null) center = c.Shape.Center;
             int r = QebMx.Clamp(QebElem.Num(c, a, "consecrated_radius", c.Radius > 0 ? c.Radius : 2), 1, 4);
             int turns = QebMx.Clamp(QebElem.Num(c, a, "consecrated_turns", QebElem.Num(c, a, "stone_turns", "turns", 10)), 2, 30);
             int regen = QebMx.Clamp(QebElem.Num(c, a, "ally_regen", 2 + c.Stage / 2), 0, 10), dread = QebMx.Clamp(QebElem.Num(c, a, "hostile_dread", 1), 0, 3);
+            if (c.Facts != null) return c.Note("radius", r, "turns", turns, "regen", regen, "dread", dread);
             var cur = c.Actor.GetPart<QebConsecration>();
             if (law && cur != null && cur.Active()) { QebMechanics.Lock(c.Actor, QebConsecration.LockKey, Math.Max(QebMechanics.LockLeft(c.Actor, QebConsecration.LockKey), turns)); return 1; }
             QebConsecration.Set(c.Actor, center, r, turns, regen, dread, c.Tech.Id, c.Stage, c.Rank, c.Policy);
@@ -168,9 +171,10 @@ namespace QudEvolutionBenchmark
         // =============================================================================================================
         static int Footing(QebMechContext c, QebMechAtom a)
         {
-            if (c.Actor == null || c.Phase == QebMechPhase.Reaction) return 0;
+            if (c.Actor == null && c.Facts == null || c.Phase == QebMechPhase.Reaction) return 0;
             int level = QebMx.Clamp(QebElem.Num(c, a, "footing", QebElem.Num(c, a, "owner_footing", 3)), 1, 3);
             int turns = c.Phase == QebMechPhase.Passive ? 0 : QebMx.Clamp(QebElem.Num(c, a, "duration", "turns", 10), 1, 30);
+            if (c.Facts != null) return c.Note("level", level, "turns", turns);
             return QebFooting.Grant(c.Actor, c.Actor, c.Tech.Id, level, turns) ? 1 : 0;
         }
 
@@ -200,8 +204,10 @@ namespace QudEvolutionBenchmark
         }
         static int AvTheft(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Actor == null && c.Facts == null) return 0;
+            const int most = 6, bite = 2, mend = 3;
             int amount = QebMx.Clamp(QebElem.Num(c, a, "amount", 1 + c.Stage / 2), 1, 6), turns = QebMx.Clamp(QebElem.Num(c, a, "turns", 20), 1, 40);
+            if (c.Facts != null) return c.Note("av", amount, "turns", turns, "most", most, "damage", bite, "heal", mend);
             var list = c.Victims; int n = 0, eaten = 0, paired = 0;
             for (int i = 0; i < list.Count && i < 32; i++)
             {
@@ -211,7 +217,7 @@ namespace QudEvolutionBenchmark
                 if (rust != null)
                 {
                     int s = rust.Stacks; h.RemoveEffect(rust); eaten += s; n++;
-                    c.Strike(h, "Acid", 2 * s, c.Pen(0));
+                    c.Strike(h, "Acid", bite * s, c.Pen(0));
                     continue;
                 }
                 if (QebElem.Law(c) && !QebMechanics.Gate(c.Actor, QebElem.KAvTheft, h, 3)) continue;
@@ -223,9 +229,9 @@ namespace QudEvolutionBenchmark
             if (gain > 0)
             {
                 var old = QebMechShift.Find(c.Actor, c.Tech.Id, "AV"); int have = old == null ? 0 : old.Amount;
-                int now = Math.Min(6, have + gain);
+                int now = Math.Min(most, have + gain);
                 if (now > have) QebMechShift.Grant(c.Actor, c.Actor, c.Tech.Id, "{{Y|gilded}}", "AV", now, turns);
-                if (eaten > 0) QebVital.Heal(c.Actor, c.Actor, 3 * eaten);
+                if (eaten > 0) QebVital.Heal(c.Actor, c.Actor, mend * eaten);
             }
             if (n == 0 && c.AtomIndex == 0 && c.Phase == QebMechPhase.Cast) { c.Reason = NoRust; return -1; }
             return n;
@@ -248,13 +254,14 @@ namespace QudEvolutionBenchmark
         // =============================================================================================================
         static int Peace(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Actor == null && c.Facts == null) return 0;
             int turns = QebMx.Clamp(QebElem.Num(c, a, "peace_turns", 3), 1, 10), n = 0;
+            const int slow = 10; if (c.Facts != null) return c.Note("turns", turns, "slow", c.HinderAmount(slow), "slow_turns", c.HinderTurns(turns));
             var list = c.Victims;
             for (int i = 0; i < list.Count && n < 48; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h, true) || !c.Charge(QebCharge.Effects)) continue;
-                if (QebPeace.Grant(h, c.Actor, c.Tech.Id, turns)) { ApexCombat.Hinder(c.Actor, h, "Kirin's Peace", turns, move: 10); n++; }
+                if (QebPeace.Grant(h, c.Actor, c.Tech.Id, turns)) { ApexCombat.Hinder(c.Actor, h, "Kirin's Peace", turns, move: slow); n++; }
             }
             return n;
         }
@@ -266,11 +273,14 @@ namespace QudEvolutionBenchmark
         // =============================================================================================================
         static int Tide(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null || c.Origin == null || c.Policy == QebPolicy.Protective) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Facts == null && (c.Actor == null || c.Origin == null) || c.Policy == QebPolicy.Protective) return 0;
+            int push = QebMx.Clamp(QebElem.Num(c, a, "flood_push", 1), 1, 2), pull = QebMx.Clamp(QebElem.Num(c, a, "ebb_pull", 1), 1, 2), wet = QebMx.Clamp(QebElem.Num(c, a, "floodwater_turns", 6), 2, 20);
+            bool soaks = QebElem.Has(c, a, "soaked") || QebElem.Has(c, a, "soaked_stacks");
+            if (c.Facts != null) { if (soaks) QebElem.Inline(c, QebMx.Synth(a, 2, "afflict", "variant", "soaked")); return c.Note("push", push, "pull", pull, "turns", wet); }
             bool law = QebElem.Law(c), flood;
             if (law) flood = (c.Beat & 1) == 1;
             else { flood = c.Actor.GetIntProperty(QebElem.TideProp, 0) == 0; c.Actor.SetIntProperty(QebElem.TideProp, flood ? 1 : 0); }
-            int dist = QebMx.Clamp(flood ? QebElem.Num(c, a, "flood_push", 1) : QebElem.Num(c, a, "ebb_pull", 1), 1, 2), n = 0;
+            int dist = flood ? push : pull, n = 0;
             var list = c.Victims;
             for (int i = 0; i < list.Count && i < 32; i++)
             {
@@ -280,11 +290,11 @@ namespace QudEvolutionBenchmark
                 string dir = flood ? ApexCombat.Toward(c.Origin, hc) : ApexCombat.Toward(hc, c.Origin);
                 if (dir != null && QebWorld.Push(c.Actor, h, dir, 500, dist, c.Policy, ref c.Budget)) n++;
             }
-            if (QebElem.Has(c, a, "soaked") || QebElem.Has(c, a, "soaked_stacks")) n += QebElem.Inline(c, QebMx.Synth(a, 2, "afflict", "variant", "soaked"));
+            if (soaks) n += QebElem.Inline(c, QebMx.Synth(a, 2, "afflict", "variant", "soaked"));
             if (flood)
             {
                 string why = null; var at = list.Count > 0 && list[0] != null && list[0].CurrentCell != null ? list[0].CurrentCell : (c.Cursor ?? c.Origin);
-                n += QebElem.Water(c, "floodwater", at, 1, QebMx.Clamp(QebElem.Num(c, a, "floodwater_turns", 6), 2, 20), ref why);
+                n += QebElem.Water(c, "floodwater", at, 1, wet, ref why);
             }
             return n;
         }
@@ -298,8 +308,9 @@ namespace QudEvolutionBenchmark
         static readonly string[] pressureKeys = { "pressure_stacks", "pressure_per_beat", "indicted_pressure_per_beat", "hostile_pool_pressure", "well_pressure", "pressure" };
         static int Crush(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Actor == null && c.Facts == null) return 0;
             int lo, hi; QebMx.Range(c, QebElem.Src(c, a, "burst"), "burst", 8 + 3 * c.Stage, 14 + 4 * c.Stage, out lo, out hi);
+            if (c.Facts != null) c.Note("burst", c.Span(lo, hi));   // and the pressure below
             if (c.Phase == QebMechPhase.Reaction)
             {
                 int done = 0;
@@ -341,9 +352,11 @@ namespace QudEvolutionBenchmark
         // =============================================================================================================
         static int Interpose(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null || QebElem.Law(c)) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Actor == null && c.Facts == null || QebElem.Law(c)) return 0;
             int turns = QebMx.Clamp(QebElem.Num(c, a, "stance_turns", "turns", 10), 1, 30);
             int answers = QebMx.Clamp(QebElem.Num(c, a, "reactions", 3), 1, 6), radius = QebMx.Clamp(c.Radius > 0 ? c.Radius : QebElem.Num(c, a, "radius", 5), 1, 8);
+            var share = QebMx.Synth(a, 1, "redirect", "pct", QebElem.Str(c, a, "pct") ?? "50", "turns", QebElem.Str(c, a, "stance_turns") ?? QebElem.Str(c, a, "turns") ?? "10");
+            if (c.Facts != null) { QebElem.Inline(c, share); return c.Note("turns", turns, "answers", answers, "reach", radius); }
             // First answer now: beside the most injured ally (relocation rules).
             GameObject worst = null; int worstPct = 100; var fr = QebMx.Friends(c);
             for (int i = 0; i < fr.Count; i++)
@@ -355,7 +368,7 @@ namespace QudEvolutionBenchmark
             if (worst != null && worstPct < 100 && ApexGeo.Dist(c.Actor.CurrentCell, worst.CurrentCell) > 1)
                 if (QebInterposeStance.Beside(c, worst)) { answers--; n++; QebMechanics.Gate(c.Actor, QebElem.KInterpose, worst, 100000); }
             // Raw catalog strings (stage arrays stay stage-indexed inside the cached synthetic atom).
-            n += QebElem.Inline(c, QebMx.Synth(a, 1, "redirect", "pct", QebElem.Str(c, a, "pct") ?? "50", "turns", QebElem.Str(c, a, "stance_turns") ?? QebElem.Str(c, a, "turns") ?? "10"));
+            n += QebElem.Inline(c, share);
             if (answers > 0 && QebInterposeStance.Grant(c.Actor, c.Tech.Id, answers, radius, turns, c.Stage, c.Rank)) n++;
             return n > 0 ? n : 1;
         }

@@ -4,6 +4,13 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.4
+
+- **No human play-test.** Balance of Body Cultivation is calculated and checked by scripted runs, not played by people over a long game.
+- **Cultivators you have already met keep their old bodies.** Only Temple cultivators met for the first time temper their bodies.
+- **Some numbers in ability texts are typical values.** Dice, armour, resistances and realm differences still change each blow.
+- **Going back to 0.9.3.2** with a save of 0.9.4 is not supported.
+
 ## Version 0.9.3.2
 
 - **Going back to 0.9.3.1** with a save of 0.9.3.2 is not tested.

@@ -486,7 +486,7 @@ namespace XRL.World.Parts
                       .Append(law.Follow ? "it moves with you" : "anchored where cast").Append(law.Pierce ? "; its law passes through walls" : "; creatures need line of sight from its centre")
                       .Append("; ").Append(QebDomain.PolicyName(law.Policy[2])).Append('.');
                     if (!string.IsNullOrEmpty(law.Primitive)) sb.Append("\nPattern: ").Append(law.Primitive).Append(" roles inside, base ground everywhere else.");
-                    if (!string.IsNullOrEmpty(t.Effect)) sb.Append('\n').Append(t.Effect);
+                    if (!string.IsNullOrEmpty(t.Effect)) sb.Append('\n').Append(t.Mech != null ? QebAbilityText.Effect(t.Mech, t.Unlock, 0) : t.Effect);
                     if (t.MechError != null) sb.Append("\n(this Domain's mechanic row is disabled: ").Append(t.MechError).Append(')');
                     else if (t.Mech != null) sb.Append("\nLaw riders each beat: ").Append(QebMechOrgan.Riders(t.Mech)).Append('.');
                     if (!string.IsNullOrEmpty(law.Enhanced)) sb.Append("\nEnhanced: ").Append(law.Enhanced);

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using XRL;
 using XRL.Core;
@@ -61,6 +62,7 @@ namespace QudEvolutionBenchmark
 
         // C-COUNTER Reserve (absorb.intake): serialized int property, capped per call (cap) and at 200 overall.
         public const string ReserveKey = "qeb.mech.Reserve";
+        public const string Life = "Hitpoints";   // QebIntake.Row of an intake that heals its owner by what it took (mode="heal")
         public static int Reserve(GameObject o) { return o == null ? 0 : Math.Max(0, Math.Min(200, o.GetIntProperty(ReserveKey, 0))); }
         public static int ReserveAdd(GameObject o, int n, int cap)
         {
@@ -103,14 +105,14 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("heal", Heal, QebMechFlags.Beneficial);
-            QebMechanics.Register("drain", Drain, QebMechFlags.Harmful, null, DrainCheck);
-            QebMechanics.Register("hp-shift", HpShift, QebMechFlags.Beneficial | QebMechFlags.Harmful);
-            QebMechanics.Register("devour", Devour, QebMechFlags.Beneficial, null, DevourCheck);
-            QebMechanics.Register("absorb.intake", Intake, QebMechFlags.Beneficial | QebMechFlags.Harmful, null, IntakeCheck);
-            QebMechanics.Register("redirect", Redirect, QebMechFlags.Beneficial | QebMechFlags.Harmful);
-            QebMechanics.Register("retaliate", Retaliate, QebMechFlags.Beneficial);
-            QebMechanics.Register("blood-price", BloodPrice, QebMechFlags.Harmful, null, BloodCheck);
+            QebMechanics.Register("heal", Heal, QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("drain", Drain, QebMechFlags.Harmful | QebMechFlags.Notes, null, DrainCheck);
+            QebMechanics.Register("hp-shift", HpShift, QebMechFlags.Beneficial | QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("devour", Devour, QebMechFlags.Beneficial | QebMechFlags.Notes, null, DevourCheck);
+            QebMechanics.Register("absorb.intake", Intake, QebMechFlags.Beneficial | QebMechFlags.Harmful | QebMechFlags.Notes, null, IntakeCheck);
+            QebMechanics.Register("redirect", Redirect, QebMechFlags.Beneficial | QebMechFlags.Harmful | QebMechFlags.Notes, null, RedirectCheck);
+            QebMechanics.Register("retaliate", Retaliate, QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("blood-price", BloodPrice, QebMechFlags.Harmful | QebMechFlags.Notes, null, BloodCheck);
             QebMechanics.AddHook(QebMechHookKind.Evolve, OnEvolve);
         }
         // C-COUNTER: Reserve survives an evolution only into a lineage that uses absorb.intake.
@@ -135,6 +137,11 @@ namespace QudEvolutionBenchmark
         {
             var rp = c.Tech.Params; int cap = 0;
             for (int i = 0; i < HealCaps.Length; i++) if (rp.Has(HealCaps[i])) { cap = c.Scale(rp.At(HealCaps[i], c.Stage, 0)); break; }
+            if (c.Facts != null)
+            {
+                for (int i = 0; i < HealOfDealt.Length; i++) if (rp.Has(HealOfDealt[i])) return c.Note("share", QebMx.Clamp(rp.At(HealOfDealt[i], c.Stage, 0), 0, 100), "most", cap, "radius", QebMx.Clamp(rp.At("heal_radius", c.Stage, 5), 1, 12));
+                return rp.Has("heal_pct_of_recorded") ? c.Note("share", QebMx.Clamp(rp.At("heal_pct_of_recorded", c.Stage, 0), 0, 100), "most", cap) : 0;
+            }
             for (int i = 0; i < HealOfDealt.Length; i++)
             {
                 if (!rp.Has(HealOfDealt[i])) continue;
@@ -171,12 +178,13 @@ namespace QudEvolutionBenchmark
             if (c.Phase == QebMechPhase.Passive) return 0;
             // M7 (run mech-a7): "when the field expires they heal ..." (stasis+heal): the heal is the release of the hold
             // (QebStasisHold), so the rider adds nothing now. Before, it also healed its default amount at once.
-            if (c.AtomIndex > 0 && c.Tech.Params.Has("release_heal")) return 0;
+            if (c.AtomIndex > 0 && c.Tech.Params.Has("release_heal")) return c.Facts != null ? c.Note() : 0;
             if (c.AtomIndex > 0 && c.Phase == QebMechPhase.Cast && !OwnHeal(a)) return DerivedHeal(c);
             int pct = QebMx.Num(c, a, "pct", 0);
             int amount = c.Scale(QebMx.Num(c, a, "amount", QebMx.Num(c, a, "value", QebMx.Num(c, a, "heal", 4 + 2 * c.Stage))));
             int cap = QebMx.Num(c, a, "cap", 0), regen = QebMx.Num(c, a, "regen", 0), regenTurns = QebMx.Clamp(QebMx.Num(c, a, "regen_turns", 0), 0, 30);
             bool overflow = c.Flag(a, "overflow", false);
+            if (c.Facts != null) return c.Note("amount", pct > 0 ? 0 : cap > 0 ? Math.Min(cap, amount) : amount, "share", pct, "most", cap, "regen", regenTurns > 0 ? c.Scale(regen) : 0, "regen_turns", regen > 0 ? regenTurns : 0);
             int n = 0, targets = c.Tech.Geometry == QebMechGeo.Self && c.Radius == 0 ? 1 : c.Cap + 4; var list = QebMx.Friends(c);
             for (int i = 0; i < list.Count && n < targets; i++)
             {
@@ -190,7 +198,7 @@ namespace QudEvolutionBenchmark
         }
 
         // ---------------- drain ----------------
-        static readonly Dictionary<string, string[]> diceLists = new Dictionary<string, string[]>(StringComparer.Ordinal);
+        static readonly ConcurrentDictionary<string, string[]> diceLists = new ConcurrentDictionary<string, string[]>(StringComparer.Ordinal);
         static string Dice(QebMechContext c, QebMechAtom a, string def)
         {
             var p = (a ?? c.Atom).Params;
@@ -237,6 +245,7 @@ namespace QudEvolutionBenchmark
             if (rowDrain)
             {
                 int dur = QebMx.Clamp(c.Tech.Params.At("lifedrain.duration", c.Stage, 3), 1, 30), m = 0; string dice = Dice(c, a, "1d4");
+                if (c.Facts != null) return c.Note("turns", dur, "per_turn", QebTps.Spread(dice, c.Rank, c.Stage));
                 var hit = c.Struck.Count > 0 || c.Dealt > 0 ? c.Struck : c.Victims;
                 for (int i = 0; i < hit.Count; i++)
                 {
@@ -246,16 +255,17 @@ namespace QudEvolutionBenchmark
                 }
                 return m;
             }
-            if (bare && c.Dealt <= 0) return 0;
+            if (bare && c.Dealt <= 0 && c.Facts == null) return 0;
             // M7e: a drink row states its heal per cell and no share of damage (draconic jiao.demonic support).
-            if (bare && !c.Tech.Params.Has("drain_pct") && c.Tech.Params.Has("heal_per_cell")) return 0;
+            if (bare && !c.Tech.Params.Has("drain_pct") && c.Tech.Params.Has("heal_per_cell")) return c.Facts != null ? c.Note() : 0;
             if (mode == "thread")
             {
                 // lattice.demonic support: the lattice itself drains for a while (QebLattice.Pulse); nothing is struck now.
                 if (LawPhase(c) || c.Phase == QebMechPhase.Reaction) return 0;
+                int turns = QebMx.Clamp(QebMx.Num(c, a, "duration_by_rank", QebMx.Num(c, a, "duration", 8)), 1, 20); string hunger = c.Stage >= 5 ? "1d8+4" : c.Stage == 4 ? "1d6+3" : "1d4+2";
+                if (c.Facts != null) return c.Note("turns", turns, "per_turn", QebTps.Spread(hunger, c.Rank, c.Stage));
                 if (QebLattice.JewelsOf(c.Actor) == 0) { if (a.Index == 0) { c.Reason = "your lattice holds no jewel to salt."; return -1; } return 0; }
-                int turns = QebMx.Clamp(QebMx.Num(c, a, "duration_by_rank", QebMx.Num(c, a, "duration", 8)), 1, 20);
-                if (!QebLattice.Salt(c.Actor, turns, c.Rank, c.Stage >= 5 ? "1d8+4" : c.Stage == 4 ? "1d6+3" : "1d4+2")) return 0;
+                if (!QebLattice.Salt(c.Actor, turns, c.Rank, hunger)) return 0;
                 if (c.AtomIndex == 0) c.Message = c.Label + ": your threads hunger for " + turns + " turns.";
                 return 1;
             }
@@ -266,6 +276,7 @@ namespace QudEvolutionBenchmark
             {
                 int dur = QebMx.Clamp(QebMx.Num(c, a, "duration", QebMx.Num(c, a, "life_drain.Duration", QebMx.Num(c, a, "lifedrain_duration", 4 + c.Stage))), 1, 30);
                 string dpr = Dice(c, a, "1d" + (2 + 2 * Math.Min(3, c.Stage / 2)));
+                if (c.Facts != null) return c.Note("turns", dur, "per_turn", QebTps.Spread(dpr, c.Rank, c.Stage), "dc", QebMx.Dc(c, a, null, 14 + c.Stage));
                 // M7e (run mech-a12, kirin verdant.demonic support): "Every Seeded or Entwined hostile" drained all seven.
                 string only = c.Tech.Params.Str("targets"); bool rooted = only != null && only.IndexOf("Seeded", StringComparison.OrdinalIgnoreCase) >= 0;
                 for (int i = 0; i < list.Count; i++)
@@ -283,8 +294,10 @@ namespace QudEvolutionBenchmark
             {
                 // The law kernel already dealt this beat's damage: a fixed per-victim draught instead (no second packet).
                 int per = Math.Max(1, QebMx.Num(c, a, "drain_per_hit", 1 + c.Stage / 2));
+                if (c.Facts != null) return c.Note("heal", healCap > 0 ? Math.Min(healCap, per) : per, "most", healCap);
                 for (int i = 0; i < list.Count; i++) if (QebVital.Drainable(list[i])) { gained += per; n++; }
             }
+            else if (c.AtomIndex > 0 && c.Facts != null && a.Params.Str("mode", null) != "strike") return c.Note("share", pct, "most", healCap);
             else if (c.AtomIndex > 0 && c.Dealt > 0)
             {
                 gained = c.Dealt * pct / 100;   // heal a pct of damage actually dealt this cast (after AV and resistance)
@@ -294,6 +307,7 @@ namespace QudEvolutionBenchmark
             else
             {
                 int lo, hi; QebMx.Range(c, a, "damage", 2 + c.Stage, 5 + 2 * c.Stage, out lo, out hi);
+                if (c.Facts != null) return c.Note("damage", c.Span(lo, hi), "share", pct, "most", healCap);
                 string type = c.DamageType(a); int pen = c.Pen(QebMx.Num(c, a, "pen", 4)), cap = c.Cap;
                 for (int i = 0; i < list.Count && n < cap; i++)
                 {
@@ -313,6 +327,7 @@ namespace QudEvolutionBenchmark
             string variant = c.Str(a, "variant", "fed");
             int pct = QebMx.Num(c, a, "max_hp_delta", variant == "frostbite" ? -2 : variant == "engorged" ? 4 : 5);
             int stacks = QebMx.Clamp(QebMx.Num(c, a, "stacks", 1), 1, 10), max = QebMx.Clamp(QebMx.Num(c, a, "max_stacks", variant == "fed" ? 5 : 8), 1, 20);
+            if (c.Facts != null) return c.Note("hp", pct, "stacks", stacks, "most", max, "turns", c.Phase == QebMechPhase.Passive ? 0 : QebMx.Clamp(QebMx.Num(c, a, "turns", 20), 1, 200));
             if (c.Phase == QebMechPhase.Passive)
                 return QebMechHpShift.Grant(c.Actor, c.Actor, c.Tech.Id, variant, pct, variant == "fed" ? 0 : stacks, max, 0) ? 1 : 0;   // fed reads the Fed counter
             int turns = QebMx.Clamp(QebMx.Num(c, a, "turns", 20), 1, 200), n = 0;
@@ -349,7 +364,7 @@ namespace QudEvolutionBenchmark
         {
             if (a.Index != 0) return null;
             string src = c.Str(a, "source", "corpse");
-            if (c.Str(a, "mode", null) == "spend") { string row = c.Str(a, "row", "Fed"); return QebMechanics.CounterGet(c.Actor, row) > 0 ? null : "you hold no " + row + " to spend."; }
+            if (c.Str(a, "mode", null) == "spend") { string row = c.Str(a, "row", "Fed"); return QebMechanics.CounterGet(c.Actor, row) <= 0 ? "you hold no " + row + " to spend." : c.Actor.GetStat("Hitpoints").Penalty <= 0 && c.Str(a, "execute_threshold", null) == null ? "you are whole; keep what you hold." : null; }
             if (src.IndexOf("corpse", StringComparison.Ordinal) < 0) return null;
             int n = CorpsesNear(c.Actor, corpses, 1); corpses.Clear();
             if (n > 0) return null;
@@ -363,13 +378,18 @@ namespace QudEvolutionBenchmark
             if (c.Phase == QebMechPhase.Passive) return 0;
             string src = c.Str(a, "source", "corpse"), reward = c.Str(a, "reward", "heal"), mode = c.Str(a, "mode", null);
             int heal = c.Scale(QebMx.Num(c, a, "heal_per_corpse", 4 + 2 * c.Stage));
+            int gain = a.Params.Has("kill_reward") && QebMechanics.CounterCap(c.Str(a, "kill_reward", null)) > 0 ? Math.Max(1, QebMx.Num(c, a, "amount", 1)) : 0;   // of the row, for each kill
+            if (c.Facts != null)
+                return mode == "spend" ? c.Note("spend", QebMx.Clamp(QebMx.Num(c, a, "max_stacks_spent", 2), 1, 10), "share", QebMx.Num(c, a, "heal_pct_max_hp_per_stack", 6), "threshold", QebMx.Num(c, a, "execute_threshold", 0))
+                    : c.Note("heal", heal, "corpses", src.IndexOf("corpse", StringComparison.Ordinal) >= 0 ? QebMx.Clamp(QebMx.Num(c, a, "corpse_cap", QebMx.Num(c, a, "corpses", 1)), 1, 6) : 0, "gain", gain, "most", gain > 0 ? QebMechanics.CounterCap(c.Str(a, "kill_reward", null)) : 0);
             if (mode == "spend")
             {
                 string row = c.Str(a, "row", "Fed"); int have = QebMechanics.CounterGet(c.Actor, row);
                 int spend = Math.Min(have, QebMx.Clamp(QebMx.Num(c, a, "max_stacks_spent", 2), 1, 10)); if (spend <= 0) return a.Index == 0 ? -1 : 0;
-                QebMechanics.CounterAdd(c.Actor, row, -spend);
-                QebVital.Heal(c.Actor, c.Actor, QebVital.MaxHP(c.Actor) * QebMx.Num(c, a, "heal_pct_max_hp_per_stack", 6) * spend / 100);
-                int threshold = QebMx.Num(c, a, "execute_threshold", 0);
+                int threshold = QebMx.Num(c, a, "execute_threshold", 0), each = Math.Max(1, QebVital.MaxHP(c.Actor) * QebMx.Num(c, a, "heal_pct_max_hp_per_stack", 6) / 100);
+                if (threshold <= 0) spend = Math.Min(spend, (c.Actor.GetStat("Hitpoints").Penalty + each - 1) / each);   // only as many as the wounds can take
+                if (spend <= 0) return a.Index == 0 ? -1 : 0;
+                QebMechanics.CounterAdd(c.Actor, row, -spend); QebVital.Heal(c.Actor, c.Actor, QebVital.MaxHP(c.Actor) * QebMx.Num(c, a, "heal_pct_max_hp_per_stack", 6) * spend / 100);
                 if (threshold > 0)
                 {
                     var exec = QebMx.Synth(a, 0, "execute", "threshold_pct", threshold.ToString());
@@ -397,7 +417,7 @@ namespace QudEvolutionBenchmark
             if (src.IndexOf("kill", StringComparison.Ordinal) >= 0)
             {
                 QebLedger.KillsSince(c.Actor, XRLCore.CurrentTurn - 1, kills);
-                for (int i = 0; i < kills.Count; i++) if (QebMechanics.Gate(c.Actor, QebMechanics.KSpawn, kills[i], 100000, 0xDE)) { done++; Reward(c, a, reward, heal); }
+                for (int i = 0; i < kills.Count; i++) if (QebMechanics.Gate(c.Actor, QebMechanics.KSpawn, kills[i], 100000, 0xDE)) { done++; Reward(c, a, c.Str(a, "kill_reward", reward), heal); }
                 kills.Clear();
             }
             if (done == 0 && a.Index == 0 && c.Phase == QebMechPhase.Cast) { c.Reason = "there is nothing to devour within reach."; return -1; }
@@ -414,6 +434,7 @@ namespace QudEvolutionBenchmark
         static string IntakeCheck(QebMechContext c, QebMechAtom a, Cell cursor)
         {
             if (a.Index != 0 || c.Str(a, "mode", "reserve") != "spend") return null;
+            foreach (var x in c.Tech.Atoms) if (x.Id == "annihilate" && x.Params.Str("mode") == "stack") return null;   // v0.9.4: a row whose own blow lands beside the Reserve needs none
             return QebVital.Reserve(c.Actor) > 0 ? null : "your reserve is empty.";
         }
         static int Intake(QebMechContext c, QebMechAtom a)
@@ -423,6 +444,7 @@ namespace QudEvolutionBenchmark
             if (mode == "spend")
             {
                 if (c.Phase == QebMechPhase.Passive) return 0;
+                if (c.Facts != null) return c.Note("spend", QebMx.Num(c, a, "reserve_spend_max", cap), "per_target", QebMx.Num(c, a, "reserve_bonus_cap_per_target", QebMx.Num(c, a, "reserve_spend_max", cap)), "share", QebMx.Clamp(QebMx.Num(c, a, "ally_heal_pct", 100), 0, 100), "ally_share", QebMx.Clamp(QebMx.Pct(c, a, "ally_heal_fraction_of_spent", 0), 0, 100));
                 int have = QebVital.Reserve(c.Actor); if (have <= 0) return 0;
                 int spend = Math.Min(have, Math.Max(1, QebMx.Num(c, a, "reserve_spend_max", have)));
                 int per = Math.Max(1, QebMx.Num(c, a, "reserve_bonus_cap_per_target", spend)), n = 0, used = 0;
@@ -435,12 +457,16 @@ namespace QudEvolutionBenchmark
                     if (c.Strike(h, type, amt, pen, QebWorld.FamRetaliate) > 0) n++;   // G-DEPTH family 2
                     used += amt;
                 }
+                // v0.9.4 (void vessel.holy signature): allies in the shape heal for a share of what the blow spent.
+                int share = n > 0 ? QebMx.Clamp(QebMx.Pct(c, a, "ally_heal_fraction_of_spent", 0), 0, 100) : 0;
+                if (share > 0) for (int i = 0; i < c.Friends.Count; i++) if (c.Friends[i] != c.Actor && QebMx.Help(c, c.Friends[i])) QebVital.Heal(c.Actor, c.Friends[i], used * share / 100);
                 if (n == 0)
                 {
                     int healPct = QebMx.Clamp(QebMx.Num(c, a, "ally_heal_pct", 100), 0, 100);
                     var fr = QebMx.Friends(c);
                     for (int i = 0; i < fr.Count && used < spend; i++) { if (!QebMx.Help(c, fr[i])) continue; int got = QebVital.Heal(c.Actor, fr[i], (spend - used) * healPct / 100); if (got > 0) { used += got; n++; } }
                 }
+                if (used == 0 && c.Phase == QebMechPhase.Cast) return 0;   // v0.9.4: nobody was struck or healed, nothing is poured out
                 QebVital.ReserveAdd(c.Actor, -Math.Max(used, Math.Min(have, spend)), cap);
                 return n;
             }
@@ -450,8 +476,10 @@ namespace QudEvolutionBenchmark
             int turns = c.Phase == QebMechPhase.Passive ? 0 : QebMx.Clamp(QebMx.Num(c, a, "turns", QebMx.Num(c, a, "duration_turns", QebMx.Num(c, a, "absorb_turns", 6))), 1, 100);
             string families = c.Str(a, "types", c.Str(a, "families", null));
             if (families == null && c.Str(a, "electric_absorb_pct", null) != null) families = "Electric";
-            string row = mode == "convert" ? c.Str(a, "row", c.Str(a, "counter", a.Params.Has("hoard_per_absorbed") ? "Hoard" : "StormCharge")) : null;
+            string row = mode == "convert" ? c.Str(a, "row", c.Str(a, "counter", a.Params.Has("hoard_per_absorbed") ? "Hoard" : "StormCharge")) : mode == "heal" ? QebVital.Life : null;
             int ratio = mode == "convert" ? QebMx.Clamp(QebMx.Num(c, a, "ratio", row == "Hoard" ? 5 : 3), 1, 20) : 1;
+            if (c.Facts != null && a.Params.Has("siphon_damage")) c.Note("siphon", c.Scale(a.Params.At("siphon_damage", c.Stage, 0)), "siphon_reach", QebMx.Clamp(a.Params.At("siphon_range", c.Stage, 4), 1, 8), "siphon_gain", Math.Max(1, a.Params.At("charge_per_siphon", c.Stage, 1)));
+            if (c.Facts != null) return c.Note("share", pct, "per_hit", perPacket, "hits", packets, "most", cap, "turns", turns, "ratio", ratio);
             int n2 = 0;
             if (QebIntake.Grant(c.Actor, c.Actor, c.Tech.Id, c.Actor.ID, pct, perPacket, packets, cap, families, row, ratio, turns)) n2++;
             if (mode == "link" && c.Phase != QebMechPhase.Passive)
@@ -467,6 +495,11 @@ namespace QudEvolutionBenchmark
         }
 
         // ---------------- redirect ----------------
+        static string RedirectCheck(QebMechContext c, QebMechAtom a, Cell cursor)
+        {
+            if (a.Index != 0 || c.Str(a, "mode", null) != "interpose") return null;
+            int n = QebMechanics.SpawnLive(c.Actor, kills); kills.Clear(); return n > 0 ? null : "you have no drone to stand between.";
+        }
         static int Redirect(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
@@ -474,6 +507,7 @@ namespace QudEvolutionBenchmark
             int pct = QebMx.Clamp(QebMx.Pct(c, a, "pct", QebMx.Pct(c, a, "redirect_fraction", QebMx.Pct(c, a, "redirect_pct", QebMx.Pct(c, a, "transfer_pct_by_rank", QebMx.Pct(c, a, "redirect_base", 40))))), 5, 90);
             int turns = QebMx.Clamp(QebMx.Num(c, a, "turns", QebMx.Num(c, a, "duration_turns", QebMx.Num(c, a, "duration", 6))), 1, 50);
             int range = QebMx.Clamp(QebMx.Num(c, a, "link_range", Math.Max(3, c.Range + 2)), 1, 20), n = 0;
+            if (c.Facts != null) return c.Note("share", pct, "turns", turns, "reach", range);
             if (mode == "spread" || mode == "burden")
             {
                 // Harmful: the caster's incoming damage is shared out among bound hostiles (spread) or one marked hostile.
@@ -485,7 +519,7 @@ namespace QudEvolutionBenchmark
             var fr = QebMx.Friends(c);
             for (int i = 0; i < fr.Count && n < c.Cap + 4; i++)
             {
-                var f = fr[i]; if (f == c.Actor || !QebMx.Help(c, f) || !c.Charge(QebCharge.Effects)) continue;
+                var f = fr[i]; if ((mode == "interpose" ? QebSpawnFactory.IsOwn(c.Actor, f) : f == c.Actor) || !QebMx.Help(c, f) || !c.Charge(QebCharge.Effects)) continue;   // drones stand before their maker too, never before each other
                 if (QebRedirect.Grant(f, c.Actor, c.Tech.Id, mode, pct, range, c.Actor.ID, turns, QebPolicy.Precise)) n++;
             }
             return n;
@@ -500,6 +534,7 @@ namespace QudEvolutionBenchmark
             string type = c.Str(a, "mode", null) == "sever" || c.Str(a, "ignore_av", null) != null ? "Shear" : c.DamageType(a);
             int per = QebMx.Clamp(QebMx.Num(c, a, "reactions_per_beat", 4), 1, 12);
             int turns = c.Phase == QebMechPhase.Passive ? 0 : QebMx.Clamp(QebMx.Num(c, a, "turns", 5 + c.Stage), 1, 60);
+            if (c.Facts != null) return c.Note("share", pct, "most", cap, "times", per, "turns", turns);
             if (c.Phase == QebMechPhase.Passive) return QebRetaliate.Grant(c.Actor, c.Actor, c.Tech.Id, pct, cap, melee, type, per, 0) ? 1 : 0;
             int n = 0, max = c.Tech.Geometry == QebMechGeo.Self && c.Radius == 0 ? 1 : c.Cap + 4; var fr = QebMx.Friends(c);
             for (int i = 0; i < fr.Count && n < max; i++)
@@ -514,20 +549,24 @@ namespace QudEvolutionBenchmark
         static string BloodCheck(QebMechContext c, QebMechAtom a, Cell cursor)
         {
             var hp = c.Actor == null ? null : c.Actor.GetStat("Hitpoints"); if (hp == null) return "you have no blood to pay.";
-            return (long)hp.Value * 10 < QebVital.MaxHP(c.Actor) ? "you are too wounded to pay the blood price." : null;   // disabled under 10% HP
+            if (!c.Actor.IsPlayer() && a.Index == 0 && hp.Value * 2L < QebVital.MaxHP(c.Actor)) return "too wounded for a creature to pay.";   // creatures reach for a support when hurt
+            return hp.Value <= 1 || (long)hp.Value * 10 < QebVital.MaxHP(c.Actor) ? "you are too wounded to pay the blood price." : null;   // disabled under 10% HP
         }
         static int BloodPrice(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
-            var hp = c.Actor.GetStat("Hitpoints"); if (hp == null || (long)hp.Value * 10 < QebVital.MaxHP(c.Actor)) { c.Reason = "you are too wounded to pay the blood price."; return a.Index == 0 ? -1 : 0; }
-            int pct = QebMx.Clamp(QebMx.Num(c, a, "hp_cost", QebMx.Num(c, a, "hp_cost_pct_current", QebMx.Num(c, a, "blood_price_pct_current_hp", 10))), 1, 50);
+            int pct = QebMx.Clamp(QebMx.Num(c, a, "hp_cost", QebMx.Num(c, a, "hp_cost_pct_current", QebMx.Num(c, a, "blood_price_pct_current_hp", 10))), 1, 50), bonus = QebMx.Clamp(QebMx.Num(c, a, "bonus", 200), 0, 400), n = 0;
+            // v0.9.4 (soul pressure.demonic support): the price buys a sharper mind: +2 Ego per point of attack bonus, and QebSoulModule leaves the target's Willpower out while it lasts.
+            int edge = QebMx.Clamp(QebMx.Num(c, a, "attack_bonus", 0), 0, 3), keen = QebMx.Clamp(QebMx.Num(c, a, "window_turns", 5), 1, 10);
+            if (c.Facts != null) return edge > 0 ? c.Note("price", pct, "ego", 2 * edge, "turns", keen) : c.Note("price", pct, "back", bonus);
+            var hp = c.Actor.GetStat("Hitpoints"); if (hp == null || hp.Value <= 1 || (long)hp.Value * 10 < QebVital.MaxHP(c.Actor)) { c.Reason = "you are too wounded to pay the blood price."; return a.Index == 0 ? -1 : 0; }
             int cost = Math.Min(hp.Value - 1, Math.Max(1, hp.Value * pct / 100)); if (cost <= 0) return 0;   // G-HP: never below 1 HP
             int paid;
             QebVital.SelfPay = true;
             try { paid = QebWorld.Strike(null, c.Actor, "Shear", cost, 0, c.Label, QebPolicy.Precise, ref c.Budget, QebWorld.FamRedirect); }
             finally { QebVital.SelfPay = false; }
             if (paid <= 0) return 0;
-            int bonus = QebMx.Clamp(QebMx.Num(c, a, "bonus", 200), 0, 400), n = 0;
+            if (edge > 0) return QebMechShift.Grant(c.Actor, c.Actor, QebSoulModule.Price, "{{r|marrow-keen}}", "Ego", 2 * edge, keen) ? 1 : 0;
             if (bonus > 0)
             {
                 var list = c.Victims; int targets = Math.Max(1, c.Cap);
@@ -582,7 +621,7 @@ namespace XRL.World.Effects
             }
             var e = new QebMechHpShift { Variant = variant ?? "fed", Pct = pct, Stacks = Math.Max(0, Math.Min(max, stacks)), Max = Math.Max(1, max) };
             e.Bind(caster, source, turns <= 0); if (turns > 0) e.Duration = turns;
-            e.DisplayName = variant == "frostbite" ? "{{C|frostbitten}}" : variant == "engorged" ? "{{r|engorged}}" : "{{G|fed}}";
+            e.DisplayName = variant == "frostbite" ? "{{C|frostbitten}}" : variant == "engorged" ? "{{r|engorged}}" : variant == "worn" ? "{{Y|clad in drowned wealth}}" : "{{G|fed}}";
             return h.ApplyEffect(e, caster);
         }
         public override int GetEffectType() { return Pct < 0 ? TYPE_GENERAL | TYPE_NEGATIVE | TYPE_REMOVABLE : TYPE_GENERAL; }
@@ -650,7 +689,7 @@ namespace XRL.World.Effects
             return f.ApplyEffect(e, caster);
         }
         public override int GetEffectType() { return TYPE_GENERAL; }
-        public override string GetDetails() { return "Draws in " + Pct + "% of " + (Families.Length > 0 ? Families + " " : "") + "damage (up to " + PerPacket + " a packet) into " + (Row.Length > 0 ? Row : "the reserve") + "."; }
+        public override string GetDetails() { return "Draws in " + Pct + "% of " + (Families.Length > 0 ? Families + " " : "") + "damage (up to " + PerPacket + " a packet) into " + (Row == QebVital.Life ? "its own life" : Row.Length > 0 ? Row : "the reserve") + "."; }
         GameObject Owner { get { if (OwnerID.Length == 0 || OwnerID == Object.ID) return Object; return LiveCaster; } }
         public override bool WantEvent(int ID, int cascade) { return ID == BeforeTookDamageEvent.ID || ID == BeforeBeginTakeActionEvent.ID || base.WantEvent(ID, cascade); }
         public override bool HandleEvent(BeforeTookDamageEvent E)
@@ -667,7 +706,8 @@ namespace XRL.World.Effects
                     if (take > 0)
                     {
                         d.Amount -= take; used++; LastAbsorb = now;
-                        if (Row.Length > 0) { Carry += take; int pts = Carry / Ratio; if (pts > 0) { Carry -= pts * Ratio; QudEvolutionBenchmark.QebMechanics.CounterAdd(owner, Row, pts); } }
+                        if (Row == QebVital.Life) QebVital.Heal(owner, owner, take);
+                        else if (Row.Length > 0) { Carry += take; int pts = Carry / Ratio; if (pts > 0) { Carry -= pts * Ratio; QudEvolutionBenchmark.QebMechanics.CounterAdd(owner, Row, pts); } }
                         else QebVital.ReserveAdd(owner, take, Cap);
                     }
                 }
@@ -676,11 +716,25 @@ namespace XRL.World.Effects
         }
         public override bool HandleEvent(BeforeBeginTakeActionEvent E)
         {
+            if (Duration > 0 && !Passive) Siphon();
             if (Row.Length == 0 && Object != null && (OwnerID.Length == 0 || OwnerID == Object.ID) && XRLCore.CurrentTurn - LastAbsorb >= 3)
             {
                 int r = QebVital.Reserve(Object); if (r > 0) QebVital.ReserveAdd(Object, -Math.Max(1, r / 10), Cap);
             }
             return base.HandleEvent(E);
+        }
+        // `siphon_damage` (draconic rain.demonic support, v0.9.4): on each of its turns the bearer draws lightning out of the nearest
+        // hostile in range and clear line; what really landed also adds to the row's counter.
+        void Siphon()
+        {
+            var o = Object; if (o == null || o.CurrentCell == null || CasterID != o.ID) return;
+            var t = QudEvolutionBenchmark.QebMechCatalog.Tech(Source); if (t == null || !t.Params.Has("siphon_damage")) return;
+            var law = XRL.World.Parts.Mutation.QebLawOrgan.Holding(o, Source); if (law == null) return; int stage = law.Stage;
+            var foe = XRL.World.Parts.QebSpawnPulse.Nearest(o, o, o.CurrentCell, QudEvolutionBenchmark.QebMx.Clamp(t.Params.At("siphon_range", stage, 4), 1, 8), true, QebPolicy.Discriminating); if (foe == null) return;
+            int amount = QudEvolutionBenchmark.QebMx.Scaled(QudEvolutionBenchmark.QebMechFamily.Support, stage, law.E, t.Params.At("siphon_damage", stage, 0)), dealt; var scope = QebScale.Enter(stage, law.E);
+            try { dealt = QebWorld.Strike(o, foe, "Electric", amount, 0, t.Name, QebPolicy.Discriminating, ref QudEvolutionBenchmark.QebMx.TickBudget()); }
+            finally { QebScale.Exit(scope); }
+            if (dealt > 0 && Row.Length > 0 && Row != QebVital.Life) QudEvolutionBenchmark.QebMechanics.CounterAdd(o, Row, Math.Max(1, t.Params.At("charge_per_siphon", stage, 1)));
         }
     }
 
@@ -729,7 +783,7 @@ namespace XRL.World.Effects
                 for (int i = 0; i < spawns.Count; i++) { var s = spawns[i]; if (s == Object || s == attacker || !ApexCombat.Alive(s)) continue; int dist = ApexGeo.Dist(s.CurrentCell, Object.CurrentCell); if (dist <= LinkRange && dist < best) { best = dist; to = s; } }
                 spawns.Clear();
             }
-            if (to == Object || to == attacker) return;
+            if (to == Object || to == attacker || (to == caster && Mode == "interpose")) return;   // no drone near: nobody steps in
             if (ApexGeo.Dist(to.CurrentCell, Object.CurrentCell) > LinkRange) { if (to == caster) Duration = 0; return; }   // the link breaks on distance
             int cut = QebWorld.Transfer(Object, null, to, Math.Min(d.Amount * Pct / 100, QebVital.BurdenRoom(to)), "the shared burden", QebPolicy.Precise);
             if (cut > 0) { d.Amount -= cut; QebVital.BurdenAdd(to, cut); }

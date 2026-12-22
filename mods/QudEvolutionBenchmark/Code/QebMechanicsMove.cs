@@ -232,10 +232,11 @@ namespace QudEvolutionBenchmark
         static readonly List<Cell> reserved = new List<Cell>(48);
         internal static int Fold(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Origin == null) return 0;
+            var actor = c.Actor; if (c.Facts == null && (actor == null || c.Origin == null)) return 0;
             if (LawPhase(c) || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;   // beat riders: the Domain's own movement rules, not a fold
-            if (c.Str(a, "mode", null) == "allies") return FoldAllies(c, a);
             int reach = FoldReach(c, a);
+            if (c.Facts != null) return c.Note("reach", reach);
+            if (c.Str(a, "mode", null) == "allies") return FoldAllies(c, a);
             string anchored = Anchored(actor); if (anchored != null) return Fail(c, anchored);
             Cell dest = FoldCursorDest(c, c.Cursor);
             // m5-fix (native probe D2): a self-centred row's cursor is the caster's own cell when aimed through
@@ -327,13 +328,14 @@ namespace QudEvolutionBenchmark
         }
         internal static int FoldOther(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Origin == null || LawPhase(c) || c.Phase == QebMechPhase.Passive) return 0;
+            var actor = c.Actor; if (c.Facts == null && (actor == null || c.Origin == null) || LawPhase(c) || c.Phase == QebMechPhase.Passive) return 0;
+            int radius = Math.Max(1, Math.Min(10, QebMechRead.First(c, a, OtherReachKeys, 3)));
+            if (c.Facts != null) { int slo, shi; QebMechRead.Range(c, a, "damage", out slo, out shi); return c.Note("reach", radius, "damage", c.Span(slo, shi), "dc", NoSave(c.Str(a, "save", null)) ? 0 : Dc(c, a)); }
             var t = c.Target ?? (c.Foes.Count > 0 ? c.Foes[0] : null);
             if (t == null || t == actor || !ApexCombat.Alive(t)) return Fail(c, "choose a creature.");
             var from = t.CurrentCell; bool hostile = !QebWorld.Ally(actor, t), hazardOk = c.Policy == QebPolicy.Indiscriminate;
             if (hostile && (QebWorld.Protected(t, false) || !Physics.IsMoveable(t, true) || (t.IsImportant() && c.Policy != QebPolicy.Precise)))
                 return Fail(c, "it cannot be moved.");
-            int radius = Math.Max(1, Math.Min(10, QebMechRead.First(c, a, OtherReachKeys, 3)));
             string mode = c.Str(a, "dest", null);
             Cell dest = null;
             if (c.Tech.Geometry == QebMechGeo.Pair && c.Second != null) dest = c.Second;
@@ -373,7 +375,7 @@ namespace QudEvolutionBenchmark
             if (kind == "drone" && !(QebSpawnFactory.IsOwn(actor, p) && QebSpawnFactory.Group(p) == "drones")) { why = "choose one of your own drones."; return null; }
             if (kind == "projection")
             {
-                bool own = (QebSpawnFactory.IsOwn(actor, p) && p.GetStringProperty(QebSpawnFactory.KindProp) == "projection")
+                bool own = (QebSpawnFactory.IsOwn(actor, p) && p.GetStringProperty(QebSoulModule.ProjProp) != null)
                     || string.Equals(p.GetStringProperty("qeb.projection.owner"), actor.ID, StringComparison.Ordinal);
                 if (!own) { why = "choose your own projection."; return null; }
                 if (actor.IsPlayer() && !actor.IsOriginalPlayerBody()) { why = "you are not in your own body."; return null; }   // G-ORIG
@@ -389,7 +391,8 @@ namespace QudEvolutionBenchmark
         }
         internal static int Swap(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Origin == null || LawPhase(c) || c.Phase == QebMechPhase.Passive) return 0;
+            var actor = c.Actor; if (c.Facts == null && (actor == null || c.Origin == null) || LawPhase(c) || c.Phase == QebMechPhase.Passive) return 0;
+            if (c.Facts != null) { int near = QebMechRead.Num(c, a, "range_by_rank", -1); return c.Note("reach", near > 0 ? near : c.Range, "cooldown", Math.Max(0, QebMechRead.Num(c, a, "cooldown_by_rank", -1))); }
             string why; var p = Partner(c, a, c.Cursor, out why); if (p == null) return Fail(c, why);
             bool involuntary = !QebWorld.Ally(actor, p) && !QebSpawnFactory.IsOwn(actor, p);
             why = Swap(c, actor, p, involuntary); if (why != null) return Fail(c, why);
@@ -503,7 +506,8 @@ namespace QudEvolutionBenchmark
         }
         internal static int Relocate(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Origin == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
+            var actor = c.Actor; if (c.Facts == null && (actor == null || c.Origin == null) || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
+            if (c.Facts != null) return c.Note("count", RelocCap(c, a), "dc", NoSave(c.Str(a, "save", null)) ? 0 : Dc(c, a));
             bool law = LawPhase(c); var centre = Centre(c, c.Cursor); if (centre == null) return 0;
             var src = c.Victims; order.Clear(); int cap = RelocCap(c, a);
             for (int i = 0; i < src.Count && order.Count < cap; i++) if (Movable(c, src[i])) order.Add(src[i]);
@@ -625,8 +629,9 @@ namespace QudEvolutionBenchmark
         }
         internal static int Leap(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; var o = c.Origin; if (actor == null || o == null || LawPhase(c) || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
+            var actor = c.Actor; var o = c.Origin; if (c.Facts == null && (actor == null || o == null) || LawPhase(c) || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
             string mode = LeapMode(c, a); int len = LeapLength(c, a), pct = 100;
+            if (c.Facts != null) { int dlo, dhi; QebMechRead.Range(c, a, "damage", out dlo, out dhi); return c.Note("cells", len, "damage", mode == "hop" ? new QebSpan(0, 0) : c.Span(dlo, dhi)); }
             if (mode == "dive" && !actor.IsFlying) { mode = "lunge"; len = 3; pct = 75; }   // ground fallback: lunge 3 cells, -25%
             var cursor = c.Cursor ?? o;
             if (mode == "hop")
@@ -669,6 +674,7 @@ namespace QudEvolutionBenchmark
                     }
             }
             else if (foe != null && here != null && foe.CurrentCell != null && ApexGeo.Dist(here, foe.CurrentCell) <= 1 && StrikeOne(c, a, foe, pct) > 0) n++;
+            if (n > 0) QebReserves.NoteBite(actor, c.Tech.Params.At("pearl_on_hit", c.Stage, 0));
             if (c.AtomIndex == 0) c.Message = c.Label + (n > 0 ? ": you strike " + n + "." : ": you lunge " + ApexGeo.Dist(o, here ?? o) + " cells.");
             return Math.Max(1, n);
         }
@@ -678,8 +684,9 @@ namespace QudEvolutionBenchmark
         static readonly string[] MoveKeys = { "move_cells", "lift_cells" };
         internal static int Lift(QebMechContext c, QebMechAtom a)
         {
-            var actor = c.Actor; if (actor == null || c.Origin == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
+            var actor = c.Actor; if (c.Facts == null && (actor == null || c.Origin == null) || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
             int turns = Math.Max(1, Math.Min(10, QebMechRead.First(c, a, LiftTurnKeys, 2))), move = Math.Max(0, Math.Min(10, QebMechRead.First(c, a, MoveKeys, 0)));
+            if (c.Facts != null) return c.Note("turns", turns, "cells", move);
             bool law = LawPhase(c); int n = 0;
             // Single-target rows (target / ally / pair): one creature, optionally carried up to move_cells.
             if (!law && (c.Tech.Geometry == QebMechGeo.Target || c.Tech.Geometry == QebMechGeo.Ally || c.Tech.Geometry == QebMechGeo.Pair || c.Tech.Geometry == QebMechGeo.Self))
@@ -728,12 +735,12 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("fold", QebMove.Fold, QebMechFlags.Moves | QebMechFlags.Beneficial, QebMove.FoldShape, QebMove.FoldRefusal);
-            QebMechanics.Register("fold-other", QebMove.FoldOther, QebMechFlags.Moves | QebMechFlags.Harmful);
-            QebMechanics.Register("swap", QebMove.Swap, QebMechFlags.Moves, null, QebMove.SwapRefusal);
-            QebMechanics.Register("relocate", QebMove.Relocate, QebMechFlags.Moves | QebMechFlags.Harmful, QebMove.RelocShape);
-            QebMechanics.Register("leap", QebMove.Leap, QebMechFlags.Moves | QebMechFlags.Harmful | QebMechFlags.Damage, QebMove.LeapShape, QebMove.LeapRefusal);
-            QebMechanics.Register("lift", QebMove.Lift, QebMechFlags.Moves | QebMechFlags.Beneficial);
+            QebMechanics.Register("fold", QebMove.Fold, QebMechFlags.Moves | QebMechFlags.Beneficial | QebMechFlags.Notes, QebMove.FoldShape, QebMove.FoldRefusal);
+            QebMechanics.Register("fold-other", QebMove.FoldOther, QebMechFlags.Moves | QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("swap", QebMove.Swap, QebMechFlags.Moves | QebMechFlags.Notes, null, QebMove.SwapRefusal);
+            QebMechanics.Register("relocate", QebMove.Relocate, QebMechFlags.Moves | QebMechFlags.Harmful | QebMechFlags.Notes, QebMove.RelocShape);
+            QebMechanics.Register("leap", QebMove.Leap, QebMechFlags.Moves | QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Notes, QebMove.LeapShape, QebMove.LeapRefusal);
+            QebMechanics.Register("lift", QebMove.Lift, QebMechFlags.Moves | QebMechFlags.Beneficial | QebMechFlags.Notes);
             QebMechanics.AddHook(QebMechHookKind.Evolve, QebMove.OnEvolve);
         }
     }

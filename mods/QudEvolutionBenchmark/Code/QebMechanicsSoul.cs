@@ -34,10 +34,10 @@ namespace QudEvolutionBenchmark
     {
         public void Register()
         {
-            QebMechanics.Register("soul-strike", SoulStrike, QebMechFlags.Harmful | QebMechFlags.Damage);
-            QebMechanics.Register("soul-rend", SoulRend, QebMechFlags.Harmful | QebMechFlags.Beneficial);
-            QebMechanics.Register("spirit-pressure", SpiritPressure, QebMechFlags.Harmful);
-            QebMechanics.Register("projection", Projection, QebMechFlags.Spawns | QebMechFlags.Harmful);
+            QebMechanics.Register("soul-strike", SoulStrike, QebMechFlags.Harmful | QebMechFlags.Damage | QebMechFlags.Notes);
+            QebMechanics.Register("soul-rend", SoulRend, QebMechFlags.Harmful | QebMechFlags.Beneficial | QebMechFlags.Notes);
+            QebMechanics.Register("spirit-pressure", SpiritPressure, QebMechFlags.Harmful | QebMechFlags.Notes);
+            QebMechanics.Register("projection", Projection, QebMechFlags.Spawns | QebMechFlags.Harmful | QebMechFlags.Notes);
             QebMechanics.AddHook(QebMechHookKind.Load, OnLoad);
         }
         static void OnLoad(GameObject o) { QebEchoWatch.ResetQueue(); PenClear(); }
@@ -59,9 +59,12 @@ namespace QudEvolutionBenchmark
             for (int i = 0; i < penCount; i++) if (penObj[i] == h) return penN[i];
             return 0;
         }
+        public const string Price = "qeb.soul.price";   // source of the Ego that a blood price bought
+        // The Willpower modifier a Soul packet meets; one that would weaken it does not count while a blood price lasts.
+        static int Will(QebMechContext c, GameObject h) { int m = h.StatMod("Willpower"); return m > 0 && QebMechShift.Find(c.Actor, Price, "Ego") != null ? 0 : m; }
         static int Pens(QebMechContext c, GameObject h, int max)
         {
-            int margin = QebMental.AttackBonus(c.Actor, c.Stage, c.Rank) - h.StatMod("Willpower");
+            int margin = QebMental.AttackBonus(c.Actor, c.Stage, c.Rank) - Will(c, h);
             return QebMx.Clamp(1 + margin / 3, 1, Math.Max(1, max));
         }
 
@@ -69,14 +72,20 @@ namespace QudEvolutionBenchmark
         static int SoulStrike(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
-            if (c.AtomIndex == 0) PenStart(c);
+            if (c.AtomIndex == 0 && c.Facts == null) PenStart(c);
             var list = c.AtomIndex == 0 ? c.Foes : c.Victims;
             int cap = c.AtomIndex == 0 ? (c.Tech.Geometry == QebMechGeo.Line && QebTps.Has(c, a, "pierce_targets") ? QebMx.Clamp(QebTps.Num(c, a, "pierce_targets", 1), 1, 8) : Math.Max(1, c.Cap)) : 64;
             string own = a.Params.Str("type"); string type = own != null && QebWorld.KnownType(own) ? own : "Soul";
             int maxPen = QebMx.Clamp(QebTps.Num(c, a, "max_pen", 2), 1, 5);
             string perPen = QebTps.Str(c, a, "per_pen"); if (QebTps.DiceAt(perPen) < 0) perPen = "1d6";
             bool hasBase = QebTps.Has(c, a, "base"); int baseAmt = hasBase ? QebTps.Num(c, a, "base", 2) : 0;
-            bool egoBonus = QebTps.Has(c, a, "ego_over_will_bonus");
+            bool egoBonus = QebTps.Has(c, a, "ego_over_will_bonus"); const string usual = "1d4+E/2";
+            if (c.Facts != null)
+            {
+                var each = QebTps.Spread(perPen, c.Rank, c.Stage); int sure = c.Scale(baseAmt); 
+                return hasBase ? c.Note("damage", new QebSpan(Math.Max(1, sure), sure + maxPen * each.High), "base", sure, "per_pen", each, "pens", maxPen, "hits", Math.Min(cap, c.Cap), "ego", egoBonus ? 20 : 0)
+                    : c.Note("damage", QebTps.AmountSpan(c, a, "damage", usual), "hits", Math.Min(cap, c.Cap), "ego", egoBonus ? 20 : 0);
+            }
             int n = 0;
             for (int i = 0; i < list.Count && n < cap; i++)
             {
@@ -86,9 +95,9 @@ namespace QudEvolutionBenchmark
                 {
                     amount = c.Scale(baseAmt);
                     for (int k = 0; k < pens; k++) amount += QebTps.Dice(perPen, c.Rank, c.Stage, 3);
-                    if (c.AtomIndex == 0 && QebMx.Single(c)) amount -= Math.Max(0, h.StatMod("Willpower"));   // starter text: minus the target's Willpower modifier
+                    if (c.AtomIndex == 0 && QebMx.Single(c)) amount -= Math.Max(0, Will(c, h));   // starter text: minus the target's Willpower modifier
                 }
-                else amount = QebTps.Amount(c, a, "damage", QebTps.Dice("1d4+E/2", c.Rank, c.Stage, 2));
+                else amount = QebTps.Amount(c, a, "damage", QebTps.Dice(usual, c.Rank, c.Stage, 2));
                 if (egoBonus) amount += QebMx.Clamp(c.Actor.Stat("Ego") - h.Stat("Willpower"), 0, 20);
                 amount = Math.Max(1, amount);
                 int dealt = c.Strike(h, type, amount, c.Pen(0));
@@ -111,6 +120,32 @@ namespace QudEvolutionBenchmark
             }
         }
 
+        // ---------------- gather (law.absorb resolver with `damage_per_3pct_rend`: soul rend's support, v0.9.4) ----------------
+        // One rended creature takes the dice once per 3% of rend it carries (at most 30%: ten times), scaled like any
+        // support; the caster heals a share of what really landed. A blow the mind resists leaves the rend where it is.
+        internal const int DeepestRend = 30;   // percent of max HP
+        internal static bool Gathers(QebMechContext c, QebMechAtom a) { return a.Index == 0 && c.Phase == QebMechPhase.Cast && a.Params.Has("damage_per_3pct_rend"); }
+        internal static string GatherCheck(QebMechContext c, QebMechAtom a, Cell cursor)
+        {
+            if (!Gathers(c, a) || cursor == null) return null;
+            foreach (var h in ApexCombat.Creatures(cursor, c.Actor)) if (QebMx.Harm(c, h) && QebTpsFx.Find<QebSoulRend>(h, null) != null) return null;
+            return "choose a creature that carries a soul-rend.";
+        }
+        internal static int Gather(QebMechContext c, QebMechAtom a)
+        {
+            GameObject h = null; QebSoulRend e = null; string dice = c.Str(a, "damage_per_3pct_rend", null); int share = QebMx.Clamp(QebMx.Pct(c, a, "heal_pct_of_dealt", 100), 0, 100);
+            if (c.Facts != null) { var die = QebTps.Spread(dice, c.Rank, c.Stage); return c.Note("full", c.Span(DeepestRend / 3 * die.Low, DeepestRend / 3 * die.High), "share", share); }
+            for (int i = 0; i < c.Foes.Count && e == null; i++) if (QebMx.Harm(c, c.Foes[i])) e = QebTpsFx.Find<QebSoulRend>(h = c.Foes[i], null);
+            if (e == null) { c.Reason = "choose a creature that carries a soul-rend."; return -1; }
+            int sum = 0;
+            for (int k = Math.Max(1, e.Pct / 3); k > 0; k--) sum += QebTps.Dice(dice, c.Rank, c.Stage, 3);
+            int dealt = c.Strike(h, "Soul", c.Scale(sum), 0);
+            if (dealt <= 0) { c.Message = c.Label + ": the mind holds its loose thread; the rend stays."; return 0; }
+            QebSoulRend.Clear(h);
+            int got = QebVital.Heal(c.Actor, c.Actor, dealt * share / 100);
+            c.Message = c.Label + ": " + dealt + " torn out, " + got + " healed."; return 1;
+        }
+
         // ---------------- soul-rend ----------------
         static int SoulRend(QebMechContext c, QebMechAtom a)
         {
@@ -119,6 +154,7 @@ namespace QudEvolutionBenchmark
             int n = 0;
             if (mode == "restore")
             {
+                if (c.Facts != null) return c.Note();
                 var friends = QebMx.Friends(c);
                 for (int i = 0; i < friends.Count; i++) { var f = friends[i]; if (QebMx.Help(c, f)) n += QebSoulRend.Clear(f); }
                 return n;
@@ -129,6 +165,7 @@ namespace QudEvolutionBenchmark
                 // Library steal: stat points from the target to the caster, at most 3 per stat, expiring together.
                 string stat = QebTps.Str(c, a, "stat", "Willpower"); if (!QebMechShift.Allowed(stat)) stat = "Willpower";
                 int amt = QebMx.Clamp(QebTps.Num(c, a, "steal", 2), 1, 3), turns = QebMx.Clamp(QebTps.Num(c, a, "turns", 10), 1, 60);
+                if (c.Facts != null) return c.Note("stolen", amt, "turns", turns);
                 string key = QebTps.Key(c, ".rend.steal");
                 for (int i = 0; i < list.Count; i++)
                 {
@@ -141,8 +178,9 @@ namespace QudEvolutionBenchmark
             }
             bool flat = QebTps.Has(c, a, "rend_pct_on_pen") && !QebTps.Has(c, a, "rend_pct_per_pen");
             int per = QebMx.Clamp(QebTps.Num(c, a, "rend_pct_per_pen", QebTps.Num(c, a, "rend_pct_on_pen", 3)), 1, 30);
-            int cap = QebMx.Clamp(QebTps.Num(c, a, "rend_cap_pct", 30), 1, 30);
+            int cap = QebMx.Clamp(QebTps.Num(c, a, "rend_cap_pct", DeepestRend), 1, DeepestRend);
             int t2 = QebMx.Clamp(QebTps.Num(c, a, "rend_duration", QebTps.Num(c, a, "turns", 20)), 1, 60);
+            if (c.Facts != null) return c.Note("share", per, "most", cap, "turns", t2);
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h) || h.GetStat("Hitpoints") == null) continue;
@@ -157,13 +195,14 @@ namespace QudEvolutionBenchmark
         static int SpiritPressure(QebMechContext c, QebMechAtom a)
         {
             if (c.Phase == QebMechPhase.Passive) return 0;
-            if (c.AtomIndex == 0) PenStart(c);
+            if (c.AtomIndex == 0 && c.Facts == null) PenStart(c);
             var list = c.AtomIndex == 0 ? c.Foes : c.Victims; int cap = c.AtomIndex == 0 ? Math.Max(1, c.Cap) : 64;
             int stacks = QebMx.Clamp(QebTps.Num(c, a, "pressed_stacks_on_pen", 0), 0, 3), pmax = QebMx.Clamp(QebTps.Num(c, a, "pressed_max", 3), 1, 5);
             int pturns = QebMx.Clamp(QebTps.Num(c, a, "pressed_turns", 4), 1, 10);
             string eff = QebTps.Str(c, a, "effect");
             bool forfeit = QebTps.Num(c, a, "forfeit_on_pen", 0) > 0 || (eff != null && eff.IndexOf("stall", StringComparison.OrdinalIgnoreCase) >= 0);
             bool dread = eff != null && eff.IndexOf("dread", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (c.Facts != null) return c.Note("stacks", stacks, "most", pmax, "turns", stacks > 0 ? pturns : 0);
             int n = 0, pressed = 0, tried = 0;
             for (int i = 0; i < list.Count && tried < cap; i++)
             {
@@ -206,7 +245,7 @@ namespace QudEvolutionBenchmark
         }
         static int Projection(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive || c.Actor == null) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Actor == null && c.Facts == null) return 0;
             string mode = a.Params.Str("mode", "double");
             int n = 0;
             if (mode == "bound-echo")
@@ -214,6 +253,7 @@ namespace QudEvolutionBenchmark
                 int window = QebMx.Clamp(QebTps.Num(c, a, "kill_window_turns", 3), 1, 10);
                 int turns = QebMx.Clamp(QebTps.Num(c, a, "echo_duration", 12), 1, 60);
                 int cap = QebMx.Clamp(QebTps.Num(c, a, "echo_cap", 2), 1, 3);
+                if (c.Facts != null) return c.Note("window", window, "turns", turns, "most", cap);
                 var list = c.AtomIndex == 0 ? c.Foes : c.Victims;
                 for (int i = 0; i < list.Count; i++)
                 {
@@ -228,6 +268,7 @@ namespace QudEvolutionBenchmark
             int cap2 = QebMx.Clamp(QebTps.Num(c, a, envoy ? "envoys_max" : "doubles_max", 1), 1, 3);
             int life = QebMx.Clamp(QebTps.Num(c, a, "duration", QebTps.Num(c, a, "double_duration", 10)), 1, 60);
             int pct = QebMx.Clamp(QebTps.Num(c, a, "double_hp_pct_of_caster_max", QebTps.Num(c, a, "hp_pct", 30)), 5, 100);
+            if (c.Facts != null) return c.Note("count", Math.Min(count, cap2), "most", cap2, "turns", life, "hp_share", pct);
             var hp = c.Actor.GetStat("Hitpoints"); int casterMax = hp == null ? 10 : Math.Max(1, hp.BaseValue);
             var center = c.Cursor ?? c.Origin; c.Cells.Clear();
             for (int k = 0; k < count; k++)
@@ -266,8 +307,8 @@ namespace XRL.World.Effects
         public static bool Add(GameObject h, GameObject caster, string source, int pct, int cap, int turns)
         {
             var e = Find<QebSoulRend>(h, null);
-            if (e != null) { e.Cap = Math.Max(1, Math.Min(30, cap)); e.Pct = Math.Min(e.Cap, e.Pct + pct); e.Duration = Math.Max(e.Duration, turns); e.Recompute(); return true; }
-            e = new QebSoulRend { Cap = Math.Max(1, Math.Min(30, cap)) }; e.Pct = Math.Min(e.Cap, Math.Max(1, pct));
+            if (e != null) { e.Cap = Math.Max(1, Math.Min(QebSoulModule.DeepestRend, cap)); e.Pct = Math.Min(e.Cap, e.Pct + pct); e.Duration = Math.Max(e.Duration, turns); e.Recompute(); return true; }
+            e = new QebSoulRend { Cap = Math.Max(1, Math.Min(QebSoulModule.DeepestRend, cap)) }; e.Pct = Math.Min(e.Cap, Math.Max(1, pct));
             e.Bind(caster, source, false); e.Duration = Math.Max(1, turns);
             return h.ApplyEffect(e, caster);
         }

@@ -146,6 +146,13 @@ namespace XRL.World.Parts.Mutation
                 return 0;
             }
         }
+        // The organ of o that carries this technique (null when it is gone): the stage and mastery an effect of o works with now.
+        internal static QebLawOrgan Holding(GameObject o, string techId)
+        {
+            var m = o == null ? null : o.GetPart<Mutations>(); if (m == null || techId == null) return null;
+            foreach (var x in m.MutationList) { var l = x as QebLawOrgan; if (l != null && l.Profile != null) foreach (var t in l.Profile.Techniques) if (t.Id == techId) return l; }
+            return null;
+        }
         // v0.5.0: E is the effective mastery (QebMastery.Effective, DL-03). G keeps the v0.4 additive term
         // min(4, E - 1) as the floor; the C-02 family curves (QebScale, SCALING.md) multiply on top of it, so E keeps
         // mattering past the old saturation at rank 5.
@@ -163,13 +170,14 @@ namespace XRL.World.Parts.Mutation
         static int UltimateReach(LawProfile p, bool assisted) { return assisted ? Math.Max(p.AssistReach, QebDomain.AssistedUltimateRadius) : Math.Max(p.UltReach, QebDomain.SoloUltimateRadius); }
 
         // ---------------- descriptions ----------------
-        public override string GetDescription() { return Describe(Profile, Stage); }
+        public override string GetDescription() { return Describe(Profile, Stage, ParentObject == null ? 0 : E); }
         public override string GetLevelText(int level)
         {
             int s = Stage, e = Math.Max(1, QebMastery.EffectiveAt(this, level, s)), g = Math.Min(4, e - 1);
-            return "Rank " + level + " (effective mastery " + e + ", stage " + s + "): signature +" + g + " then x" + QebScale.SignaturePct(s, e) + "%, +" + QebScale.TargetBonus(e) + " targets, +" + QebScale.ReachBonus(e) + " reach, +" + QebScale.PenBonus(e) + " penetration; support ward +" + 2 * g + " then x" + QebScale.WardPct(s, e) + "%; Domain beats +" + g + " then x" + QebScale.DomainPct(e) + "%, +" + QebScale.DomainBeats(e) + " beats, save DC +" + QebScale.DcBonus(e) + "; ultimate +" + 2 * g + " then x" + QebScale.UltimatePct(e) + "%; riders x" + QebScale.SeverityPct(s, e) + "% severity. Cooldowns and Domain geometry stay form-based.";
+            return "Rank " + level + " (effective mastery " + e + ", stage " + s + "): signature +" + g + " then x" + QebScale.SignaturePct(s, e) + "%, +" + QebScale.TargetBonus(e) + " targets, " + (Profile != null && Profile.Techniques[0].Mech != null ? "" : "+" + QebScale.ReachBonus(e) + " reach, ") + "+" + QebScale.PenBonus(e) + " penetration; support ward +" + 2 * g + " then x" + QebScale.WardPct(s, e) + "%; Domain beats +" + g + " then x" + QebScale.DomainPct(e) + "%, +" + QebScale.DomainBeats(e) + " beats, save DC +" + QebScale.DcBonus(e) + "; ultimate +" + 2 * g + " then x" + QebScale.UltimatePct(e) + "%; riders x" + QebScale.SeverityPct(s, e) + "% severity. Cooldowns and Domain geometry stay form-based.";
         }
-        public static string Describe(LawProfile p, int stage)
+        // e: the effective rank of the creature described; 0 = nobody's organ yet (a preview), base values.
+        public static string Describe(LawProfile p, int stage, int e = 0)
         {
             if (p == null) return "Cultivation law organ.";
             var lines = new List<string>();
@@ -177,7 +185,7 @@ namespace XRL.World.Parts.Mutation
             lines.Add(p.Name + " - " + kind + " (" + p.Primitive + " pattern, " + p.Damage.ToLower() + " damage, " + p.Save + " save" + (p.Grounded ? ", grounded" : "") + ").");
             lines.Add("Law: " + p.Law + ".");
             foreach (var t in p.Techniques)
-                lines.Add((stage >= t.Unlock ? "[unlocked] " : "[stage " + t.Unlock + "] ") + t.Name + " - " + Summary(p, t, stage));
+                lines.Add((stage >= t.Unlock ? "[unlocked] " : "[stage " + t.Unlock + "] ") + t.Name + " - " + Summary(p, t, stage, e));
             if (p.Ancestry != "") lines.Add("Ancestry: " + p.Ancestry + ".");
             lines.Add("Counterplay: " + p.Counterplay + ".");
             return string.Join("\n", lines);
@@ -186,25 +194,25 @@ namespace XRL.World.Parts.Mutation
         {
             return QebDomain.PolicyName(policy) + (terrain > 0 ? ", terrain tier " + terrain : "");
         }
-        static string Summary(LawProfile p, LawTechnique t, int stage)
+        static string Summary(LawProfile p, LawTechnique t, int stage, int e)
         {
             // M4b K-5: mechanic rows (new lineages only). Signature/support resolve through QebMechanics; Domain,
             // ultimate and passive keep the law kernel and add the mechanic riders to every beat/front.
             if (t.MechError != null) return "(this technique is disabled: " + t.MechError + ")";
-            if (t.Mech != null && (t.Slot == "s" || t.Slot == "p")) return QebMechanics.Describe(t.Mech, stage);
-            if (t.Mech != null && t.Slot != "toggle") return SummaryCore(p, t, stage) + " Law riders each " + (t.Slot == "d" ? "beat" : "front") + ": " + t.Mechanic + ".";
-            return SummaryCore(p, t, stage);
+            if (t.Mech != null && (t.Slot == "s" || t.Slot == "p")) return QebMechanics.Describe(t.Mech, stage, e);
+            if (t.Mech != null && t.Slot != "toggle") return SummaryCore(p, t, stage, e) + " Law riders each " + (t.Slot == "d" ? "beat" : "front") + ": " + t.Mechanic + "." + (QebAbilityText.Ticks(t.Mech, stage, e) == "" ? "" : " " + QebAbilityText.Ticks(t.Mech, stage, e));
+            return SummaryCore(p, t, stage, e);
         }
-        static string SummaryCore(LawProfile p, LawTechnique t, int stage)
+        static string SummaryCore(LawProfile p, LawTechnique t, int stage, int e)
         {
-            int s = Math.Max(2, Math.Min(5, stage)), tier = Math.Max(3, Math.Min(5, stage)); bool enh = stage >= 5;
+            int s = Math.Max(2, Math.Min(5, stage));
             switch (t.Slot)
             {
                 case "s": return "reach " + t.ByStage(t.Reach, s) + ", up to " + t.ByStage(t.Caps, s) + " creatures (" + Policy(p.Policy[0], 0) + "), " + t.ByStage(t.Low, s) + "-" + t.ByStage(t.High, s) + " " + p.Damage.ToLower() + (p.Holy ? "; marks judgment" : p.Demonic ? "; writes a debt" : "") + ". Energy " + t.Energy + ", cooldown " + t.Cooldown + ".";
                 case "p": return "ward " + t.ByStage(t.Pool, s) + " (" + p.Ward + ")" + (t.ByStage(t.Step, s) > 0 ? ", checked step up to " + t.ByStage(t.Step, s) : "") + (p.Holy ? "; shares half with one adjacent ally" : p.Demonic ? "; brands one adjacent foe" : "") + ". Cooldown " + t.Cooldown + ".";
                 case "d":
-                    int radius = QebDomain.Radius(tier, enh), cap = Math.Max(p.Tier(p.Caps, tier) + (enh ? ApexModes.EnhancedExtraTargets : 0), QebDomain.Cap(tier, enh)), beats = Math.Max(p.Tier(p.Beats, tier) + (enh ? ApexModes.EnhancedExtraBeats : 0), QebDomain.Beats(tier, enh));
-                    return "sovereign disc of radius " + radius + " centred on you (" + QebDomain.DiscArea(radius) + " cells; " + (p.Follow ? "it moves with you" : "anchored where you cast it") + (p.Pierce ? "; its law passes through walls" : "; creatures need line of sight from its centre") + "): " + p.Primitive + " pattern roles inside, base ground everywhere else (no safe cells). " + beats + " beats, up to " + cap + " creatures per beat (" + Policy(p.Policy[2], p.Terrain[2]) + "), " + p.Tier(p.Low, tier) + "-" + p.Tier(p.High, tier) + " per beat (base ground " + QebDomain.BodyPercent + "%), save DC " + p.SaveDC(tier) + ". Stage 4 adds the second role; stage 5 manifests Enhanced (radius " + QebDomain.EnhancedRadius + "). Cooldown " + string.Join("/", t.DomainCooldown) + ".";
+                    var d = p.DomainAt(stage, stage >= t.Unlock ? Math.Max(1, e) : 1); int radius = d.Radius, cap = d.Cap, beats = d.Beats;   // v0.9.4: the numbers of the cast itself
+                    return "sovereign disc of radius " + radius + " centred on you (" + QebDomain.DiscArea(radius) + " cells; " + (p.Follow ? "it moves with you" : "anchored where you cast it") + (p.Pierce ? "; its law passes through walls" : "; creatures need line of sight from its centre") + "): " + p.Primitive + " pattern roles inside, base ground everywhere else (no safe cells). " + beats + " beats, up to " + cap + " creatures per beat (" + Policy(p.Policy[2], p.Terrain[2]) + "), " + d.Low + "-" + d.High + " per beat (base ground " + QebDomain.BodyPercent + "%), save DC " + d.DC + ". Stage 4 adds the second role; stage 5 manifests Enhanced (radius " + QebDomain.EnhancedRadius + "). Cooldown " + string.Join("/", t.DomainCooldown) + ".";
                 case "u": return "three announced fronts, reach " + UltimateReach(p, false) + ", up to " + Math.Max(p.UltCap, QebDomain.SoloUltimateTargets) + " creatures (" + Policy(p.Policy[3], p.Terrain[3]) + "), " + p.UltLow + "-" + p.UltHigh + "; drawing a live Domain (consumed once): reach " + UltimateReach(p, true) + ", up to " + Math.Max(p.AssistCap, QebDomain.AssistedUltimateTargets) + " creatures, the whole territory joins, +" + p.AssistLow + "-" + p.AssistHigh + ". Each creature is struck once. Cooldown " + t.Cooldown + " / " + t.AssistCooldown + " assisted.";
                 default: return "passive Domain toggle, OFF by default: every " + p.PassiveInterval + " turns up to " + Math.Max(QebDomain.PassiveTargets, 2 * p.PassiveCap) + " hostile creatures (" + Policy(p.Policy[4], 0) + ") within a radius-" + Math.Max(QebDomain.PassiveRadius, p.PassiveReach) + " disc that follows you take " + p.PassiveLow + "-" + p.PassiveHigh + ". Suspended while a Domain or ultimate is active.";
             }
@@ -218,7 +226,7 @@ namespace XRL.World.Parts.Mutation
         }
         public override bool WantEvent(int ID, int cascade)
         {
-            return ID == CommandEvent.ID || ID == EndTurnEvent.ID || ID == TookDamageEvent.ID || ID == BeforeTookDamageEvent.ID || ID == AfterGameLoadedEvent.ID || base.WantEvent(ID, cascade);
+            return ID == CommandEvent.ID || ID == EndTurnEvent.ID || ID == TookDamageEvent.ID || ID == BeforeTookDamageEvent.ID || ID == AfterGameLoadedEvent.ID || ID == BeforeAbilityManagerOpenEvent.ID || base.WantEvent(ID, cascade);
         }
         public override bool Mutate(GameObject GO, int Level = 1)
         {
@@ -248,7 +256,7 @@ namespace XRL.World.Parts.Mutation
         public virtual void Sync(GameObject owner, bool settle)
         {
             owner = owner ?? ParentObject; var p = Profile; if (owner == null || p == null) return;
-            int stage = Stage; var abilities = owner.GetPart<ActivatedAbilities>();
+            int stage = Stage, e = E; var abilities = owner.GetPart<ActivatedAbilities>();
             for (int i = 0; i < 4; i++)
             {
                 var t = p.Techniques[i]; var id = Handle(i);
@@ -256,14 +264,14 @@ namespace XRL.World.Parts.Mutation
                 {
                     if (id == Guid.Empty || owner.GetActivatedAbility(id) == null)
                     {
-                        id = AddMyActivatedAbility(t.Name, p.Command(i), "Monster Evolution", Description: Summary(p, t, stage), Icon: "*", AffectedByWillpower: false, TickPerTurn: true, AIDisable: true, who: owner, UITileDefault: ConsoleLib.Console.Renderable.UITile(t.Icon));
+                        id = AddMyActivatedAbility(t.Name, p.Command(i), "Monster Evolution", Description: LawText(p, t, stage, e), Icon: "*", AffectedByWillpower: false, TickPerTurn: true, AIDisable: true, who: owner, UITileDefault: ConsoleLib.Console.Renderable.UITile(t.Icon));
                         SetHandle(i, id);
                         if (settle && id != Guid.Empty) CooldownMyActivatedAbility(id, Math.Min(10, t.Cooldown), owner);
                     }
                 }
                 else if (id != Guid.Empty) { RemoveMyActivatedAbility(ref id, owner); SetHandle(i, Guid.Empty); }
                 var kept = Handle(i) == Guid.Empty ? null : owner.GetActivatedAbility(Handle(i));
-                if (kept != null) kept.Description = Summary(p, t, stage);
+                if (kept != null) kept.Description = LawText(p, t, stage, e);
                 if (abilities != null && abilities.AbilityByGuid != null)
                 {
                     string cmd = p.Command(i); var keep = Handle(i);
@@ -272,6 +280,25 @@ namespace XRL.World.Parts.Mutation
             }
             SyncPassive(owner, stage);
         }
+        // v0.9.4: the stored ability descriptions carry the numbers of the present stage and effective rank. They are
+        // written again when either changes (looked at once per turn of the player) and before the Abilities screen opens.
+        [NonSerialized] int textBasis;   // 0 = not looked at yet
+        protected void RefreshTexts(GameObject owner, bool force)
+        {
+            if (owner == null) return; int stage = Stage, e = E, now = 100 * stage + e; if (!force && now == textBasis) return;
+            textBasis = now; WriteTexts(owner, stage, e);
+        }
+        protected virtual void WriteTexts(GameObject owner, int stage, int e)
+        {
+            var p = Profile; if (p == null) return;
+            for (int i = 0; i < 4; i++)
+            {
+                var id = Handle(i); var entry = id == Guid.Empty ? null : owner.GetActivatedAbility(id);
+                if (entry != null) entry.Description = LawText(p, p.Techniques[i], stage, e);
+            }
+        }
+        protected virtual string LawText(LawProfile p, LawTechnique t, int stage, int e) { return Summary(p, t, stage, e); }
+        public override bool HandleEvent(BeforeAbilityManagerOpenEvent E) { RefreshTexts(ParentObject, true); return base.HandleEvent(E); }
         public int HandleCount() { int n = 0; for (int i = 0; i < 4; i++) if (Handle(i) != Guid.Empty && ParentObject.GetActivatedAbility(Handle(i)) != null) n++; return n + (PassiveEntry() != null ? 1 : 0); }
 
         // ---------------- passive toggle (OFF by default) ----------------
@@ -312,12 +339,12 @@ namespace XRL.World.Parts.Mutation
             foreach (var extra in existing.Skip(1).ToList()) { var g = extra; RemoveMyActivatedAbility(ref g, owner); }
             var t = p.Techniques[4];
             if (keep == Guid.Empty)
-                keep = AddMyActivatedAbility(t.Name + " [" + (on ? "ON" : "OFF") + "]", cmd, "Monster Evolution", Description: Summary(p, t, stage), Icon: "*", Toggleable: true, DefaultToggleState: on,
+                keep = AddMyActivatedAbility(t.Name + " [" + (on ? "ON" : "OFF") + "]", cmd, "Monster Evolution", Description: LawText(p, t, stage, 0), Icon: "*", Toggleable: true, DefaultToggleState: on,
                     AffectedByWillpower: false, TickPerTurn: false, AIDisable: true, who: owner, UITileDefault: ConsoleLib.Console.Renderable.UITile(t.Icon, 'K', 'y'), UITileToggleOn: ConsoleLib.Console.Renderable.UITile(t.Icon, 'Y', 'W'));
             if (keep == Guid.Empty) return;
             passiveGuid = keep;
             var entry = owner.GetActivatedAbility(keep);
-            if (entry != null) { entry.Description = Summary(p, t, stage); if (entry.ToggleState != on) ToggleMyActivatedAbility(keep, owner, Silent: true, SetState: on); }
+            if (entry != null) { entry.Description = LawText(p, t, stage, 0); if (entry.ToggleState != on) ToggleMyActivatedAbility(keep, owner, Silent: true, SetState: on); }
             passiveLabel = null; UpdatePassiveLabel(owner);
         }
         void RemovePassive(GameObject owner)
@@ -543,9 +570,18 @@ namespace XRL.World.Parts.Mutation
             refusal = null; var o = ParentObject; var origin = o == null ? null : o.CurrentCell;
             if (origin == null || target == null || target.ParentZone != origin.ParentZone) { refusal = "no target"; return null; }
             var p = Profile;
+            var mech = slot < 2 ? p.Techniques[slot].Mech : null;
+            string aimed = mech == null ? null : mech.Params.Str("npc_aim");   // v0.9.4: "target": only a certain creature will do; "self": the own cell, but it can be refused. Every other support is cast on the own cell unasked
+            if (aimed != null)
+            {
+                var c = QebMechanics.Begin(o, mech, this, Stage, E, QebMechPhase.Cast, slot == 0 ? QebMechFamily.Signature : QebMechFamily.Support);
+                try { refusal = QebMechanics.Refusal(c, aimed == "self" ? origin : target); } finally { QebMechanics.End(c); }
+                if (refusal != null || aimed == "self") return null;
+                var one = new ApexShape(origin.ParentZone, 1); one.Add(target, ApexShape.Main); return one;
+            }
             if (slot == 0)
             {
-                if (p.Techniques[0].Mech != null) { refusal = null; var sh = new ApexShape(origin.ParentZone, 8); ApexGeo.Segment(sh, origin, target, ApexShape.Main); sh.Remove(origin); return sh; }
+                if (mech != null) { refusal = null; var sh = new ApexShape(origin.ParentZone, 8); ApexGeo.Segment(sh, origin, target, ApexShape.Main); sh.Remove(origin); return sh; }
                 refusal = SignatureRefusal(origin, target); return refusal != null ? null : SignatureShape(origin, target);
             }
             if (slot == 3)
@@ -662,7 +698,7 @@ namespace XRL.World.Parts.Mutation
             return null;
         }
         double DomainFacing(Cell anchor, Cell facing) { return facing == anchor ? DefaultFacing(ParentObject) : ApexGeo.Angle(anchor, facing); }
-        int DomainCap(int tier, bool enhanced) { var p = Profile; return Math.Max(p.Tier(p.Caps, tier) + (enhanced ? ApexModes.EnhancedExtraTargets : 0), QebDomain.Cap(tier, enhanced)); }
+        int DomainCap(int stage) { return Profile.DomainAt(stage, 1).Cap; }
         ApexShape DomainDisc(LawFrame frame, int radius, int stage)
         {
             var shape = ApexShape.Disc(frame.O, radius, Profile.Pierce);
@@ -737,7 +773,7 @@ namespace XRL.World.Parts.Mutation
             var o = ParentObject; var p = Profile; var t = p.Techniques[2]; var anchor = o.CurrentCell;
             int stage = Stage, tier = Math.Max(3, Math.Min(5, stage)); bool enhanced = stage >= 5; int radius = QebDomain.Radius(tier, enhanced);
             var q = new QebAreaRequest { Actor = o, Label = t.Name + ": choose the facing of its pattern (the disc is centred on you)", Range = 8, Visible = false, Facing = true,
-                Policy = p.Policy[2], Terrain = p.Terrain[2], Cap = DomainCap(tier, enhanced), Nearest = true, Law = p,
+                Policy = p.Policy[2], Terrain = p.Terrain[2], Cap = DomainCap(stage), Nearest = true, Law = p,
                 Build = cur => DomainDisc(new LawFrame(anchor, DomainFacing(anchor, cur), radius), radius, stage), Check = cur => DomainRefusal(anchor, cur) };
             q.Roles(QebCellClass.Guaranteed, QebCellClass.Guaranteed, QebCellClass.Guaranteed, QebCellClass.Secondary, QebCellClass.Secondary)
              .Notes("main pattern, every beat", stage >= 4 ? "second pattern, every beat (2 marks)" : "second pattern, every beat", "node, every beat at 125% (control rider: " + p.Save + " save)",
@@ -832,20 +868,14 @@ namespace XRL.World.Parts.Mutation
             var o = ParentObject; var p = Profile; var t = p.Techniques[2];
             var anchor = o.CurrentCell;
             var refusal = DomainRefusal(anchor, facing); if (refusal != null) return LawOutcome.Reject(refusal);
-            int stage = Stage, tier = Math.Max(3, Math.Min(5, stage)), e = E; bool enhanced = stage >= 5;
-            // C-02 (SCALING.md row 3): K2 already enlarged the disc/targets/beats by tier, so E adds a modest
-            // DomainPct on the beat roll, at most +3 beats and at most +3 save DC (no second stage multiplier).
-            int dpct = QebScale.DomainPct(e);
+            int stage = Stage; var d = p.DomainAt(stage, E); int tier = d.Tier; bool enhanced = d.Enhanced;
             var f = new LawField
             {
                 FieldId = Guid.NewGuid().ToString("N"), Owner = o, Zone = anchor.ParentZone, ZoneId = anchor.ParentZone.ZoneID, Anchor = anchor,
                 Facing = DomainFacing(anchor, facing), Tier = tier, Name = (enhanced ? "Enhanced " : "") + p.Name,
-                BeatsTotal = Math.Max(p.Tier(p.Beats, tier) + (enhanced ? ApexModes.EnhancedExtraBeats : 0), QebDomain.Beats(tier, enhanced)) + QebScale.DomainBeats(e),
-                Cap = DomainCap(tier, enhanced),
-                Low = ApexModes.Percent(p.Tier(p.Low, tier) + G, dpct), High = ApexModes.Percent(p.Tier(p.High, tier) + G, dpct), DC = p.SaveDC(tier) + QebScale.DcBonus(e), Enhanced = enhanced,
-                Radius = QebDomain.Radius(tier, enhanced), Policy = p.Policy[2], Terrain = p.Terrain[2], Pierce = p.Pierce, Follow = p.Follow, Source = QebDomainLedger.NewSource()
+                BeatsTotal = d.Beats, Cap = d.Cap, Low = d.Low, High = d.High, DC = d.DC, Enhanced = enhanced,
+                Radius = d.Radius, Policy = p.Policy[2], Terrain = p.Terrain[2], Pierce = p.Pierce, Follow = p.Follow, Source = QebDomainLedger.NewSource()
             };
-            if (enhanced) { f.Low = ApexModes.Percent(f.Low, ApexModes.EnhancedDamagePercent); f.High = ApexModes.Percent(f.High, ApexModes.EnhancedDamagePercent); }
             f.BeatsLeft = f.BeatsTotal; f.HitCap = f.BeatsTotal * f.Cap; f.TokensSeen = TokensGained; f.Budget = QebDomain.BeatBudget(f.Cap);
             f.Frame = new LawFrame(anchor, f.Facing, f.Radius);
             f.Shape = DomainDisc(f.Frame, f.Radius, stage);   // the same builder the AoE preview draws (K3)
@@ -894,8 +924,8 @@ namespace XRL.World.Parts.Mutation
                 if (role == ApexShape.Second && stage < 4) role = ApexShape.Main;
                 if (role == ApexShape.Cross && (stage < 5 || f.Beat % 2 == 1)) role = ApexShape.Body;   // delayed cross-role response, alternating beats
                 int amount = ApexCombat.Roll(f.Low, f.High);
-                if (role == ApexShape.Node || role == ApexShape.Cross) amount = amount * 5 / 4;
-                else if (role == ApexShape.Body) amount = Math.Max(1, ApexModes.Percent(amount, QebDomain.BodyPercent));
+                if (role == ApexShape.Node || role == ApexShape.Cross) amount = QebDomain.Crossing(amount);
+                else if (role == ApexShape.Body) amount = QebDomain.Ground(amount);
                 int spent = 0;
                 if (p.Holy && MarkOf(h) > 0) { spent = Spend(h); amount += amount * spent / 4; }       // sentence
                 else if (p.Demonic && MarkOf(h) > 0) { spent = Spend(h); amount += 3 * spent; }       // rupture
@@ -918,7 +948,7 @@ namespace XRL.World.Parts.Mutation
             if (p.Has("ward") || p.Holy)
             {
                 var party = QebDomain.Party(o, f.Shape, f.Census, 16, ApexShape.Bit(ApexShape.Body));
-                for (int i = 0, n = 0; i < party.Count && n < 4; i++) { var ally = party[i]; if (f.First(QebDomain.KRefuge, ally) && ApexCombat.Ward(o, ally, f.Name, p.Ward, ApexModes.Percent(3 + f.Tier, QebScale.DomainPct(e)), 2)) n++; }
+                for (int i = 0, n = 0; i < party.Count && n < 4; i++) { var ally = party[i]; if (f.First(QebDomain.KRefuge, ally) && ApexCombat.Ward(o, ally, f.Name, p.Ward, p.DomainAt(f.Tier, e).Refuge, QebDomain.RefugeTurns)) n++; }
             }
             if (f.Terrain > 0 && f.TerrainCells.Count > 0) QebDomain.TerrainPass(o, f.TerrainCells, ref f.TerrainCursor, f.Terrain, p.Damage, ApexCombat.Roll(f.Low, f.High), f.Policy, ref f.Budget);
             foreach (var t in f.Track.Values) if (t.Obj != null && t.Obj.CurrentCell != null && t.Obj.CurrentCell != t.Last) { t.Last = t.Obj.CurrentCell; t.Dx = t.Dy = 0; }
@@ -1284,7 +1314,7 @@ namespace XRL.World.Parts.Mutation
             }
         }
 
-        public override bool HandleEvent(EndTurnEvent E) { Tick(); return base.HandleEvent(E); }
+        public override bool HandleEvent(EndTurnEvent E) { Tick(); var o = ParentObject; if (o != null && o.IsPlayer()) RefreshTexts(o, false); return base.HandleEvent(E); }
         // One owner beat. Public for disposable engine fixtures.
         public void Tick()
         {

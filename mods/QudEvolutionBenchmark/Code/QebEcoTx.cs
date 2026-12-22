@@ -157,6 +157,7 @@ namespace QudEvolutionBenchmark
             {
                 if (actor == null || r == null) return Refuse(p, "No operation selected.");
                 if (!QebEco.Enabled()) return Refuse(p, "The Cultivation Economy option is turned off. Items, learned formulae and refinements you already have keep working.");
+                if (QebBodyCore.RecipeHidden(actor, r.Id)) return Refuse(p, QebBodyCore.Refusal(actor));
                 if (!QebEco.IsUnlocked(r.Unlock)) return Refuse(p, "You have not learned this formula yet. Study its jade slip (found in ruins and caves, or bought from an apothecary).");
                 int st = QebEco.Standing(actor);
                 if (st < r.Standing) return Refuse(p, "Your cultivation standing (" + st + ") is too low; this formula needs standing " + r.Standing + " (level " + (r.Standing * 6) + " or the matching Monster stage).");

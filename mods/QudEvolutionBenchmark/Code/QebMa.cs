@@ -68,9 +68,9 @@ namespace QudEvolutionBenchmark
         public static QebMartial Of(GameObject actor) { return actor == null || !QebCv.IsCultivator(actor) ? null : actor.RequirePart<QebMartial>(); }
         public static QebMartial Peek(GameObject actor) { return actor == null ? null : actor.GetPart<QebMartial>(); }
         public static bool Adjacent(GameObject a, GameObject b) { var ca = a == null ? null : a.CurrentCell; var cb = b == null ? null : b.CurrentCell; return ca != null && cb != null && ca.ParentZone == cb.ParentZone && ApexGeo.Dist(ca, cb) <= 1; }
-        public static bool GuardSlotBusy(GameObject o) { return o != null && (o.HasEffect<QebMaBarrier>() || o.HasEffect<QebMaStance>() || o.HasEffect<QebMaRiposte>()); }
+        public static bool GuardSlotBusy(GameObject o) { return o != null && (o.HasEffect<QebMaBarrier>() || o.HasEffect<QebMaStance>() || o.HasEffect<QebMaRiposte>() || o.GetEffect<QebBodyArt>() != null && o.GetEffect<QebBodyArt>().Kind == "bulwark"); }
         public static bool EvasionSlotBusy(GameObject o) { return o != null && (o.HasEffect<QebMaAfterimage>() || o.HasEffect<QebMaEvade>() || o.HasEffect<QebMaDeflect>()); }
-        static int Major(GameObject a) { var cv = a == null ? null : a.GetPart<QebCultivation>(); return cv == null ? 0 : cv.Major; }
+        static int Major(GameObject a) { var cv = a == null ? null : a.GetPart<QebCultivation>(); return cv == null ? 0 : cv.Major; }      // spiritual: what a technique asks for
 
         public static QebMaCtx Context(GameObject actor)
         {
@@ -285,7 +285,7 @@ namespace QudEvolutionBenchmark
         static string Label(QebMaTech t) { return t.Name; }
         static void Resolve(GameObject actor, QebMaPlan p, QebMaRun run)
         {
-            var t = p.Tech; var s = p.S; var f = t.Fam; var b = QebBudget.Beat(); int major = Major(actor); string src = actor.ID;
+            var t = p.Tech; var s = p.S; var f = t.Fam; var b = QebBudget.Beat(); int major = QebCv.MajorOf(actor); string src = actor.ID;      // only marks the effect it leaves: how the afterimage measures itself against an attacker, who counts the same way
             switch (f.Id)
             {
                 case "bolt": case "arc": case "pierce": case "burst": case "lash": case "afflict": case "rend":

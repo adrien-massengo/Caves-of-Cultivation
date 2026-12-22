@@ -27,8 +27,8 @@ python tools/build_release.py      # writes dist/<Folder>-<Version>.zip and dist
 | `QebCelestialFx-<version>.zip` | `QebCelestialFx/` | elemental shader animations (optional) |
 | `QebXuanhuanVisual-<version>.zip` | `QebXuanhuanVisual/` | Xuanhuan visual overhaul (optional) |
 
-For 0.6.1: `CavesOfCultivation-0.6.1.zip`, `QebXuanhuanVisual-0.6.1.zip` and `QebCelestialFx-0.5.4.zip`.
-The Celestial Effects archive is byte for byte the one published with 0.5.4 to 0.6.0 (same SHA-256).
+For 0.9.4: `CavesOfCultivation-0.9.4.zip`, `QebXuanhuanVisual-0.7.1.zip` and `QebCelestialFx-0.5.4.2.zip`.
+Both companion archives are byte for byte the ones published with 0.9.3.2 (same SHA-256).
 
 Each ZIP holds exactly one folder. Check the SHA-256 of a downloaded ZIP against `SHA256SUMS.txt` if you like
 (PowerShell: `Get-FileHash <file> -Algorithm SHA256`).
@@ -62,7 +62,7 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 1. Start Caves of Qud.
 2. **Options → Mods**: tick **Enable mods** and **Allow scripting mods** (the game warns that scripting mods may
    contain code; all three mods of this project are C# mods that the game compiles at start-up). Restart if asked.
-3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.9.3.2), and
+3. Open the **Mods** list from the main menu and enable *Caves of Cultivation* (the gameplay mod, version 0.9.4), and
    if you want them *QEB Celestial Effects* (0.5.4.2), *Qud Shader Library* and *QEB Xuanhuan Visual Overhaul* (0.7.1).
 4. Restart the game. If a mod shows a compile error, see "Troubleshooting".
 5. **New Game → Monster**, then choose a species.
@@ -99,6 +99,10 @@ disabled, the game skips `QebCelestialFx` only, and the gameplay mod falls back 
 Quit the game, back up your saves, delete the old `Mods/QudEvolutionBenchmark` folder (and the optional folders
 you update), and extract the new ZIPs. Never merge old and new files. Read the [CHANGELOG](CHANGELOG.md) for save
 notes before loading an existing Monster character.
+
+Updating to 0.9.4: replace `Mods/QudEvolutionBenchmark` with the 0.9.4 folder (the companions 0.7.1 and 0.5.4.2 are unchanged). Saves of
+0.9.3.2 and older load unchanged. To go back, restore the older folder and the backup of your saves; a save written by 0.9.4 is not meant
+to be opened with 0.9.3.2.
 
 Updating to 0.9.3.2: replace `Mods/QudEvolutionBenchmark` with the 0.9.3.2 folder and, if you use them, `Mods/QebXuanhuanVisual`
 with the 0.7.1 folder and `Mods/QebCelestialFx` with the 0.5.4.2 folder. Saves of 0.9.3.1 and older load unchanged. To go
