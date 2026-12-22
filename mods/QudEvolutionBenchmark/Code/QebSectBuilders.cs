@@ -30,7 +30,9 @@ namespace XRL.World.ZoneBuilders
             var sw = Stopwatch.StartNew();
             try
             {
-                var s = QebSects.Get(Sect); if (s == null || !QebSects.Enabled()) return true;
+                var s = QebSects.Get(Sect); if (s == null) return true;
+                if (!QebSects.Enabled()) { QebSects.SeatSkipped(s.Id, true); return true; }     // this zone is built only once: EnsureSeats finds the house another place
+                QebSects.SeatSkipped(s.Id, false);
                 var rows = QebSects.SeatRows; int H = rows.Count, W = rows[0].Length;
                 int ox = QebSects.SeatOriginX, oy = QebSects.SeatOriginY;
                 // clear the compound and a margin of open ground around it

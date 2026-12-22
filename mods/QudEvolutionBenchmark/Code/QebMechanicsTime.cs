@@ -189,21 +189,17 @@ namespace QudEvolutionBenchmark
             QebMechanics.Lock(o, GrantLock, GrantLockTurns);
             return after - before;
         }
-        sealed class SlowMark { public GameObject By; public long Until; }
-        static ConditionalWeakTable<GameObject, SlowMark> slows = new ConditionalWeakTable<GameObject, SlowMark>();
-        static readonly ConditionalWeakTable<GameObject, SlowMark>.CreateValueCallback makeSlow = MakeSlow;
-        static SlowMark MakeSlow(GameObject o) { return new SlowMark(); }
-        static XRLGame slowGame;
+        sealed class SlowMark { public int By; public long Until; }
+        static readonly QebPerCreature<SlowMark> slows = new QebPerCreature<SlowMark>();
         public static void NoteSlow(GameObject actor, GameObject target, int turns)
         {
             if (actor == null || target == null) return;
-            if (slowGame != The.Game) { slows = new ConditionalWeakTable<GameObject, SlowMark>(); slowGame = The.Game; }
-            var m = slows.GetValue(target, makeSlow); m.By = actor; m.Until = XRLCore.CurrentTurn + Math.Max(1, turns);
+            var m = slows.Of(target); m.By = actor.BaseID; m.Until = XRLCore.CurrentTurn + Math.Max(1, turns);
         }
         public static bool SlowedBy(GameObject actor, GameObject target)
         {
             SlowMark m;
-            return actor != null && target != null && slowGame == The.Game && slows.TryGetValue(target, out m) && m.By == actor && m.Until >= XRLCore.CurrentTurn && target.HasEffect<TimeDilatedIndependent>();
+            return actor != null && target != null && slows.Try(target, out m) && m.By == actor._BaseID && m.Until >= XRLCore.CurrentTurn && target.HasEffect<TimeDilatedIndependent>();
         }
         // Per-cast correlation between a resolver and its riders (haste drops spent, siphon moments). Reset per context.
         internal static QebMechContext lastCtx; internal static int lastDrops, lastMoments;
@@ -774,6 +770,7 @@ namespace XRL.World.Effects
             CasterID = caster == null ? "" : caster.ID; casterCache = caster; casterLost = false; Source = source ?? ""; Passive = passive;
             if (passive) Duration = DURATION_INDEFINITE;
         }
+        public void Renew(GameObject caster, string source) { if (caster != null && LiveCaster == null) Bind(caster, source, Passive); }   // as QebMechFx.Renew
         public override Effect DeepCopy(GameObject Parent)
         {
             var e = (QebTpsFx)base.DeepCopy(Parent); e.CasterID = ""; e.Source = ""; e.casterCache = null; e.casterLost = true; return e;
@@ -940,7 +937,7 @@ namespace XRL.World.Effects
         public static bool Grant(GameObject f, GameObject caster, string source, int pct, int delay, int turns)
         {
             var old = Find<QebDeferWard>(f, source);
-            if (old != null) { old.Pct = pct; old.Delay = delay; old.Duration = Math.Max(old.Duration, turns); return true; }
+            if (old != null) { old.Renew(caster, source); old.Pct = pct; old.Delay = delay; old.Duration = Math.Max(old.Duration, turns); return true; }
             var e = new QebDeferWard { Pct = pct, Delay = delay }; e.Bind(caster, source, false); e.Duration = Math.Max(1, turns);
             return f.ApplyEffect(e, caster);
         }
@@ -978,7 +975,7 @@ namespace XRL.World.Effects
         public static bool Grant(GameObject h, GameObject caster, string source, int keep, int delay, int turns)
         {
             var old = Find<QebStayedBlow>(h, source);
-            if (old != null) { old.Keep = keep; old.Delay = delay; old.Duration = Math.Max(old.Duration, turns); return true; }
+            if (old != null) { old.Renew(caster, source); old.Keep = keep; old.Delay = delay; old.Duration = Math.Max(old.Duration, turns); return true; }
             var e = new QebStayedBlow { Keep = keep, Delay = delay }; e.Bind(caster, source, false); e.Duration = Math.Max(1, turns);
             return h.ApplyEffect(e, caster);
         }
@@ -1016,7 +1013,7 @@ namespace XRL.World.Effects
         public static bool Grant(GameObject h, QudEvolutionBenchmark.QebMechContext c, string trigger, int turns, int low, int high, string type)
         {
             var old = Find<QebConsequence>(h, c.Tech.Id);
-            if (old != null) { old.Duration = Math.Max(old.Duration, turns); return true; }
+            if (old != null) { old.Renew(c.Actor, c.Tech.Id); old.Duration = Math.Max(old.Duration, turns); return true; }
             string t = trigger.IndexOf("move", StringComparison.OrdinalIgnoreCase) >= 0 ? "move" : trigger.IndexOf("attack", StringComparison.OrdinalIgnoreCase) >= 0 ? "attack" : "act";
             var e = new QebConsequence { Trigger = t, Type = type, Low = Math.Max(1, low), High = Math.Max(Math.Max(1, low), high), Stage = c.Stage, Rank = c.Rank, PolicyId = (int)c.Policy };
             if (high <= 0) { e.Low = 4 + 2 * c.Stage; e.High = 8 + 3 * c.Stage; }

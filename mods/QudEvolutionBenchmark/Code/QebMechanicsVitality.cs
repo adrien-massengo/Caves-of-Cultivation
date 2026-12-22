@@ -549,7 +549,7 @@ namespace XRL.World.Effects
         public QebMechRegen() { DisplayName = "{{G|regenerating}}"; Duration = 1; }
         public static bool Grant(GameObject f, GameObject caster, string source, int amount, int turns)
         {
-            var old = Find<QebMechRegen>(f, source); if (old != null) { old.Amount = Math.Max(old.Amount, amount); old.Duration = Math.Max(old.Duration, turns); return true; }
+            var old = Find<QebMechRegen>(f, source); if (old != null) { old.Renew(caster, source); old.Amount = Math.Max(old.Amount, amount); old.Duration = Math.Max(old.Duration, turns); return true; }
             var e = new QebMechRegen { Amount = Math.Max(1, amount) }; e.Bind(caster, source, false); e.Duration = Math.Max(1, turns);
             return f.ApplyEffect(e, caster);
         }
@@ -645,7 +645,7 @@ namespace XRL.World.Effects
         public static bool Grant(GameObject f, GameObject caster, string source, string owner, int pct, int perPacket, int packets, int cap, string families, string row, int ratio, int turns)
         {
             var old = Find<QebIntake>(f, source);
-            if (old != null) { old.Pct = pct; old.PerPacket = perPacket; old.Packets = packets; old.Cap = cap; if (!old.Passive && turns > 0) old.Duration = Math.Max(old.Duration, turns); return true; }
+            if (old != null) { old.Renew(caster, source); old.Pct = pct; old.PerPacket = perPacket; old.Packets = packets; old.Cap = cap; if (!old.Passive && turns > 0) old.Duration = Math.Max(old.Duration, turns); return true; }
             var e = new QebIntake { OwnerID = owner ?? "", Pct = pct, PerPacket = perPacket, Packets = packets, Cap = cap, Families = families ?? "", Row = row ?? "", Ratio = Math.Max(1, ratio), LastAbsorb = XRLCore.CurrentTurn };
             e.Bind(caster, source, turns <= 0); if (turns > 0) e.Duration = turns;
             return f.ApplyEffect(e, caster);
@@ -695,13 +695,13 @@ namespace XRL.World.Effects
     public class QebRedirect : QebMechFx
     {
         public string Mode = "shelter", Partners = ""; public int Pct = 40, LinkRange = 6; public QebPolicy Policy = QebPolicy.Discriminating;
-        [NonSerialized] List<GameObject> bound;
+        [NonSerialized] List<GameObject> bound; [NonSerialized] List<int> boundIds;
         static readonly List<GameObject> spawns = new List<GameObject>(8);
         public QebRedirect() { DisplayName = "{{Y|sheltered}}"; Duration = 1; }
         public static bool Grant(GameObject f, GameObject caster, string source, string mode, int pct, int range, string partners, int turns, QebPolicy policy)
         {
             var old = Find<QebRedirect>(f, source);
-            if (old != null) { old.Pct = pct; old.LinkRange = range; old.Partners = partners ?? ""; old.bound = null; old.Duration = Math.Max(old.Duration, turns); return true; }
+            if (old != null) { old.Renew(caster, source); old.Pct = pct; old.LinkRange = range; old.Partners = partners ?? ""; old.bound = null; old.Duration = Math.Max(old.Duration, turns); return true; }
             var e = new QebRedirect { Mode = mode ?? "shelter", Pct = pct, LinkRange = range, Partners = partners ?? "", Policy = policy };
             e.Bind(caster, source, false); e.Duration = Math.Max(1, turns);
             e.DisplayName = e.Mode == "spread" ? "{{R|spreading pain}}" : e.Mode == "burden" ? "{{R|burdening}}" : e.Mode == "interpose" ? "{{Y|interposed}}" : "{{Y|sheltered}}";
@@ -732,24 +732,22 @@ namespace XRL.World.Effects
             }
             if (to == Object || to == attacker) return;
             if (ApexGeo.Dist(to.CurrentCell, Object.CurrentCell) > LinkRange) { if (to == caster) Duration = 0; return; }   // the link breaks on distance
-            int cut = Math.Min(d.Amount * Pct / 100, QebVital.BurdenRoom(to)); if (cut <= 0) return;
-            d.Amount -= cut; QebVital.BurdenAdd(to, cut);
-            QebMx.React(null, to, "Shear", cut, 0, "the shared burden", QebPolicy.Precise, QebWorld.FamRedirect);
+            int cut = QebWorld.Transfer(Object, null, to, Math.Min(d.Amount * Pct / 100, QebVital.BurdenRoom(to)), "the shared burden", QebPolicy.Precise);
+            if (cut > 0) { d.Amount -= cut; QebVital.BurdenAdd(to, cut); }
         }
         void Spread(Damage d)
         {
             if (bound == null)
             {
-                bound = new List<GameObject>(4);
+                bound = new List<GameObject>(4); boundIds = new List<int>(4);
                 var ids = Partners.Split(',');
-                for (int i = 0; i < ids.Length; i++) { var o = QebMx.Find(Object, ids[i]); if (o != null) bound.Add(o); }
+                for (int i = 0; i < ids.Length; i++) { var o = QebMx.Find(Object, ids[i]); if (o != null) { bound.Add(o); boundIds.Add(o.BaseID); } }
             }
             int live = 0;
-            for (int i = bound.Count - 1; i >= 0; i--) { var o = bound[i]; if (!ApexCombat.Alive(o) || o.CurrentZone != Object.CurrentZone || ApexGeo.Dist(o.CurrentCell, Object.CurrentCell) > LinkRange) bound.RemoveAt(i); else live++; }
+            for (int i = bound.Count - 1; i >= 0; i--) { var o = bound[i]; if (o._BaseID != boundIds[i] || !ApexCombat.Alive(o) || o.CurrentZone != Object.CurrentZone || ApexGeo.Dist(o.CurrentCell, Object.CurrentCell) > LinkRange) { bound.RemoveAt(i); boundIds.RemoveAt(i); } else live++; }
             if (live == 0) { Duration = 0; return; }
             int cut = d.Amount * Pct / 100; if (cut <= 0) return;
-            int share = Math.Max(1, cut / live); d.Amount -= cut;
-            for (int i = 0; i < bound.Count; i++) QebMx.React(Object, bound[i], "Shear", share, 0, "the spread burden", Policy == QebPolicy.Protective ? QebPolicy.Discriminating : Policy, QebWorld.FamRedirect);
+            for (int i = 0; i < live; i++) d.Amount -= QebWorld.Transfer(Object, Object, bound[i], cut / live + (i < cut % live ? 1 : 0), "the spread burden", Policy == QebPolicy.Protective ? QebPolicy.Discriminating : Policy);
         }
     }
 
@@ -765,7 +763,7 @@ namespace XRL.World.Effects
         public static bool Grant(GameObject f, GameObject caster, string source, int pct, int cap, bool melee, string type, int per, int turns)
         {
             var old = Find<QebRetaliate>(f, source);
-            if (old != null) { old.Pct = pct; old.Cap = cap; if (!old.Passive && turns > 0) old.Duration = Math.Max(old.Duration, turns); return true; }
+            if (old != null) { old.Renew(caster, source); old.Pct = pct; old.Cap = cap; if (!old.Passive && turns > 0) old.Duration = Math.Max(old.Duration, turns); return true; }
             var e = new QebRetaliate { Pct = pct, Cap = cap, MeleeOnly = melee, Type = type ?? "Physical", PerTurn = per };
             e.Bind(caster, source, turns <= 0); if (turns > 0) e.Duration = turns;
             return f.ApplyEffect(e, caster);

@@ -188,11 +188,7 @@ namespace QudEvolutionBenchmark
         // triggered it (G-DEPTH). The family gate (K-4) refuses a reaction of the family currently resolving.
         public static bool React(GameObject actor, GameObject target, string type, int amount, int pen, string label, QebPolicy policy, byte fam)
         {
-            if (target == null || amount <= 0 || QebWorld.InFamily(fam)) return false;
-            QebWorld.Depth++;
-            try { QebWorld.Strike(actor, target, type, Math.Min(QebWorld.MaxAmount, amount), pen, label, policy, ref TickBudget(), fam); }
-            finally { QebWorld.Depth--; }
-            return true;
+            return QebWorld.Post(actor, target, type, amount, pen, label, policy, fam);
         }
         // Run another registered mechanic (late binding by canonical id) on ONE target, in a nested pooled context that
         // shares the caller's budget. Used for follow-ups (on_cap execute/root/stall, judge -> execute). Refused beyond
@@ -576,6 +572,8 @@ namespace XRL.World.Effects
             CasterID = caster == null ? "" : caster.ID; casterCache = caster; casterLost = false; Source = source ?? ""; Passive = passive;
             if (passive) Duration = DURATION_INDEFINITE;
         }
+        // A second caster refreshes an effect whose own caster is gone: the effect is theirs from now on.
+        public void Renew(GameObject caster, string source) { if (caster != null && LiveCaster == null) Bind(caster, source, Passive); }
         public override Effect DeepCopy(GameObject Parent)
         {
             var e = (QebMechFx)base.DeepCopy(Parent); e.CasterID = ""; e.Source = ""; e.casterCache = null; e.casterLost = true; return e;
@@ -686,7 +684,7 @@ namespace XRL.World.Effects
                 found.Duration = Math.Max(found.Duration, turns); found.Magnitude = mag != 0 ? mag : found.Magnitude;
                 if (tickHigh > 0) { found.TickLow = tickLow; found.TickHigh = tickHigh; found.TickType = tickType; }
                 found.Stage = stage; found.Rank = rank;
-                if (caster != null) { found.CasterID = caster.ID; found.Source = source ?? ""; }
+                if (caster != null) found.Bind(caster, source, found.Passive);   // also ends the "caster lost" state of the first caster
                 found.Recompute();
                 capped = !before && found.Stacks >= found.Max;
                 return found;

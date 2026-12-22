@@ -21,7 +21,7 @@ using XRL.World.Parts;
 #if !VERSION_1_0
 namespace QudEvolutionBenchmark
 {
-    [HasOptionFlagUpdate]
+    [HasOptionFlagUpdate, HasModSensitiveStaticCache]
     public static class QebCvNpcWorld
     {
         public const string OptWorld = "OptionQebHumanCultivatorWorld", OptDensity = "OptionQebHumanCultivatorDensity", OptAi = "OptionQebHumanCultivatorAI", Cmd = "QebCvNpcCast.";
@@ -111,13 +111,16 @@ namespace QudEvolutionBenchmark
         // ------------------------------------------------------------------ initialisation (idempotent)
         /// <summary>Set up the cultivation of one creature from its profile. fresh: the creature was just made (its level, hit points and kit are set from the profile); !fresh: an existing sect member keeps its
         /// identity, inventory, role and location and only gains the cultivation state. Never runs a player routine. Safe to call twice.</summary>
+        const int MaxTries = 3;
         public static bool Apply(GameObject o, QebCvNpc part, int stageHint, bool fresh)
         {
-            if (o == null || part == null || part.Done) return false;
+            if (o == null || part == null || part.Done || part.Tries >= MaxTries) return false;
             var prof = Model.Profile(part.Profile);
             if (prof == null) { part.Done = true; part.Note = "unknown profile " + part.Profile; return false; }
             ulong seed = part.Seed != 0 ? unchecked((ulong)part.Seed) : Fnv(o.ID);
-            part.Seed = unchecked((long)seed);
+            part.Seed = unchecked((long)seed); part.Fresh = fresh; part.Tries++;
+            // Every step below can run again on the same creature. The same seed AND the same stage hint give the same result; the hint is not saved, so after loading the stage is rolled from the profile.
+            if (part.Tries == 1) { part.Hint = stageHint; part.Was = part.Note != null && part.Note.StartsWith("init failed") ? "" : part.Note; } else { if (stageHint < 0) stageHint = part.Hint; part.Note = part.Was; }
             try
             {
                 var cvm = QebCv.Model; var mm = QebMa.Model; var rng = new QebNpcRng(seed ^ 0xA5A5A5A5UL);
@@ -126,7 +129,7 @@ namespace QudEvolutionBenchmark
                 var spec = Model.Make(cvm, mm, prof, stage, seed);
                 var cv = o.GetPart<QebCultivation>(); if (cv == null) cv = o.AddPart(new QebCultivation());
                 cv.StateSchema = 2; cv.Started = true; cv.OriginId = "npc:" + prof.Id; cv.Stage = spec.Stage; cv.Talent = spec.Talent; cv.Seed = unchecked((long)seed); cv.Progress = 0;
-                cv.Granted = string.IsNullOrEmpty(cv.Granted) ? "npc.init" : cv.Granted + ";npc.init"; cv.StartNote = "cultivator npc: " + prof.Id;
+                cv.Grant("npc.init"); cv.StartNote = "cultivator npc: " + prof.Id;
                 if (spec.ScriptureId.Length > 0)
                 {
                     cv.SetScripture(spec.ScriptureId, spec.Quality); cv.ActivePts = spec.MasteryPts; cv.LastMastery = cv.MasteryIdx();
@@ -147,10 +150,10 @@ namespace QudEvolutionBenchmark
                 if (fresh) { try { o.GiveProperName(spec.Name, true); } catch (Exception) { } }     // an adopted creature keeps its name (identity untouched)
                 if (fresh) { Created++; CreatedByMajor[QebCvMath.Major(spec.Stage)]++; } else Adopted++;
                 part.Realm = (byte)QebCvMath.Major(spec.Stage);
-                part.Fresh = fresh; if (fresh && stageHint >= 0 && string.IsNullOrEmpty(part.Note)) part.Note = "pop";   // made by the population slot (or a test spawn), not by a builder
+                if (fresh && stageHint >= 0 && string.IsNullOrEmpty(part.Note)) part.Note = "pop";   // made by the population slot (or a test spawn), not by a builder
                 Ledger(prof, spec.Stage, fresh);
             }
-            catch (Exception ex) { LastInitError = ex.Message; part.Note = "init failed: " + ex.Message; MetricsManager.LogError("QebCvNpcWorld.Apply(" + part.Profile + "): " + ex); }
+            catch (Exception ex) { LastInitError = ex.Message; part.Note = "init failed: " + ex.Message; MetricsManager.LogError("QebCvNpcWorld.Apply(" + part.Profile + "): " + ex); return false; }   // not done: tried again next turn, at most MaxTries times until the game is loaded again
             part.Done = true;
             return true;
         }
@@ -242,8 +245,8 @@ namespace QudEvolutionBenchmark
 
         // ------------------------------------------------------------------ per-turn: spiritual energy
         sealed class State { public long NextTurn, LastMove, ModeUntil; public int Mode; public string LastCell = ""; public readonly Dictionary<string, long> Backoff = new Dictionary<string, long>(); }
-        static readonly ConditionalWeakTable<GameObject, State> states = new ConditionalWeakTable<GameObject, State>();
-        static State StateOf(GameObject o) { return states.GetValue(o, k => new State()); }
+        static readonly QebPerCreature<State> states = new QebPerCreature<State>();
+        static State StateOf(GameObject o) { return states.Of(o); }
 
         public static void Tick(GameObject o, QebCvNpc part)
         {
@@ -265,11 +268,6 @@ namespace QudEvolutionBenchmark
             if (!QebWorld.Hostile(actor, t)) return "not-hostile"; if (QebWorld.Ally(actor, t)) return "ally";
             var a = actor.CurrentCell; var c = t.CurrentCell; if (a == null || c == null) return "no-cell"; if (a.ParentZone != c.ParentZone) return "other-zone";
             return actor.HasLOSTo(t) ? null : "no-line-of-sight";
-        }
-        static int RealmOf(GameObject g)
-        {
-            var cv = g.GetPart<QebCultivation>(); if (cv != null && cv.Started) return cv.Major;
-            int lv = g.Level; var req = QebCv.R.LevelReq; int m = 0; for (int i = 1; i < req.Length; i++) if (lv >= req[i]) m = i; return m;
         }
         static bool Defensive(QebMaTech t) { return t.Cat == 'D' || t.Cat == 'E'; }
         static string Group(QebMaTech t) { return t.Family; }
@@ -298,7 +296,7 @@ namespace QudEvolutionBenchmark
                 if (count) Offers++;
                 var slots = mart.SlotIds(); if (slots.Count == 0) { if (why != null) why.Append("gate:no-equipped-techniques\n"); return null; }
                 int hp = actor.GetHPPercent(); int dist = actor.DistanceTo(target);
-                if (why != null) why.Append("state:hp%=" + hp + " dist=" + dist + " realm=" + cv.Major + " targetRealm=" + RealmOf(target) + " se=" + Math.Round(cv.SE) + "/" + Math.Round(cv.Capacity()) + " list=" + (defensive ? "defensive" : "offensive") + "\n");
+                if (why != null) why.Append("state:hp%=" + hp + " dist=" + dist + " realm=" + cv.Major + " targetRealm=" + QebCv.LikelyMajor(target) + " se=" + Math.Round(cv.SE) + "/" + Math.Round(cv.Capacity()) + " list=" + (defensive ? "defensive" : "offensive") + "\n");
                 var prof = Model.Profile(part.Profile); QebNpcStyle sty; if (prof == null || !Model.Styles.TryGetValue(prof.Style, out sty)) sty = Model.Styles["balanced"];
                 var pk = new Pick();
                 for (int i = 0; i < slots.Count && i < R.LoadoutMax; i++)
@@ -353,7 +351,7 @@ namespace QudEvolutionBenchmark
         {
             aim = null; var R = Model.Rules; var S = QebMa.StatsFor(actor, t); var tc = target.CurrentCell;
             double cap = Math.Max(1, cv.Capacity()); double reserve = cap * R.ReserveFrac; bool emergency = hp < R.RetreatHp;
-            int realmGap = cv.Major - RealmOf(target);
+            int realmGap = cv.Major - QebCv.LikelyMajor(target);
             double catW = sty.Cat[t.Cat == 'O' ? 0 : t.Cat == 'D' ? 1 : t.Cat == 'E' ? 2 : 3]; double catBias = catW / 25.0;       // 0.4..2.2
             switch (t.Fam.Id)
             {
@@ -542,6 +540,9 @@ namespace XRL.World.Parts
         public long Seed;
         public byte Realm;
         public string Note = "";
+        [NonSerialized] public int Tries;      // failed or finished set-ups since the creature was made or loaded; never saved
+        [NonSerialized] public int Hint = -1;  // the stage the population slot rolled, for the next try
+        [NonSerialized] public string Was = "";   // Note before the first try
 
         public override bool WantEvent(int ID, int cascade)
         {

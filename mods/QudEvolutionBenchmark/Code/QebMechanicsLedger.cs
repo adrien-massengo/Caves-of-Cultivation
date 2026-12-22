@@ -290,7 +290,7 @@ namespace XRL.World.Effects
         public static bool Grant(GameObject f, GameObject caster, string source, int window, string record, string mark, int markTurns, int turns)
         {
             var old = Find<QebLedgerWatch>(f, source);
-            if (old != null) { old.Window = window; old.Mark = mark ?? ""; old.MarkTurns = markTurns; if (!old.Passive && turns > 0) old.Duration = Math.Max(old.Duration, turns); return true; }
+            if (old != null) { old.Renew(caster, source); old.Window = window; old.Mark = mark ?? ""; old.MarkTurns = markTurns; if (!old.Passive && turns > 0) old.Duration = Math.Max(old.Duration, turns); return true; }
             var e = new QebLedgerWatch { Window = window, Record = record ?? "allies", Mark = mark ?? "", MarkTurns = markTurns };
             e.Bind(caster, source, turns <= 0); if (turns > 0) e.Duration = turns;
             return f.ApplyEffect(e, caster);

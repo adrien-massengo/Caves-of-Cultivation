@@ -120,6 +120,9 @@ namespace QudEvolutionBenchmark
         {
             var sb = new StringBuilder();
             sb.Append("{{W|Caves of Cultivation compatibility}}\n\n");
+#if VERSION_1_0
+            sb.Append("{{R|This is the game's default branch (2.0.211).}} Not part of the mod here, whatever the options say: cultivation sects and their realms, cultivation societies, human cultivators in the world and the combat AI of wild Monsters. They need the game's 2.0.213 version. The mod is not tested on this branch.\n\n");
+#endif
             sb.Append("QEB Xuanhuan Visual: ").Append(XuanhuanActive ? "{{G|active}}" : "{{K|not loaded}} (Xuanhuan tiles, animated tiles and visible NPC equipment need it)").Append('\n');
             sb.Append("QEB Celestial Effects: ").Append(CelestialActive ? "{{G|active}}" : "{{K|not loaded}}").Append('\n');
             sb.Append("Qud Shader Library: ").Append(ShaderLibraryActive ? "{{G|active}}" : "{{K|not loaded}}").Append("\n\n");

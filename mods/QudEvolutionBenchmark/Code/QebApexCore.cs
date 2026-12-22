@@ -564,12 +564,10 @@ namespace QudEvolutionBenchmark
     // law riders share the beat by design and stay bounded by the Domain's own caps).
     public sealed class QebDomainLedger
     {
-        static readonly ConditionalWeakTable<GameObject, QebDomainLedger> table = new ConditionalWeakTable<GameObject, QebDomainLedger>();
-        static readonly ConditionalWeakTable<GameObject, QebDomainLedger>.CreateValueCallback make = Make;
-        static QebDomainLedger Make(GameObject o) { return new QebDomainLedger(); }
+        static readonly QebPerCreature<QebDomainLedger> table = new QebPerCreature<QebDomainLedger>();
         static int nextSource;
         public static int NewSource() { return ++nextSource; }
-        public static QebDomainLedger For(GameObject caster) { return caster == null ? null : table.GetValue(caster, make); }
+        public static QebDomainLedger For(GameObject caster) { return caster == null ? null : table.Of(caster); }
         long turn = long.MinValue;
         readonly Dictionary<GameObject, int> claims = new Dictionary<GameObject, int>(64);
         public int Granted, Refused;

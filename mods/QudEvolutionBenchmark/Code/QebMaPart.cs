@@ -104,11 +104,6 @@ namespace XRL.World.Effects
         public string TechId = "", SourceID = "";
         public int SourceMajor;          // the caster's major realm when the effect was made (for the afterimage realm comparison)
         public override bool UseStandardDurationCountdown() { return true; }
-        protected static int AttackerMajor(GameObject attacker)
-        {
-            try { var cv = attacker == null ? null : attacker.GetPart<XRL.World.Parts.QebCultivation>(); if (cv != null) return cv.Major; if (attacker == null) return 0; int s = attacker.GetIntProperty(QebCv.RealmProperty, 0); return Math.Max(0, Math.Min(6, s / 4)); }
-            catch (Exception) { return 0; }
-        }
     }
 
     // Guard slot. Absorbs a pool of damage AFTER the game's realm scaling and native resistance (BeforeTookDamage runs after both); never a second realm ratio.
@@ -238,7 +233,7 @@ namespace XRL.World.Effects
         {
             if (Duration > 0 && Charges > 0 && e.Damage != null && e.Damage.Amount > 0)
             {
-                int chance = QebMaMath.EvadeChance(QebMa.Model, Pct, SourceMajor, AttackerMajor(e.Actor));
+                int chance = QebMaMath.EvadeChance(QebMa.Model, Pct, SourceMajor, QebCv.MajorOf(e.Actor));
                 if (Stat.Random(1, 100) <= chance)
                 {
                     e.Damage.Amount = 0; Charges--; Spent++;
@@ -314,13 +309,18 @@ namespace XRL.World.Effects
         }
     }
 
-    // Periodic damage (rend). Each tick is its own native damage packet, scaled once by the game's attacker hook like any other; never multiplied again here.
+    // Periodic damage (rend): one tick in each of the next Ticks game turns, whatever the bearer's speed (tick and countdown share EndTurn).
+    // Each tick is its own native damage packet, scaled once by the game's attacker hook like any other. A wound outlives its author: it then has no
+    // attacker, so no hook scales it, and the offence the author had when it was dealt counts instead: here SourceMajor holds QebCv.Offence, not a realm
+    // (released versions never set or read it on this class).
     [Serializable]
     public class QebMaDot : QebMaEffect
     {
         public int Per, Ticks, Pen; public string DType = "Physical", Label = "a rending wound"; public bool Busy;
+        [NonSerialized] double left;
         public QebMaDot() { DisplayName = "rending wound"; Duration = 4; }
         public QebMaDot(string tech, string name, int per, int ticks, int pen, string dtype, string source) : this() { TechId = tech; DisplayName = name; Label = name; Per = Math.Max(1, per); Ticks = Math.Max(1, ticks); Duration = Ticks; Pen = pen; DType = dtype; SourceID = source ?? ""; }
+        public override bool UseStandardDurationCountdown() { return false; }
         public override int GetEffectType() { return TYPE_GENERAL | TYPE_NEGATIVE | TYPE_METABOLIC; }
         public override string GetDetails() { return Per + " damage each turn for " + Duration + " more turns."; }
         public override bool Apply(GameObject obj) { var fx = obj.Effects; for (int i = 0; i < fx.Count; i++) { var d = fx[i] as QebMaDot; if (d != null && d != this && d.TechId == TechId && d.SourceID == SourceID) return false; } return true; }
@@ -333,11 +333,12 @@ namespace XRL.World.Effects
                 try
                 {
                     GameObject src = null; try { src = SourceID.Length > 0 ? GameObject.FindByID(SourceID) : null; } catch (Exception) { }
+                    if (src == Object || !GameObject.Validate(src)) src = null;
                     var b = QebBudget.Beat();
-                    QebWorld.Strike(src ?? Object, Object, DType, Per, Pen, Label, QebPolicy.Precise, ref b);
+                    QebWorld.Strike(src, Object, DType, src == null ? QebCv.ScaleLeft(Per, SourceMajor, Object, ref left) : Per, Pen, Label, QebPolicy.Precise, ref b);
                 }
                 catch (Exception x) { MetricsManager.LogWarning("QEB dot: " + x.Message); }
-                finally { Busy = false; }
+                finally { Busy = false; Duration--; }
             }
             return base.HandleEvent(e);
         }
@@ -350,6 +351,7 @@ namespace XRL.World.Effects
         public string ZoneID = "", DType = "Physical", Label = "a descending technique", Family = "";
         public int X, Y, Radius, Amount, Pen, Cap, Rider, Delay; public bool Done;
         public QebMaPending() { DisplayName = "gathering technique"; Duration = 2; }
+        public override bool UseStandardDurationCountdown() { return false; }   // counted in EndTurn below: a fast caster must not lose the technique
         public override int GetEffectType() { return TYPE_GENERAL; }
         public override string GetDetails() { return "A technique descends on a marked place in " + Duration + " turns."; }
         public override bool Apply(GameObject obj) { return !obj.HasEffect<QebMaPending>(); }
@@ -362,7 +364,7 @@ namespace XRL.World.Effects
                 var z = Object.CurrentZone;
                 if (z == null || z.ZoneID != ZoneID) { Done = true; Object.RemoveEffect(this); return base.HandleEvent(e); }   // left the zone: the technique is lost, nothing resolves elsewhere
                 if (Duration <= 1) { Done = true; QebMa.ResolveDescent(this, z); Object.RemoveEffect(this); }
-                else QebMa.MarkDescent(this, z);
+                else { QebMa.MarkDescent(this, z); Duration--; }
             }
             catch (Exception x) { Done = true; MetricsManager.LogWarning("QEB descent: " + x.Message); try { Object.RemoveEffect(this); } catch (Exception) { } }
             return base.HandleEvent(e);

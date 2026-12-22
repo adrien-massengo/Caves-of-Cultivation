@@ -117,7 +117,7 @@ namespace QudEvolutionBenchmark
 
         sealed class Ref { public string Id, Type, Name; public int Slot; public char Role; public BaseMutation Organ; public IQebNpcOrgan Npc; }
         sealed class State { public long NextTurn; public Ref[] Refs; public readonly Dictionary<string, long> Backoff = new Dictionary<string, long>(); public int Version; }
-        static readonly ConditionalWeakTable<GameObject, State> states = new ConditionalWeakTable<GameObject, State>();
+        static readonly QebPerCreature<State> states = new QebPerCreature<State>();
 
         public static bool Enabled()
         {
@@ -169,7 +169,7 @@ namespace QudEvolutionBenchmark
         }
 
         // ---------------- attachment ----------------
-        static State StateOf(GameObject o) { return states.GetValue(o, k => new State()); }
+        static State StateOf(GameObject o) { return states.Of(o); }
 
         static BaseMutation FindOrganOf(GameObject o, string cls)
         {
@@ -181,7 +181,7 @@ namespace QudEvolutionBenchmark
         static bool EnsureAttached(GameObject o, QebNpcForm f)
         {
             var st = StateOf(o);
-            if (st.Refs != null) return true;
+            if (st.Refs != null) { bool same = true; foreach (var r in st.Refs) same &= r.Organ.ParentObject == o; if (same) return true; st.Refs = null; }   // thawed into its old instance: new organs
             long until0; if (st.Backoff.TryGetValue("attach", out until0) && XRLCore.CurrentTurn < until0) return false;
             try
             {
@@ -459,7 +459,7 @@ namespace QudEvolutionBenchmark
         {
             try
             {
-                State st; if (o == null || !states.TryGetValue(o, out st) || st.Refs == null) return;
+                State st; if (o == null || !states.Try(o, out st) || st.Refs == null) return;
                 for (int i = 0; i < st.Refs.Length; i++) st.Refs[i].Npc.NpcRelease(reason);
             }
             catch (Exception ex) { MetricsManager.LogWarning("QebNpcCombat.Release: " + ex); }
@@ -474,7 +474,7 @@ namespace QudEvolutionBenchmark
             if (names.Count == 0) return null;
             string text = "Cultivation techniques: " + string.Join(", ", names) + ".";
             State st; bool busy = false;
-            if (states.TryGetValue(o, out st) && st.Refs != null) for (int i = 0; i < st.Refs.Length; i++) if (st.Refs[i].Npc.NpcBusy) busy = true;
+            if (states.Try(o, out st) && st.Refs != null) for (int i = 0; i < st.Refs.Length; i++) if (st.Refs[i].Npc.NpcBusy) busy = true;
             return busy ? text + " It is channeling a technique." : text;
         }
 

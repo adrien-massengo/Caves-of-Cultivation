@@ -37,6 +37,7 @@ namespace QudEvolutionBenchmark
         public void Commit() { Committed = true; }
     }
 
+    [HasModSensitiveStaticCache]
     public static class QebMa
     {
         public const string OptionId = "OptionQebSpiritualMartialArts", CastPrefix = "QebMaCast.", OpenCommand = "QebMaOpen", Category = "Spiritual Martial Arts";
@@ -302,7 +303,7 @@ namespace QudEvolutionBenchmark
                             if (!ApexCombat.Alive(tg)) continue;
                             Rider(actor, tg, t, s, f.Id == "afflict" || f.Id == "rend" || f.Id == "lash");
                             if (f.Id == "lash" && s.Displace > 0) { string dir = ApexGeo.Direction(Math.Sign(tg.CurrentCell.X - actor.CurrentCell.X), Math.Sign(tg.CurrentCell.Y - actor.CurrentCell.Y)); ApexCombat.Shove(actor, tg, dir, s.Displace); }
-                            if (f.Id == "rend" && s.DotTotal > 0 && dealt > 0) { int tick = Math.Max(1, (int)Math.Round(s.DotTotal / Math.Max(1, s.DotTicks))); if (tg.ApplyEffect(new QebMaDot(t.Id, t.Name, tick, s.DotTicks, s.Pen, s.DType, src))) run.Effective = true; }
+                            if (f.Id == "rend" && s.DotTotal > 0 && dealt > 0) { int tick = Math.Max(1, (int)Math.Round(s.DotTotal / Math.Max(1, s.DotTicks))); if (tg.ApplyEffect(new QebMaDot(t.Id, t.Name, tick, s.DotTicks, s.Pen, s.DType, src) { SourceMajor = QebCv.Offence(actor) })) run.Effective = true; }
                             if (s.Drain > 0 && dealt > 0) { int heal = QebMaMath.DrainPoints(Model, s.Drain, dealt, actor.baseHitpoints, tg.baseHitpoints); if (heal > 0) { actor.Heal(heal, Message: false); } }
                         }
                         run.Message = t.Name + (run.Hits > 0 ? " strikes " + run.Hits + (run.Hits == 1 ? " foe." : " foes.") : " finds no purchase.");

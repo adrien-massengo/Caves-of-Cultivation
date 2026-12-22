@@ -49,7 +49,7 @@ namespace QudEvolutionBenchmark
                 else if (t.StartsWith("gift:"))
                 {
                     int k = t.IndexOf('*'); string bp = t.Substring(5, k - 5); int n = N(t.Substring(k + 1));
-                    term.Text = "offer " + n + " x " + QebSects.ItemName(bp) + " (consumed)"; term.Ok = QebSects.CountItem(p, bp) >= n;
+                    term.Text = "offer " + n + " x " + QebGoods.Name(bp) + " (consumed)"; term.Ok = QebGoods.Count(p, bp) >= n;
                 }
                 else if (t.StartsWith("merit:")) { int n = N(t.Substring(6)); term.Text = "spend " + n + " merit"; term.Ok = QebSects.Merit() >= n; }
                 else { term.Text = "(unknown requirement " + t + ")"; term.Ok = false; }
@@ -72,19 +72,24 @@ namespace QudEvolutionBenchmark
             return null;
         }
 
-        /// <summary>Teach it: pay the gifts and merit, record the grant, hand over the manual. All requirements were checked first; a refused request changes nothing.</summary>
+        /// <summary>Takes the gifts and merit of a requirement list that Check has just found met (after the goods were handed over).</summary>
+        public static void Pay(GameObject p, string req)
+        {
+            foreach (var raw in (req ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                string t = raw.Trim(); int k = t.IndexOf('*'); bool ok = true;
+                if (t.StartsWith("gift:")) ok = QebGoods.Take(p, t.Substring(5, k - 5), N(t.Substring(k + 1))); else if (t.StartsWith("merit:")) ok = QebSects.SpendMerit(N(t.Substring(6)));
+                if (!ok) MetricsManager.LogError("QebCvAcquire.Pay: not taken: " + t);
+            }
+        }
+
+        /// <summary>Teach it: hand over the manual, record the grant, then take the gifts and merit. All requirements were checked first; a refused request changes nothing.</summary>
         public static bool Acquire(GameObject p, QebCultivation cv, QebCvScripture s, out string text)
         {
             text = AcquireBlock(p, cv, s); if (text != null) return false;
             var book = QebCvStart.MakeScripture(s.Id, 1); if (book == null) { text = "The book could not be made."; return false; }   // nothing is paid or recorded unless the book exists
-            foreach (var raw in (s.Req ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
-            {
-                string t = raw.Trim();
-                if (t.StartsWith("gift:")) { int k = t.IndexOf('*'); string bp = t.Substring(5, k - 5); int n = N(t.Substring(k + 1)); if (!QebSects.TakeItem(p, bp, n)) { text = "The offering could not be taken."; return false; } }
-                else if (t.StartsWith("merit:")) { if (!QebSects.SpendMerit(N(t.Substring(6)))) { text = "You lack the merit."; return false; } }
-            }
-            cv.Grant(GrantKey(s.Id));
-            cv.Discover(s.Id); p.ReceiveObject(book);
+            if (!QebGoods.Hand(p, book)) { text = "The book could not be handed over."; return false; }
+            cv.Grant(GrantKey(s.Id)); cv.Discover(s.Id); Pay(p, s.Req);
             text = "You are entrusted with " + s.Name + ".";
             return true;
         }

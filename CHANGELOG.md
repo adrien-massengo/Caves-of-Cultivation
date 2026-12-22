@@ -4,6 +4,21 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.9.3.1 maintenance release (2026-12-22)
+
+Gameplay mod 0.9.3.1; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. Corrections only: no new content, no changed balance values.
+
+- **Payments:** paying with part of a stack took the wrong number of units (paying 3 of 10 spirit stones left 3). Offerings, manuals, techniques, donations and study now take exactly the price, and goods are handed over before the price is taken. Goods that do not fit your pack lie at your feet, and the game says so.
+- **Shared and redirected damage:** in large fights a part of it could vanish. A creature is now spared only what another one really took.
+- **Effects stay with their creature:** marks, echoes and Domain memory could pass to another creature, because the game reuses creature objects.
+- **Wounds** last their full time when the one who made them is gone, with that author's strength, and count game turns, so they are the same for fast and slow creatures. Effects that need an active caster still end with the caster.
+- **Human Cultivator start:** if an error interrupts it, only the missing steps are done again, also in games begun with 0.9.0 to 0.9.3. Nothing is given twice. A disciple who begins while sects are turned off is told that there is no house.
+- **Sects:** a seat whose place was first visited with sects turned off is founded elsewhere; a passed rank trial is remembered until the other terms are met; when your companion kills a member of your own sect you lose the token as well.
+- **Option *Human cultivation*:** turned off, it now removes the realm attributes at once and gives them back when it is turned on. Realm, progress, scriptures and techniques are kept.
+- **Smaller saves:** looking for neighbours no longer gives every object nearby a saved number.
+- **Default branch (2.0.211):** 0.9.0 to 0.9.3 could not compile there at all, although our notes said the mod runs the 0.6.1 rules. The cause is removed, but the mod is **still not compiled or run on that build**. Features that are missing there say so in the options and in the compatibility report.
+- **Saves:** no saved field was added, removed or changed. Saves of 0.9.3 and older load unchanged. Going back to 0.9.3 is not tested.
+
 ## 0.9.3 "Living Cultivator World" (2026-12-22)
 
 Gameplay mod 0.9.3; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. The world is now inhabited by human cultivators who follow the same rules as the Human Cultivator player.

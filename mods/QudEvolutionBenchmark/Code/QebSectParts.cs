@@ -53,7 +53,7 @@ namespace XRL.World.Parts
                 {
                     // killing one of your own house: the house will not forget (the native GivesRep on the creature already adjusts reputation); the membership is lost.
                     XRL.Messages.MessageQueue.AddPlayerMessage("{{R|You have shed the blood of your own house. It will not take you back lightly.}}");
-                    QebSects.Leave(E.Killer);
+                    QebSects.Leave(The.Player);   // a companion may have struck the blow: the member who loses house and token is the player
                 }
             }
             catch (Exception ex) { MetricsManager.LogError("QebSectNpc.Death: " + ex); }

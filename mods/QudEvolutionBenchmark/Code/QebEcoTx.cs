@@ -29,7 +29,7 @@ using XRL.World.Parts;
 // subscribe and throw to exercise the paths.
 namespace QudEvolutionBenchmark
 {
-    public sealed class QebEcoPick { public GameObject Obj; public string Id, Blueprint, Name; public int Count; }
+    public sealed class QebEcoPick { public GameObject Obj; public string Blueprint, Name; public int Count; }
     public sealed class QebEcoSlotView { public string Slot, Need; public int Qty, Have; public bool Ok; public string Chosen = ""; }
 
     public sealed class QebEcoPlan
@@ -60,7 +60,7 @@ namespace QudEvolutionBenchmark
         public static string LastError = "";
 
         // ------------------------------------------------------------------ resolution
-        sealed class Cand { public GameObject Obj; public QebEcoAttr Attr; public int Units; }
+        sealed class Cand { public GameObject Obj; public QebEcoAttr Attr; public int Units, Left, Order; }   // objects are told apart by reference: reading .ID would give each a saved identity
 
         static List<GameObject> Inventory(GameObject actor)
         {
@@ -78,9 +78,7 @@ namespace QudEvolutionBenchmark
             views = new List<QebEcoSlotView>(); picks = new List<QebEcoPick>(); why = null;
             var inv = Inventory(actor);
             var cands = new List<Cand>();
-            foreach (var o in inv) { var a = QebEco.Attr(o); if (a != null) cands.Add(new Cand { Obj = o, Attr = a, Units = o.Count }); }
-            var remaining = new Dictionary<string, int>();
-            foreach (var c in cands) remaining[c.Obj.ID] = c.Units;
+            foreach (var o in inv) { var a = QebEco.Attr(o); if (a != null) cands.Add(new Cand { Obj = o, Attr = a, Units = o.Count, Left = o.Count, Order = cands.Count }); }
             var order = new List<int>();
             var units = new int[slots.Count]; var fits = new List<Cand>[slots.Count];
             for (int i = 0; i < slots.Count; i++)
@@ -92,7 +90,7 @@ namespace QudEvolutionBenchmark
                     if (forcedAffinity != null && slots[i].Slot == forcedAffinitySlot && c.Attr.Affinity != forcedAffinity) continue;
                     fits[i].Add(c); units[i] += c.Units;
                 }
-                fits[i].Sort((x, y) => { int g = x.Attr.Grade.CompareTo(y.Attr.Grade); return g != 0 ? g : string.CompareOrdinal(x.Obj.Blueprint, y.Obj.Blueprint) != 0 ? string.CompareOrdinal(x.Obj.Blueprint, y.Obj.Blueprint) : string.CompareOrdinal(x.Obj.ID, y.Obj.ID); });
+                fits[i].Sort((x, y) => { int g = x.Attr.Grade.CompareTo(y.Attr.Grade); return g != 0 ? g : string.CompareOrdinal(x.Obj.Blueprint, y.Obj.Blueprint) != 0 ? string.CompareOrdinal(x.Obj.Blueprint, y.Obj.Blueprint) : x.Order.CompareTo(y.Order); });
                 order.Add(i);
             }
             order.Sort((a, b) => { int c = units[a].CompareTo(units[b]); return c != 0 ? c : a.CompareTo(b); });   // most constrained first, stable
@@ -106,10 +104,10 @@ namespace QudEvolutionBenchmark
                 foreach (var c in fits[i])
                 {
                     if (need <= 0) break;
-                    int have = remaining[c.Obj.ID]; if (have <= 0) continue;
+                    int have = c.Left; if (have <= 0) continue;
                     int take = Math.Min(have, need);
-                    remaining[c.Obj.ID] = have - take; need -= take;
-                    picked.Add(new QebEcoPick { Obj = c.Obj, Id = c.Obj.ID, Blueprint = c.Obj.Blueprint, Name = Display(c.Obj), Count = take });
+                    c.Left = have - take; need -= take;
+                    picked.Add(new QebEcoPick { Obj = c.Obj, Blueprint = c.Obj.Blueprint, Name = Display(c.Obj), Count = take });
                     if (sb.Length > 0) sb.Append(", ");
                     sb.Append(take).Append("x ").Append(Display(c.Obj));
                 }
@@ -118,10 +116,10 @@ namespace QudEvolutionBenchmark
             for (int i = 0; i < slots.Count; i++)
                 views.Add(new QebEcoSlotView { Slot = slots[i].Slot, Need = Describe(slots[i]), Qty = slots[i].Qty - (i == thriftSlot ? thrift : 0), Have = units[i], Ok = ok[i], Chosen = chosen[i] });
             // merge picks of the same object (it may serve two slots) into one entry per object
-            var merged = new Dictionary<string, QebEcoPick>();
+            var merged = new Dictionary<GameObject, QebEcoPick>();
             foreach (var p in picked)
             {
-                QebEcoPick m; if (merged.TryGetValue(p.Id, out m)) m.Count += p.Count; else { merged[p.Id] = new QebEcoPick { Obj = p.Obj, Id = p.Id, Blueprint = p.Blueprint, Name = p.Name, Count = p.Count }; picks.Add(merged[p.Id]); }
+                QebEcoPick m; if (merged.TryGetValue(p.Obj, out m)) m.Count += p.Count; else { merged[p.Obj] = p; picks.Add(p); }
             }
             for (int i = 0; i < slots.Count; i++) if (!ok[i]) { why = "You lack the materials: " + Describe(slots[i]) + " x" + (slots[i].Qty - (i == thriftSlot ? thrift : 0)) + "."; return false; }
             return true;
@@ -285,8 +283,8 @@ namespace QudEvolutionBenchmark
         static bool SamePicks(QebEcoPlan a, QebEcoPlan b)
         {
             if (a.Picks.Count != b.Picks.Count) return false;
-            var d = new Dictionary<string, int>(); foreach (var p in a.Picks) d[p.Id] = p.Count;
-            foreach (var p in b.Picks) { int c; if (!d.TryGetValue(p.Id, out c) || c != p.Count) return false; }
+            var d = new Dictionary<GameObject, int>(); foreach (var p in a.Picks) d[p.Obj] = p.Count;
+            foreach (var p in b.Picks) { int c; if (!d.TryGetValue(p.Obj, out c) || c != p.Count) return false; }
             return true;
         }
 

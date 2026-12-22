@@ -117,7 +117,7 @@ namespace XRL.World.Effects
                 var objs = cell.Objects;
                 for (int i = 0, n = objs.Count; i < n; i++)
                 {
-                    var obj = objs[i]; if (obj.ID != SourceID) continue;
+                    var obj = objs[i]; if (SourceID == null || obj.GetStringProperty("id") != SourceID) continue;   // not .ID: reading it gives every neighbour a saved identity
                     var m = obj.GetPart<XRL.World.Parts.Mutations>();
                     if (m != null && GameObject.Validate(obj) && !obj.IsInGraveyard() && obj.Stat("Hitpoints") > 0 && m.GetMutationByName("QebSnakeSecondary") != null) return true;
                 }

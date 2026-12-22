@@ -339,13 +339,11 @@ namespace QudEvolutionBenchmark
             if (fam != FamNone && family == fam) { Refused++; return 0; }   // K-4: no same-family reaction inside its own packet
             // C-02: a deferred packet keeps the organ scope (stage, E) in the queue entry's unused Min/Max slots.
             if (Depth > 0) { Defer(KStrike, actor, target, type, amount, pen, label, policy, QebScale.RawStage, QebScale.RawRank, fam); return 0; }
-            if (!Affects(actor, target, policy)) return 0;
-            // X2: collateral never kills quest/storied objects; an important object without a Brain (quest item,
-            // stairs-like feature) is refused under every policy, Precise included (review-kernel-fix F3).
-            if (target.IsImportant() && (policy != QebPolicy.Precise || target.Brain == null)) return 0;
-            var hp = target.GetStat("Hitpoints"); if (hp == null || hp.Value <= 0 || target.CurrentCell == null) return 0;
+            if (!CanStrike(actor, target, policy)) return 0;
+            var hp = target.GetStat("Hitpoints");
             Roll(ZoneOf(target, actor));
-            if (!Take(ref b.Damage, ref zDamage, ref b)) return 0;
+            // Moved damage was already taken away from its first victim (see Transfer): a spent budget must not make it vanish.
+            if (!Take(ref b.Damage, ref zDamage, ref b) && !settling) return 0;
             string route = Route(type);
             if (route == "Physical")
             {
@@ -382,6 +380,49 @@ namespace QudEvolutionBenchmark
             var after = GameObject.Validate(target) ? target.GetStat("Hitpoints") : null;
             if (fxAt != null) QebFxEmit.Strike(actor, target, fxAt, type, Math.Max(0, before - (after != null ? after.Value : 0)), label, fam, policy);   // H14
             return Math.Max(0, before - (after != null ? after.Value : 0));
+        }
+
+        static bool CanStrike(GameObject actor, GameObject target, QebPolicy policy)
+        {
+            if (!Affects(actor, target, policy)) return false;
+            // X2: collateral never kills quest/storied objects; an important object without a Brain (quest item,
+            // stairs-like feature) is refused under every policy, Precise included (review-kernel-fix F3).
+            if (target.IsImportant() && (policy != QebPolicy.Precise || target.Brain == null)) return false;
+            var hp = target.GetStat("Hitpoints"); return hp != null && hp.Value > 0 && target.CurrentCell != null;
+        }
+        // A reaction packet for the end of the player turn. False when it was refused (nothing will happen).
+        internal static bool Post(GameObject actor, GameObject target, string type, int amount, int pen, string label, QebPolicy policy, byte fam)
+        {
+            if (amount <= 0 || target == null || policy == QebPolicy.Protective) return false;
+            if (InFamily(fam)) { Refused++; return false; }
+            return Defer(KStrike, actor, target, type, Math.Min(MaxAmount, amount), pen, label, policy, QebScale.RawStage, QebScale.RawRank, fam);
+        }
+        // Damage that moves from one creature to another (shelter, spread, hive share). Returns how much the target will take: at most the hit points
+        // it has left beside what is already on its way to it. The caller removes exactly that from the victim. What cannot be delivered in the end
+        // (the target died, left or became a friend) goes back to the victim, so no damage is lost.
+        // With an actor (the spread link) the packet is that actor's harm to a foe and the realm rule applies to it as to any other; without one it lands as it is.
+        public static int Transfer(GameObject victim, GameObject actor, GameObject target, int amount, string label, QebPolicy policy)
+        {
+            if (amount <= 0 || victim == null || target == null || !CanStrike(actor, target, policy)) return 0;
+            int room = target.GetStat("Hitpoints").Value;
+            if (qGame == The.Game) for (int i = 0; i < qCount; i++) { var p = queue[(qHead + i) % queue.Length]; if (p.Victim != null && p.Target == target) room -= p.Amount; }
+            amount = Math.Min(MaxAmount, Math.Min(amount, room));
+            if (!Post(actor, target, "Shear", amount, 0, label, policy, FamRedirect)) return 0;
+            int last = (qHead + qCount - 1) % queue.Length; queue[last].Victim = victim; queue[last].VictimBase = victim.BaseID; queue[last].TargetBase = target.BaseID;
+            return amount;
+        }
+        static bool settling;
+        static void Settle(Pending p, ref QebBudget b)
+        {
+            var actor = p.Actor != null && GameObject.Validate(p.Actor) ? p.Actor : null;
+            settling = true;
+            try
+            {
+                int give = Valid(p.Target) && p.Target._BaseID == p.TargetBase && CanStrike(actor, p.Target, p.Policy) ? Math.Min(p.Amount, p.Target.GetStat("Hitpoints").Value) : 0;
+                if (give > 0) Strike(actor, p.Target, p.Type, give, p.Pen, p.Label, p.Policy, ref b, p.Family);
+                if (give < p.Amount && Valid(p.Victim) && p.Victim._BaseID == p.VictimBase) Strike(null, p.Victim, p.Type, p.Amount - give, p.Pen, p.Label, QebPolicy.Precise, ref b, p.Family);
+            }
+            finally { settling = false; }
         }
 
         // Terrain of tier 1..tier in one cell takes native damage (walls die natively; nothing is deleted here).
@@ -610,18 +651,19 @@ namespace QudEvolutionBenchmark
 
         // ---------------- deferred queue (16 slots, drained at end of the player turn) ----------------
         const byte KStrike = 1, KHeat = 2, KExtinguish = 3;
-        struct Pending { public byte Kind, Family; public GameObject Actor, Target; public string Type, Label; public int Amount, Pen, Min, Max; public QebPolicy Policy; public long Turn; }
+        struct Pending { public byte Kind, Family; public GameObject Actor, Target, Victim; public string Type, Label; public int Amount, Pen, Min, Max, TargetBase, VictimBase; public QebPolicy Policy; public long Turn; }
         static readonly Pending[] queue = new Pending[16];
         static int qHead, qCount; static XRLGame qGame; static bool hooked;
         static readonly Action<XRLCore> drainHook = OnEndPlayerTurn;
-        static void Defer(byte kind, GameObject actor, GameObject target, string type, int amount, int pen, string label, QebPolicy policy, int min, int max, byte fam = FamNone)
+        static bool Defer(byte kind, GameObject actor, GameObject target, string type, int amount, int pen, string label, QebPolicy policy, int min, int max, byte fam = FamNone)
         {
             if (qGame != The.Game) { qHead = 0; qCount = 0; qGame = The.Game; }
-            if (qCount >= queue.Length) { Dropped++; return; }
+            if (qCount >= queue.Length) { Dropped++; return false; }
             if (!hooked) { hooked = true; XRLCore.RegisterOnEndPlayerTurnCallback(drainHook); }
             int i = (qHead + qCount) % queue.Length; qCount++; Deferred++;
             queue[i].Kind = kind; queue[i].Actor = actor; queue[i].Target = target; queue[i].Type = type; queue[i].Label = label;
-            queue[i].Amount = amount; queue[i].Pen = pen; queue[i].Min = min; queue[i].Max = max; queue[i].Policy = policy; queue[i].Turn = XRLCore.CurrentTurn; queue[i].Family = fam;
+            queue[i].Amount = amount; queue[i].Pen = pen; queue[i].Min = min; queue[i].Max = max; queue[i].Policy = policy; queue[i].Turn = XRLCore.CurrentTurn; queue[i].Family = fam; queue[i].Victim = null;
+            return true;
         }
         static void OnEndPlayerTurn(XRLCore core) { if (qCount > 0) Drain(); }
         public static int Drain()
@@ -632,6 +674,7 @@ namespace QudEvolutionBenchmark
             while (qCount > 0)
             {
                 var p = queue[qHead]; queue[qHead] = default(Pending); qHead = (qHead + 1) % queue.Length; qCount--;
+                if (p.Victim != null) { Settle(p, ref b); n++; continue; }   // moved damage: neither its age nor the end of its sender cancels it
                 if (now - p.Turn > 2 || !Valid(p.Target) || (p.Actor != null && !GameObject.Validate(p.Actor))) { Dropped++; continue; }
                 switch (p.Kind)
                 {

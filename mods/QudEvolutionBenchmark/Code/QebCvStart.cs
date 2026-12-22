@@ -1,7 +1,7 @@
 // v0.9.0 Human Cultivation Foundations + v0.9.1 Cultivation Scriptures - the start of a Human Cultivator's path and the scripture item (study, take up).
 //
-// WHEN: the first turn of a new Human Cultivator (QebCultivation.HandleEvent(BeginTakeActionEvent), guarded by the saved Started flag,
-//   so loading a save, re-entering a zone or reinstalling the mod can never run it twice). Character creation itself stays the game's own
+// WHEN: the first turn of a new Human Cultivator (QebCultivation.HandleEvent(BeginTakeActionEvent), guarded by the saved Started flag
+//   and, while a step is still open, by the game state QebCvStartOpen, so loading a save, re-entering a zone or reinstalling the mod can never run it twice). Character creation itself stays the game's own
 //   (genotype, origin subtype, attributes, equipment from the origin's population); the talent and the scripture are chosen in two popups
 //   here, before the first move. The start has three parts, each idempotent through QebCultivation.Grant keys:
 //     1. talent (chosen or random by weight), scripture (inherited / independent / the sect's introductory scripture)
@@ -25,45 +25,149 @@ namespace QudEvolutionBenchmark
 {
     public static class QebCvStart
     {
+        // The start is a list of steps. A step that fails does not stop the others and is tried again on the next turns, MaxTries times in all; what is done is never done twice.
+        const string KOpen = "QebCvStartOpen";      // game state "seed of the character|tries so far|step,step": the steps still open; absent = nothing is missing
+        const string OldFailure = "start sequence failed";      // how StartNote begins when v0.9.0 to v0.9.3 gave up at the first error
+        const string Repaired = "start completed later";      // ... and after the repair has begun
+        const int MaxTries = 3, MaxMisses = 5;
+        static XRLGame session; static int misses;      // failed readings of the cultivation data in this session (a loaded game is a new XRLGame); never saved
+
+        static List<string> Open(QebCultivation cv, out int tries)
+        {
+            tries = 0; string v = The.Game == null ? "" : The.Game.GetStringGameState(KOpen, ""); if (v.Length == 0) return null;
+            var f = v.Split('|'); return f.Length == 3 && f[0] == cv.Seed.ToString() && int.TryParse(f[1], out tries) ? new List<string>(f[2].Split(',')) : null;
+        }
+        public static bool Due(QebCultivation cv) { int n; return !cv.Started || cv.StartNote != null && cv.StartNote.StartsWith(OldFailure, StringComparison.Ordinal) || Waiting(Open(cv, out n)); }
+        static bool Waiting(List<string> open) { return open != null && (QebSects.Enabled() || open.Exists(x => x != "join")); }      // "join" alone waits until sects are turned on
+
+        static List<string> Steps(QebCvOrigin origin)
+        {
+            var l = new List<string> { "choose" };
+            if (origin.Sect.Length > 0) { l.Add("enrol"); l.Add("place"); } else if (origin.Id == "heir") { l.Add("pendant"); l.Add("book"); }
+            l.Add("effects"); return l;
+        }
+
+        /// <summary>A character whose start broke in v0.9.0 to v0.9.3: only the steps whose absence the saved state proves. Not repaired, because it cannot be told from a loss in play: the keepsakes of an heir
+        /// with "heir.items" (recorded before they were handed over), the own standing of a disciple whose enrolment broke midway, and the journey to the seat. "join" is the enrolment without that journey.</summary>
+        static List<string> Missing(QebCultivation cv, GameObject p, QebCvOrigin origin)
+        {
+            var l = new List<string>(); bool chosen = cv.Talent >= 0, method = cv.ScriptureDef != null; var g = The.Game;
+            if (!chosen || !method) l.Add("choose");
+            if (origin.Sect.Length > 0 && !cv.HasGrant("enrolled." + origin.Sect))
+            {
+                if (chosen && QebSects.Member() == origin.Sect) { if (QebSects.BrokeMidway(p, QebSects.Get(origin.Sect))) { g.SetIntGameState(QebSects.KEnrol, 3); l.Add("join"); } }
+                else if (!chosen && !g.HasIntGameState(QebSects.KRank) && QebSects.Applicant().Length == 0) l.Add("join");     // never reached, and no house joined since
+            }
+            if (origin.Id == "heir" && !cv.HasGrant("heir.items")) { l.Add("pendant"); if (!method) l.Add("book"); }
+            if (cv.OriginId.Length == 0) l.Add("effects");      // the data could not be read: origin and starting stage were never set either; Go sets them
+            return l;
+        }
+
+        /// <summary>Goes on with the start. Without the cultivation data nothing is changed (not started, no note), so it is tried again: MaxMisses times in a session, then after the game is loaded again.</summary>
         public static void Run(QebCultivation cv)
         {
-            var p = cv.ParentObject; var M = QebCv.Model; lastFatePick = -1;
-            var origin = M.OriginBySubtype(p.GetSubtype()) ?? M.Origin("wanderer");
-            var note = new StringBuilder();
-            cv.OriginId = origin.Id; cv.Stage = origin.Stage;
-            cv.Seed = ((long)Stat.Random(1, 2000000000) << 20) ^ (long)Stat.Random(1, 1000000) ^ XRLCore.CurrentTurn;
-            // v0.9.1: talent and scripture are chosen, then REVIEWED (origin, talent effects, scripture grade and properties, sect, benefits) and may be chosen again.
-            // "Let fate decide" is rolled once: choosing again keeps the rolled talent, so reviewing is never a re-roll.
-            int fate = -1, quality; string sid; int talent;
-            while (true)
+            if (session != The.Game) { session = The.Game; misses = 0; }
+            if (misses >= MaxMisses) return;
+            try
             {
-                talent = ChooseTalent(M, ref fate);
-                sid = ChooseScripture(M, origin, out quality);
-                if (Review(M, origin, talent, sid, quality)) break;
+                if (QebCv.Model.Origins.Count == 0) QebCv.Reset();      // an earlier reading failed and left an empty model: read the file again
+                var M = QebCv.Model; var origin = M.OriginBySubtype(cv.ParentObject.GetSubtype()) ?? M.Origin("wanderer"); if (origin == null) throw new InvalidOperationException("no origin in the cultivation data");
+                Go(cv, M, origin); misses = 0;
             }
-            cv.Talent = talent; cv.StateSchema = 2;
-            note.Append("talent " + M.Talents[cv.Talent].Id);
-            cv.SetScripture(sid, quality);
-            note.Append("; scripture " + sid + " quality " + M.Qualities[quality].Name);
-            string where = "";
-            if (origin.Sect.Length > 0)
+            catch (Exception x)
             {
-                var def = QebSects.Get(origin.Sect); string refusal = null;
-                try { QebSects.EnsureSeats(); } catch (Exception x) { MetricsManager.LogError("QebCvStart.EnsureSeats: " + x); }
-                if (def != null && QebSects.Enroll(p, def, out refusal))
-                {
-                    cv.Grant("enrolled." + def.Id); note.Append("; enrolled in " + def.Id);
-                    where = Place(p, def);
-                    note.Append("; placed: " + where);
-                }
-                else note.Append("; NOT enrolled (" + (refusal ?? "sect unavailable") + ")");
+                MetricsManager.LogError("QebCvStart.Run: " + x);
+                if (++misses == MaxMisses) QebCv.Say("{{R|The start of your cultivation cannot be completed now: the mod's data could not be read. It is tried again when you load this game.}}");
             }
-            else if (origin.Id == "heir") GrantHeirItems(cv, p, sid, 2, note);
-            cv.ApplyEffects();
-            cv.SE = 0; cv.Progress = 0; cv.Started = true; cv.StartNote = note.ToString();
-            QebCv.Say("{{Y|Your path begins: " + origin.Name + ", " + QebCvMath.StageName(cv.Stage) + ".}}");
-            Intro(cv, origin, where);
         }
+
+        static void Go(QebCultivation cv, QebCvModel M, QebCvOrigin origin)
+        {
+            var p = cv.ParentObject; lastFatePick = -1; bool begin = !cv.Started, fated = false; int tries;
+            if (cv.Seed == 0) cv.Seed = ((long)Stat.Random(1, 2000000000) << 20) ^ (long)Stat.Random(1, 1000000) ^ XRLCore.CurrentTurn;
+            bool repair = cv.StartNote.StartsWith(OldFailure, StringComparison.Ordinal);
+            var todo = repair ? Missing(cv, p, origin) : Open(cv, out tries) ?? Steps(origin); if (repair || Open(cv, out tries) == null) tries = 0;
+            if (begin || cv.OriginId.Length == 0) { cv.OriginId = origin.Id; cv.Stage = begin ? origin.Stage : Math.Max(cv.Stage, origin.Stage); }
+            if (repair) cv.StartNote = Repaired;
+            bool old = cv.StartNote.StartsWith(Repaired, StringComparison.Ordinal);
+            bool last = ++tries >= MaxTries; var note = new List<string>(); if (cv.StartNote.Length > 0) note.Add(cv.StartNote);
+            var open = new List<string>();
+            foreach (var step in todo)
+            {
+                bool done = false;
+                try { done = Do(step, cv, p, M, origin, open, last, note, ref fated); } catch (Exception x) { MetricsManager.LogError("QebCvStart." + step + ": " + x); }
+                if (!done) open.Add(step);
+            }
+            bool wait = !QebSects.Enabled() && open.Remove("join");      // not a failure and not given up: it costs no try
+            if (open.Count > 0 && !last) The.Game.SetStringGameState(KOpen, cv.Seed + "|" + tries + "|" + string.Join(",", open) + (wait ? ",join" : ""));
+            else
+            {
+                if (wait) The.Game.SetStringGameState(KOpen, cv.Seed + "|0|join"); else The.Game.RemoveStringGameState(KOpen);
+                if (origin.Id == "heir") cv.Grant("heir.items");
+                if (open.Count > 0) note.Add("given up: " + string.Join(",", open));
+            }
+            cv.StartNote = string.Join("; ", note);
+            if (begin && (last || !open.Contains("choose")))
+            {
+                cv.SE = 0; cv.Progress = 0; cv.Started = true;
+                QebCv.Say("{{Y|Your path begins: " + origin.Name + ", " + QebCvMath.StageName(cv.Stage) + ".}}");
+                try { Intro(cv, origin); } catch (Exception x) { MetricsManager.LogError("QebCvStart.Intro: " + x); }
+            }
+            else if (old && todo.Count > 0 && open.Count == 0)
+                QebCv.Say(wait ? "{{Y|Your place in your sect waits until cultivation sects are turned on in the options.}}" : "{{Y|What was missing from the beginning of your path has been made good.}}");
+            if (last && (fated || open.Count > 0))
+                QebCv.Say("{{R|The beginning of your path met an error." + (fated ? " Fate chose for you: " + M.Talents[cv.Talent].Name + ", " + cv.ScriptureDef.Name + "." : "") + (open.Count > 0 ? " Not given: " + string.Join(", ", open.ConvertAll(StepName)) + "." : "") + "}}");
+        }
+
+        const string NoHouse = "Sect: {{r|none. Cultivation sects are not active in this game, so your path begins without a house, its token or its seat.}}";
+        static string StepName(string step) { switch (step) { case "choose": return "talent and scripture"; case "enrol": case "join": return "the place in your sect"; case "place": return "the journey to its gates"; case "pendant": return "the jade pendant"; case "book": return "the family scripture"; default: return "the effects of your stage"; } }
+
+        /// <summary>One step; false or an exception = still open. last: the final try, which settles for less instead of failing (fate chooses, goods lie at the feet).</summary>
+        static bool Do(string step, QebCultivation cv, GameObject p, QebCvModel M, QebCvOrigin origin, List<string> open, bool last, List<string> note, ref bool fated)
+        {
+            var def = origin.Sect.Length > 0 ? QebSects.Get(origin.Sect) : null; string refusal = null;
+            switch (step)
+            {
+                case "choose":
+                    try { Choose(cv, M, origin); }
+                    catch (Exception x) { if (!last) throw; MetricsManager.LogError("QebCvStart.choose: " + x); Fate(cv, M, origin); fated = true; }
+                    note.Add("talent " + M.Talents[cv.Talent].Id); note.Add("scripture " + cv.ScriptureId + " quality " + M.Qualities[cv.Quality].Name);
+                    return true;
+                case "join": if (!QebSects.Enabled()) return false; goto case "enrol";
+                case "enrol":
+                    try { QebSects.EnsureSeats(); } catch (Exception x) { MetricsManager.LogError("QebCvStart.EnsureSeats: " + x); }
+                    if (def == null || !QebSects.Enroll(p, def, out refusal, last)) { note.Add("NOT enrolled (" + (refusal ?? "sect unavailable") + ")"); return true; }     // refused, not failed
+                    if (The.Game.HasIntGameState(QebSects.KEnrol)) return false;
+                    cv.Grant("enrolled." + def.Id); note.Add("enrolled in " + def.Id); return true;
+                case "place":
+                    if (def == null || QebSects.Member() != def.Id) return !open.Contains("enrol");      // only a member is brought to the gates
+                    bool ok; string where = Place(p, def, out ok); if (ok || last) note.Add("placed: " + where); return ok;
+                case "pendant": return QebGoods.Give(p, () => GameObject.Create("QEB_Cv_JadePendant"), "QEB_Cv_JadePendant", last);
+                case "book": var s = cv.ScriptureDef; return s != null && QebGoods.Give(p, () => MakeScripture(s.Id, 2), s.Blueprint, last);
+                default: if (cv.Talent < 0) return false; cv.ApplyEffects(); return true;
+            }
+        }
+
+        // v0.9.1: talent and scripture are chosen, then REVIEWED (origin, talent effects, scripture grade and properties, sect, benefits) and may be chosen again.
+        // "Let fate decide" is rolled once: choosing again keeps the rolled talent, so reviewing is never a re-roll. What the character already has is kept.
+        static void Choose(QebCultivation cv, QebCvModel M, QebCvOrigin origin)
+        {
+            int fate = -1, quality = cv.Quality, talent = cv.Talent; string sid = cv.ScriptureId; bool method = cv.ScriptureDef != null;
+            do
+            {
+                if (cv.Talent < 0) talent = ChooseTalent(M, ref fate);
+                if (!method) sid = ChooseScripture(M, origin, out quality);
+            }
+            while (!Review(M, origin, talent, sid, quality, !cv.Started));
+            Take(cv, talent, sid, quality, method);
+        }
+        static void Fate(QebCultivation cv, QebCvModel M, QebCvOrigin origin)
+        {
+            var starters = Starters(M); bool sect = origin.Sect.Length > 0;
+            Take(cv, cv.Talent >= 0 ? cv.Talent : Weighted(M), sect ? origin.Sect + "_0" : starters[Stat.Random(0, starters.Count - 1)].Id, origin.Id == "heir" ? 2 : 1, cv.ScriptureDef != null);
+        }
+        static void Take(QebCultivation cv, int talent, string sid, int quality, bool method) { cv.Talent = talent; cv.StateSchema = 2; if (!method) cv.SetScripture(sid, quality); }
+        static List<QebCvScripture> Starters(QebCvModel M) { var l = new List<QebCvScripture>(); foreach (var s in M.Scriptures) if (s.Starter && s.Sect.Length == 0) l.Add(s); return l; }
 
         static string TalentLine(QebCvTalent t) { return "absorbs Qi x" + t.Absorb.ToString("0.##") + ", holds x" + t.Capacity.ToString("0.##") + ", major breakthroughs +" + t.Chance + " points"; }
 
@@ -83,18 +187,25 @@ namespace QudEvolutionBenchmark
         }
 
         /// <summary>The review page of the first-turn flow: everything chosen, in one place, with the option to choose again.</summary>
-        static bool Review(QebCvModel M, QebCvOrigin origin, int talent, string sid, int quality)
+        static bool Review(QebCvModel M, QebCvOrigin origin, int talent, string sid, int quality, bool begin)
+        {
+            int pick = Popup.PickOption("Your path", ReviewText(M, origin, talent, sid, quality, begin), Options: new List<string> { begin ? "{{W|Begin this path}}" : "{{W|Go on with this path}}", "{{c|Choose again}}" }, AllowEscape: false, RespectOptionNewlines: true, MaxWidth: 90);
+            return pick != 1;
+        }
+        /// <summary>begin: a new character; otherwise a repair, which gives neither the starting stage nor a journey and the keepsakes only where they are proved missing, so nothing of that is promised.</summary>
+        static string ReviewText(QebCvModel M, QebCvOrigin origin, int talent, string sid, int quality, bool begin)
         {
             var t = M.Talents[talent]; var s = M.Scripture(sid); var sb = new StringBuilder();
-            sb.Append("{{W|" + origin.Name + "}}   starts at {{W|" + QebCvMath.StageName(origin.Stage) + "}}\n" + origin.Text + "\n\n");
+            sb.Append("{{W|" + origin.Name + "}}" + (begin ? "   starts at {{W|" + QebCvMath.StageName(origin.Stage) + "}}" : "") + "\n" + origin.Text + "\n\n");
             sb.Append("Talent: {{W|" + t.Name + "}} - " + TalentLine(t) + ". It never caps a realm.\n");
             if (s != null) sb.Append("Scripture: {{W|" + s.Name + "}} - " + QebCvUi.Brief(s, quality) + "\n");
-            if (origin.Sect.Length > 0) { var d = QebSects.Get(origin.Sect); if (d != null) sb.Append("Sect: {{W|" + d.Name + "}}, outer disciple (rank 1): its token, its standing and its seat; you will be placed at its gates.\n"); }
+            if (!begin) return sb.ToString();
+            if (origin.Sect.Length > 0 && !QebSects.Enabled()) sb.Append(NoHouse + "\n");
+            else if (origin.Sect.Length > 0) { var d = QebSects.Get(origin.Sect); if (d != null) sb.Append("Sect: {{W|" + d.Name + "}}, outer disciple (rank 1): its token, its standing and its seat; you will be placed at its gates.\n"); }
             else if (origin.Id == "heir") sb.Append("Keepsakes: the family jade pendant and a physical copy of the scripture (it is yours to keep or sell once you know it).\n");
             else sb.Append("No sect: you may apply to any house later; independent scriptures are found on the road, in shops and in old places.\n");
             sb.Append("\nOrdinary character level, skills, attributes and equipment are the game's own; cultivation is a second, separate progress.");
-            int pick = Popup.PickOption("Your path", sb.ToString(), Options: new List<string> { "{{W|Begin this path}}", "{{c|Choose again}}" }, AllowEscape: false, RespectOptionNewlines: true, MaxWidth: 90);
-            return pick != 1;
+            return sb.ToString();
         }
         public static int Weighted(QebCvModel M)
         {
@@ -109,7 +220,7 @@ namespace QudEvolutionBenchmark
         {
             if (origin.Sect.Length > 0) { quality = 1; return origin.Sect + "_0"; }
             quality = origin.Id == "heir" ? 2 : 1;
-            var starters = new List<QebCvScripture>(); foreach (var s in M.Scriptures) if (s.Starter && s.Sect.Length == 0) starters.Add(s);
+            var starters = Starters(M);
             var labels = new List<string>(); var icons = new List<IRenderable>();
             foreach (var s in starters) icons.Add(new Renderable(s.Tile, " ", "&y", null, 'W'));
             icons.Add(new Renderable("QEB/Cultivation/realm_dot.png", " ", "&y", null, 'W'));
@@ -123,31 +234,25 @@ namespace QudEvolutionBenchmark
             return starters[pick].Id;
         }
 
-        static string Place(GameObject p, QebSectDef def)
+        /// <summary>Another mod may break after the arrival: what counts is where the player stands.</summary>
+        static bool Travel(GameObject p, string zone, int x, int y, QebSectDef def)
         {
+            try { if (p.ZoneTeleport(zone, x, y, null, null, null, null, "You arrive at the gates of " + def.Name + ".", true)) return true; } catch (Exception ex) { MetricsManager.LogError("QebCvStart.Travel: " + ex); }
+            return p.CurrentZone != null && p.CurrentZone.ZoneID == zone;
+        }
+
+        static string Place(GameObject p, QebSectDef def, out bool ok)
+        {
+            ok = false;
             try
             {
                 QebSects.EnsureSeats();
                 string zone = QebSects.SeatZoneId(def.Id);
-                if (zone == null) return "no seat built; stayed where the game started you";
-                bool ok = false;
-                try { ok = p.ZoneTeleport(zone, 40, 20, null, null, null, null, "You arrive at the gates of " + def.Name + ".", true); } catch (Exception) { ok = false; }
-                if (!ok) { try { ok = p.ZoneTeleport(zone, -1, -1, null, null, null, null, "You arrive at the gates of " + def.Name + ".", true); } catch (Exception) { ok = false; } }
+                if (zone == null) { ok = true; return "no seat built; stayed where the game started you"; }
+                ok = Travel(p, zone, 40, 20, def) || Travel(p, zone, -1, -1, def);
                 return ok ? zone : "teleport failed; stayed where the game started you";
             }
             catch (Exception x) { MetricsManager.LogError("QebCvStart.Place: " + x); return "placement error: " + x.Message; }
-        }
-
-        static void GrantHeirItems(QebCultivation cv, GameObject p, string scriptureId, int quality, StringBuilder note)
-        {
-            if (!cv.Grant("heir.items")) return;
-            try
-            {
-                var pendant = GameObject.Create("QEB_Cv_JadePendant"); if (pendant != null) p.ReceiveObject(pendant);
-                var book = MakeScripture(scriptureId, quality); if (book != null) p.ReceiveObject(book);
-                note.Append("; heirlooms granted");
-            }
-            catch (Exception x) { MetricsManager.LogError("QebCvStart.Heir: " + x); }
         }
 
         public static GameObject MakeScripture(string id, int quality)
@@ -158,13 +263,14 @@ namespace QudEvolutionBenchmark
             return o;
         }
 
-        static void Intro(QebCultivation cv, QebCvOrigin origin, string where)
+        static void Intro(QebCultivation cv, QebCvOrigin origin)
         {
             var M = QebCv.Model; var sc = cv.ScriptureDef;
             var sb = new StringBuilder();
             sb.Append("{{W|" + origin.Name + "}}\n" + origin.Text + "\n\n");
             sb.Append("Stage: {{W|" + QebCvMath.StageName(cv.Stage) + "}}\nTalent: {{W|" + M.Talents[cv.Talent].Name + "}}\nScripture: {{W|" + (sc == null ? "none" : sc.Name) + "}}");
             if (origin.Sect.Length > 0) { var d = QebSects.Get(origin.Sect); if (d != null && QebSects.Member() == d.Id) sb.Append("\nSect: {{W|" + d.Name + "}} (" + QebSects.RankName(d, QebSects.Rank()) + ")"); }
+            if (origin.Sect.Length > 0 && QebSects.Member() != origin.Sect) sb.Append("\n" + (QebSects.Enabled() ? "Sect: {{r|none. The house did not enrol you.}}" : NoHouse));
             sb.Append("\n\nUse {{W|Cultivate}} from your abilities to absorb Qi. Open the Cultivation screen with {{W|" + QebCvUi.KeyHint() + "}}.");
             Popup.Show(sb.ToString());
         }
@@ -176,9 +282,9 @@ namespace QudEvolutionBenchmark
             if (cv == null || !cv.Started || rank < 2 || rank > 4) return;
             string id = s.Id + "_" + (rank - 1);
             if (QebCv.Model.Scripture(id) == null || cv.HasGrant("rank." + id)) return;
-            var book = MakeScripture(id, 1); if (book == null) return;   // the grant is recorded only once the book exists
-            if (!cv.Grant("rank." + id)) return;
-            cv.Discover(id); player.ReceiveObject(book);
+            var book = MakeScripture(id, 1); if (book == null) return;
+            if (!QebGoods.Hand(player, book) || !cv.Grant("rank." + id)) return;   // the grant is recorded only once the book is handed over
+            cv.Discover(id);
             QebCv.Say("{{Y|" + s.Name + " entrusts you with " + QebCv.Model.Scripture(id).Name + ".}}");
         }
     }
@@ -236,7 +342,7 @@ namespace XRL.World.Parts
             if (cv.Knows(s.Id)) { TakeUp(actor); return; }
             string b = cv.StudyBlock(s.Id); if (b != null) { if (actor.IsPlayer()) Popup.ShowFail(b); return; }
             var M = QebCv.Model; int need = cv.StudyNeed(s), done = cv.StudyDoneTurns(s.Id), left = Math.Max(0, need - done);
-            int stones = QebSects.CountItem(actor, "QEB_Cv_SpiritStone");
+            int stones = QebGoods.Count(actor, "QEB_Cv_SpiritStone");
             var opts = new List<string> { "{{W|Study}}\n{{y|About " + left + " turns. You stop if an enemy comes near or you are hurt; what you have understood is kept.}}" };
             if (stones > 0 && actor.IsPlayer() && cv.StoneUses(s.Id, stones) > 0) opts.Add("{{W|Study with a spirit stone}}\n{{y|A stone is used up and clears " + M.Rules.StudyStoneTurns + " turns of the text (at most " + (int)(M.Rules.StudyStoneFrac * 100) + "% of the whole).}}");
             opts.Add("{{c|Not now}}");

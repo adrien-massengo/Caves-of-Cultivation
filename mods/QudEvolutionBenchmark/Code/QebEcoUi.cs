@@ -168,12 +168,12 @@ namespace QudEvolutionBenchmark
             while (true)
             {
                 var items = new List<GameObject>(); var labels = new List<string>();
-                var seen = new HashSet<string>();
+                var seen = new HashSet<GameObject>();   // by reference: reading .ID would give each item a saved identity
                 var all = new List<GameObject>(); all.AddRange(actor.GetEquippedObjects());
                 if (actor.Inventory != null) all.AddRange(actor.Inventory.GetObjectsDirect());
                 foreach (var o in all)
                 {
-                    if (o == null || !seen.Add(o.ID)) continue;
+                    if (o == null || !seen.Add(o)) continue;
                     bool armor = o.GetPart<Armor>() != null, weapon = o.GetPart<MeleeWeapon>() != null, art = o.GetPart<QebTreasure>() != null && o.GetPart<QebTreasure>().Cooldown > 0;
                     if (!armor && !weapon && !art) continue;
                     if (QebEcoTx.Ineligible(actor, o, null) != null) continue;

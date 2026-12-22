@@ -46,10 +46,10 @@ namespace QudEvolutionBenchmark
         public readonly List<Cell> Nodes = new List<Cell>();
         public readonly List<double> Lanes = new List<double>();
         public readonly List<string> LaneFamilies = new List<string>();
-        public readonly Dictionary<GameObject, int> Marks = new Dictionary<GameObject, int>();
-        public readonly Dictionary<GameObject, int> Immune = new Dictionary<GameObject, int>();
+        public readonly QebTargets<int> Marks = new QebTargets<int>();
+        public readonly QebTargets<int> Immune = new QebTargets<int>();
         public readonly HashSet<long> Once = new HashSet<long>();
-        public readonly Dictionary<GameObject, bool> Inside = new Dictionary<GameObject, bool>();
+        public readonly QebTargets<bool> Inside = new QebTargets<bool>();
         public readonly HashSet<GameObject> Pending = new HashSet<GameObject>();
         public readonly List<GameObject> Exposed = new List<GameObject>();
         public byte OwnerRole;

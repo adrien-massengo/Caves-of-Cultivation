@@ -82,6 +82,15 @@ namespace QudEvolutionBenchmark
             return st <= 0 ? 1.0 : QebCvMath.Growth(R, st);
         }
 
+        /// <summary>The offence of an author, kept as one whole number for harm that may outlive them: hundredths of G, plus one. 0 = not recorded (v0.9.3 and older).</summary>
+        public static int Offence(GameObject o) { return 1 + (int)Math.Min(2e9, Math.Round(100 * G(o, false))); }
+        /// <summary>The realm ratio for harm whose author is gone. An unrecorded author counts as an ordinary one.</summary>
+        public static int ScaleLeft(int amount, int offence, GameObject target, ref double carry)
+        {
+            if (!Enabled() || target == null) return amount;
+            return QebCvMath.ScaleDamage(R, amount, offence <= 0 ? 1.0 : (offence - 1) / 100.0, G(target, true), ref carry);
+        }
+
         public static void Say(string msg) { try { MessageQueue.AddPlayerMessage(msg); } catch (Exception) { } }
 
         /// <summary>Major realm of any creature: a cultivator's own, the stage equivalent a creature carries, else 0 (ordinary).</summary>
@@ -90,6 +99,13 @@ namespace QudEvolutionBenchmark
             if (o == null) return 0;
             var cv = o.GetPart<XRL.World.Parts.QebCultivation>(); if (cv != null) return cv.Major;
             int st = o.GetIntProperty(RealmProperty, 0); return st <= 0 ? 0 : QebCvMath.Major(st);
+        }
+
+        /// <summary>How strong a cultivator judges another creature to be, for its decisions only (never for damage): the realm of one who has begun, else the realm its level would suit.</summary>
+        public static int LikelyMajor(GameObject o)
+        {
+            var cv = o.GetPart<XRL.World.Parts.QebCultivation>(); if (cv != null && cv.Started) return cv.Major;
+            int m = 0; for (int i = 1; i < R.LevelReq.Length; i++) if (o.Level >= R.LevelReq[i]) m = i; return m;
         }
 
         /// <summary>Artisan thrift: units the actor's active scripture saves on the largest ingredient of an alchemy or refinement operation (0 or 1; bounded by the data).</summary>
@@ -267,11 +283,9 @@ namespace XRL.World.Parts
 
         public override bool HandleEvent(BeginTakeActionEvent E)
         {
-            if (!Started && ParentObject.IsPlayer() && ParentObject.CurrentCell != null && !ParentObject.CurrentZone.IsWorldMap())
-            {
-                try { QebCvStart.Run(this); }
-                catch (Exception x) { MetricsManager.LogError("QebCvStart.Run: " + x); Started = true; StartNote = "start sequence failed: " + x.Message; }
-            }
+            if (Started && shown != (QebCv.Enabled() ? 1 : 2)) ApplyEffects();   // the option was switched
+            if (ParentObject.IsPlayer() && ParentObject.CurrentCell != null && !ParentObject.CurrentZone.IsWorldMap() && QebCvStart.Due(this))
+                QebCvStart.Run(this);      // reports its own errors
             try { if (Started && ParentObject.IsPlayer() && QebMa.Enabled() && ParentObject.CurrentCell != null && !ParentObject.CurrentZone.IsWorldMap() && (QebMa.Peek(ParentObject) == null || !QebMa.Peek(ParentObject).HasGrant("ma.start"))) QebMa.StartGrants(ParentObject); }
             catch (Exception x) { MetricsManager.LogError("QebMa.StartGrants: " + x); }
             return base.HandleEvent(E);
@@ -467,14 +481,17 @@ namespace XRL.World.Parts
         }
 
         // ------------------------------------------------------------------ derived bonuses (recomputed from scratch, never accumulated)
+        [NonSerialized] int shown;   // what ApplyEffects last applied: 1 the realm, 2 nothing (option off), 0 not yet
         static readonly string[] StatProps = { "av", "dv", "ma", "heat", "cold", "move" };
         /// <summary>The attribute shifts of the realm and the element, and the passive properties of the ACTIVE scripture. Every key is set every time (0 clears it), so a changed scripture
-        /// can never leave the previous scripture's bonus behind and calling this twice is the same as once.</summary>
+        /// can never leave the previous scripture's bonus behind and calling this twice is the same as once. With Human cultivation turned off every key is 0:
+        /// the character is an ordinary human until it is turned on again (realm, progress, scriptures and techniques are kept).</summary>
         public void ApplyEffects()
         {
             try
             {
-                var sh = StatShifter; int per = R.StatPerMajor * Major; var sc = ScriptureDef;
+                bool on = QebCv.Enabled(); shown = on ? 1 : 2;
+                var sh = StatShifter; int per = on ? R.StatPerMajor * Major : 0; var sc = on ? ScriptureDef : null;
                 string stat = null; int bonus = 0;
                 if (sc != null) { QebCvElement el; if (M.Elements.TryGetValue(sc.Element, out el)) { stat = el.Stat; bonus = (sc.Grade + 1) * Major / 3; } }
                 foreach (string a in QebCv.Attributes) sh.SetStatShift(a, per + (a == stat ? bonus : 0));
@@ -634,7 +651,7 @@ namespace XRL.World.Parts
             if (stones > 0)
             {   // spirit stones clarify the text: a bounded number of turns, paid in stones that are really consumed
                 int use = StoneUses(id, stones);
-                if (use > 0 && QebSects.TakeItem(ParentObject, "QEB_Cv_SpiritStone", use)) { SetStudy(id, StudyDoneTurns(id) + use * R.StudyStoneTurns); AddCredit(id, use * R.StudyStoneTurns); QebCv.Say("{{C|" + use + " spirit stone" + (use > 1 ? "s" : "") + " crumble; the text clears a little (" + use * R.StudyStoneTurns + " turns of study).}}"); }
+                if (use > 0 && QebGoods.Take(ParentObject, "QEB_Cv_SpiritStone", use)) { SetStudy(id, StudyDoneTurns(id) + use * R.StudyStoneTurns); AddCredit(id, use * R.StudyStoneTurns); QebCv.Say("{{C|" + use + " spirit stone" + (use > 1 ? "s" : "") + " crumble; the text clears a little (" + use * R.StudyStoneTurns + " turns of study).}}"); }
             }
             QebCv.Say("{{c|You open " + s.Name + " and begin to study it (" + Math.Max(0, need - StudyDoneTurns(id)) + " turns remain).}}");
             AutoAct.Action = new QebCvStudying { Id = id };

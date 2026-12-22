@@ -4,6 +4,14 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.3.1
+
+- **Wounds already open in an older save** did not record how strong their author was. If the author is gone, they go on with the strength of an ordinary creature.
+- **Shared damage follows the realms**, as before: a weak creature that shares its wounds with a far stronger one is spared, but the stronger one feels little or nothing.
+- **A rogue cultivator who is at peace with you does no harm** through techniques that strike only enemies. This is intended.
+- **Going back to 0.9.3** with a save of 0.9.3.1 is not tested.
+- **The default 2.0.211 branch is not supported** (see [COMPATIBILITY.md](COMPATIBILITY.md)).
+
 ## Version 0.9.3
 
 - **Only new areas get wandering cultivators.** Areas you have already visited are never rebuilt; existing sect members take up cultivation on their next turn.

@@ -684,17 +684,13 @@ namespace QudEvolutionBenchmark
             return null;
         }
 
-        sealed class State { public XRLGame Game; public string Form; public Zone Zone; public long Turn = long.MinValue; public int Evolutions; public bool Loaded, Dead; }
-        static readonly ConditionalWeakTable<GameObject, State> states = new ConditionalWeakTable<GameObject, State>();
-        static readonly ConditionalWeakTable<GameObject, State>.CreateValueCallback makeState = MakeState;
-        static State MakeState(GameObject o) { return new State(); }
+        sealed class State { public string Form; public Zone Zone; public long Turn = long.MinValue; public int Evolutions; public bool Loaded, Dead; }
+        static readonly QebPerCreature<State> states = new QebPerCreature<State>();
         static XRLGame lastGame;
         static State StateOf(GameObject o)
         {
             if (lastGame != The.Game) { lastGame = The.Game; ResetTransient(); }
-            var s = states.GetValue(o, makeState);
-            if (s.Game != The.Game) { s.Game = The.Game; s.Form = null; s.Zone = null; s.Turn = long.MinValue; s.Loaded = false; s.Dead = false; }
-            return s;
+            return states.Of(o);
         }
         static string FormOf(GameObject o) { var evo = o.GetPart<XRL.World.Parts.QebEvolutionPart>(); return evo == null ? null : evo.FormId; }
         // Called by mechanic organs at end of turn (and before a cast): fires Evolve once per committed form change
@@ -773,7 +769,7 @@ namespace QudEvolutionBenchmark
         // Static transient tables (C-LEDGER, marks, pool). Runs when the game instance changes (load / new game).
         public static void ResetTransient()
         {
-            marks.Clear(); spawnCache = new ConditionalWeakTable<GameObject, List<GameObject>>(); ledgers = new ConditionalWeakTable<GameObject, Ledger>();
+            marks.Clear(); spawnCache.Clear(); ledgers.Clear();
             depth = 0; QebBoon.Clear(); for (int i = 0; i < pool.Length; i++) if (pool[i] != null) { pool[i].InUse = false; pool[i].Reset(); }
             echoArmed.Clear();
         }
@@ -1259,16 +1255,19 @@ namespace QudEvolutionBenchmark
         // ---------------- C-SPAWN owner ID list (serialized string property; references resolved lazily) ----------------
         public const string SpawnProperty = "qeb.mech.spawns";
         public const int SpawnCap = 24;
-        static ConditionalWeakTable<GameObject, List<GameObject>> spawnCache = new ConditionalWeakTable<GameObject, List<GameObject>>();
+        static readonly QebPerCreature<List<GameObject>> spawnCache = new QebPerCreature<List<GameObject>>();
         static List<GameObject> SpawnList(GameObject owner)
         {
             List<GameObject> l;
-            if (spawnCache.TryGetValue(owner, out l)) return l;
-            l = new List<GameObject>(4); spawnCache.Add(owner, l);
-            string ids = owner.GetStringProperty(SpawnProperty); var z = owner.CurrentZone;
-            if (!string.IsNullOrEmpty(ids) && z != null)
-                foreach (var id in ids.Split(',')) { if (id.Length == 0) continue; var o = z.FindObjectByID(id); if (o != null && QebWorld.Valid(o)) l.Add(o); }   // once per load (G-ZONE)
-            return l;
+            if (spawnCache.Try(owner, out l)) return l;
+            l = spawnCache.Of(owner);
+            Resolve(owner, SpawnProperty, l); return l;   // once per load (G-ZONE)
+        }
+        // Adds the objects named by a saved id list that are in the owner's zone and not listed yet.
+        internal static void Resolve(GameObject owner, string property, List<GameObject> l)
+        {
+            string ids = owner.GetStringProperty(property); var z = owner.CurrentZone; if (string.IsNullOrEmpty(ids) || z == null) return;
+            foreach (var id in ids.Split(',')) { if (id.Length == 0) continue; var o = z.FindObjectByID(id); if (o != null && QebWorld.Valid(o) && !l.Contains(o)) l.Add(o); }
         }
         static void SpawnWrite(GameObject owner, List<GameObject> l)
         {
@@ -1290,7 +1289,9 @@ namespace QudEvolutionBenchmark
         {
             bool changed = false; var z = owner.CurrentZone;
             // v0.5.2 (H15): an entry dropped here ended without Expire (timer, death, another zone); announced once, without a cell.
-            for (int i = l.Count - 1; i >= 0; i--) { var o = l[i]; if (!QebWorld.Valid(o) || o.CurrentZone != z) { l.RemoveAt(i); changed = true; if (QebFxBus.Active) QebFxEmit.Spawn(false, owner, o, null, null, 0, null, true, null, true); } }
+            for (int i = l.Count - 1; i >= 0; i--) { var o = l[i]; if (!QebWorld.Valid(o) || o.CurrentZone != z || !QebSpawnFactory.IsOwn(owner, o)) { l.RemoveAt(i); changed = true; if (QebFxBus.Active) QebFxEmit.Spawn(false, owner, o, null, null, 0, null, true, null, true); } }
+            // An owner thawed into its old instance keeps this list, but its entries may be other objects now: ask the saved ids before they are written over.
+            if (changed) { Resolve(owner, SpawnProperty, l); l.RemoveAll(o => !QebSpawnFactory.IsOwn(owner, o)); }
             return changed;
         }
         // Live same-zone spawns into a caller list (cleared). Prunes dead or out-of-zone entries (C-SPAWN).
@@ -1303,16 +1304,14 @@ namespace QudEvolutionBenchmark
 
         // ---------------- C-LEDGER gates (transient, per actor, turn-stamped) ----------------
         sealed class Ledger { public readonly Dictionary<long, long> Stamps = new Dictionary<long, long>(64); }
-        static ConditionalWeakTable<GameObject, Ledger> ledgers = new ConditionalWeakTable<GameObject, Ledger>();
-        static readonly ConditionalWeakTable<GameObject, Ledger>.CreateValueCallback makeLedger = MakeLedger;
-        static Ledger MakeLedger(GameObject o) { return new Ledger(); }
+        static readonly QebPerCreature<Ledger> ledgers = new QebPerCreature<Ledger>();
         static readonly List<long> expired = new List<long>(64);
         // True (and recorded) when (kind, target, extra) has no record younger than `turns` turns for this actor.
         // turns <= 1 = once per game turn. Bounded at 256 entries per actor (expired entries purged when full).
         public static bool Gate(GameObject actor, int kind, GameObject target, int turns, int extra = 0)
         {
             if (actor == null) return false;
-            var l = ledgers.GetValue(actor, makeLedger).Stamps; long now = XRLCore.CurrentTurn, key = QebDomain.Key(kind, target, extra), at;
+            var l = ledgers.Of(actor).Stamps; long now = XRLCore.CurrentTurn, key = QebDomain.Key(kind, target, extra), at;
             int window = Math.Max(1, turns);
             if (l.TryGetValue(key, out at) && now - at < window) return false;
             if (l.Count >= 256 && !l.ContainsKey(key))
@@ -1323,7 +1322,7 @@ namespace QudEvolutionBenchmark
             }
             l[key] = now; return true;
         }
-        public static void ForgetLedger(GameObject actor) { Ledger l; if (actor != null && ledgers.TryGetValue(actor, out l)) l.Stamps.Clear(); }
+        public static void ForgetLedger(GameObject actor) { Ledger l; if (actor != null && ledgers.Try(actor, out l)) l.Stamps.Clear(); }
 
         // ---------------- transient marks (the kernel `mark` verb outside a law organ; MaxMarks 3) ----------------
         static readonly Dictionary<long, int> marks = new Dictionary<long, int>(128);
@@ -1345,15 +1344,17 @@ namespace QudEvolutionBenchmark
         }
 
         // ---------------- echo window (kernel `echo` verb outside a law Domain) ----------------
-        static readonly Dictionary<GameObject, int> echoArmed = new Dictionary<GameObject, int>();
+        sealed class Echo { public int Amount; }
+        static readonly QebPerCreature<Echo> echoArmed = new QebPerCreature<Echo>();
+        static void EchoArm(GameObject owner, int amount) { echoArmed.Of(owner).Amount = amount; }
+        static void ForgetEcho(GameObject owner) { Echo e; if (echoArmed.Try(owner, out e)) e.Amount = 0; }
         // Called by mechanic organs from TookDamageEvent: one family-3 counter packet while the window is open.
         public static bool EchoReact(GameObject owner, GameObject attacker)
         {
-            int amount;
-            if (owner == null || attacker == null || attacker == owner || !echoArmed.TryGetValue(owner, out amount)) return false;
-            if (!Locked(owner, "echo")) { echoArmed.Remove(owner); return false; }
+            Echo e; if (owner == null || attacker == null || attacker == owner || !echoArmed.Try(owner, out e) || e.Amount <= 0) return false;
+            int amount = e.Amount; if (!Locked(owner, "echo")) { e.Amount = 0; return false; }
             if (QebWorld.InFamily(QebWorld.FamEcho) || !ApexCombat.Alive(attacker) || !QebWorld.Hostile(owner, attacker)) return false;
-            echoArmed.Remove(owner); Unlock(owner, "echo");
+            e.Amount = 0; Unlock(owner, "echo");
             var b = QebBudget.Beat();
             return QebWorld.Strike(owner, attacker, "Physical", Math.Max(1, amount), 6, "the echo", QebPolicy.Discriminating, ref b, QebWorld.FamEcho) > 0;
         }
@@ -1495,7 +1496,7 @@ namespace QudEvolutionBenchmark
             {
                 if (c.Str(a, "mode", null) == "facet") return QebHive.Facet(c, a);   // hivemind lattice.holy signature (M7)
                 int turns = Math.Max(1, c.Int(a, "turns", 3)); int amount = c.Roll(c.Int(a, "low", 4 + c.Stage), c.Int(a, "high", 8 + 2 * c.Stage));
-                Lock(c.Actor, "echo", turns); echoArmed[c.Actor] = amount; return 1;
+                Lock(c.Actor, "echo", turns); EchoArm(c.Actor, amount); return 1;
             }
             static int Absorb(QebMechContext c, QebMechAtom a)
             {
@@ -1651,10 +1652,10 @@ namespace QudEvolutionBenchmark
                 QebMechShift.RemoveOwn(o); QebMechLight.RemoveOwn(o);
                 string lineage = XRL.World.Parts.QebInnateWeapon.Lineage(o);
                 foreach (var kv in rowLineage) if (kv.Value != lineage && o.GetIntProperty(RowKey(kv.Key), 0) != 0) o.RemoveIntProperty(RowKey(kv.Key));
-                ForgetLedger(o); ForgetMarks(o); echoArmed.Remove(o);
+                ForgetLedger(o); ForgetMarks(o); ForgetEcho(o);
             }
-            static void OnZone(GameObject o) { ForgetLedger(o); ForgetMarks(o); echoArmed.Remove(o); List<GameObject> l; if (spawnCache.TryGetValue(o, out l) && PruneSpawns(o, l)) SpawnWrite(o, l); }
-            static void OnDeath(GameObject o) { ForgetLedger(o); ForgetMarks(o); echoArmed.Remove(o); }
+            static void OnZone(GameObject o) { ForgetLedger(o); ForgetMarks(o); ForgetEcho(o); List<GameObject> l; if (spawnCache.Try(o, out l) && PruneSpawns(o, l)) SpawnWrite(o, l); }
+            static void OnDeath(GameObject o) { ForgetLedger(o); ForgetMarks(o); ForgetEcho(o); }
         }
     }
 }

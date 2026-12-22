@@ -5,7 +5,7 @@
 | Caves of Qud | Steam branch | Caves of Cultivation code | Tested |
 |---|---|---|---|
 | **2.0.213.26** (game version 1.2) | `diaspora` (opt-in) | 2.0.213 code path | yes: Diaspora DLC enabled, DLC disabled, companions absent |
-| 2.0.211.58 (game version 1.0) | default | the 0.6.1 code for everything game-specific; the Spiritual Hunting code (0.6.2) has no version-specific branch; the Cultivation Combat AI (0.6.3) is compiled out there (inert stub) | reviewed against that build's decompiled sources only. **Not compiled and not run in game**: 0.6.1.5 did not compile there, and neither the fix in 0.6.1.6 nor 0.6.2 has been verified on this build |
+| 2.0.211.58 (game version 1.0) | default | the 0.6.1 code for everything game-specific; the Spiritual Hunting code (0.6.2) has no version-specific branch; the Cultivation Combat AI (0.6.3) is compiled out there (inert stub) | **Not supported.** 0.9.0 to 0.9.3 do not compile there (found and corrected in 0.9.3.1). No version since 0.6.1 has been compiled against or run on this build. Sects, societies, cultivators in the world and the combat AI of wild Monsters are not part of the mod there; the options and the compatibility report say so |
 | anything else | — | — | untested |
 
 The game compiles mods itself and tells them its version through compiler symbols. Every game-specific change sits
@@ -56,7 +56,7 @@ animations are Windows-only).
   The upgrade then misreads every saved mutation, native and modded alike — the game reports it as "There were N
   errors while loading this save". For a Monster this empties its organs: their names are blank and evolution stops
   with an error before changing anything. This comes from the game's save upgrade, not from the mod. Keep such
-  saves on the default branch, where the mod runs the 0.6.1 rules, or start a new character on 2.0.213.
+  saves on the default branch with the mod version that made them, or start a new character on 2.0.213.
 - Rolling back to 0.6.1 works on the default branch only; 0.6.1 does not run on 2.0.213.
 
 ## After a game update
@@ -64,6 +64,10 @@ animations are Windows-only).
 The maintainers keep a read-only checker that compares a new game build with the last verified one (game data, our
 dependencies, and every game function the mods call) and lists the in-game tests to repeat. A game update is never
 assumed compatible because a version number matches.
+
+## 0.9.3.1
+
+- Corrections only. No saved field, identifier, option or data file name was added, removed or changed. No Harmony patch.
 
 ## 0.9.3
 

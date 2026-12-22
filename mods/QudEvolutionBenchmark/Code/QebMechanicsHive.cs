@@ -920,13 +920,12 @@ namespace XRL.World.Effects
             for (int i = ds.Count - 1; i >= 0; i--) if (ds[i] == attacker) ds.RemoveAt(i);
             int n = Math.Min(8, ds.Count); if (n == 0) { ds.Clear(); return; }
             int cut = d.Amount * Math.Min(50, Share) / 100; if (cut <= 0) { ds.Clear(); return; }
-            d.Amount -= cut;
             int per = cut / n, rest = cut - per * n, nearest = 0, nd = int.MaxValue;
             for (int i = 0; i < n; i++) { int dist = ApexGeo.Dist(here, ds[i].CurrentCell); if (dist < nd) { nd = dist; nearest = i; } }
             for (int i = 0; i < n; i++)
             {
                 int amt = per + (i == nearest ? rest : 0);
-                if (amt > 0) QebMx.React(null, ds[i], "Shear", amt, 0, "the shared wound", QebPolicy.Precise, QebWorld.FamRedirect);
+                d.Amount -= QebWorld.Transfer(Object, null, ds[i], amt, "the shared wound", QebPolicy.Precise);
             }
             ds.Clear();
         }

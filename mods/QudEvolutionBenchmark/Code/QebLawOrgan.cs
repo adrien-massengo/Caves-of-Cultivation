@@ -46,7 +46,7 @@ namespace QudEvolutionBenchmark
     }
     public sealed class LawTrack
     {
-        public GameObject Obj; public Cell Last; public int Dx, Dy, Tag, Count, LawHits, Attacked, Seen; public byte AttackRole, Roles; public bool AttackedWarded;
+        public GameObject Obj; public Cell Last; public int Base, Dx, Dy, Tag, Count, LawHits, Attacked, Seen; public byte AttackRole, Roles; public bool AttackedWarded;
     }
     public sealed class LawWindup
     {
@@ -94,7 +94,7 @@ namespace XRL.World.Parts.Mutation
         [NonSerialized] int serial, passiveWarm, tokenBeat = -1;
         [NonSerialized] bool active, primed, passiveSuspended;
         [NonSerialized] string passiveZone, passiveLabel;
-        [NonSerialized] Dictionary<GameObject, int> marks;   // keyed by reference (no world-wide ID search, no ID strings)
+        [NonSerialized] QebTargets<int> marks;   // no world-wide ID search, no ID strings
         [NonSerialized] List<string> tokens;
         [NonSerialized] Dictionary<Guid, int> ancestryCooldowns;
         [NonSerialized] public int PassivePulses, LastPassiveHits, AncestryPrimes, TokensGained, TokensSpent;
@@ -110,7 +110,7 @@ namespace XRL.World.Parts.Mutation
         // v0.5.2 QebFxBus (transient, presentation only): passive-rim overlay token and last announced rim state.
         [NonSerialized] public int FxPassive, FxPassiveSeen;
         [NonSerialized] public Cell FxPassiveAt;
-        Dictionary<GameObject, int> Marks { get { return marks ?? (marks = new Dictionary<GameObject, int>()); } }
+        QebTargets<int> Marks { get { return marks ?? (marks = new QebTargets<int>()); } }
         public List<string> Tokens { get { return tokens ?? (tokens = new List<string>()); } }
 
         public LawProfile Profile { get { return profile ?? (profile = LawData.Profile(ProfileKey)); } }
@@ -404,7 +404,7 @@ namespace XRL.World.Parts.Mutation
             {
                 // Table full: forget marks on targets that died or left this zone (bounded, only when full).
                 var zone = ParentObject == null ? null : ParentObject.CurrentZone; var drop = Lease();
-                foreach (var kv in m) if (!ApexCombat.Alive(kv.Key) || kv.Key.CurrentZone != zone) drop.Add(kv.Key);
+                foreach (var k in m.Keys) if (!ApexCombat.Alive(k) || k.CurrentZone != zone || !m.ContainsKey(k)) drop.Add(k);
                 for (int i = 0; i < drop.Count; i++) m.Remove(drop[i]);
                 if (m.Count >= MarkTable) return;
             }
@@ -1016,8 +1016,8 @@ namespace XRL.World.Parts.Mutation
         }
         LawTrack TrackOf(LawField f, GameObject h)
         {
-            LawTrack t; if (f.Track.TryGetValue(h, out t)) return t;
-            if (f.Track.Count >= QebDomain.TrackCap)
+            LawTrack t; bool known = f.Track.TryGetValue(h, out t); if (known && t.Base == h._BaseID) return t;   // else the instance is another creature now
+            if (!known && f.Track.Count >= QebDomain.TrackCap)
             {
                 // Table full: forget creatures that died or left this zone, so later arrivals are still governed.
                 var zone = ParentObject == null ? null : ParentObject.CurrentZone; var drop = Lease();
@@ -1025,7 +1025,7 @@ namespace XRL.World.Parts.Mutation
                 for (int i = 0; i < drop.Count; i++) f.Track.Remove(drop[i]);
                 if (f.Track.Count >= QebDomain.TrackCap) return null;
             }
-            t = new LawTrack { Obj = h, Last = h.CurrentCell }; f.Track[h] = t; return t;
+            t = new LawTrack { Obj = h, Base = h.BaseID, Last = h.CurrentCell }; f.Track[h] = t; return t;
         }
         void OnLawHit(LawField f, GameObject h)
         {

@@ -335,7 +335,7 @@ namespace XRL.World.Effects
         public static bool Grant(GameObject h, GameObject caster, string source, int turns, int brk, int coil, string mode)
         {
             var old = Find<QebRooted>(h, null);
-            if (old != null) { old.Duration = Math.Max(old.Duration, Math.Min(4, turns)); return true; }
+            if (old != null) { old.Renew(caster, source); old.Duration = Math.Max(old.Duration, Math.Min(4, turns)); return true; }
             var e = new QebRooted { BreakDamage = brk, CoilPct = coil, Mode = mode ?? "" };
             e.Bind(caster, source, false); e.Duration = Math.Max(1, Math.Min(4, turns));
             if (mode == "bind") e.DisplayName = "{{w|bound}}"; else if (mode == "snare") e.DisplayName = "{{w|snared}}"; else if (mode == "entwine") e.DisplayName = "{{g|entwined}}";
@@ -388,7 +388,7 @@ namespace XRL.World.Effects
         public static bool Grant<T>(GameObject h, GameObject caster, string source, int turns) where T : QebAnchorLock, new()
         {
             var old = Find<T>(h, null);
-            if (old != null) { old.Duration = Math.Max(old.Duration, turns); return true; }
+            if (old != null) { old.Renew(caster, source); old.Duration = Math.Max(old.Duration, turns); return true; }
             var e = new T(); e.Bind(caster, source, false); e.Duration = Math.Max(1, turns);
             return h.ApplyEffect(e, caster);
         }
@@ -437,7 +437,7 @@ namespace XRL.World.Effects
         public static bool Grant(GameObject h, GameObject caster, string source, int turns, bool mutations, string allow)
         {
             var old = Find<QebSilenced>(h, null);
-            if (old != null) { old.Duration = Math.Max(old.Duration, Math.Min(4, turns)); old.Hold(); return true; }
+            if (old != null) { old.Renew(caster, source); old.Duration = Math.Max(old.Duration, Math.Min(4, turns)); old.Hold(); return true; }
             var e = new QebSilenced { MutationsOnly = mutations, Allow = allow ?? "" };
             e.Bind(caster, source, false); e.Duration = Math.Max(1, Math.Min(4, turns));
             return h.ApplyEffect(e, caster);
@@ -583,7 +583,7 @@ namespace XRL.World.Effects
         public QebPacified() { DisplayName = "{{G|pacified}}"; Duration = 1; }
         public static bool Grant(GameObject h, GameObject caster, string source, int turns)
         {
-            var old = Find<QebPacified>(h, null); if (old != null) { old.Duration = Math.Max(old.Duration, turns); old.Calm(); return true; }
+            var old = Find<QebPacified>(h, null); if (old != null) { old.Renew(caster, source); old.Duration = Math.Max(old.Duration, turns); old.Calm(); return true; }
             var e = new QebPacified(); e.Bind(caster, source, false); e.Duration = Math.Max(1, turns);
             if (!h.ApplyEffect(e, caster)) return false;
             e.Calm(); return true;
@@ -621,7 +621,7 @@ namespace XRL.World.Effects
         public QebProscribed() { DisplayName = "{{r|proscribed}}"; Duration = 1; }
         public static bool Grant(GameObject h, GameObject caster, string source, string forbidden, int turns, int lo, int hi, string type, int stage, int rank)
         {
-            var old = Find<QebProscribed>(h, null); if (old != null) { old.Duration = Math.Max(old.Duration, turns); return true; }
+            var old = Find<QebProscribed>(h, null); if (old != null) { old.Renew(caster, source); old.Duration = Math.Max(old.Duration, turns); return true; }
             var e = new QebProscribed { Forbidden = forbidden ?? "mutation", Low = Math.Max(1, lo), High = Math.Max(Math.Max(1, lo), hi), Type = type ?? "Disintegration", Stage = stage, Rank = rank };
             e.Bind(caster, source, false); e.Duration = Math.Max(1, turns);
             return h.ApplyEffect(e, caster);

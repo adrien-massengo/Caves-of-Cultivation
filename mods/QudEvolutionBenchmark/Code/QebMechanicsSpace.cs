@@ -172,16 +172,13 @@ namespace QudEvolutionBenchmark
     {
         public const string BookProp = "qeb.fields", GroupProp = "qeb.field.group", SerialProp = "qeb.field.serial";
         public const int MaxGroups = 6, MaxFields = 96, MaxGroupCells = 64;
-        static ConditionalWeakTable<GameObject, List<GameObject>> cache = new ConditionalWeakTable<GameObject, List<GameObject>>();
+        static readonly QebPerCreature<List<GameObject>> cache = new QebPerCreature<List<GameObject>>();
         static readonly List<GameObject> scratch = new List<GameObject>(96);
         static List<GameObject> Book(GameObject owner)
         {
-            List<GameObject> l; if (cache.TryGetValue(owner, out l)) return l;
-            l = new List<GameObject>(8); cache.Add(owner, l);
-            string ids = owner.GetStringProperty(BookProp); var z = owner.CurrentZone;
-            if (!string.IsNullOrEmpty(ids) && z != null)
-                foreach (var id in ids.Split(',')) { if (id.Length == 0) continue; var o = z.FindObjectByID(id); if (o != null && QebWorld.Valid(o)) l.Add(o); }   // once per load (G-ZONE)
-            return l;
+            List<GameObject> l; if (cache.Try(owner, out l)) return l;
+            l = cache.Of(owner);
+            QebMechanics.Resolve(owner, BookProp, l); return l;   // once per load (G-ZONE)
         }
         static void Write(GameObject owner, List<GameObject> l)
         {
@@ -193,7 +190,8 @@ namespace QudEvolutionBenchmark
         static bool Prune(GameObject owner, List<GameObject> l)
         {
             bool changed = false; var z = owner.CurrentZone;
-            for (int i = l.Count - 1; i >= 0; i--) { var o = l[i]; if (!QebWorld.Valid(o) || o.CurrentZone != z) { l.RemoveAt(i); changed = true; } }
+            for (int i = l.Count - 1; i >= 0; i--) { var o = l[i]; if (!QebWorld.Valid(o) || o.CurrentZone != z || GroupOf(o) == 0) { l.RemoveAt(i); changed = true; } }   // no group: the instance is another object now
+            if (changed) { QebMechanics.Resolve(owner, BookProp, l); l.RemoveAll(o => GroupOf(o) == 0); }   // as for spawns
             return changed;
         }
         public static int Live(GameObject owner, List<GameObject> into)
@@ -232,8 +230,8 @@ namespace QudEvolutionBenchmark
             Write(owner, l); return n;
         }
         public static int ExpireAll(GameObject owner) { return ExpireGroup(owner, 0); }
-        public static void Forget(GameObject owner) { if (owner == null) return; List<GameObject> l; if (cache.TryGetValue(owner, out l)) l.Clear(); owner.RemoveStringProperty(BookProp); }
-        public static void ResetCache() { cache = new ConditionalWeakTable<GameObject, List<GameObject>>(); }
+        public static void Forget(GameObject owner) { if (owner == null) return; List<GameObject> l; if (cache.Try(owner, out l)) l.Clear(); owner.RemoveStringProperty(BookProp); }
+        public static void ResetCache() { cache.Clear(); }
         public static int NewGroup(GameObject owner)
         {
             int g = Math.Max(0, owner.GetIntProperty(SerialProp, 0)) + 1; if (g > 1000000) g = 1;
@@ -609,8 +607,7 @@ namespace QudEvolutionBenchmark
                 if (g.Mode == "maw" && g.High > 0 && mover != owner)
                 {
                     int amt = ApexCombat.Roll(g.Low, g.High);
-                    QebMx.React(owner, mover, "Physical", amt, c.Pen(4), "the fold's throat", c.Policy == QebPolicy.Protective ? QebPolicy.Discriminating : c.Policy, QebWorld.FamNone);
-                    if (g.Drain > 0) QebVital.Heal(owner, owner, Math.Max(1, amt * g.Drain / 100));
+                    if (QebMx.React(owner, mover, "Physical", amt, c.Pen(4), "the fold's throat", c.Policy == QebPolicy.Protective ? QebPolicy.Discriminating : c.Policy, QebWorld.FamNone) && g.Drain > 0) QebVital.Heal(owner, owner, Math.Max(1, amt * g.Drain / 100));
                 }
                 if (g.Ward > 0 && friendly && c.Charge(QebCharge.Effects)) ApexCombat.Ward(owner, mover, "the lit door", "All", g.Ward, g.WardTurns);
                 return from != mover.CurrentCell;
@@ -828,7 +825,7 @@ namespace XRL.World.Effects
         public static bool Grant(GameObject h, GameObject caster, string source, int turns, int lo, int hi, string type, int pen, int drain, QebPolicy policy, int stage, int rank)
         {
             var old = Find<QebPocketed>(h, null);
-            if (old != null) { old.Duration = Math.Max(old.Duration, turns); return true; }
+            if (old != null) { old.Renew(caster, source); old.Duration = Math.Max(old.Duration, turns); return true; }
             var e = new QebPocketed { Low = Math.Max(0, lo), High = Math.Max(Math.Max(0, lo), hi), Type = type ?? "Physical", Pen = pen, Drain = drain, Policy = (int)(policy == QebPolicy.Protective ? QebPolicy.Discriminating : policy), Stage = stage, Rank = rank };
             e.Bind(caster, source, false); e.Duration = Math.Max(1, Math.Min(8, turns));
             return h.ApplyEffect(e, caster);

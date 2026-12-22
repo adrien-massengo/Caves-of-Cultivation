@@ -60,6 +60,7 @@ namespace XRL.World.Conversations.Parts
                         {
                             string block = QebSects.AdvanceBlock(p, s);
                             if (block != null) { Popup.ShowFail(block); return false; }
+                            if (QebSects.TrialPassed(s) && QebSects.Advance(p, s, out text)) { Popup.Show(text); return base.HandleEvent(E); }      // passed earlier, when merit or standing was short
                             if (QebSects.NewAssignment(p, s, true, out text) == null) { Popup.ShowFail(text); return false; }
                             Popup.Show("Your rank trial:\n\n" + text); return base.HandleEvent(E);
                         }
@@ -99,7 +100,7 @@ namespace XRL.World.Conversations.Parts
                             if (pr.Length > 1 && pr[1] == "offer" && !QebSects.HasClue(r))
                             {
                                 // an outsider earns the way with an offering (three of the house's own trial goods), never with rank
-                                if (!QebSects.TakeItem(p, s.TrialItem, 3)) { Popup.ShowFail("The hermit asks for an offering first: 3 x " + QebSects.ItemName(s.TrialItem) + ". You do not carry that many."); return false; }
+                                if (!QebGoods.Take(p, s.TrialItem, 3)) { Popup.ShowFail("The hermit asks for an offering first: 3 x " + QebGoods.Name(s.TrialItem) + ". You do not carry that many."); return false; }
                             }
                             QebSects.GiveClue(r, out text); Popup.Show(text); return base.HandleEvent(E);
                         }
@@ -154,10 +155,10 @@ namespace QudEvolutionBenchmark
                 case "assigndone":
                     {
                         var a = QebSects.Current(); if (a == null || a.Sect != s.Id) return false;
-                        return a.Kind == "deliver" ? QebSects.CountItem(p, a.Item) >= a.N : a.Progress >= a.N;
+                        return a.Kind == "deliver" ? QebGoods.Count(p, a.Item) >= a.N : a.Progress >= a.N;
                     }
                 case "canadvance": return m == s.Id && QebSects.AdvanceBlock(p, s) == null && QebSects.Current() == null;
-                case "notoken": return m == s.Id && QebSects.CountItem(p, s.Token) == 0;
+                case "notoken": return m == s.Id && QebGoods.Count(p, s.Token) == 0;
                 case "compatible": return QebSects.PathRefusal(p, s) == null;
             }
             if (t.StartsWith("rank>=")) { int n; return m == s.Id && int.TryParse(t.Substring(6), out n) && QebSects.Rank() >= n; }

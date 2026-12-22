@@ -254,7 +254,7 @@ namespace XRL.World.Effects
         {
             if (h == null || chain <= 0) return false;
             var old = Find<QebContagion>(h, null);
-            if (old != null) { old.Duration = Math.Max(old.Duration, 8); return false; }
+            if (old != null) { old.Renew(caster, source); old.Duration = Math.Max(old.Duration, 8); return false; }
             var e = new QebContagion { Stacks = stacks, Targets = targets, Range = range, Chain = chain, Policy = (int)policy, Stage = stage, Rank = rank };
             e.Bind(caster, source, false); e.Duration = 8 + QebScale.SeverityTurns(stage, rank);
             return h.ApplyEffect(e, caster);

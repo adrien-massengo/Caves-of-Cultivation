@@ -8,7 +8,7 @@ absorbs Qi and breaks through seven realms.
 > **Unofficial fan mod.** Caves of Cultivation is not made, endorsed or supported by Freehold Games or the game's publisher, and it is
 > not a Freehold Games product. You need your own copy of **Caves of Qud**. No file of the game is included here.
 
-**Download:** [the latest release](../../releases/latest) (version 0.9.3). **Install:** [INSTALL.md](INSTALL.md).
+**Download:** [the latest release](../../releases/latest) (version 0.9.3.1). **Install:** [INSTALL.md](INSTALL.md).
 Back up your saves first. All checks so far are automated and scripted runs on Windows; nobody has play-tested it by hand yet.
 
 ## Overview
@@ -84,14 +84,14 @@ Details, the optional companions and troubleshooting: [INSTALL.md](INSTALL.md).
 ## Compatibility
 
 Tested on **Caves of Qud 2.0.213.26** (game version 1.2, the `diaspora` Steam branch), Windows 10, Direct3D 11, with the DLC on and
-off. The default branch (2.0.211) is only reviewed against the game's code, not run. macOS and Linux are untested. Other mods that change
+off. The default branch (2.0.211) is not supported: 0.9.0 to 0.9.3 do not compile there, and later versions have not been tried on it. macOS and Linux are untested. Other mods that change
 genotypes, mutations or the character sheet may conflict. Existing characters keep loading and are never converted; Monster and Human
 Cultivator saves need the gameplay mod. Monster saves made on the default branch lose their mutation data when the game upgrades them on
 2.0.213: start a new Monster there. Details: [COMPATIBILITY.md](docs/COMPATIBILITY.md) and [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## Roadmap
 
-Released: 0.5.4 to 0.8.2 (see [CHANGELOG.md](CHANGELOG.md)), 0.9.0 Human Cultivation Foundations, 0.9.1 Cultivation Scriptures, 0.9.2 Spiritual Martial Arts and 0.9.3 Living Cultivator World. Planned
+Released: 0.5.4 to 0.8.2 (see [CHANGELOG.md](CHANGELOG.md)), 0.9.0 Human Cultivation Foundations, 0.9.1 Cultivation Scriptures, 0.9.2 Spiritual Martial Arts, 0.9.3 Living Cultivator World and 0.9.3.1 (maintenance). Planned
 next: **0.9.4** Body Cultivation, **0.9.5** Spiritual Arsenal,
 **0.9.6** Ancient Inheritances, **0.9.7** The Great Cultivation Overhaul, **1.0.0** the complete Caves of Cultivation. No dates are
 promised. The full checklist is in [ROADMAP.md](ROADMAP.md).

@@ -163,14 +163,14 @@ namespace XRL.World.Effects
         public int Pct;
         public QebRegenBoon() { DisplayName = "spring regeneration"; }
         public QebRegenBoon(int pct, int duration) : this() { Pct = pct; Duration = duration; }
-        public override bool UseStandardDurationCountdown() { return true; }
+        public override bool UseStandardDurationCountdown() { return false; }   // one healing and one count per game turn, whatever the bearer's speed
         public override string GetDescription() { return "{{g|spring regeneration}}"; }
         public override string GetDetails() { return "Heals " + Pct + "% of maximum health each turn for " + Duration + " turns."; }
         public override bool Apply(GameObject Object) { return !Object.HasEffect<QebRegenBoon>() && Pct > 0; }
         public override bool WantEvent(int ID, int cascade) { return ID == EndTurnEvent.ID || base.WantEvent(ID, cascade); }
         public override bool HandleEvent(EndTurnEvent E)
         {
-            if (Duration > 0 && Object != null && Object.hitpoints > 0) Object.Heal(Math.Max(1, Object.baseHitpoints * Pct / 100), Message: false, FloatText: false);
+            if (Duration > 0 && Object != null) { Duration--; if (Object.hitpoints > 0) Object.Heal(Math.Max(1, Object.baseHitpoints * Pct / 100), Message: false, FloatText: false); }
             return base.HandleEvent(E);
         }
     }
@@ -180,7 +180,9 @@ namespace XRL.World.Effects
     {
         public QebPillResidue() { DisplayName = "restorative residue"; }
         public QebPillResidue(int duration) : this() { Duration = duration; }
-        public override bool UseStandardDurationCountdown() { return true; }
+        public override bool UseStandardDurationCountdown() { return false; }   // game turns, like the regeneration it guards
+        public override bool WantEvent(int ID, int cascade) { return ID == EndTurnEvent.ID || base.WantEvent(ID, cascade); }
+        public override bool HandleEvent(EndTurnEvent E) { if (Duration > 0) Duration--; return base.HandleEvent(E); }
         public override string GetDescription() { return "{{y|restorative residue}}"; }
         public override string GetDetails() { return "Another restorative cannot be taken for " + Duration + " turns."; }
         public override bool Apply(GameObject Object) { return !Object.HasEffect<QebPillResidue>(); }

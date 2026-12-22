@@ -41,13 +41,8 @@ namespace QudEvolutionBenchmark
         {
             text = TeachBlock(p, cv, mart, t); if (text != null) return false;
             var book = MakeManual(t.Id); if (book == null) { text = "The manual could not be made."; return false; }
-            foreach (var raw in (t.Req ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
-            {
-                string x = raw.Trim();
-                if (x.StartsWith("gift:")) { int k = x.IndexOf('*'); int n; int.TryParse(x.Substring(k + 1), out n); if (!QebSects.TakeItem(p, x.Substring(5, k - 5), n)) { text = "The offering could not be taken."; return false; } }
-                else if (x.StartsWith("merit:")) { int n; int.TryParse(x.Substring(6), out n); if (!QebSects.SpendMerit(n)) { text = "You lack the merit."; return false; } }
-            }
-            mart.Grant(GrantKey(t.Id)); mart.See(t.Id); p.ReceiveObject(book);
+            if (!QebGoods.Hand(p, book)) { text = "The manual could not be handed over."; return false; }
+            mart.Grant(GrantKey(t.Id)); mart.See(t.Id); QebCvAcquire.Pay(p, t.Req);
             text = "You are entrusted with the manual of " + t.Name + "."; return true;
         }
 

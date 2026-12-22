@@ -57,7 +57,10 @@ namespace QudEvolutionBenchmark
         public const string KKnown = "QebSectKnown", KMember = "QebSectMember", KRank = "QebSectRank", KMerit = "QebSectMerit", KApplicant = "QebSectApplicant",
             KAssign = "QebSectAssign", KAssignNext = "QebSectAssignNext", KInfNext = "QebSectInfNext", KDonated = "QebSectDonated", KDonWin = "QebSectDonWin",
             KSeat = "QebSectSeat.", KHall = "QebSectHall.", KRealmDone = "QebRealmDone.", KRealmBack = "QebRealmBack.", KClue = "QebRealmClue.", KRealmSeen = "QebRealmSeen.",
-            KRival = "QebSectRival.", KDone = "QebSectKillDone";
+            KRival = "QebSectRival.", KDone = "QebSectKillDone",
+            KPassed = "QebSectTrialPassed";     // "sect|rank": the trial for that rank is passed, the rank waits for merit or standing; absent = none
+        public const string KEnrol = "QebSectEnrolling";      // enrolment at the start is under way: 1 = member, 2 = the own standing is given too, 3 = the same in the repair of an old save (no journal line); absent = finished or never begun
+        public const string KSkipped = "QebSectSkipped.";      // + sect id: 1 = the zone chosen for the seat was built while sects were turned off, so it holds no seat; absent = no such case
         // test-only diagnostics, never saved
         public static int Discoveries, Joins, Advances, AssignsDone, Entries, Exits, SeatsBuilt, RealmsBuilt, PatrolsSpawned, PatrolsSuppressed;
         public static long LastSeatBuildMs, LastRealmBuildMs;
@@ -276,6 +279,26 @@ namespace QudEvolutionBenchmark
             return !QebWildWorld.BlockedZone(zoneId);
         }
 
+        public static void SeatSkipped(string id, bool on) { if (G == null) return; if (on) G.SetIntGameState(KSkipped + id, 1); else G.RemoveIntGameState(KSkipped + id); }
+        /// <summary>A seat that was never built because its zone was first visited while sects were turned off, and whose realm below is not built either: only that one may stand elsewhere. A visited zone is never
+        /// touched. Saves of v0.9.3 and before hold no such record; there the seat stays missing.</summary>
+        static bool Homeless(QebSectDef s, int px, int py)
+        {
+            if (G.GetIntGameState(KSkipped + s.Id, 0) == 0) return false;
+            string rz = World + "." + px + "." + py + ".1.1.11"; return !The.ZoneManager.IsZoneBuilt(rz) && !The.ZoneManager.CachedZonesContains(rz);
+        }
+        /// <summary>The seat got a new place: the old realm zone becomes ordinary ground again and the journal marks follow.</summary>
+        static void Moved(QebSectDef s, int px, int py)
+        {
+            string rz = World + "." + px + "." + py + ".1.1.11"; var zm = The.ZoneManager; SeatSkipped(s.Id, false);
+            if (zm.RemoveZoneBuilders(rz, "QebRealmBuilder") > 0) zm.RemoveZoneProperty(rz, "SkipTerrainBuilders");
+            foreach (var id in new[] { "qebsect." + s.Id, "qebrealm." + s.Realm })
+            {
+                var n = JournalAPI.GetMapNote(id); if (n == null) continue;
+                JournalAPI.DeleteMapNote(n); JournalAPI.NotesByID.Remove(id); JournalAPI.AddMapNote(SeatZoneId(s.Id), n.Text, n.Category, n.Attributes.ToArray(), id, n.Revealed, !n.Tradable, n.Time, true);
+            }
+        }
+
         /// <summary>Chooses (once per game, deterministically from the world seed) an unbuilt, plain wilderness parasang for every sect that has none yet,
         /// and registers the seat builder on its centre zone. Never touches a zone that is built, has any registered builder, or lies next to a settlement.</summary>
         public static int EnsureSeats()
@@ -290,7 +313,7 @@ namespace QudEvolutionBenchmark
                 foreach (var s in All)
                 {
                     int sx, sy;
-                    if (SeatParasang(s.Id, out sx, out sy)) { RegisterSeatBuilder(s, sx, sy); continue; }
+                    bool move = SeatParasang(s.Id, out sx, out sy); if (move && !Homeless(s, sx, sy)) { RegisterSeatBuilder(s, sx, sy); continue; }
                     int bx = -1, by = -1, tier = -1; int[] seen = new int[4];
                     // tier 0: preferred terrain, a plain 3x3 around the centre, full spacing; 1: centre plain only; 2: any terrain, spacing - 2; 3: any terrain, spacing - 4.
                     // Terrain is a preference of the house, never a reason for it not to exist.
@@ -322,6 +345,7 @@ namespace QudEvolutionBenchmark
                     if (bx >= 0 && tier > 0) MetricsManager.LogInfo("QebSects.EnsureSeats: " + s.Id + " placed with relaxed rules (tier " + tier + ")");
                     if (bx < 0) { MetricsManager.LogError("QebSects.EnsureSeats: no free parasang for " + s.Id + " (candidates by tier " + string.Join("/", seen) + ")"); continue; }
                     G.SetStringGameState(KSeat + s.Id, bx + "." + by); taken.Add(new[] { bx, by }); placed++;
+                    if (move) Moved(s, sx, sy);
                     RegisterSeatBuilder(s, bx, by);
                 }
             }
@@ -350,33 +374,6 @@ namespace QudEvolutionBenchmark
         [OptionFlagUpdate]
         public static void OnOptionsChanged() { if (G != null) { if (Enabled()) EnsureSeats(); Sync(); } }
 
-        // ------------------------------------------------------------------ items
-        public static int CountItem(GameObject p, string bp)
-        {
-            int n = 0; if (p == null || p.Inventory == null) return 0;
-            foreach (var o in p.Inventory.GetObjectsDirect()) if (o != null && o.Blueprint == bp && o.Equipped == null && !o.IsTemporary) n += o.Count;
-            return n;
-        }
-        public static bool TakeItem(GameObject p, string bp, int n)
-        {
-            if (CountItem(p, bp) < n) return false;
-            var list = new List<GameObject>(p.Inventory.GetObjectsDirect());
-            foreach (var o in list)
-            {
-                if (n <= 0) break;
-                if (o == null || o.Blueprint != bp || o.Equipped != null || o.IsTemporary) continue;
-                int take = Math.Min(n, o.Count);
-                if (take < o.Count) { var part = o.SplitStack(take, p); if (part != null) part.Obliterate(); }
-                else o.Obliterate();
-                n -= take;
-            }
-            return n <= 0;
-        }
-        public static string ItemName(string bp)
-        {
-            try { var o = GameObject.CreateSample(bp); return o == null ? bp : o.DisplayNameStripped; } catch (Exception) { return bp; }
-        }
-
         // ------------------------------------------------------------------ reputation
         public static void Rep(string faction, int amount, string because)
         {
@@ -403,8 +400,8 @@ namespace QudEvolutionBenchmark
             refusal = null;
             if (Applicant() != s.Id) { refusal = "You have not applied here."; return false; }
             string path = PathRefusal(player, s); if (path != null) { refusal = path; return false; }
-            if (CountItem(player, s.TrialItem) < s.TrialN) { refusal = "The trial asks for " + s.TrialN + " x " + ItemName(s.TrialItem) + ", and you do not carry that many."; return false; }
-            if (!TakeItem(player, s.TrialItem, s.TrialN)) { refusal = "The trial goods could not be taken."; return false; }
+            if (QebGoods.Count(player, s.TrialItem) < s.TrialN) { refusal = "The trial asks for " + s.TrialN + " x " + QebGoods.Name(s.TrialItem) + ", and you do not carry that many."; return false; }
+            if (!QebGoods.Take(player, s.TrialItem, s.TrialN)) { refusal = "The trial goods could not be taken."; return false; }
             G.SetStringGameState(KMember, s.Id); G.SetIntGameState(KRank, 1); G.SetIntGameState(KMerit, 0); G.SetStringGameState(KApplicant, "");
             G.RemoveStringGameState(KAssign);
             Rep(s.Faction, JoinRepGrant, "because you passed the entrance trial");
@@ -420,44 +417,52 @@ namespace QudEvolutionBenchmark
             return true;
         }
 
+        static bool Rivals(QebSectDef a, QebSectDef b) { return a.Orientation == "orthodox" && b.Orientation == "demonic" || a.Orientation == "demonic" && b.Orientation == "orthodox"; }
+        /// <summary>For a member of s whose start failed in v0.9.0 to v0.9.3: the enrolment broke midway, seen by a missing token or rival shift. Whoever passed the entrance trial since (journal) is an ordinary member.</summary>
+        public static bool BrokeMidway(GameObject player, QebSectDef s)
+        {
+            if (s == null || JournalAPI.Accomplishments.Any(a => a.Text != null && a.Text.StartsWith("You joined " + s.Name + " as ", StringComparison.Ordinal))) return false;
+            return QebGoods.Count(player, s.Token) == 0 || All.Any(o => Rivals(s, o) && G.GetIntGameState(KRival + o.Id, 0) == 0);
+        }
+
         /// <summary>v0.9.0: the Human Cultivator "Outer disciple" origin begins as a real outer disciple. Mirrors Initiate (same state keys, the
         /// same admission reputation, rival shift, token and journal line) without the entrance trial. Idempotent: a character who already
-        /// belongs to this sect gets nothing again; one who belongs to another sect is refused.</summary>
-        public static bool Enroll(GameObject player, QebSectDef s, out string refusal)
+        /// belongs to this sect gets nothing again; one who belongs to another sect is refused. An enrolment that broke (KEnrol is still set) goes on where it stopped.</summary>
+        public static bool Enroll(GameObject player, QebSectDef s, out string refusal, bool last = false)
         {
             refusal = null;
             if (G == null || s == null) { refusal = "No game."; return false; }
             if (!Enabled()) { refusal = "Cultivation sects are turned off in the options."; return false; }
-            if (Member() == s.Id) return true;
-            if (Member().Length > 0) { refusal = "Already a member of another sect."; return false; }
-            G.SetStringGameState(KMember, s.Id); G.SetIntGameState(KRank, 1); G.SetIntGameState(KMerit, 0); G.SetStringGameState(KApplicant, "");
-            G.RemoveStringGameState(KAssign);
+            int at = G.GetIntGameState(KEnrol, 0); if (Member() == s.Id && at == 0) return true;
+            if (Member().Length > 0 && Member() != s.Id) { refusal = "Already a member of another sect."; return false; }
+            if (Member().Length == 0)
+            {
+                G.SetIntGameState(KEnrol, at = 1); G.SetStringGameState(KMember, s.Id); G.SetIntGameState(KRank, 1); G.SetIntGameState(KMerit, 0); G.SetStringGameState(KApplicant, "");
+                G.RemoveStringGameState(KAssign);
+            }
             Discover(s.Id, "enrolment");
-            Rep(s.Faction, JoinRepGrant, "because you began as an outer disciple");
+            int was = RepOf(s.Faction);
+            try { if (at < 2) Rep(s.Faction, JoinRepGrant, "because you began as an outer disciple"); } finally { if (at < 2 && RepOf(s.Faction) != was) G.SetIntGameState(KEnrol, 2); }
             foreach (var o in All)
             {
                 if (o.Id == s.Id) continue;
                 if ((s.Orientation == "orthodox" && o.Orientation == "demonic") || (s.Orientation == "demonic" && o.Orientation == "orthodox"))
                     if (G.GetIntGameState(KRival + o.Id, 0) == 0) { G.SetIntGameState(KRival + o.Id, 1); Rep(o.Faction, RivalRepShift, "because you joined their rival"); }
             }
-            GiveToken(player, s);
-            Joins++; Sync();
+            if (!GiveToken(player, s, last) && !last) return true;      // a member already; the token is tried again
+            G.RemoveIntGameState(KEnrol); Joins++; Sync(); if (at == 3) return true;
             try { JournalAPI.AddAccomplishment("You began your path as an " + RankName(s, 1) + " of " + s.Name + ".", null, null, null, "general", MuralCategory.Generic, MuralWeight.Low, null, -1L, true); } catch (Exception) { }
             return true;
         }
 
-        public static void GiveToken(GameObject player, QebSectDef s)
-        {
-            if (CountItem(player, s.Token) > 0) return;
-            var t = GameObject.Create(s.Token); if (t != null) player.ReceiveObject(t);
-        }
+        public static bool GiveToken(GameObject player, QebSectDef s, bool last = true) { return QebGoods.Give(player, () => GameObject.Create(s.Token), s.Token, last); }
 
         public static void Leave(GameObject player)
         {
             var s = Get(Member()); if (s == null) return;
             G.SetStringGameState(KMember, ""); G.SetIntGameState(KRank, 0); G.SetIntGameState(KMerit, 0); G.RemoveStringGameState(KAssign);
             Rep(s.Faction, LeaveRepPenalty, "because you left them");
-            TakeItem(player, s.Token, CountItem(player, s.Token));
+            G.RemoveStringGameState(KPassed); G.RemoveIntGameState(KEnrol); QebGoods.Take(player, s.Token, QebGoods.Count(player, s.Token));
         }
 
         // ------------------------------------------------------------------ advancement
@@ -476,12 +481,16 @@ namespace QudEvolutionBenchmark
         {
             text = AdvanceBlock(player, s); if (text != null) return false;
             int next = Rank() + 1;
-            G.SetIntGameState(KRank, next); Advances++;
+            G.SetIntGameState(KRank, next); G.RemoveStringGameState(KPassed); Advances++;
             try { QebCvStart.OnRank(player, s, next); } catch (Exception x) { MetricsManager.LogError("QebCvStart.OnRank: " + x); }
             text = "You are raised to " + RankName(s, next) + " of " + s.Name + ".";
             try { JournalAPI.AddAccomplishment("You rose to " + RankName(s, next) + " of " + s.Name + ".", null, null, null, "general", MuralCategory.Generic, MuralWeight.Low, null, -1L, true); } catch (Exception) { }
             return true;
         }
+
+        public static bool TrialPassed(QebSectDef s) { return s != null && G != null && Member() == s.Id && G.GetStringGameState(KPassed, "") == s.Id + "|" + (Rank() + 1); }
+        /// <summary>The rank a passed trial still owes, given as soon as the rest is met: " You are raised to ...", or "" when nothing is due.</summary>
+        static string Owed(GameObject player, QebSectDef s) { string text; return TrialPassed(s) && Advance(player, s, out text) ? " " + text : ""; }
 
         // ------------------------------------------------------------------ merit
         public static void AddMerit(int n) { if (G != null && n > 0) G.SetIntGameState(KMerit, Merit() + n); }
@@ -494,12 +503,12 @@ namespace QudEvolutionBenchmark
             if (now - G.GetInt64GameState(KDonWin, -100000000) >= CapWindow) { G.SetInt64GameState(KDonWin, now); G.SetIntGameState(KDonated, 0); }
             int room = DonationCap - G.GetIntGameState(KDonated, 0);
             if (room <= 0) { text = "The hall has taken all the gifts it can reckon for now. Come back later."; return 0; }
-            int can = Math.Min(n, CountItem(player, bp)); int use = Math.Min(can, Math.Max(1, room / Math.Max(1, meritEach)));
+            int can = Math.Min(n, QebGoods.Count(player, bp)); int use = Math.Min(can, Math.Max(1, room / Math.Max(1, meritEach)));
             if (use <= 0) { text = "You have nothing of that kind to give."; return 0; }
-            if (!TakeItem(player, bp, use)) { text = "The gift could not be taken."; return 0; }
+            if (!QebGoods.Take(player, bp, use)) { text = "The gift could not be taken."; return 0; }
             int merit = Math.Min(room, use * meritEach);
             G.SetIntGameState(KDonated, G.GetIntGameState(KDonated, 0) + merit); AddMerit(merit);
-            text = "The hall records " + merit + " merit for " + use + " x " + ItemName(bp) + ".";
+            text = "The hall records " + merit + " merit for " + use + " x " + QebGoods.Name(bp) + "." + Owed(player, s);
             return merit;
         }
 
@@ -521,7 +530,7 @@ namespace QudEvolutionBenchmark
         public static string Describe(Assign a)
         {
             var s = Get(a.Sect);
-            if (a.Kind == "deliver") return "Bring " + a.N + " x " + ItemName(a.Item) + " to " + (s == null ? "the hall" : s.Short) + " (" + a.Merit + " merit, " + a.RepGain + " standing).";
+            if (a.Kind == "deliver") return "Bring " + a.N + " x " + QebGoods.Name(a.Item) + " to " + (s == null ? "the hall" : s.Short) + " (" + a.Merit + " merit, " + a.RepGain + " standing).";
             string stage = a.StageMin > 0 ? " of at least stage " + a.StageMin : "";
             return "Slay " + a.N + " creatures" + stage + " of the " + a.Lineage + " lineage (" + a.Progress + " done) and report to " + (s == null ? "the hall" : s.Short) + " (" + a.Merit + " merit, " + a.RepGain + " standing).";
         }
@@ -559,8 +568,8 @@ namespace QudEvolutionBenchmark
             if (a == null || a.Sect != s.Id) { text = "You have no assignment from this house."; return false; }
             if (a.Kind == "deliver")
             {
-                if (CountItem(player, a.Item) < a.N) { text = "You do not carry what was asked: " + a.N + " x " + ItemName(a.Item) + "."; return false; }
-                if (!TakeItem(player, a.Item, a.N)) { text = "The goods could not be taken."; return false; }
+                if (QebGoods.Count(player, a.Item) < a.N) { text = "You do not carry what was asked: " + a.N + " x " + QebGoods.Name(a.Item) + "."; return false; }
+                if (!QebGoods.Take(player, a.Item, a.N)) { text = "The goods could not be taken."; return false; }
             }
             else if (a.Progress < a.N) { text = "The count is not met yet (" + a.Progress + " of " + a.N + ")."; return false; }
             Store(null); AssignsDone++;
@@ -570,8 +579,9 @@ namespace QudEvolutionBenchmark
             text = "Assignment done: +" + a.Merit + " merit, +" + a.RepGain + " standing.";
             if (!string.IsNullOrEmpty(a.Trial))
             {
-                string msg; if (Advance(player, s, out msg)) text += " " + msg; else text += " Your rank trial is passed, but " + (msg ?? "") + " The rank will come when the rest is met.";
+                string msg; if (Advance(player, s, out msg)) text += " " + msg; else { G.SetStringGameState(KPassed, s.Id + "|" + (Rank() + 1)); text += " Your rank trial is passed, but " + (msg ?? "") + " The rank will come when the rest is met."; }
             }
+            else text += Owed(player, s);
             return true;
         }
 
@@ -604,9 +614,9 @@ namespace QudEvolutionBenchmark
             string path = PathRefusal(player, s); if (path != null) { text = path; return null; }
             if (Bought(s.Id, h.Item) >= h.Limit) { text = "The hall has no more of that to give you."; return null; }
             if (Merit() < h.Price) { text = "That costs " + h.Price + " merit (you have " + Merit() + ")."; return null; }
+            if (!QebGoods.Hand(player, GameObject.Create(h.Item))) { text = "The hall cannot give you that now. No merit was taken."; return null; }
             SpendMerit(h.Price); G.SetIntGameState(KHall + s.Id + "." + h.Item, Bought(s.Id, h.Item) + 1);
-            var obj = GameObject.Create(h.Item); if (obj != null) player.ReceiveObject(obj);
-            text = "You receive " + ItemName(h.Item) + " for " + h.Price + " merit.";
+            text = "You receive " + QebGoods.Name(h.Item) + " for " + h.Price + " merit.";
             return h.Item;
         }
 
@@ -645,10 +655,11 @@ namespace QudEvolutionBenchmark
             Cell back = null;
             if (gateCell != null) foreach (var c in gateCell.GetAdjacentCells()) if (c != null && c.IsEmpty() && !c.IsSolidFor(player)) { back = c; break; }
             var from = back ?? gateCell ?? player.CurrentCell;
-            G.SetStringGameState(KRealmBack + r.Id, from.ParentZone.ZoneID + "|" + from.X + "|" + from.Y);
-            G.SetIntGameState(KRealmSeen + r.Id, 1);
-            bool ok = player.ZoneTeleport(zone, r.ArrivalX, r.ArrivalY, null, null, null, null, "You step through, and the world turns over.", true);
+            string back_ = from.ParentZone.ZoneID + "|" + from.X + "|" + from.Y; bool ok = false;
+            try { ok = player.ZoneTeleport(zone, r.ArrivalX, r.ArrivalY, null, null, null, null, "You step through, and the world turns over.", true); }
+            catch (Exception ex) { MetricsManager.LogError("QebSects.EnterRealm: " + ex); ok = player.CurrentZone != null && player.CurrentZone.ZoneID == zone; }   // arrived all the same
             if (!ok) { text = "The way would not open."; return false; }
+            G.SetStringGameState(KRealmBack + r.Id, back_); G.SetIntGameState(KRealmSeen + r.Id, 1);      // 'seen' is a scripture requirement: only a passage that happened counts
             Entries++; return true;
         }
 
@@ -677,6 +688,7 @@ namespace QudEvolutionBenchmark
                 G.SetIntGameState(KRealmDone + realmId, 1);
                 var r = Realm(realmId);
                 XRL.Messages.MessageQueue.AddPlayerMessage("The guardian of " + (r == null ? "the realm" : r.Name) + " falls.");
+                if (killer == null || !killer.IsPlayerControlled()) return;      // the realm has lost its guardian either way; the deed is the player's only when they or a companion did it
                 try { JournalAPI.AddAccomplishment("You laid low the guardian of " + (r == null ? "a hidden realm" : r.Name) + ".", null, null, null, "general", MuralCategory.Generic, MuralWeight.Medium, null, -1L, true); } catch (Exception) { }
             }
             catch (Exception ex) { MetricsManager.LogError("QebSects.RealmBossFell: " + ex); }
@@ -717,7 +729,7 @@ namespace QudEvolutionBenchmark
             if (s == null)
             {
                 var ap = Get(Applicant());
-                if (ap != null) sb.Append("Applicant to ").Append(ap.Name).Append(": bring ").Append(ap.TrialN).Append(" x ").Append(ItemName(ap.TrialItem)).Append(" to its gate warden.");
+                if (ap != null) sb.Append("Applicant to ").Append(ap.Name).Append(": bring ").Append(ap.TrialN).Append(" x ").Append(QebGoods.Name(ap.TrialItem)).Append(" to its gate warden.");
                 else sb.Append("You belong to no sect.");
                 var known = All.Where(x => IsKnown(x.Id)).Select(x => x.Short).ToList();
                 if (known.Count > 0) sb.Append("\nKnown houses: ").Append(string.Join(", ", known)).Append('.');
@@ -726,7 +738,7 @@ namespace QudEvolutionBenchmark
             int rank = Rank(); var rule = RuleFor(rank + 1);
             sb.Append(s.Name).Append(" - ").Append(RankName(s, rank)).Append(" (rank ").Append(rank).Append(" of ").Append(s.MaxRank).Append(")");
             sb.Append("\nMerit: ").Append(Merit()).Append("   Standing: ").Append(RepOf(s.Faction));
-            if (rank < s.MaxRank && rule != null) sb.Append("\nNext rank (").Append(RankName(s, rank + 1)).Append("): ").Append(rule[1]).Append(" merit, standing ").Append(rule[2]).Append(", and a rank trial.");
+            if (rank < s.MaxRank && rule != null) sb.Append("\nNext rank (").Append(RankName(s, rank + 1)).Append("): ").Append(rule[1]).Append(" merit, standing ").Append(rule[2]).Append(TrialPassed(s) ? "; the rank trial is passed." : ", and a rank trial.");
             var a = Current(); if (a != null) sb.Append("\nAssignment: ").Append(Describe(a));
             string path = PathRefusal(player, s); if (path != null) sb.Append("\nYour present path would not be admitted by this house: advancement and the hall are closed to you.");
             return sb.ToString();
@@ -743,10 +755,30 @@ namespace QudEvolutionBenchmark
 namespace QudEvolutionBenchmark
 {
     // 2.0.211 (VERSION_1_0): Cultivation Sects are not built on the default branch (zone builders, conversation delegates and the reputation hooks were verified on 2.0.213.22 only).
+    // The rest of the code may still ask about them: there is no sect, no membership and no seat.
+    public class QebSectDef { public string Id, Name, Short, Epithet, Faction, Realm, TrialItem, Token; public int MaxRank; }
+    public class QebRealmDef { public string Id, Name, Anchor; }
     public static class QebSects
     {
-        public const string OptionId = "OptionQebCultivationSects";
+        public const string OptionId = "OptionQebCultivationSects", KRank = "QebSectRank", KEnrol = "QebSectEnrolling", KRealmSeen = "QebRealmSeen.";
+        public static readonly System.Collections.Generic.List<QebSectDef> All = new System.Collections.Generic.List<QebSectDef>();
         public static bool Enabled() { return false; }
+        public static QebSectDef Get(string id) { return null; }
+        public static QebRealmDef Realm(string id) { return null; }
+        public static QebRealmDef RealmOfZone(string zoneId) { return null; }
+        public static string TerritoryOfZone(string zoneId, out int influence) { influence = 0; return null; }
+        public static string SeatZoneId(string sectId) { return null; }
+        public static int EnsureSeats() { return 0; }
+        public static string Member() { return ""; }
+        public static string Applicant() { return ""; }
+        public static string RankName(QebSectDef s, int rank) { return "outsider"; }
+        public static int Rank() { return 0; }
+        public static int Merit() { return 0; }
+        public static int RepOf(string faction) { return 0; }
+        public static bool SpendMerit(int n) { return n == 0; }
+        public static bool IsKnown(string id) { return false; }
+        public static bool BrokeMidway(XRL.World.GameObject player, QebSectDef s) { return false; }
+        public static bool Enroll(XRL.World.GameObject player, QebSectDef s, out string refusal, bool last = false) { refusal = "there are no sects in this version of the game."; return false; }
         public static void OnWildKill(XRL.World.GameObject o, XRL.World.GameObject killer) { }
     }
 }
