@@ -40,13 +40,12 @@ namespace QudEvolutionBenchmark
         public static void Track(QebLawOrgan organ)
         {
             if (organ == null) return;
-            if (!registered) { XRLCore.RegisterAfterRenderCallback(Paint); registered = true; }
+            if (!registered) { QebFrame.Add("law overlay", Paint, true, new QebLatch("the drawing of law Domains and ultimates")); registered = true; }
             for (int i = tracked.Count - 1; i >= 0; i--) { var o = tracked[i]; if (o == null || o == organ || !o.HasPresentation) tracked.RemoveAt(i); }
             if (tracked.Count >= MaxTracked) tracked.RemoveAt(0);
             tracked.Add(organ);
         }
         public static void Forget(QebLawOrgan organ) { for (int i = tracked.Count - 1; i >= 0; i--) { var o = tracked[i]; if (o == null || (o == organ && !o.HasPresentation)) tracked.RemoveAt(i); } }
-        public static void ClearAll() { tracked.Clear(); }
         static bool Live(QebLawOrgan o, Zone zone)
         {
             var owner = o == null ? null : o.ParentObject;

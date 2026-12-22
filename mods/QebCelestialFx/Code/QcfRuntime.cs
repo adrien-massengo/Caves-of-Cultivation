@@ -45,14 +45,14 @@ namespace QebCelestialFx
         }
         static readonly ZoneListener listener = new ZoneListener();
         static readonly Action<XRLCore> beginTurn = BeginPlayerTurn;
-        static int hooked;
         static volatile XRLGame listening;
         // Unity main thread only
         static XRLGame polledGame; static string polledZone; static bool polledIn;
 
         internal static void Hook()
         {
-            if (Interlocked.Exchange(ref hooked, 1) == 0) XRLCore.RegisterOnBeginPlayerTurnCallback(beginTurn);
+            // at every start-up: the game empties its list just before (ModManager.ResetModSensitiveStaticCaches)
+            XRLCore.RemoveOnBeginPlayerTurnCallback(beginTurn); XRLCore.RegisterOnBeginPlayerTurnCallback(beginTurn);
         }
 
         [GameBasedCacheInit]
@@ -159,7 +159,7 @@ namespace QebCelestialFx
             Apply(cfg);
             string status = "library " + QcfLibrary.Version + (QcfLibrary.Available ? " available (" : " NOT available (") + QcfLibrary.Status + ")";
             QcfDiagnostics.Library = status;
-            MetricsManager.LogInfo("QEB Celestial Effects 0.5.4: " + status + "; mapping table " +
+            MetricsManager.LogInfo("QEB Celestial Effects " + QcfWorld.OwnVersion() + ": " + status + "; mapping table " +
                 (table == null ? "not loaded" : table.Rows + " rows, " + table.Candidates + " candidates, " + table.Rejected + " rejected, usable: " + table.Usable(true) + " own + " + table.Usable(false) + " stock placeholders" +
                     "; data: " + table.Evolutions + " evolution edges, " + table.DataIds + " generated ids, " + table.DataRejected + " rejected" +
                     " (" + table.DataNote + "; table and data read in " + table.LoadMs.ToString("0") + " ms)" + "; recipe sets: " + RecipeCounts(table) +

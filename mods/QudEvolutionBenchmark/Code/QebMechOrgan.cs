@@ -377,7 +377,7 @@ namespace XRL.World.Parts.Mutation
             int stage = Stage; if (stage < t.Unlock) return false;
             var id = Handle(o, index); if (id == Guid.Empty || !IsMyActivatedAbilityUsable(id, o)) return false;
             if (InTransaction(o)) return false;
-            acting = true; QebMechContext c = null;
+            acting = true; QebMechContext c = null; var cast = new QebCast();
             try
             {
                 ObserveOwner(o);   // a pending Evolve/ZoneChange hook runs (and passives re-apply) before the cast
@@ -385,16 +385,16 @@ namespace XRL.World.Parts.Mutation
                 var cell = aim ?? QebMechanics.Aim(c);
                 if (cell == null) return false;   // cancelled: free
                 if (cell.ParentZone != o.CurrentCell.ParentZone) { ApexCombat.Note(o, t.Name + ": choose a point in this zone."); return false; }
+                cast.Open();
                 if (QebMechanics.Cast(c, cell) < 0) { ApexCombat.Note(o, t.Name + ": " + (c.Reason ?? "nothing answers the working.")); return false; }
-                CooldownMyActivatedAbility(id, c.Cooldown >= 0 ? c.Cooldown : t.CooldownAt(stage), o);
-                UseEnergy(t.Energy, "Physical Mutation");
+                cast.Pay(this, o, id, c.Cooldown >= 0 ? c.Cooldown : t.CooldownAt(stage), t.Energy);
                 ApexCombat.Note(o, c.Message ?? (t.Name + ": " + (c.Affected > 0 ? c.Affected + " affected." : "nothing answers.")));
                 var hit = new List<GameObject>(c.Struck.Count > 0 ? c.Struck : c.Foes.Count > 0 ? c.Foes : c.Friends);   // visuals keep their own copy
                 // v0.5.2: the legacy sequence plays unless a renderer took this cast (H01).
                 QebSafeFx.Post("mech.cast", () => { if (!QebFxBus.Active || (QebFxEmit.CastMechStarter(this, t, c, cell, hit, stage) & QebFxTake.TechniqueParticles) == 0) QebLawVisuals.Starter(t.Id, o, c.Shape, hit); });
                 return true;
             }
-            catch (Exception e) { MetricsManager.LogWarning("QEB mechanic " + t.Id + ": " + e); return false; }
+            catch (Exception e) { MetricsManager.LogWarning("QEB mechanic " + t.Id + ": " + e); return cast.Broke(this, o, id, c != null && c.Cooldown >= 0 ? c.Cooldown : t.CooldownAt(stage), t.Energy, t.Name); }
             finally { QebMechanics.End(c); acting = false; }
         }
         // Fixture/coordinator entry: cast a row by id at an explicit cell (null = the picker for players).

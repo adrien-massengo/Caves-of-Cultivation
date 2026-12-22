@@ -169,16 +169,16 @@ namespace QudEvolutionBenchmark
         int AtRaw(string key, int stage, int def)
         {
             int[] v; if (key == null || !ints.TryGetValue(key, out v) || v.Length == 0) return def;
-            if (v.Length == 1) return v[0];
-            var st = Index("stages"); if (st == null || st.Length != v.Length) st = Index("tiers");
-            if (st != null && st.Length == v.Length)
-            {
-                int pick = 0;
-                for (int i = 0; i < st.Length; i++) if (st[i] <= stage) pick = i;
-                return v[pick];
-            }
-            int idx = v.Length >= 6 ? stage : v.Length == 5 ? stage - 1 : v.Length == 4 ? stage - 2 : v.Length == 3 ? stage - 3 : stage - 1;
-            return v[Math.Max(0, Math.Min(v.Length - 1, idx))];
+            return v[Math.Max(0, Math.Min(v.Length - 1, StageIndex(v.Length, stage, 1)))];
+        }
+        // The entry of a list of n values at a stage, not clamped. `two` is the stage at which a list of two starts: 1
+        // here and in QebMechRead, 4 for the pairs and fractions of QebMx.
+        internal int StageIndex(int n, int stage, int two)
+        {
+            if (n <= 1) return 0;
+            var st = Index("stages"); if (st == null || st.Length != n) st = Index("tiers");
+            if (st != null && st.Length == n) { int pick = 0; for (int i = 0; i < n; i++) if (st[i] <= stage) pick = i; return pick; }
+            return n >= 6 ? stage : n == 2 ? stage - two : stage - 6 + n;
         }
     }
 
@@ -351,7 +351,11 @@ namespace QudEvolutionBenchmark
         {
             QebMechTech[] list; if (organId == null) return new QebMechTech[0];
             if (organs.TryGetValue(organId, out list)) return list;
-            var d = QebAbilityData.Mutation(organId);
+            lock (QebXml.Gate) return organs.TryGetValue(organId, out list) ? list : Read(organId);
+        }
+        static QebMechTech[] Read(string organId)
+        {
+            QebMechTech[] list; var d = QebAbilityData.Mutation(organId);
             var ids = d.GetAttribute("Techniques").Split(',');
             var tmp = new List<QebMechTech>(ids.Length);
             for (int i = 0; i < ids.Length; i++)
@@ -364,16 +368,15 @@ namespace QudEvolutionBenchmark
             }
             list = tmp.ToArray(); organs[organId] = list; return list;
         }
-        public static QebMechTech Tech(string id) { QebMechTech t; return id != null && byId.TryGetValue(id, out t) ? t : null; }
-        internal static void Remember(QebMechTech t) { if (t != null && !string.IsNullOrEmpty(t.Id)) byId[t.Id] = t; }
+        public static QebMechTech Tech(string id) { QebMechTech t; if (id == null) return null; lock (QebXml.Gate) return byId.TryGetValue(id, out t) ? t : null; }
+        internal static void Remember(QebMechTech t) { if (t != null && !string.IsNullOrEmpty(t.Id)) lock (QebXml.Gate) byId[t.Id] = t; }
 
         // <lineages><lineage Id Core ...><innate Id Name Mechanic Text><param .../></innate><weaponrider Mechanic>...
-        // Parsed once on first use (one read of the catalog file; the XmlDocument is dropped afterwards). A bad row is
-        // skipped with a catalog warning instead of disabling the lineage.
-        static Dictionary<string, QebMechLineage> lineages;
+        // Built once on first use. A bad row is skipped with a catalog warning instead of disabling the lineage.
+        static volatile Dictionary<string, QebMechLineage> lineages;
         public static QebMechLineage Lineage(string key)
         {
-            if (lineages == null) LoadLineages();
+            if (lineages == null) lock (QebXml.Gate) if (lineages == null) LoadLineages();
             QebMechLineage l; return key != null && lineages.TryGetValue(key, out l) ? l : null;
         }
         static void LoadLineages()
@@ -381,32 +384,28 @@ namespace QudEvolutionBenchmark
             var map = new Dictionary<string, QebMechLineage>(StringComparer.Ordinal);
             try
             {
-                var files = DataManager.GetXMLFilesWithRoot("qebEvolution");
-                if (files.Count == 1)
+                var rows = new XmlDocument();   // for the rows made up from path deltas: the shared document is never changed
+                foreach (XmlElement l in QebXml.Evolution.SelectNodes("/qebEvolution/lineages/lineage"))
                 {
-                    var doc = new XmlDocument(); doc.Load(files[0].Path);
-                    foreach (XmlElement l in doc.SelectNodes("/qebEvolution/lineages/lineage"))
+                    var row = new QebMechLineage { Id = l.GetAttribute("Id"), Core = l.GetAttribute("Core"), Body = l.GetAttribute("Body") };
+                    var innate = new List<QebMechTech>();
+                    foreach (XmlNode n in l.ChildNodes)
                     {
-                        var row = new QebMechLineage { Id = l.GetAttribute("Id"), Core = l.GetAttribute("Core"), Body = l.GetAttribute("Body") };
-                        var innate = new List<QebMechTech>();
-                        foreach (XmlNode n in l.ChildNodes)
+                        var e = n as XmlElement; if (e == null || (e.Name != "innate" && e.Name != "weaponrider")) continue;
+                        string where = e.Name == "innate" ? e.GetAttribute("Id") : "qeb.weaponrider." + row.Id;
+                        try
                         {
-                            var e = n as XmlElement; if (e == null || (e.Name != "innate" && e.Name != "weaponrider")) continue;
-                            string where = e.Name == "innate" ? e.GetAttribute("Id") : "qeb.weaponrider." + row.Id;
-                            try
-                            {
-                                var t = QebMechTech.FromXml(e, false);
-                                t.Id = where; t.Owner = row.Core; if (t.Name == "") t.Name = e.Name == "innate" ? where : "natural weapon rider";
-                                if (t.Effect == "") t.Effect = e.GetAttribute("Text");
-                                if (e.Name == "innate") { t.Passive = true; innate.Add(t); } else row.WeaponRider = t;
-                                Remember(t);
-                            }
-                            catch (Exception x) { QebMechanics.Warn(where + " skipped: " + x.Message); }
+                            var t = QebMechTech.FromXml(e, false);
+                            t.Id = where; t.Owner = row.Core; if (t.Name == "") t.Name = e.Name == "innate" ? where : "natural weapon rider";
+                            if (t.Effect == "") t.Effect = e.GetAttribute("Text");
+                            if (e.Name == "innate") { t.Passive = true; innate.Add(t); } else row.WeaponRider = t;
+                            Remember(t);
                         }
-                        row.Innates = innate.ToArray();
-                        ReadPathDeltas(doc, l, row);
-                        if (row.Id != "") map[row.Id] = row;
+                        catch (Exception x) { QebMechanics.Warn(where + " skipped: " + x.Message); }
                     }
+                    row.Innates = innate.ToArray();
+                    ReadPathDeltas(rows, l, row);
+                    if (row.Id != "") map[row.Id] = row;
                 }
             }
             catch (Exception x) { QebMechanics.Warn("lineage rows unreadable: " + x.Message); }
@@ -620,7 +619,7 @@ namespace QudEvolutionBenchmark
 
         // ---------------- registry ----------------
         static readonly Dictionary<string, QebMechInfo> registry = new Dictionary<string, QebMechInfo>(StringComparer.Ordinal);
-        static bool modulesLoaded, loadingModules; static string currentModule;
+        static volatile bool modulesLoaded; static bool loadingModules; static string currentModule;
         public static void Register(string id, QebMechHandler handler, QebMechFlags flags, QebMechShape shape = null, QebMechCheck check = null)
         {
             if (!IsCanonical(id)) throw new InvalidOperationException("QebMechanics.Register: '" + id + "' is not a canonical mechanic id (MECHANICS_LIBRARY 8.1).");
@@ -635,7 +634,11 @@ namespace QudEvolutionBenchmark
         // First use: built-ins, then every IQebMechanicModule in this assembly (each library file adds one module class).
         public static void EnsureModules()
         {
-            if (modulesLoaded || loadingModules) return;
+            if (modulesLoaded) return;
+            lock (QebXml.Gate) if (!modulesLoaded && !loadingModules) LoadModules();   // the modules themselves ask again while they register
+        }
+        static void LoadModules()
+        {
             loadingModules = true;
             try
             {
@@ -726,12 +729,6 @@ namespace QudEvolutionBenchmark
             var s = StateOf(o); if (s.Dead) return;
             s.Dead = true; Fire(QebMechHookKind.Death, o);
         }
-        // For a coordinator that commits a form change and wants the hooks now (Observe would fire them next turn).
-        public static void NotifyEvolve(GameObject o)
-        {
-            if (o == null) return;
-            var s = StateOf(o); s.Form = FormOf(o); s.Evolutions++; Fire(QebMechHookKind.Evolve, o);
-        }
         public static void CancelOwner(GameObject o, string reason) { if (o != null) Fire(QebMechHookKind.Cancel, o); }
         // M4-followups: the <pathdelta> *_mechanic reader (QebMechCatalog.PathDelta). Resolved as Passive rows on the
         // owner after every evolution and load (Evolve/Load hooks registered by BuiltIn): the form's exact path (a holy or
@@ -793,8 +790,7 @@ namespace QudEvolutionBenchmark
         // ---------------- refusal, geometry, gathering (cast AND preview share these) ----------------
         static GameObject CreatureOn(GameObject actor, Cell cell)
         {
-            if (cell == null) return null; var objs = cell.Objects;
-            for (int i = 0, n = objs.Count; i < n; i++) { var o = objs[i]; if (o != actor && o.Brain != null && ApexCombat.Alive(o) && ApexCombat.Seen(actor, o)) return o; }
+            foreach (var o in ApexCombat.Creatures(cell, actor)) if (ApexCombat.Seen(actor, o)) return o;
             return null;
         }
         // M7 (run mech-a3): a law profile marked Grounded ("..., grounded" in its description) never reaches airborne
@@ -1099,11 +1095,16 @@ namespace QudEvolutionBenchmark
                     Prune(c.Foes, c.Actor); Prune(c.Friends, c.Actor); Prune(c.Struck, c.Actor);
                     c.Atom = a; c.AtomIndex = i;
                     int r;
+                    if (c.Phase == QebMechPhase.Cast) QebCast.Effect();   // a handler may change the world anywhere
                     try { r = info.Handler(c, a); }
                     catch (Exception e)
                     {
                         Faults++; MetricsManager.LogWarning("QEB mechanic " + a.Id + " (" + c.Tech.Id + ") failed: " + e);
-                        if (i == 0 && !lawPhase) return Refuse(c, "the working falters.");
+                        if (i == 0 && !lawPhase)
+                        {
+                            if (c.Phase != QebMechPhase.Cast) return Refuse(c, "the working falters.");
+                            c.Message = c.Tech.Name + ": the working breaks off."; c.Resolved = 0; return 0;   // it may have had effects: a committed cast (see QebCast)
+                        }
                         r = 0;
                     }
                     // In a law phase the cast is already committed: a refusing first atom affects nobody, riders still run.
@@ -1335,7 +1336,6 @@ namespace QudEvolutionBenchmark
             if (marks.Count >= 512) marks.Clear();
             long k = MarkKey(actor, target); int v = Math.Min(QebLawOrgan.MaxMarks, MarkOf(actor, target) + n); marks[k] = v; return v;
         }
-        public static int MarkSpend(GameObject actor, GameObject target) { int v = MarkOf(actor, target); if (v > 0) marks.Remove(MarkKey(actor, target)); return v; }
         static void ForgetMarks(GameObject actor)
         {
             if (actor == null || marks.Count == 0) return; long hi = (long)actor.BaseID << 32; markScratch.Clear();

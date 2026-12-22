@@ -168,7 +168,7 @@ namespace QebXuanhuanVisual
             lock (Gate) { Frame t = ready; ready = work; work = t; fresh = true; }
         }
 
-        static bool registered, registeredUi;
+        static bool registeredUi;
         static int nextRead, nextScan;
         static bool optNpc, optPlayer, bqStep, bqKnown, bqActive;
         static string lastZone;
@@ -193,7 +193,7 @@ namespace QebXuanhuanVisual
                 QxvDlc.Reset();
                 lock (Gate) { work.Clear(); ready.Clear(); front.Clear(); fresh = true; publishedNonEmpty = false; }
                 AppDomain.CurrentDomain.SetData(OwnerKey, Token);
-                if (!registered) { registered = true; XRLCore.RegisterAfterRenderCallback(AfterRender); }
+                XRLCore.RegisterAfterRenderCallback(AfterRender);   // the game empties its list just before every start-up (ModManager.ResetModSensitiveStaticCaches)
                 GameManager gm = GameManager.Instance;
                 if (gm != null && !registeredUi) { registeredUi = true; gm.uiQueue.queueTask(QxvGearView.Ensure); }
             }

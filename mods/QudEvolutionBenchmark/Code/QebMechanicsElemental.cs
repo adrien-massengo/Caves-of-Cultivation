@@ -46,14 +46,9 @@ namespace QudEvolutionBenchmark
         public static int Fail(QebMechContext c, string why) { if (c.AtomIndex == 0 && c.Phase == QebMechPhase.Cast) { c.Reason = c.Reason ?? why; return -1; } return 0; }
         // Mechanic-specific keys: the atom's own params, else the technique's flat params (riders cannot see those
         // otherwise). Never used for generic damage keys, so a rider never double-dips the resolver's damage.
-        public static QebMechAtom Src(QebMechContext c, QebMechAtom a, string key)
-        {
-            if (a != null && a.Params.Has(key)) return a;
-            var r = c.Tech == null || c.Tech.Atoms.Length == 0 ? null : c.Tech.Atoms[0];
-            return r != null && r.Params.Has(key) ? r : a;
-        }
+        public static QebMechAtom Src(QebMechContext c, QebMechAtom a, string key) { return QebParam.Src(c, a, key, QebRow.Always); }
         public static bool Has(QebMechContext c, QebMechAtom a, string key) { return Src(c, a, key).Params.Has(key); }
-        public static int Num(QebMechContext c, QebMechAtom a, string key, int def) { return QebMx.Num(c, Src(c, a, key), key, def); }
+        public static int Num(QebMechContext c, QebMechAtom a, string key, int def) { return QebParam.Num(c, a, key, def, QebRow.Always, QebProse.Lead); }
         public static int Num(QebMechContext c, QebMechAtom a, string k1, string k2, int def) { return Has(c, a, k1) ? Num(c, a, k1, def) : Num(c, a, k2, def); }
         public static string Str(QebMechContext c, QebMechAtom a, string key) { return Src(c, a, key).Params.Str(key); }
         public static bool Flag(QebMechContext c, QebMechAtom a, string key) { var s = Src(c, a, key); return s.Params.Flag(key, s.Params.Lead(key, 0) > 0); }
@@ -563,8 +558,7 @@ namespace QudEvolutionBenchmark
         static readonly List<GameObject> soaked = new List<GameObject>(16);
         static void Soak(QebMechContext c, Cell cell)
         {
-            var objs = cell.Objects;
-            for (int i = 0, m = objs.Count; i < m; i++) { var x = objs[i]; if (x != c.Actor && x.Brain != null && ApexCombat.Alive(x) && !soaked.Contains(x)) soaked.Add(x); }
+            foreach (var x in ApexCombat.Creatures(cell, c.Actor)) if (!soaked.Contains(x)) soaked.Add(x);
         }
         static void KeepSoaked(List<GameObject> list, GameObject actor) { for (int i = list.Count - 1; i >= 0; i--) if (list[i] != actor && !soaked.Contains(list[i])) list.RemoveAt(i); }
         // M7e (run mech-a14): a drink with nothing in reach committed and did nothing. It is refused before anything is

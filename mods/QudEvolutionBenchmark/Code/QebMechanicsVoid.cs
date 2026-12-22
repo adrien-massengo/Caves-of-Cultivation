@@ -106,7 +106,6 @@ namespace QudEvolutionBenchmark
         }
 
         // ---------------- dissolve ----------------
-        static readonly List<GameObject> objs = new List<GameObject>(16);
         internal static int Dissolve(QebMechContext c, QebMechAtom a)
         {
             var actor = c.Actor; if (actor == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
@@ -281,11 +280,10 @@ namespace XRL.World.Effects
                     {
                         if (Math.Max(Math.Abs(dx), Math.Abs(dy)) != d) continue;
                         var cell = ApexGeo.At(z, here.X + dx, here.Y + dy); if (cell == null) continue;
-                        var objs = cell.Objects;
-                        for (int i = 0, n = objs.Count; i < n && picks.Count < Targets; i++)
+                        foreach (var o in ApexCombat.Creatures(cell, caster))
                         {
-                            var o = objs[i];
-                            if (o == Object || o == caster || o.Brain == null || !ApexCombat.Alive(o) || QebWorld.Protected(o, false) || o.IsImportant()) continue;
+                            if (picks.Count >= Targets) break;
+                            if (o == Object || QebWorld.Protected(o, false) || o.IsImportant()) continue;
                             if (QebWorld.Ally(caster, o) && pol != QebPolicy.Indiscriminate || QebWorld.NpcSpares(caster, o)) continue;
                             if (Find<QebContagion>(o, null) != null || picks.Contains(o)) continue;
                             picks.Add(o);

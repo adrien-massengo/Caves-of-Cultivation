@@ -4,6 +4,10 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.3.2
+
+- **Going back to 0.9.3.1** with a save of 0.9.3.2 is not tested.
+
 ## Version 0.9.3.1
 
 - **Wounds already open in an older save** did not record how strong their author was. If the author is gone, they go on with the strength of an ordinary creature.

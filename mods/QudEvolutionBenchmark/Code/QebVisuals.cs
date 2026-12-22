@@ -13,17 +13,14 @@ namespace QudEvolutionBenchmark {
  // action writes. Both sequence maps are derived from the accepted asset ledger.
  public static class QebVisuals {
   sealed class Sequence {public string A,B,Color,Detail,Travel0,Travel1,Kind;public string[] Frames;public int BurstStages,BurstMS;}
-  static readonly Dictionary<string,Sequence> sequences=new Dictionary<string,Sequence>();
+  static Dictionary<string,Sequence> sequences=new Dictionary<string,Sequence>();
   static bool attempted;
   static bool Allowed(Cell cell){return cell!=null&&cell.InActiveZone&&cell.IsVisible()&&Options.UseTextParticleVFX&&!Options.DisableTextAnimationEffects;}
   static bool Load(){
    if(attempted)return sequences.Count>0;
    attempted=true;
    try {
-    var files=DataManager.GetXMLFilesWithRoot("qebVisuals");
-    if(files.Count!=1)throw new InvalidOperationException("Exactly one visual catalog required");
-    var doc=new XmlDocument();doc.Load(files[0].Path);
-    if(doc.DocumentElement.GetAttribute("SchemaVersion")!="1")throw new InvalidOperationException("Unknown visual schema");
+    var doc=QebXml.Load("qebVisuals","1");QebXml.Check(doc.DocumentElement,"sequence","Owner","Frame0","Frame1");var all=new Dictionary<string,Sequence>();
     var assets=new HashSet<string>();
     foreach(XmlElement e in doc.SelectNodes("/qebVisuals/sequence")){
      var s=new Sequence{A=e.GetAttribute("Frame0"),B=e.GetAttribute("Frame1"),Color=e.GetAttribute("Color"),Detail=e.GetAttribute("Detail"),Travel0=e.GetAttribute("Travel0"),Travel1=e.GetAttribute("Travel1"),Kind=e.GetAttribute("Kind")};
@@ -37,14 +34,15 @@ namespace QudEvolutionBenchmark {
       exTextureInfo info;if(!Kobold.SpriteManager.TryGetTextureInfo(path,out info)||info==null)throw new InvalidOperationException("Missing visual asset: "+path);
      }
      if(s.A==""||s.B==""||(s.Travel0=="")!=(s.Travel1==""))throw new InvalidOperationException("Incomplete visual frames");
-     sequences.Add(e.GetAttribute("Owner"),s);
+     all.Add(e.GetAttribute("Owner"),s);
     }
     // Expected owners derive from the evolution catalog: every form and every
     // activated (non-menu) ability has exactly one sequence; nothing else does.
     var owners=new HashSet<string>(Catalog.Root.Element("forms").Elements("form").Select(f=>Catalog.S(f,"Id")));
     foreach(var a in Catalog.Root.Element("abilities").Elements("ability"))if(Catalog.S(a,"Type")!="menu")owners.Add(Catalog.S(a,"Id"));
-    if(!owners.SetEquals(sequences.Keys))throw new InvalidOperationException("Incomplete visual catalog: "+sequences.Count+" sequences for "+owners.Count+" owners");
-   }catch(Exception e){sequences.Clear();MetricsManager.LogInfo("QEB visuals disabled: "+e.Message);}
+    if(!owners.SetEquals(all.Keys))throw new InvalidOperationException("Incomplete visual catalog: "+all.Count+" sequences for "+owners.Count+" owners");
+    sequences=all;
+   }catch(Exception e){MetricsManager.LogInfo("QEB visuals disabled: "+e.Message);}
    return sequences.Count>0;
   }
   public static bool TryFrames(string owner,out string[] frames,out string color,out string detail){

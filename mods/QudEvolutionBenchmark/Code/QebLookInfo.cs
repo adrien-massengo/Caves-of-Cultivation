@@ -47,7 +47,7 @@ namespace QudEvolutionBenchmark
     {
         sealed class Handler : IEventHandler
         {
-            public bool HandleEvent(OwnerGetShortDescriptionEvent E) { QebLookInfo.OnDescribe(E); return true; }
+            public bool HandleEvent(OwnerGetShortDescriptionEvent E) { QebLookInfo.OnDescribe(E); latch.Good(QebLatch.Event); return true; }
         }
 
         const int MaxMutations = 8, MaxSkills = 6, SentenceChars = 90;
@@ -57,7 +57,8 @@ namespace QudEvolutionBenchmark
         static readonly string[] AttributeLabels = { "Str", "Agi", "Tou", "Int", "Wil", "Ego" };
         static readonly string[] Resists = { "HeatResistance", "ColdResistance", "AcidResistance", "ElectricResistance" };
         static readonly string[] ResistLabels = { "{{R|heat}}", "{{C|cold}}", "{{G|acid}}", "{{B|elec}}" };
-        static bool faulted, startLogged;
+        static readonly QebLatch latch = new QebLatch("the powers and key stats in the look window");
+        static bool startLogged;
 
         // Diagnostics (read by the test controller; never saved).
         public static int Appended;
@@ -66,8 +67,8 @@ namespace QudEvolutionBenchmark
         [ModSensitiveCacheInit]
         public static void Init()
         {
-            Appended = 0; LastBlock = ""; faulted = false;
-            QebPlayerHook.Add(handler, OwnerGetShortDescriptionEvent.ID, Wanted);
+            Appended = 0; LastBlock = "";
+            QebPlayerHook.Add(handler, OwnerGetShortDescriptionEvent.ID, Wanted, latch);
             if (!startLogged) { startLogged = true; MetricsManager.LogInfo("QEB look info: creature powers and key stats hook ready."); }
         }
 
@@ -80,11 +81,11 @@ namespace QudEvolutionBenchmark
                 return m != QebPresentationOptions.StatsMode.Off && QebCompat.StepAsideLookStats ? QebPresentationOptions.StatsMode.Off : m;
             }
         }
-        static bool Wanted() { return !faulted && (QebPresentationOptions.ExplainPowersOn || QebPresentationOptions.LookStatsMode != QebPresentationOptions.StatsMode.Off); }
+        static bool Wanted() { return QebPresentationOptions.ExplainPowersOn || QebPresentationOptions.LookStatsMode != QebPresentationOptions.StatsMode.Off; }
 
         static void OnDescribe(OwnerGetShortDescriptionEvent E)
         {
-            if (faulted || E == null) return;
+            if (latch.Off || E == null) return;
             try
             {
                 bool explain = ExplainOn;
@@ -105,11 +106,7 @@ namespace QudEvolutionBenchmark
                 Appended++;
                 LastBlock = block.ToString();
             }
-            catch (Exception x)
-            {
-                faulted = true;
-                MetricsManager.LogWarning("QEB look info: disabled for this session after an error: " + x);
-            }
+            catch (Exception x) { latch.Hit(x, QebLatch.Event); }
         }
 
         // "With scanning": the player's own scanning covers the creature, or it follows the player.

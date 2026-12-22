@@ -413,6 +413,7 @@ namespace XRL.World.Parts.Mutation
             if (evolution != null && evolution.Journal != "") return false;
             active = true;
             var scope = QebScale.Enter(Stage, QebMastery.Effective(this));   // C-02 rider/mental scope, restored in finally
+            var cast = new QebCast();
             try
             {
                 var c = Context(slot); var law = Law;
@@ -425,20 +426,20 @@ namespace XRL.World.Parts.Mutation
                 if (aim.Cell == null || aim.Cell.ParentZone != c.Zone || (slot == 0 && (ApexGeo.Dist(c.Origin, aim.Cell) > 6 || !ApexGeo.Clear(c.Origin, aim.Cell))))
                 { ApexCombat.Note(actor, t.Name + ": choose a visible point within reach."); return false; }
                 Cell fxFrom = QebFxBus.Active ? actor.CurrentCell : null;   // v0.5.2: pre-cast cell for the effect bus only
+                cast.Open();
                 ApexOutcome outcome = slot == 0 ? law.Signature(c, aim) : slot == 1 ? law.Support(c, aim) : slot == 2 ? CastDomain(c, aim) : CastUltimate(c, aim);
                 if (outcome == null || !outcome.Committed)
                 {
                     if (outcome != null && outcome.Reason != null) ApexCombat.Note(actor, t.Name + ": " + outcome.Reason);
                     return false;
                 }
-                CooldownMyActivatedAbility(id, t.CooldownAt(c.Stage), actor);
-                UseEnergy(t.Energy, "Physical Mutation");
+                cast.Pay(this, actor, id, t.CooldownAt(c.Stage), t.Energy);
                 if (outcome.Message != null) ApexCombat.Note(actor, outcome.Message);
                 // v0.5.2: the legacy sequence plays unless a renderer took this cast (H01).
                 QebSafeFx.Post("apex.cast", () => { if (!QebFxBus.Active || (QebFxEmit.CastApex(c, t, outcome, fxFrom, aim.Cell) & QebFxTake.TechniqueParticles) == 0) QebApexVisuals.Play(c, t, outcome); });
                 return true;
             }
-            catch (Exception e) { MetricsManager.LogWarning("QEB apex " + t.Id + ": " + e); return false; }
+            catch (Exception e) { MetricsManager.LogWarning("QEB apex " + t.Id + ": " + e); return cast.Broke(this, actor, id, t.CooldownAt(Stage), t.Energy, t.Name); }
             finally { active = false; QebScale.Exit(scope); }
         }
 
@@ -455,7 +456,7 @@ namespace XRL.World.Parts.Mutation
             bool enhanced = f.Enhanced;
             if (f.Shape.Cells.Count < 4) return ApexOutcome.Reject("not enough ground around you for the Domain.");
             QebDomain.TerrainCells(f.Shape, f.Terrain, ApexShape.AnyRole, f.TerrainCells);
-            Field = f; f.Serial = serial;
+            QebCast.Effect(); Field = f; f.Serial = serial;
             lastCell = c.Origin;
             QebSafeFx.Post("apex.track", () => QebApexVisuals.Track(this));
             QebSafeFx.Post("apex.domain.open", () => { if (QebFxBus.Active) { QebFxEmit.ApexDomainOpened(c, f); QebFxEmit.ApexPassive(this, false); } });   // H02, then H08: the Domain suspends the rim at once
@@ -583,14 +584,8 @@ namespace XRL.World.Parts.Mutation
         {
             GameObject best = null; int d0 = 99;
             foreach (var cell in c.Origin.GetLocalAdjacentCells(8, false))
-            {
-                var objs = cell.Objects;
-                for (int i = 0, n = objs.Count; i < n; i++)
-                {
-                    var o = objs[i];
-                    if (o.Brain != null && ApexCombat.Alive(o) && ApexCombat.Hostile(c.Actor, o) && (!c.Actor.IsPlayer() || o.IsVisible()) && ApexGeo.Dist(c.Origin, cell) < d0) { d0 = ApexGeo.Dist(c.Origin, cell); best = o; }
-                }
-            }
+                foreach (var o in ApexCombat.Creatures(cell))
+                    if (ApexCombat.Hostile(c.Actor, o) && ApexCombat.Seen(c.Actor, o) && ApexGeo.Dist(c.Origin, cell) < d0) { d0 = ApexGeo.Dist(c.Origin, cell); best = o; }
             return best == null ? Math.PI : ApexGeo.Angle(best.CurrentCell, c.Origin);
         }
 
@@ -610,6 +605,7 @@ namespace XRL.World.Parts.Mutation
                 Cap = UltimateCap(t, assisted, enhanced),
                 // C-02 (SCALING.md row 4): mastery multiplies the ultimate roll (the technique exists only at stage 5).
                 Low = ApexModes.Percent(ApexModes.Percent(t.Low[0] + c.Bonus(3, 9), pct), QebScale.UltimatePct(c.Rank)), High = ApexModes.Percent(ApexModes.Percent(t.High[0] + c.Bonus(3, 9), pct), QebScale.UltimatePct(c.Rank)), Target = target, Center = assisted ? Field.Anchor : target, Label = t.Name };
+            QebCast.Effect();
             if (assisted)
             {
                 // Consume once: the field retires now; its prepared geometry lives only in the windup.
@@ -626,6 +622,15 @@ namespace XRL.World.Parts.Mutation
             var w = Windup; Windup = null;
             var actor = ParentObject;
             if (w == null || !ApexCombat.Alive(actor) || actor.CurrentCell == null || actor.CurrentCell.ParentZone != w.Shape.Zone) { QebApexVisuals.Forget(this); if (w != null && QebFxBus.Active) QebFxEmit.UltimateEnded(actor, w.FxId, QebFxEnd.Dispersed); return; }
+            try { StrikeUltimate(w, actor); }
+            finally
+            {
+                QebApexVisuals.Forget(this);
+                QebSafeFx.Post("apex.ended", () => { if (QebFxBus.Active) QebFxEmit.UltimateEnded(actor, w.FxId, QebFxEnd.Resolved); });   // H07
+            }
+        }
+        void StrikeUltimate(QebApexWindup w, GameObject actor)
+        {
             var c = Context(3); var u = c.Technique; var policy = u.Policy;
             // v0.5.0: creatures admitted by the ultimate's policy (destructive: Indiscriminate by default), once each.
             var targets = ApexCombat.Affected(actor, w.Shape, w.Cap, policy);
@@ -649,8 +654,6 @@ namespace XRL.World.Parts.Mutation
             }
             ApexCombat.Note(actor, w.Label + " resolves: " + targets.Count + " creatures in the marked ground, " + hit + " wounded.");
             QebSafeFx.Post("apex.resolve", () => { if (!QebFxBus.Active || (QebFxEmit.ApexFront(c, w, targets) & QebFxTake.UltimateParticles) == 0) QebApexVisuals.Resolve(c, w); });   // H06
-            QebApexVisuals.Forget(this);
-            QebSafeFx.Post("apex.ended", () => { if (QebFxBus.Active) QebFxEmit.UltimateEnded(actor, w.FxId, QebFxEnd.Resolved); });   // H07
         }
 
         public void EndField(string reason, bool announce = true)
@@ -732,7 +735,7 @@ namespace XRL.World.Parts.Mutation
             if (actor == null) { Field = null; Windup = null; ResetPassiveTransient(); QebApexVisuals.Forget(this); return; }
             // C-02: Domain beats, the ultimate and the passive pulse resolve inside this organ's scope.
             var scope = QebScale.Enter(Stage, QebMastery.Effective(this));
-            try { TickCore(actor); } finally { QebScale.Exit(scope); }
+            try { TickCore(actor); } catch (Exception x) { QebFault.Log("turn of " + GetType().Name, x); } finally { QebScale.Exit(scope); }   // or the other parts of the creature miss their turn
         }
         void TickCore(GameObject actor)
         {
@@ -747,16 +750,19 @@ namespace XRL.World.Parts.Mutation
                 if (actor.CurrentCell == null || actor.CurrentCell.ParentZone != f.Zone || f.Zone.ZoneID != f.ZoneId) EndField("you left its zone");
                 else
                 {
-                    var c = Context(2);
-                    Law.OwnerMoved(c, f, lastCell, actor.CurrentCell);
-                    if (!f.Manifested) { f.Manifested = true; ApexCombat.Note(actor, f.Name + " settles; " + f.BeatsLeft + " beats remain."); }
-                    else
+                    var c = Context(2); bool settled = f.Manifested; var from = lastCell; lastCell = actor.CurrentCell;
+                    if (settled) { f.Beat++; f.BeatsLeft--; } else f.Manifested = true;   // first, so that a Domain whose turn breaks still ends
+                    try
                     {
-                        f.Beat++; f.BeatsLeft--;
-                        if (f.Follow || ApexGeo.Dist(actor.CurrentCell, f.Anchor) <= QebDomain.Tether(f.Radius)) { DomainBeat(c, f); QebSafeFx.Post("apex.beat", () => { if (!QebFxBus.Active || (QebFxEmit.ApexBeat(c, f) & QebFxTake.DomainBeatParticles) == 0) QebApexVisuals.Beat(c, f); }); }
+                        Law.OwnerMoved(c, f, from, actor.CurrentCell);
+                        if (!settled) ApexCombat.Note(actor, f.Name + " settles; " + f.BeatsLeft + " beats remain.");
+                        else if (f.Follow || ApexGeo.Dist(actor.CurrentCell, f.Anchor) <= QebDomain.Tether(f.Radius)) { DomainBeat(c, f); QebSafeFx.Post("apex.beat", () => { if (!QebFxBus.Active || (QebFxEmit.ApexBeat(c, f) & QebFxTake.DomainBeatParticles) == 0) QebApexVisuals.Beat(c, f); }); }
                         else ApexCombat.Note(actor, f.Name + " lies dormant while you are beyond its tether.");
-                        if (Field == f && f.BeatsLeft <= 0) EndField("its beats are spent");
-                        else if (Field == f && f.BeatsLeft <= 2) ApexCombat.Note(actor, f.Name + ": " + f.BeatsLeft + " beats remain.");
+                    }
+                    finally
+                    {
+                        if (settled && Field == f && f.BeatsLeft <= 0) EndField("its beats are spent");
+                        else if (settled && Field == f && f.BeatsLeft <= 2) ApexCombat.Note(actor, f.Name + ": " + f.BeatsLeft + " beats remain.");
                     }
                 }
             }

@@ -38,55 +38,70 @@ using XRL.World.Parts.Mutation;
 // =====================================================================================================================
 namespace QudEvolutionBenchmark
 {
-    // ---------------- parameter readers shared by QebMechanicsSpawn.cs and QebMechanicsMove.cs ----------------
-    // All allocation-free (string scans, no Split): generator params are often prose ("10 + 2*S turns", "3 + E/2, cap 8",
-    // "13,19|18,25|..." stage-indexed damage pairs).
-    internal static class QebMechRead
+    // ---------------- the parameter reader ----------------
+    // Where a key the atom does not hold is looked for: nowhere, in the technique's row for riders, or always in the row.
+    internal enum QebRow { Never, Rider, Always }
+    // How a value that is not a plain list of integers is read: its leading integer; the linear form ("10 + 2*S turns",
+    // "3 + E/2, cap 8"); or that form with a leading "+" and a "cap" anywhere. The last two index "<x>_by_rank" lists by rank.
+    internal enum QebProse { Lead, Linear, Signed }
+
+    // The only reader of technique numbers. QebMx, QebMechRead, QebHvs, QebTps and QebElem each name one choice of the
+    // options above, because catalog values were balanced with them. Allocation-free except the first read of a fraction.
+    internal static class QebParam
     {
-        static QebMechParams P(QebMechContext c, QebMechAtom a) { return (a ?? c.Atom ?? c.Tech.Atoms[0]).Params; }
-        static int[] Arr(QebMechParams p, string key) { var v = p.Ints(key); return v == null && p.Parent != null ? p.Parent.Ints(key) : v; }
-        // Index of a stage-indexed list of n entries (same convention as QebMechParams.At).
-        public static int StageIndex(QebMechParams p, int n, int stage)
+        // The atom that holds the key; the given atom when neither it nor the row does.
+        public static QebMechAtom Src(QebMechContext c, QebMechAtom a, string key, QebRow row)
         {
-            if (n <= 1) return 0;
-            var st = Arr(p, "stages"); if (st == null || st.Length != n) st = Arr(p, "tiers");
-            if (st != null && st.Length == n) { int pick = 0; for (int i = 0; i < n; i++) if (st[i] <= stage) pick = i; return pick; }
-            int idx = n >= 6 ? stage : n == 5 ? stage - 1 : n == 4 ? stage - 2 : n == 3 ? stage - 3 : stage - 1;
-            return Math.Max(0, Math.Min(n - 1, idx));
+            if (a == null) a = (row == QebRow.Always ? null : c.Atom) ?? c.Tech.Atoms[0];
+            if (row == QebRow.Never || a.Params.Has(key) || (row == QebRow.Rider && a.Index <= 0)) return a;
+            var r = c.Tech == null || c.Tech.Atoms.Length == 0 ? null : c.Tech.Atoms[0];
+            return r != null && r.Params.Has(key) ? r : a;
         }
-        public static bool Has(QebMechContext c, QebMechAtom a, string key) { return P(c, a).Has(key); }
-        // Numeric (stage-indexed; "<x>_by_rank" lists are indexed by effective rank), else the prose linear form, else def.
-        public static int Num(QebMechContext c, QebMechAtom a, string key, int def)
+        public static int Num(QebMechContext c, QebMechAtom a, string key, int def, QebRow row, QebProse prose)
         {
-            var p = P(c, a); if (key == null || !p.Has(key)) return def;
-            var v = p.Ints(key);
-            if (v != null)
-            {
-                if (v.Length == 0) return def;
-                if (key.EndsWith("_by_rank", StringComparison.Ordinal) && v.Length > 1) return v[Math.Max(0, Math.Min(v.Length - 1, c.Rank - 1))];
-                return p.At(key, c.Stage, def);
-            }
-            return Linear(p.Str(key), 0, c.Rank, c.Stage, def);
+            var p = Src(c, a, key, row).Params; string s = p.Str(key); if (s == null) return def;
+            var v = p.Ints(key); int r;
+            if (prose == QebProse.Signed && s.Length > 1 && s[0] == '+') r = Linear(s, 1, c.Rank, c.Stage, def);
+            else if (v == null) r = prose == QebProse.Lead ? p.Lead(key, def) : Linear(s, 0, c.Rank, c.Stage, def);
+            else if (prose != QebProse.Lead && v.Length > 1 && key.EndsWith("_by_rank", StringComparison.Ordinal)) r = v[Math.Max(0, Math.Min(v.Length - 1, c.Rank - 1))];
+            else r = p.At(key, c.Stage, def);
+            if (prose == QebProse.Signed && r != def) { int cap = CapIn(s); if (cap > 0 && r > cap) r = cap; }
+            return r;
         }
-        // First present key of a list (keys are static arrays: no per-call allocation).
-        public static int First(QebMechContext c, QebMechAtom a, string[] keys, int def)
+        // The first readable key of a list (keys are static arrays: no per-call allocation).
+        public static int First(QebMechContext c, QebMechAtom a, string[] keys, int def, QebRow row)
         {
-            var p = P(c, a);
-            for (int i = 0; i < keys.Length; i++) if (p.Has(keys[i])) { int v = Num(c, a, keys[i], int.MinValue); if (v != int.MinValue) return v; }
+            for (int i = 0; i < keys.Length; i++) { int v = Num(c, a, keys[i], int.MinValue, row, QebProse.Linear); if (v != int.MinValue) return v; }
             return def;
         }
-        public static string Text(QebMechContext c, QebMechAtom a, string key) { return P(c, a).Str(key); }
-        public static bool Contains(QebMechContext c, QebMechAtom a, string key, string word)
+        // A percent read from an int ("50"), a fraction ("0.35"), or a stage array of either ("0.3,0.35,0.4,0.5").
+        public static int Pct(QebMechContext c, QebMechAtom a, string key, int def, QebRow row)
         {
-            var s = P(c, a).Str(key); return s != null && s.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0;
+            var p = Src(c, a, key, row).Params; string s = p.Str(key); if (s == null) return def;
+            if (p.Ints(key) != null) return p.At(key, c.Stage, def);
+            int[] v = Fractions(s); if (v == null) return p.Lead(key, def);
+            return v[QebMx.Clamp(p.StageIndex(v.Length, c.Stage, 4), 0, v.Length - 1)];
         }
-        static int Digits(string s, ref int i, out bool ok)
+        static readonly Dictionary<string, int[]> fractions = new Dictionary<string, int[]>(StringComparer.Ordinal);
+        static int[] Fractions(string s)
+        {
+            int[] r; if (fractions.TryGetValue(s, out r)) return r;
+            var parts = s.Split(','); r = new int[parts.Length];
+            for (int i = 0; i < parts.Length; i++)
+            {
+                double d; if (!double.TryParse(parts[i].Trim(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out d)) { r = null; break; }
+                r[i] = (int)Math.Round(d <= 1.0 && d >= 0 && parts[i].IndexOf('.') >= 0 ? d * 100 : d);
+            }
+            if (fractions.Count < 512) fractions[s] = r;
+            return r;
+        }
+        internal static int Digits(string s, ref int i, out bool ok)
         {
             int n = 0; ok = false;
             while (i < s.Length && s[i] >= '0' && s[i] <= '9') { if (n < 100000000) n = n * 10 + (s[i] - '0'); i++; ok = true; }
             return n;
         }
-        static void Spaces(string s, ref int i) { while (i < s.Length && s[i] == ' ') i++; }
+        internal static void Spaces(string s, ref int i) { while (i < s.Length && s[i] == ' ') i++; }
         static int Var(char v, int e, int stage) { return v == 'E' || v == 'L' || v == 'R' ? e : v == 'S' ? stage : 1; }
         // "a", "a + b*E", "a+b*S", "a + E/2", optional "cap N" / "max N" anywhere after. E (and L, R) = effective rank,
         // S = stage. Returns def when the text has no leading integer at `from` (after spaces).
@@ -113,6 +128,27 @@ namespace QudEvolutionBenchmark
             if (cap >= 0) { int j = cap + 4; int m = Digits(s, ref j, out ok); if (ok) total = Math.Min(total, m); }
             return total;
         }
+        static int CapIn(string t)
+        {
+            int at = t.IndexOf("cap", StringComparison.Ordinal); if (at < 0) return 0;
+            int i = at + 3; while (i < t.Length && (t[i] == ' ' || t[i] == '+')) i++;
+            bool ok; return Digits(t, ref i, out ok);
+        }
+    }
+
+    // ---------------- its form for QebMechanicsSpawn.cs and QebMechanicsMove.cs: own atom, linear prose ----------------
+    internal static class QebMechRead
+    {
+        static QebMechParams P(QebMechContext c, QebMechAtom a) { return (a ?? c.Atom ?? c.Tech.Atoms[0]).Params; }
+        public static int StageIndex(QebMechParams p, int n, int stage) { return Math.Max(0, Math.Min(n - 1, p.StageIndex(n, stage, 1))); }
+        public static bool Has(QebMechContext c, QebMechAtom a, string key) { return P(c, a).Has(key); }
+        public static int Num(QebMechContext c, QebMechAtom a, string key, int def) { return QebParam.Num(c, a, key, def, QebRow.Never, QebProse.Linear); }
+        public static int First(QebMechContext c, QebMechAtom a, string[] keys, int def) { return QebParam.First(c, a, keys, def, QebRow.Never); }
+        public static string Text(QebMechContext c, QebMechAtom a, string key) { return P(c, a).Str(key); }
+        public static bool Contains(QebMechContext c, QebMechAtom a, string key, string word)
+        {
+            var s = P(c, a).Str(key); return s != null && s.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
         // Damage pair: "lo,hi" ints, a numeric stage list (lo = hi), a stage-indexed "13,19|18,25|..." list or prose
         // "30-40 ...". False when absent.
         public static bool Range(QebMechContext c, QebMechAtom a, string key, out int lo, out int hi)
@@ -128,9 +164,9 @@ namespace QudEvolutionBenchmark
             int n = 1; for (int k = 0; k < s.Length; k++) if (s[k] == '|') n++;
             int want = StageIndex(p, n, c.Stage), seg = 0, i = 0;
             while (seg < want && i < s.Length) { if (s[i] == '|') seg++; i++; }
-            Spaces(s, ref i); bool ok; lo = Digits(s, ref i, out ok); if (!ok) return false;
-            Spaces(s, ref i);
-            if (i < s.Length && (s[i] == ',' || s[i] == '-')) { i++; Spaces(s, ref i); hi = Digits(s, ref i, out ok); if (!ok) hi = lo; } else hi = lo;
+            QebParam.Spaces(s, ref i); bool ok; lo = QebParam.Digits(s, ref i, out ok); if (!ok) return false;
+            QebParam.Spaces(s, ref i);
+            if (i < s.Length && (s[i] == ',' || s[i] == '-')) { i++; QebParam.Spaces(s, ref i); hi = QebParam.Digits(s, ref i, out ok); if (!ok) hi = lo; } else hi = lo;
             if (hi < lo) { int t = lo; lo = hi; hi = t; }
             return hi > 0;
         }
@@ -250,12 +286,6 @@ namespace QudEvolutionBenchmark
             return null;
         }
         static readonly List<GameObject> live = new List<GameObject>(24), live2 = new List<GameObject>(24);
-        public static int CountGroup(GameObject owner, string group)
-        {
-            QebMechanics.SpawnLive(owner, live2); int n = 0;
-            for (int i = 0; i < live2.Count; i++) { var k = KindOf(live2[i]); if (k != null && (group == null || k.Group == group)) n++; }
-            live2.Clear(); return n;
-        }
         public static void Expire(GameObject o, bool silent)
         {
             if (o == null || !QebWorld.Valid(o)) return;
@@ -284,12 +314,7 @@ namespace QudEvolutionBenchmark
         }
 
         // ---------------- placement rules (pure: preview and resolution share them) ----------------
-        public static bool HasCreature(Cell cell)
-        {
-            var objs = cell.Objects;
-            for (int i = 0, n = objs.Count; i < n; i++) { var o = objs[i]; if ((o.Brain != null && ApexCombat.Alive(o)) || o.IsCombatObject()) return true; }
-            return false;
-        }
+        public static bool HasCreature(Cell cell) { return QebMove.HasCreature(cell, null); }
         // 0 = valid; else an ApexShape rejection reason.
         public static byte PlaceRefusal(GameObject owner, QebSpawnKind k, Cell cell, Cell from, List<Cell> placed)
         {
@@ -596,11 +621,11 @@ namespace QudEvolutionBenchmark
             string s = QebMechRead.Text(c, a, "echo_hp");
             if (s != null && s.IndexOf('%') >= 0)
             {
-                int pct = QebMechRead.Linear(s, 0, c.Rank, c.Stage, 0); var hp = c.Actor.GetStat("Hitpoints");
+                int pct = QebParam.Linear(s, 0, c.Rank, c.Stage, 0); var hp = c.Actor.GetStat("Hitpoints");
                 if (pct > 0 && hp != null) return Math.Max(1, hp.BaseValue * Math.Min(100, pct) / 100);
             }
             s = QebMechRead.Text(c, a, "shade_stats");
-            if (s != null) { int at = s.IndexOf("HP ", StringComparison.Ordinal); if (at >= 0) { int v = QebMechRead.Linear(s, at + 3, c.Rank, c.Stage, 0); if (v > 0) return Math.Min(120, v); } }
+            if (s != null) { int at = s.IndexOf("HP ", StringComparison.Ordinal); if (at >= 0) { int v = QebParam.Linear(s, at + 3, c.Rank, c.Stage, 0); if (v > 0) return Math.Min(120, v); } }
             return 0;   // blueprint HP
         }
         static string OnExpire(QebMechContext c, QebMechAtom a)
@@ -881,10 +906,10 @@ namespace XRL.World.Parts
                 for (int dx = -r; dx <= r; dx++)
                 {
                     int d = Math.Max(Math.Abs(dx), Math.Abs(dy)); if (d >= bd) continue;
-                    var c = ApexGeo.At(z, from.X + dx, from.Y + dy); if (c == null) continue; var objs = c.Objects;
-                    for (int i = 0, n = objs.Count; i < n; i++)
+                    var c = ApexGeo.At(z, from.X + dx, from.Y + dy); if (c == null) continue;
+                    foreach (var x in ApexCombat.Creatures(c, owner))
                     {
-                        var x = objs[i]; if (x == owner || x == self || !ApexCombat.Creature(x) || x.GetStringProperty(QebSpawnFactory.OwnerProp) == owner.ID) continue;
+                        if (x == self || x.GetStringProperty(QebSpawnFactory.OwnerProp) == owner.ID) continue;
                         if (hostileOnly ? !QebWorld.Hostile(owner, x) : !QebWorld.Affects(owner, x, QebWorld.AreaPolicy(policy))) continue;
                         if (d > 1 && !ApexGeo.Clear(from, c)) continue;
                         best = x; bd = d; break;

@@ -48,15 +48,16 @@ namespace QudEvolutionBenchmark
             public int EventId;
             public Func<bool> Wanted;
             public GameObject On;
+            public QebLatch Latch;
         }
+        sealed class Listener { public Action Run; public QebLatch Latch; }
 
         static readonly List<Slot> slots = new List<Slot>(4);
         static readonly Action<XRLCore> beginTurn = BeginTurn;
         static readonly Action<XRLCore, ScreenBuffer> afterRender = AfterRender;
-        static readonly List<Action> turnListeners = new List<Action>(2);
-        static bool renderHooked;          // XRLCore has no API to remove an after-render callback: hooked once
+        static readonly List<Listener> turnListeners = new List<Listener>(2);
+        static readonly QebLatch latch = new QebLatch("the hooks on the player");
         static int stamp = -1;
-        static bool faulted;
 
         [ModSensitiveCacheInit]
         public static void Init()
@@ -66,8 +67,8 @@ namespace QudEvolutionBenchmark
                 // Remove first so a configuration hot-load (which runs this again) never adds a second copy.
                 XRLCore.RemoveOnBeginPlayerTurnCallback(beginTurn);
                 XRLCore.RegisterOnBeginPlayerTurnCallback(beginTurn);
-                if (!renderHooked) { XRLCore.RegisterAfterRenderCallback(afterRender); renderHooked = true; }
-                stamp = -1; faulted = false;
+                QebFrame.Add("player hooks", afterRender, false, latch);
+                stamp = -1;
             }
             catch (Exception x) { MetricsManager.LogWarning("QEB info hooks: start-up failed: " + x.Message); }
         }
@@ -80,30 +81,28 @@ namespace QudEvolutionBenchmark
             stamp = -1;
         }
 
-        internal static void Add(IEventHandler handler, int eventId, Func<bool> wanted)
+        internal static void Add(IEventHandler handler, int eventId, Func<bool> wanted, QebLatch latch)
         {
             lock (slots)
             {
                 for (int i = 0; i < slots.Count; i++) if (ReferenceEquals(slots[i].Handler, handler) && slots[i].EventId == eventId) return;
-                slots.Add(new Slot { Handler = handler, EventId = eventId, Wanted = wanted });
+                slots.Add(new Slot { Handler = handler, EventId = eventId, Wanted = wanted, Latch = latch });
             }
         }
 
-        internal static void OnTurn(Action a) { lock (turnListeners) { if (!turnListeners.Contains(a)) turnListeners.Add(a); } }
+        internal static void OnTurn(Action a, QebLatch latch) { lock (turnListeners) { foreach (var l in turnListeners) if (l.Run == a) return; turnListeners.Add(new Listener { Run = a, Latch = latch }); } }
 
         static void BeginTurn(XRLCore core)
         {
-            if (faulted) return;
             Sync();
-            Action[] copy;
+            Listener[] copy;
             lock (turnListeners) copy = turnListeners.ToArray();
-            for (int i = 0; i < copy.Length; i++) { try { copy[i](); } catch (Exception x) { Fault(x); } }
+            foreach (var l in copy) { if (l.Latch.Off) continue; try { l.Run(); l.Latch.Good(QebLatch.Turn); } catch (Exception x) { l.Latch.Hit(x, QebLatch.Turn); } }
         }
 
         // Catches an option switched on in the Options screen (no turn passes there) within 250 ms.
         static void AfterRender(XRLCore core, ScreenBuffer buffer)
         {
-            if (faulted) return;
             int now = Environment.TickCount;
             if (stamp != -1 && unchecked(now - stamp) < 250) return;
             stamp = now;
@@ -112,34 +111,24 @@ namespace QudEvolutionBenchmark
 
         static void Sync()
         {
-            try
-            {
-                GameObject player = The.Player;
-                lock (slots)
+            GameObject player = The.Player;
+            lock (slots)
+                foreach (Slot s in slots)
                 {
-                    for (int i = 0; i < slots.Count; i++)
+                    if (s.Latch.Off && s.On == null) continue;   // off: taken from the player once, then left alone
+                    try
                     {
-                        Slot s = slots[i];
-                        bool want = player != null && s.Wanted();
+                        bool want = player != null && !s.Latch.Off && s.Wanted();
                         if (s.On != null && (!ReferenceEquals(s.On, player) || !want))
                         {
-                            s.On.UnregisterEvent(s.Handler, s.EventId);   // body swap or option off
-                            s.On = null;
+                            var was = s.On; s.On = null; was.UnregisterEvent(s.Handler, s.EventId);   // body swap, option off or feature switched off
                         }
                         if (!want) continue;
                         if (!player.HasRegisteredEventFrom(s.EventId, s.Handler)) player.RegisterEvent(s.Handler, s.EventId);
-                        s.On = player;
+                        s.On = player; s.Latch.Good(QebLatch.Hook);
                     }
+                    catch (Exception x) { s.Latch.Hit(x, QebLatch.Hook); }
                 }
-            }
-            catch (Exception x) { Fault(x); }
-        }
-
-        static void Fault(Exception x)
-        {
-            if (faulted) return;
-            faulted = true;
-            MetricsManager.LogWarning("QEB info hooks: disabled for this session after an error: " + x);
         }
     }
 
@@ -149,7 +138,7 @@ namespace QudEvolutionBenchmark
     {
         sealed class Handler : IEventHandler
         {
-            public bool HandleEvent(AwardingXPEvent E) { QebXpPolicy.OnAwarding(E); return true; }
+            public bool HandleEvent(AwardingXPEvent E) { QebXpPolicy.OnAwarding(E); latch.Good(QebLatch.Event); return true; }
         }
 
         const int CompanionCap = 64, PassDownRadius = 10, ZoneRadius = 80, RescanTurns = 10;
@@ -157,7 +146,8 @@ namespace QudEvolutionBenchmark
         static readonly List<GameObject> companions = new List<GameObject>(16);
         static string scannedZone;
         static int turns;
-        static bool faulted, compatLogged, startLogged;
+        static readonly QebLatch latch = new QebLatch("Always Award XP");
+        static bool compatLogged, startLogged;
 
         // Diagnostics (read by the test controller; never saved).
         public static int Raised, Seen;
@@ -166,9 +156,9 @@ namespace QudEvolutionBenchmark
         [ModSensitiveCacheInit]
         public static void Init()
         {
-            Raised = 0; Seen = 0; LastDecision = "none"; faulted = false;
-            QebPlayerHook.Add(handler, AwardingXPEvent.ID, Wanted);
-            QebPlayerHook.OnTurn(Turn);
+            Raised = 0; Seen = 0; LastDecision = "none";
+            QebPlayerHook.Add(handler, AwardingXPEvent.ID, Wanted, latch);
+            QebPlayerHook.OnTurn(Turn, latch);
             if (!startLogged) { startLogged = true; MetricsManager.LogInfo("QEB xp: Always award XP hook ready (option " + QebPresentationOptions.AlwaysAwardXP + ")."); }
         }
 
@@ -179,7 +169,7 @@ namespace QudEvolutionBenchmark
             scannedZone = null; turns = 0;
         }
 
-        static bool Wanted() { return !faulted && QebPresentationOptions.AlwaysAwardXPOn; }
+        static bool Wanted() { return QebPresentationOptions.AlwaysAwardXPOn; }
 
         // Pure replica of Experience.HandleEvent(AwardXPEvent) scaling (XPMul 1, Maximum int.MaxValue, Minimum 0)
         // plus this rule. receiverLevel is the receiver's Level stat. Returns the XP that would be granted.
@@ -200,7 +190,7 @@ namespace QudEvolutionBenchmark
 
         static void OnAwarding(AwardingXPEvent E)
         {
-            if (faulted || E == null) return;
+            if (latch.Off || E == null) return;
             try
             {
                 if (!QebPresentationOptions.AlwaysAwardXPOn) return;
@@ -221,18 +211,13 @@ namespace QudEvolutionBenchmark
                 LastDecision = (actor == null ? "?" : actor.Blueprint) + (actor != null && actor.IsPlayer() ? " (player)" : "") + ": amount " + E.Amount + ", tier " + E.Tier +
                     ", receiver tier " + (level / 5) + ", minimum " + before + "->" + E.Minimum + ", native " + Predict(E.Amount, level, E.Tier, false) + " -> " + Predict(E.Amount, level, E.Tier, true);
             }
-            catch (Exception x)
-            {
-                faulted = true;
-                MetricsManager.LogWarning("QEB xp: disabled for this session after an error: " + x);
-            }
+            catch (Exception x) { latch.Hit(x, QebLatch.Event); }
         }
 
         // Begin of a player turn: on a zone change and every few turns, the companions in the active zone get the
         // handler too, so their own kills (and the XP passed up from them) follow the same rule. Bounded.
         static void Turn()
         {
-            if (faulted) return;
             if (!QebPresentationOptions.AlwaysAwardXPOn) { if (companions.Count > 0) ReleaseCompanions(); return; }
             GameObject player = The.Player;
             Zone zone = The.ActiveZone;

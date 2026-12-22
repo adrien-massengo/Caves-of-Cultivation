@@ -8,7 +8,7 @@ absorbs Qi and breaks through seven realms.
 > **Unofficial fan mod.** Caves of Cultivation is not made, endorsed or supported by Freehold Games or the game's publisher, and it is
 > not a Freehold Games product. You need your own copy of **Caves of Qud**. No file of the game is included here.
 
-**Download:** [the latest release](../../releases/latest) (version 0.9.3.1). **Install:** [INSTALL.md](INSTALL.md).
+**Download:** [the latest release](../../releases/latest) (version 0.9.3.2). **Install:** [INSTALL.md](INSTALL.md).
 Back up your saves first. All checks so far are automated and scripted runs on Windows; nobody has play-tested it by hand yet.
 
 ## Overview
@@ -76,8 +76,8 @@ Details, the optional companions and troubleshooting: [INSTALL.md](INSTALL.md).
 ## Dependencies
 
 - **Required:** Caves of Qud. The gameplay mod needs nothing else.
-- **Optional:** *QEB Xuanhuan Visual Overhaul* 0.7.0 (original tiles, themed interface, visible equipment) and
-  *QEB Celestial Effects* 0.5.4.1 (elemental shader animations; needs the separate Steam Workshop mod *Qud Shader Library*).
+- **Optional:** *QEB Xuanhuan Visual Overhaul* 0.7.1 (original tiles, themed interface, visible equipment) and
+  *QEB Celestial Effects* 0.5.4.2 (elemental shader animations; needs the separate Steam Workshop mod *Qud Shader Library*).
   Without them everything works and is drawn in plain colour.
 - The **Diaspora DLC** is optional and untouched: its content stays native.
 

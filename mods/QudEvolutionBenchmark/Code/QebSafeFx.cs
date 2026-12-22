@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using XRL;
+using XRL.World;
 
 // v0.6.3.1: optional visual effects must never decide whether gameplay happened.
 //
@@ -24,6 +25,13 @@ namespace QudEvolutionBenchmark
         // It is called with the site name immediately before the presentation runs; whatever it throws is treated exactly like a
         // presentation fault. The code that throws lives only in the controller mod, which is not part of any release archive.
         static Action<string> probe;
+
+        /// <summary>A short text that floats up from a creature. The game draws the text letter by letter as it is given and takes the colour
+        /// apart from it (Cell.ParticleText, CombatJuice.floatingText), so colour codes inside the text would be shown: they are removed.</summary>
+        public static void Float(GameObject o, string text, char color)
+        {
+            Post("floating text", () => { if (o != null && o.CurrentCell != null) o.ParticleText(ConsoleLib.Console.ColorUtility.StripFormatting(text), color); });
+        }
 
         public static void Post(string site, Action presentation)
         {

@@ -65,6 +65,10 @@ The maintainers keep a read-only checker that compares a new game build with the
 dependencies, and every game function the mods call) and lists the in-game tests to repeat. A game update is never
 assumed compatible because a version number matches.
 
+## 0.9.3.2
+
+- Corrections and internal order only. No saved field, identifier, option or data file name was added, removed or changed. No Harmony patch. The companions 0.7.1 and 0.5.4.2 work with 0.9.3.2; their older versions do too, without the corrections.
+
 ## 0.9.3.1
 
 - Corrections only. No saved field, identifier, option or data file name was added, removed or changed. No Harmony patch.

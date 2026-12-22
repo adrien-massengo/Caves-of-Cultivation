@@ -57,13 +57,14 @@ namespace QebXuanhuanVisual
     public sealed class QxvUiTiles : MonoBehaviour
     {
         const int PairBatch = 400;          // texture-pair lookups per frame while warming up
-        const int RescanFrames = 12;        // how often the list of live tile images and the sprite cache are re-read
+        const int RescanFrames = 12;        // how often the options and the sprite cache are re-read
+        readonly QxvPace pace = new QxvPace(0.2f, 1f);   // when the list of live tile images is made again (a search costs about 9 ms)
         const int MaxSharp = 384;           // bound on sharp interface copies (k <= 4: at most 96 KB each)
 
         static QxvUiTiles instance;
 
         // Diagnostics (read by tests; never saved).
-        public static int Pairs, HdSprites, Swaps, Restores, Faults, LiveImages, SharpSprites, Evicted, SharpBytes;
+        public static int Pairs, HdSprites, Swaps, Restores, Faults, LiveImages, SharpSprites, Evicted, SharpBytes, Searches;
         public static int CreatureKeys, ItemKeys, BaseSprites, BaseSwaps;
         public static bool Active, Failed, Ready, CreatureArtOff, ItemArtOff;
         public static string LastError = "";
@@ -118,7 +119,7 @@ namespace QebXuanhuanVisual
             DropSharp();
             pairs.Clear(); hdOf.Clear(); examined.Clear();
             creatureRes.Clear(); folderOf.Clear(); creatureLd.Clear(); baseOf.Clear(); baseLd.Clear(); creatureBuilt = false;
-            keys = null; keyAt = 0; lastCacheCount = -1; lastCache = null;
+            keys = null; keyAt = 0; lastCacheCount = -1; lastCache = null; pace.Now();
             Pairs = 0; HdSprites = 0; CreatureKeys = 0; ItemKeys = 0; BaseSprites = 0; Ready = false; Failed = false; Active = false;
         }
 
@@ -340,8 +341,11 @@ namespace QebXuanhuanVisual
                     if (Ready || offMask != 0)
                     {
                         ReadCache();
-                        live = UnityEngine.Object.FindObjectsByType<UIThreeColorProperties>(FindObjectsSortMode.None);
-                        LiveImages = live.Length;
+                        if (pace.Due(QxvPace.View, unchecked(QxvPace.Turn * 100003L + lastCacheCount), Time.unscaledTime))
+                        {
+                            live = UnityEngine.Object.FindObjectsByType<UIThreeColorProperties>(FindObjectsSortMode.None);
+                            LiveImages = live.Length; Searches++;
+                        }
                     }
                 }
                 if (!optEnabled && offMask == 0) return;

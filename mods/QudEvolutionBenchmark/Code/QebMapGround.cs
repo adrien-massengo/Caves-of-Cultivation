@@ -56,8 +56,8 @@ namespace QudEvolutionBenchmark
 
         // Unique per loaded assembly; the newest Init publishes it in the AppDomain (shared by every mod assembly).
         static readonly object Token = new object();
-        static bool registered;
-        static bool failedGround, failedMemory, loggedStart;
+        static readonly QebLatch latch = new QebLatch("the coloured ground and the clearer remembered areas"), drawing = new QebLatch("the drawing on the map");
+        static bool loggedStart;
 
         // Diagnostics (tests; never saved).
         public static int GroundCells, MemoryCells;
@@ -106,9 +106,7 @@ namespace QudEvolutionBenchmark
 
         static void Register()
         {
-            if (registered) return;
-            registered = true;
-            XRLCore.RegisterAfterRenderCallback(Paint);
+            QebFrame.Add("map", Paint, false, drawing);
         }
 
         static void Clear()
@@ -127,8 +125,8 @@ namespace QudEvolutionBenchmark
             if (flagStamp != -1 && unchecked(now - flagStamp) < 250) return;
             flagStamp = now;
             bool tiles = Options.UseTiles;
-            wantGround = !failedGround && tiles && QebPresentationOptions.ColouredGroundOn && !QebCompat.StepAsideGround;
-            wantMemory = !failedMemory && tiles && QebPresentationOptions.ClearMemoryOn && !QebCompat.StepAsideMemory;
+            wantGround = !latch.Off && tiles && QebPresentationOptions.ColouredGroundOn && !QebCompat.StepAsideGround;
+            wantMemory = !latch.Off && tiles && QebPresentationOptions.ClearMemoryOn && !QebCompat.StepAsideMemory;
             QebMapOverlay.ReadFlags();
         }
 
@@ -210,18 +208,13 @@ namespace QudEvolutionBenchmark
                     }
                 }
                 QebMapOverlay.EndFrame();
-                GroundCells = ground; MemoryCells = memory;
+                GroundCells = ground; MemoryCells = memory; latch.Good(QebLatch.Frame);
             }
             catch (Exception x)
             {
-                // One log line; ground and memory switch themselves off for the session. If the shared pass still
-                // fails with only the indicators running, the indicators switch off too (QebMapOverlay.Fail logs once).
-                if (!failedGround || !failedMemory)
-                {
-                    failedGround = true; failedMemory = true; flagStamp = -1;
-                    MetricsManager.LogWarning("QEB map: ground/memory pass disabled after an error: " + x);
-                }
-                else QebMapOverlay.Fail(x);
+                // Ground and memory count first. If the shared pass still fails with only the indicators running, the indicators count too.
+                if (!latch.Off) { latch.Hit(x, QebLatch.Frame); flagStamp = -1; }
+                else QebMapOverlay.Fail(x, QebLatch.Frame);
                 GroundCells = 0; MemoryCells = 0;
             }
         }

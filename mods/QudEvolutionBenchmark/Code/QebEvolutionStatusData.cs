@@ -98,23 +98,6 @@ namespace XRL.World.Parts
     {
         IEnumerable<XElement> NextEdges() { return Catalog.EdgesFrom(FormId); }
         public const string HeritagePrefix = "qeb.heritage:";
-        // Organs the owner may train: the current form's catalog organs plus an attuned heritage organ.
-        internal List<string> OwnedOrganIds()
-        {
-            var ids = Catalog.Form(FormId).Elements("mutation").Select(x => Catalog.S(x, "Id")).Distinct().ToList();
-            string heritage = HeritageOrgan();
-            if (heritage != null && ParentObject.GetPart<Mutations>()?.GetMutationByName(Catalog.S(Catalog.Mutation(heritage), "Class")) != null) ids.Add(heritage);
-            return ids;
-        }
-
-        static int AttributeDelta(XElement old, XElement stat)
-        {
-            return Catalog.N(stat, "Value") -
-                Catalog.N(old.Elements("stat").Single(s => Catalog.S(s, "Name") == Catalog.S(stat, "Name")), "Value");
-        }
-
-        static int HealthDelta(XElement old, XElement target) => Catalog.N(target, "HP") - Catalog.N(old, "HP");
-
         // v0.5.4: a form's core attributes for a character who spent no attribute points: the starter's catalogue (creation)
         // values plus every planned permanent gain on the unique route from the starter. Catalogue-only; UI reference.
         internal static Dictionary<string, int> ReferenceAttributes(string formId)

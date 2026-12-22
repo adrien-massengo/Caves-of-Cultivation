@@ -53,7 +53,7 @@ namespace QudEvolutionBenchmark
 
         public static void Track(QebCultivationOrgan organ)
         {
-            if (!registered) { XRLCore.RegisterAfterRenderCallback(Paint); registered = true; }
+            if (!registered) { QebFrame.Add("apex overlay", Paint, true, new QebLatch("the drawing of Dao Domains and ultimates")); registered = true; }
             for (int i = tracked.Count - 1; i >= 0; i--) { var o = tracked[i]; if (o == null || o == organ || !o.HasPresentation) tracked.RemoveAt(i); }
             if (tracked.Count >= MaxTracked) tracked.RemoveAt(0);
             tracked.Add(organ);
@@ -62,7 +62,6 @@ namespace QudEvolutionBenchmark
         {
             for (int i = tracked.Count - 1; i >= 0; i--) { var o = tracked[i]; if (o == null || (o == organ && !o.HasPresentation)) tracked.RemoveAt(i); }
         }
-        public static void ClearAll() { tracked.Clear(); }
 
         static bool Live(QebCultivationOrgan o, Zone active)
         {

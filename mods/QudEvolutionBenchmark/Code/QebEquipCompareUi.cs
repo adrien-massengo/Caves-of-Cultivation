@@ -68,7 +68,7 @@ namespace QudEvolutionBenchmark
         readonly Dictionary<XRL.World.GameObject, string> tags = new Dictionary<XRL.World.GameObject, string>(64);
         readonly List<UITextSkin> dead = new List<UITextSkin>(16);
         int frame, sig = int.MinValue, tagged;
-        bool anyOpen, faulted;
+        bool anyOpen, gone, off;
         BodyPart tagsForced, lastEquipPart;
         XRL.World.GameObject player;
 
@@ -108,13 +108,14 @@ namespace QudEvolutionBenchmark
 
         void Update()
         {
-            if (faulted || ++frame % PollFrames != 0) return;
-            try { Poll(); }
+            if (gone || ++frame % PollFrames != 0) return;
+            if (QebEquipCompare.Latch.Off) { if (!off) { off = true; try { RestoreAll(); } catch (Exception) { } } return; }
+            off = false;
+            try { Poll(); QebEquipCompare.Latch.Good(QebLatch.Window); }
             catch (Exception x)
             {
-                faulted = true;
                 try { RestoreAll(); } catch (Exception) { }
-                QebEquipCompare.Fault("list tags", x);
+                QebEquipCompare.Latch.Hit(x, QebLatch.Window);
             }
         }
 
@@ -135,7 +136,7 @@ namespace QudEvolutionBenchmark
 
         void Poll()
         {
-            if (!IsOwner) { RestoreAll(); faulted = true; Destroy(gameObject); return; }
+            if (!IsOwner) { RestoreAll(); gone = true; Destroy(gameObject); return; }
             if (!QebEquipCompare.Active) { if (recs.Count > 0 || anyOpen) { RestoreAll(); anyOpen = false; } return; }
             QebEquipCompare.UiPolls++;
             PickGameObjectScreen pick = SingletonWindowBase<PickGameObjectScreen>.instance;

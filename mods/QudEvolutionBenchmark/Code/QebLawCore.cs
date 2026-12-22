@@ -63,25 +63,23 @@ namespace QudEvolutionBenchmark
     public static class LawData
     {
         public static readonly string[] Slots = { "s", "p", "d", "u", "toggle" };
-        static Dictionary<string, LawProfile> profiles;
+        static volatile Dictionary<string, LawProfile> profiles;
         static Dictionary<string, LawProfile> byOrgan;
         static int[] Ints(XmlElement e, string name)
         {
             string raw = e.GetAttribute(name);
             return raw == "" ? new int[0] : raw.Split(',').Select(s => int.Parse(s.Trim())).ToArray();
         }
-        static int Int(XmlElement e, string name) { return int.Parse(e.GetAttribute(name)); }
+        static int Int(XmlElement e, string name) { return QebXml.Int(e, name); }
         public static IEnumerable<LawProfile> All { get { Load(); return profiles.Values; } }
         public static LawProfile Profile(string id) { Load(); LawProfile p; return id != null && profiles.TryGetValue(id, out p) ? p : null; }
         public static LawProfile ForOrgan(string organId) { Load(); LawProfile p; return organId != null && byOrgan.TryGetValue(organId, out p) ? p : null; }
         public static int Count { get { Load(); return profiles.Count; } }
-        static void Load()
+        static void Load() { if (profiles == null) lock (QebXml.Gate) if (profiles == null) Read(); }
+        static void Read()
         {
-            if (profiles != null) return;
             var map = new Dictionary<string, LawProfile>(); var organs = new Dictionary<string, LawProfile>();
-            var files = DataManager.GetXMLFilesWithRoot("qebEvolution");
-            if (files.Count != 1) throw new InvalidOperationException("Exactly one QEB catalog required.");
-            var doc = new XmlDocument(); doc.Load(files[0].Path);
+            var doc = QebXml.Evolution;
             var abilities = new Dictionary<string, XmlElement>();
             foreach (XmlElement a in doc.SelectNodes("/qebEvolution/abilities/ability")) abilities[a.GetAttribute("Id")] = a;
             var mutations = new Dictionary<string, XmlElement>();
@@ -145,7 +143,7 @@ namespace QudEvolutionBenchmark
                 p.Follow = QebDomain.ReadFollow(e, QebDomain.DefaultFollow(p.Lineage));
                 map.Add(p.Id, p); organs.Add(p.Organ, p);
             }
-            profiles = map; byOrgan = organs;
+            byOrgan = organs; profiles = map;
         }
     }
 
@@ -417,38 +415,8 @@ namespace QudEvolutionBenchmark
         }
         // v0.5.0 (K3): the checked path alone (pure: no movement), for the AoE preview of starter steps.
         public static bool PathExists(GameObject actor, Cell target, int range) { return FindPath(actor, target, range) != null; }
-        static List<Cell> FindPath(GameObject actor, Cell target, int range)
-        {
-            if (target == null || actor.CurrentCell == null || target.ParentZone != actor.CurrentCell.ParentZone || !target.IsEmptyFor(actor) || !actor.HasLOSTo(target)) return null;
-            var queue = new Queue<Cell>(); var previous = new Dictionary<Cell, Cell>(); var depth = new Dictionary<Cell, int>();
-            var start = actor.CurrentCell; queue.Enqueue(start); previous[start] = null; depth[start] = 0;
-            while (queue.Count > 0 && !previous.ContainsKey(target))
-            {
-                var c = queue.Dequeue(); if (depth[c] >= range) continue;
-                foreach (var next in c.GetLocalAdjacentCells())
-                {
-                    if (next.ParentZone != start.ParentZone || previous.ContainsKey(next) || !next.IsEmptyFor(actor) || next.IsSolidFor(actor) || !actor.HasLOSTo(next)) continue;
-                    previous[next] = c; depth[next] = depth[c] + 1; queue.Enqueue(next);
-                }
-            }
-            if (!previous.ContainsKey(target)) return null;
-            var steps = new List<Cell>(); for (var c = target; c != start; c = previous[c]) steps.Add(c); steps.Reverse();
-            return steps;
-        }
-        public static bool SafePath(GameObject actor, Cell target, int range)
-        {
-            var steps = FindPath(actor, target, range); if (steps == null) return false;
-            bool moved = false;
-            foreach (var step in steps)
-            {
-                if (!step.IsEmptyFor(actor)) break;
-                string direction = actor.CurrentCell.GetDirectionFromCell(step);
-                if (!actor.Move(direction, Forced: false, System: false, IgnoreGravity: false, NoStack: true, AllowDashing: false, DoConfirmations: true, EnergyCost: 0)) break;
-                moved = true;
-                if (actor.CurrentCell != step) break;
-            }
-            return moved;
-        }
+        static List<Cell> FindPath(GameObject actor, Cell target, int range) { return ApexGeo.Path(actor, actor.CurrentCell, target, range, true); }
+        public static bool SafePath(GameObject actor, Cell target, int range) { return ApexGeo.Walk(actor, FindPath(actor, target, range)) > 0; }
         public static string TokenFamily(Damage d)
         {
             if (d == null) return null;

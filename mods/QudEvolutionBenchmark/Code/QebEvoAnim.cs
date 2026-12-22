@@ -43,7 +43,7 @@ namespace QudEvolutionBenchmark
         static readonly int[] DX = { 0, 1, 1, 1, 0, -1, -1, -1 }, DY = { -1, -1, 0, 1, 1, 1, 0, -1 };
         static readonly int[] MirrorOf = { -1, -1, -1, -1, -1, 3, 2, 1 };
 
-        static readonly Dictionary<string, Seq> sequences = new Dictionary<string, Seq>();
+        static Dictionary<string, Seq> sequences = new Dictionary<string, Seq>();
         static string[] frames;
         static bool attempted, registered;
 
@@ -61,7 +61,6 @@ namespace QudEvolutionBenchmark
         public static int Played { get; private set; }
         public static int Completed { get; private set; }
         public static int Interrupted { get; private set; }
-        public static bool Playing { get { return playing != null; } }
         public static string LastEdge { get; private set; }
 
         // ------------------------------------------------------------------ catalog
@@ -71,38 +70,33 @@ namespace QudEvolutionBenchmark
             attempted = true;
             try
             {
-                var files = DataManager.GetXMLFilesWithRoot("qebEvoAnim");
-                if (files.Count != 1) throw new InvalidOperationException("Exactly one evolution animation catalog required");
-                var root = XElement.Load(files[0].Path);
-                if (root.Attribute("SchemaVersion") != "1") throw new InvalidOperationException("Unknown evolution animation schema");
-                var table = new List<string>();
+                var doc = QebXml.Load("qebEvoAnim", "1"); QebXml.Check(doc.DocumentElement, "edge"); var root = XElement.Of(doc);
+                var table = new List<string>(); var all = new Dictionary<string, Seq>();
                 foreach (var f in root.Elements("frame"))
                 {
-                    if (int.Parse(f.Attribute("I")) != table.Count) throw new InvalidOperationException("Frame table out of order");
+                    if (f.Int("I") != table.Count) throw new InvalidOperationException("Frame table out of order");
                     string path = f.Attribute("Tile");
                     exTextureInfo info;
                     if (!Kobold.SpriteManager.TryGetTextureInfo(path, out info) || info == null) throw new InvalidOperationException("Missing evolution animation frame: " + path);
                     table.Add(path);
                 }
-                frames = table.ToArray();
                 foreach (var e in root.Elements("edge"))
                 {
-                    var s = new Seq { Id = e.Attribute("Id"), From = e.Attribute("From"), To = e.Attribute("To"), Align = e.Attribute("Align"), Affinity = e.Attribute("Affinity"), Motifs = e.Attribute("Motifs"), Stage = int.Parse(e.Attribute("Stage")) };
+                    var s = new Seq { Id = e.Attribute("Id"), From = e.Attribute("From"), To = e.Attribute("To"), Align = e.Attribute("Align"), Affinity = e.Attribute("Affinity"), Motifs = e.Attribute("Motifs"), Stage = e.Int("Stage") };
                     var beats = new List<Beat>();
                     int t = 0;
                     foreach (var b in e.Elements("b"))
                     {
-                        var beat = new Beat { MS = int.Parse(b.Attribute("MS")), Start = t, Centre = Frame(b.Attribute("C")), Phase = b.Attribute("P"), CF = Code(b.Attribute("CF")), CD = Code(b.Attribute("CD")), RF = Code(b.Attribute("RF")), RD = Code(b.Attribute("RD")), Ring = new int[8] };
+                        var beat = new Beat { MS = b.Int("MS"), Start = t, Centre = Frame(b.Attribute("C"), table.Count), Phase = b.Attribute("P"), CF = Code(b.Attribute("CF")), CD = Code(b.Attribute("CD")), RF = Code(b.Attribute("RF")), RD = Code(b.Attribute("RD")), Ring = new int[8] };
                         var parts = b.Attribute("R").Split(';');
                         if (parts.Length != 8 || beat.MS <= 0 || beat.Centre < 0) throw new InvalidOperationException("Malformed beat in " + s.Id);
-                        for (int i = 0; i < 8; i++) beat.Ring[i] = parts[i] == "-" ? None : parts[i] == "m" ? Mirror : Frame(parts[i]);
+                        for (int i = 0; i < 8; i++) beat.Ring[i] = parts[i] == "-" ? None : parts[i] == "m" ? Mirror : Frame(parts[i], table.Count);
                         for (int i = 0; i < 8; i++) if (beat.Ring[i] == Mirror && (MirrorOf[i] < 0 || beat.Ring[MirrorOf[i]] < 0)) throw new InvalidOperationException("Bad mirror in " + s.Id);
                         t += beat.MS; beats.Add(beat);
                     }
                     s.Beats = beats.ToArray(); s.Total = t;
                     if (s.Beats.Length == 0 || t > MaxTotalMS) throw new InvalidOperationException("Sequence length out of bounds: " + s.Id);
-                    if (sequences.ContainsKey(s.Id)) throw new InvalidOperationException("Duplicate evolution animation: " + s.Id);
-                    sequences.Add(s.Id, s);
+                    all.Add(s.Id, s);
                 }
                 // Expected owners derive from the evolution catalog: every direct edge has exactly one sequence whose
                 // From/To agree with the edge, and nothing else does.
@@ -110,14 +104,15 @@ namespace QudEvolutionBenchmark
                 foreach (var edge in Catalog.Root.Element("edges").Elements("edge"))
                 {
                     edges++; Seq s;
-                    if (!sequences.TryGetValue(Catalog.S(edge, "Id"), out s) || s.From != Catalog.S(edge, "From") || s.To != Catalog.S(edge, "To")) throw new InvalidOperationException("Evolution animation missing or stale for " + Catalog.S(edge, "Id"));
+                    if (!all.TryGetValue(Catalog.S(edge, "Id"), out s) || s.From != Catalog.S(edge, "From") || s.To != Catalog.S(edge, "To")) throw new InvalidOperationException("Evolution animation missing or stale for " + Catalog.S(edge, "Id"));
                 }
-                if (edges != sequences.Count) throw new InvalidOperationException("Incomplete evolution animation catalog: " + sequences.Count + " sequences for " + edges + " edges");
+                if (edges != all.Count) throw new InvalidOperationException("Incomplete evolution animation catalog: " + all.Count + " sequences for " + edges + " edges");
+                frames = table.ToArray(); sequences = all;
             }
-            catch (Exception e) { sequences.Clear(); frames = null; MetricsManager.LogInfo("QEB evolution animations disabled: " + e.Message); }
+            catch (Exception e) { MetricsManager.LogInfo("QEB evolution animations disabled: " + e.Message); }
             return sequences.Count > 0;
         }
-        static int Frame(string v) { int i; if (!int.TryParse(v, out i) || frames == null || i < 0 || i >= frames.Length) throw new InvalidOperationException("Bad frame index " + v); return i; }
+        static int Frame(string v, int count) { int i; if (!int.TryParse(v, out i) || i < 0 || i >= count) throw new InvalidOperationException("Bad frame index " + v); return i; }
         static char Code(string v) { if (string.IsNullOrEmpty(v) || v.Length != 1 || !ColorUtility.ColorMap.ContainsKey(v[0])) throw new InvalidOperationException("Bad colour code " + v); return v[0]; }
 
         // ------------------------------------------------------------------ options
@@ -177,10 +172,7 @@ namespace QudEvolutionBenchmark
         {
             if (!registered)
             {
-                XRLCore.RegisterAfterRenderCallback(Paint);
-                // VERIFIED_LOCAL decompile XRL.Core/XRLCore.cs:614 (RegisterOnEndPlayerTurnCallback(Action<XRLCore>, bool
-                // Single)) and :2399-2405: the Single list runs only on a loop pass that processed a command/key (flag).
-                XRLCore.RegisterOnEndPlayerTurnCallback(EndTurn, true);
+                QebFrame.Add("evolution animation", Paint, true, new QebLatch("the evolution animation"));
                 registered = true;
             }
             Stop(false);
@@ -197,7 +189,8 @@ namespace QudEvolutionBenchmark
         // Any input the player loop processed after playback began skips it. In XRLCore's loop RenderBase (Paint) runs
         // before the Single callbacks of the same pass, so the pass whose command started playback (livePaints == 0)
         // never cancels it; a later pass that handled a key/command does.
-        static void EndTurn(XRLCore core)
+        // VERIFIED_LOCAL decompile XRL.Core/XRLCore.cs: the Single list (QebFrame.Init) runs only on a loop pass that processed a command/key.
+        internal static void EndTurn(XRLCore core)
         {
             if (playing != null && startMS >= 0 && livePaints > 0) Stop(true);
         }
@@ -322,22 +315,6 @@ namespace QudEvolutionBenchmark
             if (edgeId == null || !Load() || !sequences.TryGetValue(edgeId, out s)) return false;
             var b = BeatAt(s, elapsedMS);
             tile = frames[b.Centre]; foreground = b.CF; detail = b.CD; return true;
-        }
-        /// <summary>A neighbour frame (ring 0..7 = N, NE, E, SE, S, SW, W, NW) for a 3x3 preview; false when empty.</summary>
-        public static bool PreviewRing(string edgeId, int elapsedMS, int ring, out string tile, out char foreground, out char detail, out bool hflip)
-        {
-            tile = null; foreground = 'y'; detail = 'w'; hflip = false; Seq s;
-            if (ring < 0 || ring > 7 || edgeId == null || !Load() || !sequences.TryGetValue(edgeId, out s) || ReducedMotion) return false;
-            var b = BeatAt(s, elapsedMS); int f = b.Ring[ring];
-            if (f == Mirror) { f = b.Ring[MirrorOf[ring]]; hflip = true; }
-            if (f < 0) return false;
-            tile = frames[f]; foreground = b.RF; detail = b.RD; return true;
-        }
-        /// <summary>Convenience for UITile consumers.</summary>
-        public static Renderable PreviewRenderable(string edgeId, int elapsedMS)
-        {
-            string tile; char f, d;
-            return Preview(edgeId, elapsedMS, out tile, out f, out d) ? Renderable.UITile(tile, f, d) : null;
         }
         static Beat BeatAt(Seq s, int elapsedMS)
         {

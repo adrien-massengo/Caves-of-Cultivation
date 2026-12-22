@@ -219,7 +219,7 @@ namespace QudEvolutionBenchmark
         static bool Take(ref int beat, ref int zone, ref QebBudget b)
         {
             if (beat <= 0 || zone <= 0) { b.Skipped++; Skipped++; return false; }
-            beat--; zone--; return true;
+            QebCast.Effect(); beat--; zone--; return true;   // every direct write comes through here
         }
         static bool Has(int beat, int zone) { return beat > 0 && zone > 0; }
         // K-2: public take/peek for library mechanics (one unit of the per-beat budget AND the zone-turn ceiling).
@@ -653,19 +653,21 @@ namespace QudEvolutionBenchmark
         const byte KStrike = 1, KHeat = 2, KExtinguish = 3;
         struct Pending { public byte Kind, Family; public GameObject Actor, Target, Victim; public string Type, Label; public int Amount, Pen, Min, Max, TargetBase, VictimBase; public QebPolicy Policy; public long Turn; }
         static readonly Pending[] queue = new Pending[16];
-        static int qHead, qCount; static XRLGame qGame; static bool hooked;
-        static readonly Action<XRLCore> drainHook = OnEndPlayerTurn;
+        static int qHead, qCount; static XRLGame qGame;
         static bool Defer(byte kind, GameObject actor, GameObject target, string type, int amount, int pen, string label, QebPolicy policy, int min, int max, byte fam = FamNone)
         {
             if (qGame != The.Game) { qHead = 0; qCount = 0; qGame = The.Game; }
             if (qCount >= queue.Length) { Dropped++; return false; }
-            if (!hooked) { hooked = true; XRLCore.RegisterOnEndPlayerTurnCallback(drainHook); }
-            int i = (qHead + qCount) % queue.Length; qCount++; Deferred++;
+            QebCast.Effect(); int i = (qHead + qCount) % queue.Length; qCount++; Deferred++;
             queue[i].Kind = kind; queue[i].Actor = actor; queue[i].Target = target; queue[i].Type = type; queue[i].Label = label;
             queue[i].Amount = amount; queue[i].Pen = pen; queue[i].Min = min; queue[i].Max = max; queue[i].Policy = policy; queue[i].Turn = XRLCore.CurrentTurn; queue[i].Family = fam; queue[i].Victim = null;
             return true;
         }
-        static void OnEndPlayerTurn(XRLCore core) { if (qCount > 0) Drain(); }
+        // A blow that throws has left the queue already; the ones behind it still land in this turn.
+        internal static void OnEndPlayerTurn(XRLCore core)
+        {
+            for (int i = 0; i < queue.Length && qCount > 0; i++) { try { Drain(); return; } catch (Exception x) { QebFault.Log("deferred damage", x); } }
+        }
         public static int Drain()
         {
             if (Depth > 0 || qCount == 0) return 0;

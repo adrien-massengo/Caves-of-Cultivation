@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.9.3.1** (maintenance of Living Cultivator World; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.9.3.2** (maintenance of Living Cultivator World; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -162,6 +162,7 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 | 0.9.2 | Spiritual Martial Arts | **Released** |
 | 0.9.3 | Living Cultivator World | **Released** |
 | 0.9.3.1 | Maintenance (corrections, no new content) | **Released** |
+| 0.9.3.2 | Maintenance (corrections, no new content) | **Released** |
 | 0.9.4 | Body Cultivation | Planned |
 | 0.9.5 | Spiritual Arsenal | Planned |
 | 0.9.6 | Ancient Inheritances | Planned |
@@ -235,6 +236,12 @@ Status: **Released** · Builds on: 0.9.2
 Status: **Released** · Builds on: 0.9.3
 
 - [x] Corrections to payments, shared damage, wounds, the Human Cultivator start, sects and options found in a full review of the code. No new content; the milestones below are unchanged.
+
+### 0.9.3.2 - Maintenance
+
+Status: **Released** · Builds on: 0.9.3.1
+
+- [x] Faults stay with the feature that caused them, data files are read once and completely, less stutter, shared rules for creatures that fight. No new content; the milestones below are unchanged.
 
 ### 0.9.4 - Body Cultivation
 

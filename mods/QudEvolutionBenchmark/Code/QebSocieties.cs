@@ -44,25 +44,23 @@ namespace QudEvolutionBenchmark
         public static string LastDiscovery = "", LastAward = "";
 
         static bool loaded;
-        static readonly List<QebSociety> all = new List<QebSociety>();
-        static readonly Dictionary<string, QebSociety> byId = new Dictionary<string, QebSociety>();
-        static readonly Dictionary<string, QebSociety> byLineage = new Dictionary<string, QebSociety>();
+        static List<QebSociety> all = new List<QebSociety>();
+        static Dictionary<string, QebSociety> byId = new Dictionary<string, QebSociety>();
+        static Dictionary<string, QebSociety> byLineage = new Dictionary<string, QebSociety>();
         static readonly int[] unit = new int[6], ritualRep = new int[6];
         static int hostilePct, foePct, hatePct, kinPct, aspectPct, gainCap, ritualMinStage, rKin, rAspect, rOpposed;
         // known set cache, keyed by the game it was read from
         static object knownFor; static HashSet<string> known = new HashSet<string>();
 
-        static int I(XmlElement e, string a) { return int.Parse(e.GetAttribute(a), CultureInfo.InvariantCulture); }
+        static int I(XmlElement e, string a) { return QebXml.Int(e, a); }
         static void Fill(HashSet<string> set, string csv) { foreach (var s in csv.Split(',')) if (s.Length > 0) set.Add(s); }
 
         public static void Load()
         {
             if (loaded) return;
-            var files = DataManager.GetXMLFilesWithRoot("qebSocieties");
-            if (files.Count != 1) throw new InvalidOperationException("Exactly one qebSocieties file required, found " + files.Count);
-            var doc = new XmlDocument(); doc.Load(files[0].Path);
-            if (doc.DocumentElement.GetAttribute("SchemaVersion") != "1") throw new InvalidOperationException("Unknown qebSocieties schema.");
-            foreach (XmlNode n in doc.DocumentElement.ChildNodes)
+            var root = QebXml.Load("qebSocieties", "1").DocumentElement; QebXml.Check(root, "society");
+            var all = new List<QebSociety>(); var byId = new Dictionary<string, QebSociety>(); var byLineage = new Dictionary<string, QebSociety>();
+            foreach (XmlNode n in root.ChildNodes)
             {
                 var e = n as XmlElement; if (e == null) continue;
                 if (e.Name == "rules")
@@ -85,7 +83,7 @@ namespace QudEvolutionBenchmark
                 }
             }
             if (all.Count == 0) throw new InvalidOperationException("Empty qebSocieties data.");
-            loaded = true;
+            QebSocieties.all = all; QebSocieties.byId = byId; QebSocieties.byLineage = byLineage; loaded = true;
         }
 
         public static IList<QebSociety> All { get { Load(); return all; } }

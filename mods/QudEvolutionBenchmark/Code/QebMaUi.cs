@@ -193,8 +193,8 @@ namespace QudEvolutionBenchmark
         {
             if (QebFxBus.Active && (QebFxEmit.CastMartial(actor, t, QebMa.Context(actor).Stage, QebMa.MasteryOf(actor, t), from, aim, shape, hit) & QebFxTake.TechniqueParticles) != 0) return;
             string c = Color(t);
-            try { actor.ParticleText("{{" + c + "|" + t.Name + "}}", c[0]); } catch (Exception) { }
-            if (hit != null) foreach (var h in hit) { try { if (h != null && h.CurrentCell != null) h.ParticleText("{{" + c + "|*}}", c[0]); } catch (Exception) { } }
+            QebSafeFx.Float(actor, t.Name, c[0]);
+            if (hit != null) foreach (var h in hit) QebSafeFx.Float(h, "*", c[0]);
         }
         public static void Mark(ApexShape shape, string id)
         {

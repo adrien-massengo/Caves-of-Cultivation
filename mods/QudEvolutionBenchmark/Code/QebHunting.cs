@@ -42,16 +42,13 @@ namespace QudEvolutionBenchmark
         public static int Granted, Withheld;
         public static string LastGrant = "", LastWithheld = "";
 
-        static int I(XmlElement e, string a) { string v = e.GetAttribute(a); return v.Length == 0 ? 0 : int.Parse(v, CultureInfo.InvariantCulture); }
+        static int I(XmlElement e, string a) { return QebXml.Int(e, a, 0); }
         static string S(XmlElement e, string a) { string v = e.GetAttribute(a); return v.Length == 0 ? null : v; }
 
         public static void Load()
         {
             if (loaded) return;
-            var files = DataManager.GetXMLFilesWithRoot("qebHunting");
-            if (files.Count != 1) throw new InvalidOperationException("Exactly one qebHunting file required, found " + files.Count);
-            var doc = new XmlDocument(); doc.Load(files[0].Path);
-            if (doc.DocumentElement.GetAttribute("SchemaVersion") != "1") throw new InvalidOperationException("Unknown qebHunting schema.");
+            var doc = QebXml.Load("qebHunting", "1"); QebXml.Check(doc.DocumentElement, "form");
             var d = new Dictionary<string, Row>();
             foreach (XmlNode n in doc.DocumentElement.ChildNodes)
             {

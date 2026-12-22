@@ -68,6 +68,14 @@ namespace QebCelestialFx
             catch (Exception) { return true; }
         }
 
+        // The version of the manifest, for the log.
+        public static string OwnVersion()
+        {
+            try { ModInfo mod = ModManager.GetMod(typeof(QcfWorld).Assembly); if (mod != null && mod.Manifest != null) return mod.Manifest.Version.ToString(); }
+            catch (Exception) { }
+            return "(version unknown)";
+        }
+
         // This mod's own folder (Textures/qeb_noise.png): the mod of this assembly, else the folder of the table.
         public static string OwnModFolder(string tablePath)
         {

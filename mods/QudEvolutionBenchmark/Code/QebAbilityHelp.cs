@@ -40,14 +40,12 @@ namespace QudEvolutionBenchmark
     [HasModSensitiveStaticCache]
     public static class QebAbilityHelpBoot
     {
-        static bool renderHooked;   // no remove API for after-render callbacks: hooked once per process
-
         [ModSensitiveCacheInit]
         public static void Init()
         {
             try
             {
-                if (!renderHooked) { XRLCore.RegisterAfterRenderCallback(QebAbilityHelp.AfterRender); renderHooked = true; }
+                QebFrame.Add("ability help", QebAbilityHelp.AfterRender, false, QebAbilityHelp.Latch);
                 GameManager gm = GameManager.Instance;
                 if (gm != null && gm.uiQueue != null) gm.uiQueue.queueTask(QebAbilityHelp.Ensure);
             }
@@ -73,14 +71,15 @@ namespace QudEvolutionBenchmark
         static int builtSerial;
         // game thread only
         static string lastBuiltCmd; static int lastBuiltAt;
-        static bool gameFaulted;
+        internal static readonly QebLatch Latch = new QebLatch("the ability help");
+        static readonly QebLatch values = new QebLatch("the current values in the ability help");   // off: the stored descriptions stay
 
         Canvas canvas; RectTransform panel; TextMeshProUGUI text;
         int frame, shownSerial = -1, lastChildCount = -1;
         string shownFor, lastSelected;
         float selectionUntil, mouseMovedAt;
         Vector3 lastMouse;
-        bool faulted, primed, mouseBroken;
+        bool off, primed, mouseBroken;
         readonly Vector3[] corners = new Vector3[4];
 
         public static void Ensure()
@@ -101,14 +100,11 @@ namespace QudEvolutionBenchmark
         // ---- UI thread ----
         void Update()
         {
-            if (faulted || ++frame % PollFrames != 0) return;
-            try { Poll(); }
-            catch (Exception x)
-            {
-                faulted = true; wanted = null;
-                Hide();
-                MetricsManager.LogWarning("QEB ability help: disabled for this session after an error: " + x);
-            }
+            if (++frame % PollFrames != 0) return;
+            if (Latch.Off) { if (!off) { off = true; wanted = null; Hide(); } return; }
+            off = false;
+            try { Poll(); Latch.Good(QebLatch.Window); }
+            catch (Exception x) { wanted = null; Hide(); Latch.Hit(x, QebLatch.Window); }
         }
 
         void Poll()
@@ -264,7 +260,7 @@ namespace QudEvolutionBenchmark
         internal static void AfterRender(XRLCore core, ScreenBuffer buffer)
         {
             string cmd = wanted;
-            if (cmd == null || gameFaulted) return;
+            if (cmd == null) return;
             int now = Environment.TickCount;
             if (cmd == lastBuiltCmd && unchecked(now - lastBuiltAt) < 250) return;   // cooldowns refresh 4 times a second
             bool newHover = cmd != lastBuiltCmd;
@@ -283,11 +279,7 @@ namespace QudEvolutionBenchmark
                     builtFor = cmd; builtRtf = rtf;
                 }
             }
-            catch (Exception x)
-            {
-                gameFaulted = true;
-                MetricsManager.LogWarning("QEB ability help: disabled for this session after an error: " + x);
-            }
+            catch (Exception x) { Latch.Hit(x, QebLatch.Frame); }
         }
 
         // An ability's stored Description is built without values (ActivatedAbilities.AddAbility: Template.Build(null)),
@@ -298,16 +290,10 @@ namespace QudEvolutionBenchmark
         // descriptions/names (74 handlers reviewed), so sending the same event once per new hover is what the game does.
         static void RefreshDescriptions(XRL.World.GameObject player)
         {
-            if (describeFaulted) return;
-            try { XRL.World.BeforeAbilityManagerOpenEvent.Check(player); }
-            catch (Exception x)
-            {
-                describeFaulted = true;   // keep showing the stored descriptions
-                MetricsManager.LogWarning("QEB ability help: description refresh disabled after an error: " + x.Message);
-            }
+            if (values.Off) return;
+            try { XRL.World.BeforeAbilityManagerOpenEvent.Check(player); values.Good(QebLatch.Event); }
+            catch (Exception x) { values.Hit(x, QebLatch.Event); }
         }
-
-        static bool describeFaulted;
 
         static string Describe(XRL.World.GameObject player, ActivatedAbilityEntry e)
         {

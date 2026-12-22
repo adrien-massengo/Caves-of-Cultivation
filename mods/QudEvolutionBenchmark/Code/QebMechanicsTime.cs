@@ -45,37 +45,17 @@ namespace QudEvolutionBenchmark
     {
         // Riders carry few params of their own; the generator puts most numbers on the resolver (flat). An atom's own
         // key wins; otherwise the resolver's (section 1.1: one technique, one parameter block).
-        public static QebMechAtom Src(QebMechContext c, QebMechAtom a, string key)
-        {
-            if (a != null && a.Params.Has(key)) return a;
-            var r = c.Tech != null && c.Tech.Atoms.Length > 0 ? c.Tech.Atoms[0] : null;
-            if (r != null && r != a && r.Params.Has(key)) return r;
-            return a ?? r;
-        }
-        public static bool Has(QebMechContext c, QebMechAtom a, string key) { var s = Src(c, a, key); return s != null && s.Params.Has(key); }
-        public static string Str(QebMechContext c, QebMechAtom a, string key, string def = null) { var s = Src(c, a, key); return s == null ? def : s.Params.Str(key, def); }
+        public static QebMechAtom Src(QebMechContext c, QebMechAtom a, string key) { return QebParam.Src(c, a, key, QebRow.Always); }
+        public static bool Has(QebMechContext c, QebMechAtom a, string key) { return Src(c, a, key).Params.Has(key); }
+        public static string Str(QebMechContext c, QebMechAtom a, string key, string def = null) { return Src(c, a, key).Params.Str(key, def); }
         public static bool Mentions(QebMechContext c, QebMechAtom a, string key, string word)
         {
             var s = Str(c, a, key); return s != null && s.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0;
         }
         // Stage-indexed int, "_by_rank" list, or prose linear form ("7+E turns", "2 + S/2", "+10 + E, cap +20").
-        public static int Num(QebMechContext c, QebMechAtom a, string key, int def)
-        {
-            var s = Src(c, a, key); if (s == null || !s.Params.Has(key)) return def;
-            string t = s.Params.Str(key);
-            int v = t != null && t.Length > 1 && t[0] == '+' ? QebMechRead.Linear(t, 1, c.Rank, c.Stage, def) : QebMechRead.Num(c, s, key, def);
-            if (t != null && v != def) { int cap = CapIn(t); if (cap > 0 && v > cap) v = cap; }
-            return v;
-        }
-        // Percent from "40", "0.35" or a stage list of either (QebMx.Pct).
-        public static int Pct(QebMechContext c, QebMechAtom a, string key, int def) { var s = Src(c, a, key); return s == null || !s.Params.Has(key) ? def : QebMx.Pct(c, s, key, def); }
-        static int CapIn(string t)
-        {
-            int at = t.IndexOf("cap", StringComparison.Ordinal); if (at < 0) return 0;
-            int i = at + 3; while (i < t.Length && (t[i] == ' ' || t[i] == '+')) i++;
-            int n = 0; bool ok = false; while (i < t.Length && t[i] >= '0' && t[i] <= '9' && n < 100000) { n = n * 10 + (t[i] - '0'); i++; ok = true; }
-            return ok ? n : 0;
-        }
+        public static int Num(QebMechContext c, QebMechAtom a, string key, int def) { return QebParam.Num(c, a, key, def, QebRow.Always, QebProse.Signed); }
+        // Percent from "40", "0.35" or a stage list of either.
+        public static int Pct(QebMechContext c, QebMechAtom a, string key, int def) { return QebParam.Pct(c, a, key, def, QebRow.Always); }
         // Damage range from `key` (pairs, stage lists, low/high on the resolver). False when the value is dice prose
         // (use Dice) or absent.
         public static bool Range(QebMechContext c, QebMechAtom a, string key, out int lo, out int hi)
@@ -166,8 +146,7 @@ namespace QudEvolutionBenchmark
         public static bool SafeGround(GameObject o, Cell cell)
         {
             if (cell == null || cell.IsSolid()) return false;
-            var objs = cell.Objects;
-            for (int i = 0, n = objs.Count; i < n; i++) { var x = objs[i]; if (x != o && x.Brain != null && ApexCombat.Alive(x)) return false; }
+            foreach (var x in ApexCombat.Creatures(cell, o)) return false;
             return true;
         }
     }
@@ -223,8 +202,7 @@ namespace QudEvolutionBenchmark
         }
         public const int Slots = 64, PerTarget = 4;
         static readonly Packet[] slots = new Packet[Slots];
-        static int live; static XRLGame game; static bool hooked;
-        static readonly Action<XRLCore> drainHook = OnEndPlayerTurn;
+        static int live; static XRLGame game;
         public static int Live { get { return live; } }
         public static int Resolved, Dropped;
         static void Sync() { if (game != The.Game) { Clear(); game = The.Game; } }
@@ -247,7 +225,6 @@ namespace QudEvolutionBenchmark
             if (kind != KHeal && Pending(target) >= PerTarget) { Dropped++; return false; }
             int free = -1; for (int i = 0; i < Slots; i++) if (!slots[i].Live) { free = i; break; }
             if (free < 0) { Dropped++; return false; }
-            if (!hooked) { hooked = true; XRLCore.RegisterOnEndPlayerTurnCallback(drainHook); }
             long now = XRLCore.CurrentTurn; int c = cap > 0 ? Math.Min(QebWorld.MaxAmount, cap) : 200;
             slots[free] = new Packet
             {
@@ -270,7 +247,7 @@ namespace QudEvolutionBenchmark
             for (int i = 0; i < Slots; i++) if (slots[i].Live && (slots[i].Actor == o || slots[i].Target == o)) Drop(i);
         }
         static void Drop(int i) { if (slots[i].Live) { slots[i] = default(Packet); live--; Dropped++; } }
-        static void OnEndPlayerTurn(XRLCore core) { if (live > 0) Drain(); }
+        internal static void OnEndPlayerTurn(XRLCore core) { if (live > 0) Drain(); }
         static GameObject NearestHostile(GameObject actor, Cell where, int r)
         {
             if (actor == null || where == null) return null; var z = where.ParentZone; GameObject best = null; int bd = int.MaxValue;
@@ -278,10 +255,9 @@ namespace QudEvolutionBenchmark
                 for (int dx = -r; dx <= r; dx++)
                 {
                     var cell = ApexGeo.At(z, where.X + dx, where.Y + dy); if (cell == null) continue;
-                    var objs = cell.Objects;
-                    for (int j = 0, n = objs.Count; j < n; j++)
+                    foreach (var o in ApexCombat.Creatures(cell, actor))
                     {
-                        var o = objs[j]; if (o == actor || o.Brain == null || !ApexCombat.Alive(o) || !QebWorld.Hostile(actor, o)) continue;
+                        if (!QebWorld.Hostile(actor, o)) continue;
                         int d = Math.Max(Math.Abs(dx), Math.Abs(dy)); if (d < bd) { bd = d; best = o; }
                     }
                 }
@@ -442,8 +418,7 @@ namespace QudEvolutionBenchmark
                 {
                     if (!QebDomain.InDisc(dx, dy, r)) continue;
                     var cell = ApexGeo.At(o.ParentZone, o.X + dx, o.Y + dy); if (cell == null) continue;
-                    var objs = cell.Objects;
-                    for (int j = 0, m = objs.Count; j < m; j++) { var h = objs[j]; if (h != c.Actor && h.Brain != null && ApexCombat.Alive(h) && (QebTime.SlowedBy(c.Actor, h) || QebSoulPressed.By(h, c.Actor))) return null; }
+                    foreach (var h in ApexCombat.Creatures(cell, c.Actor)) if (QebTime.SlowedBy(c.Actor, h) || QebSoulPressed.By(h, c.Actor)) return null;
                 }
             return "no creature you have slowed is within " + r + ".";
         }
@@ -463,12 +438,7 @@ namespace QudEvolutionBenchmark
                     {
                         if (!QebDomain.InDisc(dx, dy, r)) continue;
                         var cell = ApexGeo.At(z, o.X + dx, o.Y + dy); if (cell == null) continue;
-                        var objs = cell.Objects;
-                        for (int j = 0, m = objs.Count; j < m; j++)
-                        {
-                            var h = objs[j]; if (h == c.Actor || h.Brain == null || !ApexCombat.Alive(h)) continue;
-                            if (QebTime.SlowedBy(c.Actor, h) || QebSoulPressed.By(h, c.Actor)) { moments++; if (first == null) first = h; }
-                        }
+                        foreach (var h in ApexCombat.Creatures(cell, c.Actor)) if (QebTime.SlowedBy(c.Actor, h) || QebSoulPressed.By(h, c.Actor)) { moments++; if (first == null) first = h; }
                     }
                 QebTime.Note(c, 0, moments);
                 if (moments == 0) return 0;

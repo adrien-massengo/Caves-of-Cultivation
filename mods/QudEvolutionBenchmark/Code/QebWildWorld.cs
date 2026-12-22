@@ -65,18 +65,16 @@ namespace QudEvolutionBenchmark
         public static void Load()
         {
             if (loaded) return;
-            var files = DataManager.GetXMLFilesWithRoot("qebWildWorld");
-            if (files.Count != 1) throw new InvalidOperationException("Exactly one qebWildWorld file required, found " + files.Count);
-            var doc = new XmlDocument(); doc.Load(files[0].Path);
-            if (doc.DocumentElement.GetAttribute("SchemaVersion") != "1") throw new InvalidOperationException("Unknown qebWildWorld schema.");
+            var doc = QebXml.Load("qebWildWorld", "1"); var root = doc.DocumentElement; QebXml.Check(root, "stages", "Tier", "Weights"); QebXml.Check(root, "density", "Id", "Factor");
+            QebXml.Check(root, "habitat", "Id", "Lineages", "Align"); QebXml.Check(root, "lineage", "Id", "Branches"); QebXml.Check(root, "form", "Id", "Blueprint");
             var st = new Dictionary<int, int[]>(); var hb = new Dictionary<string, Habitat>(); var ln = new Dictionary<string, Lineage>();
             var fm = new Dictionary<string, List<string>>(); var dn = new Dictionary<string, double>(); var mg = new List<Merge>(); int n = 0;
-            foreach (XmlNode node in doc.DocumentElement.ChildNodes)
+            foreach (XmlNode node in root.ChildNodes)
             {
                 var e = node as XmlElement; if (e == null) continue;
                 switch (e.Name)
                 {
-                    case "stages": var w = Ints(e.GetAttribute("Weights")); if (w.Length != 6) throw new InvalidOperationException("stages row"); st[int.Parse(e.GetAttribute("Tier"), CultureInfo.InvariantCulture)] = w; break;
+                    case "stages": var w = Ints(e.GetAttribute("Weights")); if (w.Length != 6) throw new InvalidOperationException("stages row"); st[QebXml.Int(e, "Tier")] = w; break;
                     case "density": dn[e.GetAttribute("Id")] = double.Parse(e.GetAttribute("Factor"), CultureInfo.InvariantCulture); break;
                     case "habitat":
                         var parts = e.GetAttribute("Lineages").Split(',');
@@ -84,9 +82,9 @@ namespace QudEvolutionBenchmark
                         for (int i = 0; i < parts.Length; i++) { var kv = parts[i].Split(':'); h.Lineages[i] = kv[0]; h.Weights[i] = int.Parse(kv[1], CultureInfo.InvariantCulture); }
                         hb[e.GetAttribute("Id")] = h; break;
                     case "lineage": ln[e.GetAttribute("Id")] = new Lineage { Branches = e.GetAttribute("Branches").Split(','), Align = e.HasAttribute("Align") ? Ints(e.GetAttribute("Align")) : null }; break;
-                    case "merge": mg.Add(new Merge { Population = e.GetAttribute("Population"), Group = e.GetAttribute("Group"), Habitat = e.GetAttribute("Habitat"), Style = e.GetAttribute("Style"), Weight = int.Parse(e.GetAttribute("Weight"), CultureInfo.InvariantCulture), Chance = int.Parse(e.GetAttribute("Chance"), CultureInfo.InvariantCulture) }); break;
+                    case "merge": mg.Add(new Merge { Population = e.GetAttribute("Population"), Group = e.GetAttribute("Group"), Habitat = e.GetAttribute("Habitat"), Style = e.GetAttribute("Style"), Weight = QebXml.Int(e, "Weight"), Chance = QebXml.Int(e, "Chance") }); break;
                     case "form":
-                        string k = Key(e.GetAttribute("Lineage"), int.Parse(e.GetAttribute("Stage"), CultureInfo.InvariantCulture), e.GetAttribute("Branch"), e.GetAttribute("Alignment"));
+                        string k = Key(e.GetAttribute("Lineage"), QebXml.Int(e, "Stage"), e.GetAttribute("Branch"), e.GetAttribute("Alignment"));
                         List<string> l; if (!fm.TryGetValue(k, out l)) fm[k] = l = new List<string>(); l.Add(e.GetAttribute("Blueprint")); n++; break;
                 }
             }

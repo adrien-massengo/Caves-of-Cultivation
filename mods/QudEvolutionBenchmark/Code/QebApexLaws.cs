@@ -181,19 +181,7 @@ namespace QudEvolutionBenchmark
         // still stop early when a step is refused at the moment it is made.
         protected static List<Cell> Route(ApexCast c, Cell target, int range)
         {
-            var actor = c.Actor; var start = c.Origin;
-            if (target == null || start == null || target == start || target.ParentZone != c.Zone || !target.IsEmptyFor(actor) || !ApexGeo.Clear(start, target)) return null;
-            var queue = new Queue<Cell>(); var prev = new Dictionary<Cell, Cell>(); var depth = new Dictionary<Cell, int>();
-            queue.Enqueue(start); prev[start] = null; depth[start] = 0;
-            while (queue.Count > 0 && !prev.ContainsKey(target))
-            {
-                var cur = queue.Dequeue(); if (depth[cur] >= range) continue;
-                foreach (var n in cur.GetLocalAdjacentCells())
-                    if (n.ParentZone == start.ParentZone && !prev.ContainsKey(n) && n.IsEmptyFor(actor) && !n.IsSolidFor(actor)) { prev[n] = cur; depth[n] = depth[cur] + 1; queue.Enqueue(n); }
-            }
-            if (!prev.ContainsKey(target)) return null;
-            var steps = new List<Cell>(); for (var x = target; x != start; x = prev[x]) steps.Add(x); steps.Reverse();
-            return steps;
+            return target == c.Origin || !ApexGeo.Clear(c.Origin, target) ? null : ApexGeo.Path(c.Actor, c.Origin, target, range, false);
         }
         // v0.5.0 (I-01/I-03): travel supports aim in the mod-owned picker, which draws the route (Second) and the
         // landing cell (Main) from Route. Escape cancels free, as with the native picker it replaces.
@@ -212,22 +200,7 @@ namespace QudEvolutionBenchmark
             q.Notes("landing cell", "path", "", "", "");
             return ApexAim.At(QebAreaPicker.Pick(q));
         }
-        protected static int Travel(ApexCast c, Cell target, int range, ApexShape trail = null)
-        {
-            var actor = c.Actor;
-            var steps = Route(c, target, range);
-            if (steps == null) return 0;
-            int moved = 0;
-            foreach (var step in steps)
-            {
-                if (!step.IsEmptyFor(actor)) break;
-                var from = actor.CurrentCell;
-                if (!actor.Move(from.GetDirectionFromCell(step), Forced: false, System: false, IgnoreGravity: false, NoStack: true, AllowDashing: false, DoConfirmations: true, EnergyCost: 0)) break;
-                moved++; if (trail != null) trail.Add(from, ApexShape.Second);
-                if (actor.CurrentCell != step) break;
-            }
-            return moved;
-        }
+        protected static int Travel(ApexCast c, Cell target, int range, ApexShape trail = null) { return ApexGeo.Walk(c.Actor, Route(c, target, range), trail); }
 
         // ---------- per-lineage hooks ----------
         public abstract ApexOutcome Signature(ApexCast c, ApexAim aim);
@@ -1132,7 +1105,7 @@ namespace QudEvolutionBenchmark
         {
             var who = QebDomain.AllyAt(c.Actor, aim.Cell);
             if (who == null) return ApexOutcome.Reject("no ally there.");
-            int extra = 0; var f = c.Field; if (f != null && f.Charges > 0) { f.Charges--; extra = 6; }
+            int extra = 0; var f = c.Field; if (f != null && f.Charges > 0) { QebCast.Effect(); f.Charges--; extra = 6; }
             if (!ApexCombat.Ward(c.Actor, who, c.Technique.Name, "All", Pool(c) + extra, 3, heat: 15)) return Warded(c, 0);
             var ring = new ApexShape(c.Zone, 8); foreach (var n in who.CurrentCell.GetLocalAdjacentCells()) ring.Add(n, ApexShape.Main);
             var rb = QebBudget.Beat(); var rp = c.Technique.Policy == QebPolicy.Protective ? QebPolicy.Discriminating : c.Technique.Policy;
@@ -1299,7 +1272,7 @@ namespace QudEvolutionBenchmark
         {
             var who = QebDomain.AllyAt(c.Actor, aim.Cell);
             if (who == null) return ApexOutcome.Reject("no ally there.");
-            int extra = 0; var f = c.Field; if (f != null && f.Charges > 0) { f.Charges--; extra = 8; }
+            int extra = 0; var f = c.Field; if (f != null && f.Charges > 0) { QebCast.Effect(); f.Charges--; extra = 8; }
             return Warded(c, ApexCombat.Ward(c.Actor, who, c.Technique.Name, "Heat", Pool(c) + extra, 4, heat: 25) ? 1 : 0);
         }
         public override string EnhancedSummary() { return "four rime fronts (radius 2, 4, 6, 8) with a wider relief wedge; foes are winter-held after two marks (MoveSpeed +75); a consuming ultimate shatters every marked foe."; }

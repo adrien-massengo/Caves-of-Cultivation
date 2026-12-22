@@ -85,12 +85,9 @@ namespace QudEvolutionBenchmark
         }
 
         public static bool AlwaysAwardXPOn { get { Refresh(); return alwaysXp; } }
-        public static bool XuanhuanTilesOn { get { Refresh(); return xuanhuanTiles; } }
         public static bool ColouredGroundOn { get { Refresh(); return ground; } }
         public static bool ClearMemoryOn { get { Refresh(); return memory; } }
-        public static bool AnimatedTilesOn { get { Refresh(); return animated; } }
         public static bool BurningFlamesOn { get { Refresh(); return flames; } }
-        public static bool NpcEquipmentOn { get { Refresh(); return gear; } }
         public static bool TalkMarkersOn { get { Refresh(); return talk; } }
         public static bool HealthBarsOn { get { Refresh(); return bars; } }
         public static bool ThreatRingsOn { get { Refresh(); return rings; } }

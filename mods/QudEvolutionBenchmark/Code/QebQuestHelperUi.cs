@@ -74,7 +74,7 @@ namespace QudEvolutionBenchmark
 
         // ---- diagnostics (read by the test controller; never saved) ----
         public static bool PanelVisible;
-        public static string PanelRect = "", Placement = "", PanelText = "";
+        public static string PanelRect = "", Placement = "";
         public static int Shown, QuestsPageHooks, MarkersApplied, PageToggles, Clicks;
         public static string LastPageSelection = "", HideReason = "not started";
 
@@ -83,7 +83,7 @@ namespace QudEvolutionBenchmark
         TextMeshProUGUI title, buttons, text;
         int frame, shownSerial = -1, lastW, lastH;
         float shownScale = -1f;
-        bool faulted, built;
+        bool off, built;
         readonly Vector3[] corners = new Vector3[4];
         readonly Rect[] obstacles = new Rect[8];
         int obstacleCount;
@@ -131,20 +131,17 @@ namespace QudEvolutionBenchmark
 
         void Update()
         {
-            if (faulted) return;
-            frame++;
+            if (QebQuestHelper.Latch.Off) { if (!off) { off = true; Close(); } return; }
+            off = false; frame++;
             try
             {
                 if (frame % 3 == 0) PollPanel();
                 if (frame % 6 == 1) PollQuestsPage();
+                QebQuestHelper.Latch.Good(QebLatch.Window);
             }
-            catch (Exception x)
-            {
-                faulted = true;
-                try { HidePanel(); Unhook(); } catch (Exception) { }
-                MetricsManager.LogWarning("QEB quest helper: panel disabled for this session after an error: " + x);
-            }
+            catch (Exception x) { Close(); QebQuestHelper.Latch.Hit(x, QebLatch.Window); }
         }
+        void Close() { try { HidePanel(); Unhook(); } catch (Exception) { } }
 
         // ============================================================== tracker panel
 
@@ -291,7 +288,6 @@ namespace QudEvolutionBenchmark
             panel.sizeDelta = new Vector2(w, h);
             body.offsetMin = new Vector2(pad + 2f * scale, pad);
             body.offsetMax = new Vector2(-pad, -(headerH + pad * 0.6f));
-            PanelText = QebQuestHelper.StripTags(rtf);
         }
 
         // ---- placement ----

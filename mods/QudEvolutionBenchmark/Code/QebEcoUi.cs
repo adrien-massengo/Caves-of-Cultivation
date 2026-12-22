@@ -25,12 +25,12 @@ namespace QudEvolutionBenchmark
         static readonly Handler handler = new Handler();
         static bool craftableOnly;
         public static int Opens, Lists, Details;                // diagnostics read by the test controller (never saved)
-        public static string LastTitle = "";
 
+        static readonly QebLatch latch = new QebLatch("the key of the Cultivation Economy menu");
         [ModSensitiveCacheInit]
         public static void Init()
         {
-            try { QebPlayerHook.Add(handler, PooledEvent<CommandEvent>.ID, () => true); }
+            try { QebPlayerHook.Add(handler, PooledEvent<CommandEvent>.ID, () => true, latch); }
             catch (Exception x) { MetricsManager.LogWarning("QEB economy: start-up failed: " + x.Message); }
         }
 
@@ -55,7 +55,6 @@ namespace QudEvolutionBenchmark
                     "Alchemy: cultivation pills", "Spiritual medicine", "Treasure forging", "Equipment and artifact refinement", "Recipe information",
                     craftableOnly ? "Show all formulae" : "Show only what I can make now", "Close" };
                 int pick = Popup.PickOption("Cultivation Economy", intro, Options: opts, AllowEscape: true, RespectOptionNewlines: true);
-                LastTitle = pick < 0 ? "closed" : opts[pick];
                 if (pick < 0 || pick == 6) return;
                 if (pick == 0) RecipeList(actor, "pill", "Alchemy: cultivation pills");
                 else if (pick == 1) RecipeList(actor, "medicine", "Spiritual medicine");

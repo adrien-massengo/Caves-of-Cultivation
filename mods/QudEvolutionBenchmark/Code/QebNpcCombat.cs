@@ -116,7 +116,7 @@ namespace QudEvolutionBenchmark
         public static readonly int[] CastsByRole = new int[5];   // s p d u basic
 
         sealed class Ref { public string Id, Type, Name; public int Slot; public char Role; public BaseMutation Organ; public IQebNpcOrgan Npc; }
-        sealed class State { public long NextTurn; public Ref[] Refs; public readonly Dictionary<string, long> Backoff = new Dictionary<string, long>(); public int Version; }
+        sealed class State : QebNpcMind { public Ref[] Refs; }
         static readonly QebPerCreature<State> states = new QebPerCreature<State>();
 
         public static bool Enabled()
@@ -182,7 +182,7 @@ namespace QudEvolutionBenchmark
         {
             var st = StateOf(o);
             if (st.Refs != null) { bool same = true; foreach (var r in st.Refs) same &= r.Organ.ParentObject == o; if (same) return true; st.Refs = null; }   // thawed into its old instance: new organs
-            long until0; if (st.Backoff.TryGetValue("attach", out until0) && XRLCore.CurrentTurn < until0) return false;
+            if (st.Wait("attach", XRLCore.CurrentTurn) > 0) return false;
             try
             {
                 int level = Math.Max(1, f.Stage);
@@ -216,14 +216,6 @@ namespace QudEvolutionBenchmark
         }
 
         // ---------------- offering (native AI hook) ----------------
-        static bool ValidTarget(GameObject actor, GameObject t)
-        {
-            if (t == null || t == actor || !ApexCombat.Alive(t) || !QebWorld.Hostile(actor, t)) return false;
-            var a = actor.CurrentCell; var c = t.CurrentCell;
-            if (a == null || c == null || a.ParentZone != c.ParentZone) return false;
-            return actor.HasLOSTo(t);
-        }
-
         static int Chance(QebNpcStageRow row, QebNpcArchetype arch)
         {
             int c = 30 + 10 * row.N;                       // 30..80
@@ -240,7 +232,7 @@ namespace QudEvolutionBenchmark
                 if (!Enabled() || !IsCombatant(actor) || actor.CurrentCell == null) return;
                 var f = FormOf(actor); if (f == null || f.Abilities.Length == 0) return;
                 var target = E.Target ?? actor.Target;
-                if (!ValidTarget(actor, target)) { Gated++; return; }
+                if (!QebNpcTarget.Valid(actor, target)) { Gated++; return; }
                 if (!EnsureAttached(actor, f)) return;
                 var st = StateOf(actor); if (st.Refs == null || st.Refs.Length == 0) return;
                 long now = XRLCore.CurrentTurn;
@@ -249,12 +241,11 @@ namespace QudEvolutionBenchmark
                 Offers++;
                 if (Stat.Random(1, 100) > Chance(row, arch)) { Gated++; return; }
                 int hp = actor.GetHPPercent();
-                Ref best = null; int bestScore = 0; Cell bestAim = null;
-                Ref second = null; int secondScore = 0; Cell secondAim = null;
+                var pick = new QebNpcChoice();
                 for (int i = 0; i < st.Refs.Length; i++)
                 {
                     var r = st.Refs[i];
-                    long until; if (st.Backoff.TryGetValue(r.Id, out until) && now < until) continue;
+                    if (st.Wait(r.Id, now) > 0) continue;
                     bool isDefensive = IsDefensiveRole(r);
                     if (isDefensive != defensive) continue;
                     if ((r.Role == 'd' && !row.Domain) || (r.Role == 'u' && !row.Ultimate)) continue;
@@ -264,11 +255,9 @@ namespace QudEvolutionBenchmark
                     // archetype preference nudges the choice (earlier in Prefer = slightly more likely)
                     int rank = arch == null ? 0 : Array.IndexOf(arch.Prefer, r.Role == 'b' ? "basic" : r.Role.ToString());
                     if (rank >= 0) score += Math.Max(0, 5 - rank) * 2;
-                    if (score > bestScore) { second = best; secondScore = bestScore; secondAim = bestAim; best = r; bestScore = score; bestAim = aim; }
-                    else if (score > secondScore) { second = r; secondScore = score; secondAim = aim; }
+                    pick.Take(r.Id, score, aim);
                 }
-                if (best != null) { E.Add(CmdPrefix + best.Id, Math.Max(1, Math.Min(5, bestScore / 20)), null, false, false, target, bestAim); Proposed++; }
-                if (second != null) { E.Add(CmdPrefix + second.Id, Math.Max(1, Math.Min(3, secondScore / 30)), null, false, false, target, secondAim); Proposed++; }
+                pick.Offer(E, CmdPrefix, target, ref Proposed);
             }
             catch (Exception ex) { MetricsManager.LogWarning("QebNpcCombat.Offer: " + ex); }
             finally { OfferTicks += System.Diagnostics.Stopwatch.GetTimestamp() - t0; OfferCalls++; }
@@ -283,7 +272,7 @@ namespace QudEvolutionBenchmark
                 if (!EnsureAttached(actor, f)) return "attach failed";
                 var st = StateOf(actor); var arch = QebNpcData.Archetype(f.Archetype); var row = QebNpcData.Stage(f.Stage);
                 var sb = new System.Text.StringBuilder(); var ac = actor.CurrentCell; var tc0 = target == null ? null : target.CurrentCell;
-                sb.Append("valid=" + ValidTarget(actor, target) + " alive=" + (target != null && ApexCombat.Alive(target)) + " hostile=" + (target != null && QebWorld.Hostile(actor, target)) + " los=" + (target != null && actor.HasLOSTo(target)) + " at=" + (ac == null ? "-" : ac.X + "," + ac.Y) + " tat=" + (tc0 == null ? "-" : tc0.X + "," + tc0.Y) + " hp=" + actor.GetHPPercent() + " ");
+                sb.Append("valid=" + QebNpcTarget.Valid(actor, target) + " alive=" + (target != null && ApexCombat.Alive(target)) + " hostile=" + (target != null && QebWorld.Hostile(actor, target)) + " los=" + (target != null && actor.HasLOSTo(target)) + " at=" + (ac == null ? "-" : ac.X + "," + ac.Y) + " tat=" + (tc0 == null ? "-" : tc0.X + "," + tc0.Y) + " hp=" + actor.GetHPPercent() + " ");
                 foreach (var r in st.Refs)
                 {
                     sb.Append(r.Role + ":" + r.Id + "=");
@@ -340,14 +329,7 @@ namespace QudEvolutionBenchmark
                     if (dist > Math.Max(2, radius - 1) || dist > 8) { planWhy = "target outside the Domain radius " + radius; return 0; }
                     int foes = 0, friends = 0;
                     foreach (var c in ac.GetLocalAdjacentCells(radius, false))
-                    {
-                        var objs = c.Objects;
-                        for (int i = 0, n = objs.Count; i < n; i++)
-                        {
-                            var o = objs[i]; if (o == actor || !ApexCombat.Creature(o)) continue;
-                            if (QebWorld.Hostile(actor, o)) foes++; else if (QebWorld.Ally(actor, o)) friends++;
-                        }
-                    }
+                        foreach (var o in ApexCombat.Creatures(c, actor)) if (QebWorld.Hostile(actor, o)) foes++; else if (QebWorld.Ally(actor, o)) friends++;
                     if (foes == 0) { planWhy = "no hostile inside the Domain"; return 0; }
                     aim = tc; return 55 + 8 * Math.Min(foes, 3) - 6 * friends;
                 }
@@ -396,8 +378,7 @@ namespace QudEvolutionBenchmark
             var cells = shape.Cells;
             for (int i = 0; i < cells.Count && friends == 0; i++)
             {
-                var objs = cells[i].Objects;
-                for (int j = 0, n = objs.Count; j < n; j++) { var o = objs[j]; if (o != actor && ApexCombat.Creature(o) && QebWorld.Ally(actor, o)) { friends++; break; } }
+                foreach (var o in ApexCombat.Creatures(cells[i], actor)) if (QebWorld.Ally(actor, o)) { friends++; break; }
             }
         }
 
@@ -417,14 +398,14 @@ namespace QudEvolutionBenchmark
                 var f = FormOf(actor); var st = StateOf(actor);
                 if (f == null || st.Refs == null) { Refusals++; RefusedBeforeCommit++; return false; }
                 Ref r = null; for (int i = 0; i < st.Refs.Length; i++) if (st.Refs[i].Id == id) { r = st.Refs[i]; break; }
-                if (r == null || !ValidTarget(actor, target)) { Refusals++; RefusedBeforeCommit++; return false; }
+                if (r == null || !QebNpcTarget.Valid(actor, target)) { Refusals++; RefusedBeforeCommit++; return false; }
                 var row = QebNpcData.Stage(f.Stage); long now = XRLCore.CurrentTurn;
                 if (now < st.NextTurn || !r.Npc.NpcUsable(r.Slot)) { Refusals++; RefusedBeforeCommit++; return false; }
                 // The aim must belong to this actor's zone and, for targeted roles, be the validated target's cell.
                 if (aimCell == null || aimCell.ParentZone != actor.CurrentCell.ParentZone) { Refusals++; RefusedBeforeCommit++; return false; }
                 bool visible = false; try { visible = actor.IsVisible(); } catch (Exception) { }
                 committed = r.Npc.NpcCast(r.Slot, aimCell, row.CooldownMult);   // validation, commit, ONE energy charge, cooldown; presentation faults are absorbed inside
-                if (!committed) { Refusals++; RefusedBeforeCommit++; LastRefusal = f.Id + ":" + id; st.Backoff[id] = now + 3; return false; }
+                if (!committed) { Refusals++; RefusedBeforeCommit++; LastRefusal = f.Id + ":" + id; st.Refused(id, now); return false; }
                 CommittedCasts++;
                 try
                 {
@@ -446,10 +427,9 @@ namespace QudEvolutionBenchmark
         {
             try
             {
-                string who = actor.t(); who = who.Length > 0 ? char.ToUpperInvariant(who[0]) + who.Substring(1) : who;
-                string verb = r.Role == 'u' ? " gathers " : r.Role == 'd' ? " raises " : " uses ";
+                                string verb = r.Role == 'u' ? " gathers " : r.Role == 'd' ? " raises " : " uses ";
                 string tail = r.Role == 'u' ? ": leave the marked ground!" : r.Role == 'd' ? "." : ".";
-                XRL.Messages.MessageQueue.AddPlayerMessage(who + verb + r.Name + tail);
+                XRL.Messages.MessageQueue.AddPlayerMessage(QebNpcTarget.Who(actor) + verb + r.Name + tail);
             }
             catch (Exception) { }
         }

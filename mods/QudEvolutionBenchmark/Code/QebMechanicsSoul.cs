@@ -369,17 +369,15 @@ namespace XRL.World.Effects
             return base.HandleEvent(E);
         }
         struct Pending { public GameObject Caster; public Cell Cell; public string Tech; public int Turns, Cap, Hp, PolicyId; public long Turn; }
-        static readonly Pending[] queue = new Pending[8]; static int count; static bool hooked; static XRLGame game;
-        static readonly Action<XRLCore> drain = Drain;
+        static readonly Pending[] queue = new Pending[8]; static int count; static XRLGame game;
         public static void ResetQueue() { for (int i = 0; i < queue.Length; i++) queue[i] = default(Pending); count = 0; }
         static void Queue(GameObject caster, Cell cell, string tech, int turns, int cap, int hp, int policy)
         {
             if (game != The.Game) { ResetQueue(); game = The.Game; }
             if (count >= queue.Length) return;
-            if (!hooked) { hooked = true; XRLCore.RegisterOnEndPlayerTurnCallback(drain); }
             queue[count++] = new Pending { Caster = caster, Cell = cell, Tech = tech, Turns = turns, Cap = cap, Hp = hp, PolicyId = policy, Turn = XRLCore.CurrentTurn };
         }
-        static void Drain(XRLCore core)
+        internal static void Drain(XRLCore core)
         {
             if (count == 0) return;
             if (game != The.Game) { ResetQueue(); return; }

@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.9.3.1
+# Caves of Cultivation 0.9.3.2
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,14 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.9.3.2 - Maintenance release
+
+Corrections and internal order only; no new content and no change of balance values. Saves of 0.9.3.1 and older load unchanged.
+A part that breaks no longer takes others with it. A part of the display that breaks three times is switched off alone, and the game says so. A technique that breaks off
+costs its turn and cooldown exactly once. Overlays, the visual companions and delayed damage keep working after the game
+reloads its configuration. The evolution catalogue is read once instead of five times.
+Names of techniques and other texts over the map no longer show colour codes.
 
 ## 0.9.3.1 - Maintenance release
 

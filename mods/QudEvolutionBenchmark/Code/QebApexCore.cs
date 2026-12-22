@@ -60,14 +60,11 @@ namespace QudEvolutionBenchmark
           { "wind", "Physical" }, { "fire", "Heat" }, { "earth", "Physical" }, { "ice", "Cold" }, { "gravity", "Physical" } };
         public static IEnumerable<ApexLineage> All { get { Load(); return lineages.Values; } }
         public static ApexLineage Lineage(string key) { Load(); ApexLineage l; return key != null && lineages.TryGetValue(key, out l) ? l : null; }
-        public static bool IsCultivation(XmlElement descriptor) { return descriptor != null && descriptor.GetAttribute("Kind") == "cultivation"; }
         static void Load()
         {
             if (lineages != null) return;
             var map = new Dictionary<string, ApexLineage>();
-            var files = DataManager.GetXMLFilesWithRoot("qebEvolution");
-            if (files.Count != 1) throw new InvalidOperationException("Exactly one QEB catalog required.");
-            var doc = new XmlDocument(); doc.Load(files[0].Path);
+            var doc = QebXml.Evolution;
             var abilities = new Dictionary<string, XmlElement>();
             foreach (XmlElement a in doc.SelectNodes("/qebEvolution/abilities/ability")) abilities[a.GetAttribute("Id")] = a;
             foreach (XmlElement m in doc.SelectNodes("/qebEvolution/mutations/mutation"))
@@ -85,12 +82,12 @@ namespace QudEvolutionBenchmark
                     var t = l.Techniques[i] = new ApexTechnique
                     {
                         Id = ids[i], Name = a.GetAttribute("Name"), Slot = Slots[i], Owner = l.OrganId, Type = a.GetAttribute("Type"),
-                        Damage = a.GetAttribute("Damage"), Icon = a.GetAttribute("Icon"), Unlock = int.Parse(a.GetAttribute("Unlock")),
-                        Energy = int.Parse(a.GetAttribute("Energy")), Cooldown = Ints(a, "Cooldown"), Low = Ints(a, "Low"), High = Ints(a, "High"),
+                        Damage = a.GetAttribute("Damage"), Icon = a.GetAttribute("Icon"), Unlock = QebXml.Int(a, "Unlock"),
+                        Energy = QebXml.Int(a, "Energy"), Cooldown = Ints(a, "Cooldown"), Low = Ints(a, "Low"), High = Ints(a, "High"),
                         Caps = Ints(a, "Caps"), Beats = Ints(a, "Beats"), CellCap = Ints(a, "CellCap"), Pool = Ints(a, "Pool"),
-                        SoloCap = a.HasAttribute("SoloCap") ? int.Parse(a.GetAttribute("SoloCap")) : 0,
-                        FieldCap = a.HasAttribute("FieldCap") ? int.Parse(a.GetAttribute("FieldCap")) : 0,
-                        FieldCells = a.HasAttribute("FieldCells") ? int.Parse(a.GetAttribute("FieldCells")) : 0
+                        SoloCap = QebXml.Int(a, "SoloCap", 0),
+                        FieldCap = QebXml.Int(a, "FieldCap", 0),
+                        FieldCells = QebXml.Int(a, "FieldCells", 0)
                     };
                     if (t.Cooldown.Length == 0 || t.Energy <= 0) throw new InvalidOperationException("Technique cost missing: " + ids[i]);
                     string type = t.Damage != "" ? t.Damage : fallback;
@@ -237,6 +234,41 @@ namespace QudEvolutionBenchmark
                 if (c.IsSolid()) return false;
             }
             return false;
+        }
+        // The shortest route of at most `range` steps over cells open to the actor: the cells entered in order, ending on
+        // the target, or null. With `sight` the actor must also see each of them. Pure: the preview draws what Walk takes.
+        public static List<Cell> Path(GameObject actor, Cell start, Cell target, int range, bool sight)
+        {
+            if (target == null || start == null || target.ParentZone != start.ParentZone || !target.IsEmptyFor(actor) || (sight && !actor.HasLOSTo(target))) return null;
+            var queue = new Queue<Cell>(); var previous = new Dictionary<Cell, Cell>(); var depth = new Dictionary<Cell, int>();
+            queue.Enqueue(start); previous[start] = null; depth[start] = 0;
+            while (queue.Count > 0 && !previous.ContainsKey(target))
+            {
+                var c = queue.Dequeue(); if (depth[c] >= range) continue;
+                foreach (var next in c.GetLocalAdjacentCells())
+                {
+                    if (next.ParentZone != start.ParentZone || previous.ContainsKey(next) || !next.IsEmptyFor(actor) || next.IsSolidFor(actor) || (sight && !actor.HasLOSTo(next))) continue;
+                    previous[next] = c; depth[next] = depth[c] + 1; queue.Enqueue(next);
+                }
+            }
+            if (!previous.ContainsKey(target)) return null;
+            var steps = new List<Cell>(); for (var c = target; c != start; c = previous[c]) steps.Add(c); steps.Reverse();
+            return steps;
+        }
+        // Takes a route with the game's own Move (confirmations and hazard checks included) and returns the steps made. A
+        // refused step ends it. So does a callback that moved the actor elsewhere: the rest of the route is stale.
+        public static int Walk(GameObject actor, List<Cell> steps, ApexShape trail = null)
+        {
+            int moved = 0; if (steps == null) return 0;
+            foreach (var step in steps)
+            {
+                if (!step.IsEmptyFor(actor)) break;
+                var from = actor.CurrentCell;
+                QebCast.Effect(); if (!actor.Move(from.GetDirectionFromCell(step), Forced: false, System: false, IgnoreGravity: false, NoStack: true, AllowDashing: false, DoConfirmations: true, EnergyCost: 0)) break;
+                moved++; if (trail != null) trail.Add(from, ApexShape.Second);
+                if (actor.CurrentCell != step) break;
+            }
+            return moved;
         }
         // Sight to a cell, endpoint excluded: a creature on it, or a solid face of it, is visible (ARCH 2.5).
         public static bool Reach(Cell from, Cell to)
@@ -448,6 +480,21 @@ namespace QudEvolutionBenchmark
         public static bool Alive(GameObject o) { return GameObject.Validate(o) && !o.IsInGraveyard() && o.GetStat("Hitpoints") != null && o.Stat("Hitpoints") > 0 && o.CurrentCell != null; }
         // A creature for v0.5.0 targeting: alive with a Brain (replaces the Combat-part-only scan, DL-05).
         public static bool Creature(GameObject o) { return o != null && o.Brain != null && Alive(o); }
+        // The creatures of a cell in its object order, without `except`; none for a null cell. No allocation. For loops that
+        // only look: one that harms, moves or charges walks cell.Objects by index, because the list can change under it.
+        public static CellCreatures Creatures(Cell cell, GameObject except = null) { return new CellCreatures(cell, except); }
+        public struct CellCreatures
+        {
+            readonly Cell cell; readonly GameObject except; readonly int count; int next;
+            public CellCreatures(Cell cell, GameObject except) { this.cell = cell; this.except = except; count = cell == null ? 0 : cell.Objects.Count; next = 0; Current = null; }
+            public GameObject Current { get; private set; }
+            public CellCreatures GetEnumerator() { return this; }
+            public bool MoveNext()
+            {
+                while (next < count) { var o = cell.Objects[next++]; if (o != except && o.Brain != null && Alive(o)) { Current = o; return true; } }
+                return false;
+            }
+        }
         public static bool Hostile(GameObject actor, GameObject o) { return QebWorld.Hostile(actor, o); }
         // Party policy: the caster, its leader/party, creatures it leads, player followers for the player (QebWorld.Ally).
         public static bool Ally(GameObject actor, GameObject o)
@@ -483,13 +530,10 @@ namespace QudEvolutionBenchmark
                 {
                     var c = shape.Cells[i];
                     if (!shape.Is(c, mask) || (filter != null && !filter(c)) || !shape.Sees(c)) continue;
-                    var objs = c.Objects;
-                    for (int j = 0, n = objs.Count; j < n && into.Count < cap; j++)
+                    foreach (var o in Creatures(c, actor))
                     {
-                        var o = objs[j];
-                        if (o == actor || !Creature(o) || !gatherSeen.Add(o) || !Seen(actor, o) || !QebWorld.Affects(actor, o, policy)) continue;
-                        if (noImportant && o.IsImportant()) continue;
-                        into.Add(o);
+                        if (into.Count >= cap) break;
+                        if (gatherSeen.Add(o) && Seen(actor, o) && QebWorld.Affects(actor, o, policy) && !(noImportant && o.IsImportant())) into.Add(o);
                     }
                 }
             }
@@ -527,7 +571,7 @@ namespace QudEvolutionBenchmark
             if (physics == null || from == null) return false;
             var next = from.GetCellFromDirection(direction);
             if (next == null || next.ParentZone != from.ParentZone || !next.IsEmptyFor(target) || next.IsSolidFor(target) || next.HasObjectWithPart("LiquidVolume") || next.HasObjectWithPart("StairsUp") || next.HasObjectWithPart("StairsDown")) return false;
-            bool pushed = physics.Push(direction, force, MaxDistance: 1, IgnoreGravity: false, Involuntary: true, Actor: actor);
+            QebCast.Effect(); bool pushed = physics.Push(direction, force, MaxDistance: 1, IgnoreGravity: false, Involuntary: true, Actor: actor);
             return pushed && target.CurrentCell != from;
         }
         public static string Toward(Cell from, Cell to) { return from == null || to == null ? null : ApexGeo.Direction(to.X - from.X, to.Y - from.Y); }
@@ -549,12 +593,12 @@ namespace QudEvolutionBenchmark
                 move = QebScale.Percent(move, pct); dv = QebScale.Percent(dv, pct); av = QebScale.Percent(av, pct); ma = QebScale.Percent(ma, pct);
                 turns += QebScale.SeverityTurns(QebScale.ScopeStage, QebScale.ScopeRank);
             }
-            return target.ApplyEffect(new QebApexHinder(kind, actor.ID, turns, move, dv, av, ma), actor);
+            QebCast.Effect(); return target.ApplyEffect(new QebApexHinder(kind, actor.ID, turns, move, dv, av, ma), actor);
         }
         public static bool Ward(GameObject actor, GameObject target, string label, string family, int pool, int turns, int av = 0, int heat = 0, int cold = 0, int move = 0)
         {
             if (!Alive(target) || pool <= 0 || target.HasEffect<QebApexWard>()) return false;
-            return target.ApplyEffect(new QebApexWard(label, family, pool, turns, actor.ID, av, heat, cold, move), actor);
+            QebCast.Effect(); return target.ApplyEffect(new QebApexWard(label, family, pool, turns, actor.ID, av, heat, cold, move), actor);
         }
     }
 
@@ -666,10 +710,7 @@ namespace QudEvolutionBenchmark
             int y0 = Math.Max(0, c0.Y - R), y1 = Math.Min(z.Height - 1, c0.Y + R), x0 = Math.Max(0, c0.X - R), x1 = Math.Min(z.Width - 1, c0.X + R);
             for (int y = y0; y <= y1; y++)
                 for (int x = x0; x <= x1; x++)
-                {
-                    var objs = z.GetCell(x, y).Objects;
-                    for (int i = 0, n = objs.Count; i < n; i++) { var o = objs[i]; if (o.Brain != null && ApexCombat.Alive(o)) into.Add(o); }
-                }
+                    foreach (var o in ApexCombat.Creatures(z.GetCell(x, y))) into.Add(o);
             if (into.Count > 1) { byDistance.Center = c0; into.Sort(byDistance); byDistance.Center = null; }
         }
         sealed class ByDistance : IComparer<GameObject>
@@ -742,8 +783,7 @@ namespace QudEvolutionBenchmark
         // Cast-time probes that replace v0.4 GetObjectsWithPart("Combat") scans: creatures are Brain holders.
         public static GameObject CreatureAt(GameObject actor, Cell cell, QebPolicy policy)
         {
-            if (cell == null) return null; var objs = cell.Objects;
-            for (int i = 0, n = objs.Count; i < n; i++) { var o = objs[i]; if (o != actor && ApexCombat.Creature(o) && QebWorld.Affects(actor, o, policy)) return o; }
+            foreach (var o in ApexCombat.Creatures(cell, actor)) if (QebWorld.Affects(actor, o, policy)) return o;
             return null;
         }
         public static GameObject AllyAt(GameObject actor, Cell cell)

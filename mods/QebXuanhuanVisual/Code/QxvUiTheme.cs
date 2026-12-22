@@ -32,7 +32,7 @@ namespace QebXuanhuanVisual
         static QxvUiTheme instance;
 
         // Diagnostics (read by tests; never saved).
-        public static int SpritesReplaced, SpritesSkipped, SpritesRestored, TextsRestyled, ImagesTinted, Faults;
+        public static int SpritesReplaced, SpritesSkipped, SpritesRestored, TextsRestyled, ImagesTinted, Faults, Searches;
         public static bool Failed, FallbackFontOk, DisplayFontOk;
         public static string LastError = "";
 
@@ -63,6 +63,9 @@ namespace QebXuanhuanVisual
         TMP_FontAsset fallbackFont, displayFont;
         bool fontsTried, chromeOn, fontsOn, paletteOn, loaded;
         float nextSprites, nextLight;
+        readonly QxvPace pace = new QxvPace(0.5f, 2f);
+        int step;                                                              // the next search of the pass in progress (1 to 4), 0: none
+        readonly HashSet<int> otherSprites = new HashSet<int>();               // sprites without a file here: their name is read once
         int spritePasses;
 
         public static void Ensure()
@@ -90,7 +93,7 @@ namespace QebXuanhuanVisual
             RestoreChrome(); RestoreFonts(); RestorePalette();
             spriteFiles.Clear(); examinedTextures.Clear(); examinedTexts.Clear(); palette.Clear(); paletteBack.Clear();
             displayNames.Clear(); displayExclude.Clear(); legacyNames.Clear(); displayMinSize = 9999f; displayScale = 1f; legacyScale = 1f;
-            loaded = false; Failed = false; spritePasses = 0; nextSprites = 0f; nextLight = 0f;
+            loaded = false; Failed = false; spritePasses = 0; nextSprites = 0f; nextLight = 0f; step = 0; otherSprites.Clear(); pace.Now();
         }
 
         void LoadConfig()
@@ -157,38 +160,65 @@ namespace QebXuanhuanVisual
         {
             if (Failed) return;
             float now = Time.unscaledTime;
-            if (now < nextLight) return;
-            nextLight = now + 0.5f;
+            if (step == 0 && now < nextLight) return;
             try
             {
+                if (step != 0) { Searching(now); return; }
+                nextLight = now + 0.1f;
                 if (!loaded) LoadConfig();
                 if (Failed) return;
                 bool wantChrome = Opt(OptionChrome), wantFonts = Opt(OptionFonts);
                 if (wantChrome != chromeOn)
                 {
-                    chromeOn = wantChrome;
+                    chromeOn = wantChrome; pace.Now();
                     if (!chromeOn) { RestoreChrome(); RestorePalette(); }
                     else { examinedTextures.Clear(); spritePasses = 0; nextSprites = 0f; }
                 }
                 if (wantFonts != fontsOn)
                 {
-                    fontsOn = wantFonts;
+                    fontsOn = wantFonts; pace.Now();
                     if (!fontsOn) RestoreFonts(); else examinedTexts.Clear();
                 }
-                if (chromeOn && spriteFiles.Count > 0 && now >= nextSprites)
-                {
-                    // Frequent at first (prefabs load during start-up), then a slow watch for late-loaded assets.
-                    nextSprites = now + (spritePasses++ < 20 ? 1.5f : 6f);
-                    ReplaceChrome();
-                }
-                if (chromeOn && palette.Count > 0) { paletteOn = true; TintImages(palette); }
-                if (fontsOn) { EnsureFonts(); if (displayFont != null) RestyleTexts(); if (displayFont != null && legacyNames.Count > 0 && !legacyFailed) RestyleLegacy(); }
+                if (!pace.Due(QxvPace.View, 0L, now)) return;
+                step = 1; Searching(now);
             }
             catch (Exception x)
             {
                 Failed = true; Faults++; LastError = x.Message;
                 try { RestoreChrome(); RestoreFonts(); RestorePalette(); } catch (Exception) { }
                 MetricsManager.LogWarning("QXV UI: disabled after an error; native UI retained: " + x);
+            }
+        }
+
+        // One search in a frame: each looks through every loaded object (QxvPace.cs).
+        void Searching(float now)
+        {
+            for (bool made = false; step != 0 && !made;)
+            {
+                int s = step; step = s == 4 ? 0 : s + 1;                       // moved on first: a fault does not repeat the same search
+                made = Search(s, now); if (made) Searches++;
+            }
+        }
+
+        bool Search(int s, float now)
+        {
+            switch (s)
+            {
+                case 1:
+                    if (!chromeOn || spriteFiles.Count == 0 || now < nextSprites) return false;
+                    // Frequent at first (prefabs load during start-up), then a slow watch for late-loaded assets.
+                    nextSprites = now + (spritePasses++ < 20 ? 1.5f : 6f);
+                    ReplaceChrome(); return true;
+                case 2:
+                    if (!chromeOn || palette.Count == 0) return false;
+                    paletteOn = true; TintImages(palette); return true;
+                case 3:
+                    if (!fontsOn) return false;
+                    EnsureFonts(); if (displayFont == null) return false;
+                    RestyleTexts(); return true;
+                default:
+                    if (!fontsOn || displayFont == null || legacyNames.Count == 0 || legacyFailed) return false;
+                    RestyleLegacy(); return true;
             }
         }
 
@@ -201,7 +231,10 @@ namespace QebXuanhuanVisual
             {
                 Sprite s = all[i];
                 string file;
-                if (s == null || !spriteFiles.TryGetValue(s.name, out file)) continue;
+                if (s == null) continue;
+                int sid = s.GetInstanceID();
+                if (otherSprites.Contains(sid)) continue;
+                if (!spriteFiles.TryGetValue(s.name, out file)) { otherSprites.Add(sid); continue; }
                 Texture2D tex = s.texture;
                 if (tex == null) continue;
                 int id = tex.GetInstanceID();

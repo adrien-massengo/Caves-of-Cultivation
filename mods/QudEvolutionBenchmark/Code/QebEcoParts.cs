@@ -109,7 +109,7 @@ namespace QudEvolutionBenchmark
         public static void Feedback(GameObject actor, string kind)
         {
             if (actor == null || !actor.IsPlayer() || QebPresentationOptions.ReducedMotion) return;
-            QebSafeFx.Post("eco.feedback", () => actor.ParticleText(kind == "heal" || kind == "regen" ? "+" : kind == "cleanse" ? "~" : "^", kind == "cleanse" ? 'C' : kind == "heal" || kind == "regen" ? 'G' : 'W'));
+            QebSafeFx.Float(actor, kind == "heal" || kind == "regen" ? "+" : kind == "cleanse" ? "~" : "^", kind == "cleanse" ? 'C' : kind == "heal" || kind == "regen" ? 'G' : 'W');
         }
     }
 }

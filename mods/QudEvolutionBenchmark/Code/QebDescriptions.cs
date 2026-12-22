@@ -7,10 +7,7 @@ namespace QudEvolutionBenchmark {
  public static class QebDescriptions {
   static Dictionary<string,XmlElement> entries;
   static void Load(){if(entries!=null)return;
-   var files=DataManager.GetXMLFilesWithRoot("qebDescriptions");
-   if(files.Count!=1)throw new InvalidOperationException("Exactly one QEB description catalog required.");
-   var doc=new XmlDocument();doc.Load(files[0].Path);
-   if(doc.DocumentElement.GetAttribute("SchemaVersion")!="1")throw new InvalidOperationException("Unknown description schema.");
+   var doc=QebXml.Load("qebDescriptions","1");foreach(var r in new[]{"lineage","branch","form"})QebXml.Check(doc.DocumentElement,r,"Id","Text");
    var map=new Dictionary<string,XmlElement>();
    foreach(XmlElement e in doc.DocumentElement.ChildNodes){if(string.IsNullOrWhiteSpace(e.GetAttribute("Text")))throw new InvalidOperationException("Empty description.");map.Add(e.Name+":"+e.GetAttribute("Id"),e);}
    var forms=Catalog.Root.Element("forms").Elements("form").ToList();
@@ -23,8 +20,7 @@ namespace QudEvolutionBenchmark {
    var extra=DataManager.GetXMLFilesWithRoot("qebFlavour");
    if(extra.Count>1)throw new InvalidOperationException("At most one QEB flavour catalog allowed.");
    if(extra.Count==1){
-    var fdoc=new XmlDocument();fdoc.Load(extra[0].Path);
-    if(fdoc.DocumentElement.GetAttribute("SchemaVersion")!="1")throw new InvalidOperationException("Unknown flavour schema.");
+    var fdoc=QebXml.Read(extra[0].Path,"1");QebXml.Check(fdoc.DocumentElement,"form","Id","Text");
     foreach(var e in fdoc.DocumentElement.ChildNodes.OfType<XmlElement>()){
      string id=e.GetAttribute("Id"),t=e.GetAttribute("Text");
      if(e.Name!="form"||!map.ContainsKey("form:"+id)||string.IsNullOrWhiteSpace(t)||prose.ContainsKey(id))throw new InvalidOperationException("Bad flavour row "+id);

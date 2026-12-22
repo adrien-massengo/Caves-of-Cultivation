@@ -80,13 +80,6 @@ namespace QudEvolutionBenchmark
             ApexPassiveSpec s; return specs.TryGetValue(key ?? "", out s) ? s : null;
         }
 
-        // A fresh passive territory (Body-filled disc). Organs keep one cached shape and re-centre it in place;
-        // this allocating form is kept for fixtures only.
-        public static ApexShape AuraShape(Cell center, int radius)
-        {
-            if (center == null) return null;
-            var s = ApexShape.Disc(center, radius, false); QebDomain.Fill(s); return s;
-        }
 
         static string Lateral(Cell from, Cell to)
         {

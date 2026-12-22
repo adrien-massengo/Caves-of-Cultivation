@@ -66,8 +66,9 @@ namespace QudEvolutionBenchmark
         public static string LastError;
 
         // ---- flags (game thread; refreshed by QebMapGround.ReadFlags at most every 250 ms) ----
-        static bool rings, bars, talk, flames, reduced, failed;
-        public static bool Wanted { get { return !failed && (rings || bars || talk || flames); } }
+        internal static readonly QebLatch Latch = new QebLatch("the rings, bars, bubbles and flames on the map");
+        static bool rings, bars, talk, flames, reduced, broke;   // broke: this frame has had its fault
+        public static bool Wanted { get { return !Latch.Off && (rings || bars || talk || flames); } }
 
         internal static void ReadFlags()
         {
@@ -124,14 +125,14 @@ namespace QudEvolutionBenchmark
 
         internal static void BeginFrame(Zone zone)
         {
-            backCount = 0; rCount = bCount = tCount = fCount = 0;
+            backCount = 0; rCount = bCount = tCount = fCount = 0; broke = false;
             if (rel.Count > 512) rel.Clear();
         }
 
         internal static void EndFrame()
         {
             if (!Wanted) { PublishEmptyIfNeeded(); Rings = Bars = Bubbles = Flames = 0; return; }
-            Publish();
+            Publish(); if (!broke) Latch.Good(QebLatch.Frame);
             Rings = rCount; Bars = bCount; Bubbles = tCount; Flames = fCount;
             // The view attaches itself through the UI queue; retry every 2 s until it reports in.
             if (!QebMapOverlayView.Attached && (lastEnsure == -1 || unchecked(Environment.TickCount - lastEnsure) > 2000)) Boot();
@@ -162,20 +163,17 @@ namespace QudEvolutionBenchmark
             }
         }
 
-        internal static void Fail(Exception x)
+        internal static void Fail(Exception x, int path)
         {
-            if (failed) return;
-            failed = true;
-            LastError = x.GetType().Name + ": " + x.Message;
-            backCount = 0;
-            try { Publish(); } catch (Exception) { }
-            MetricsManager.LogWarning("QEB map overlay: indicators disabled for this session after an error: " + x);
+            if (Latch.Off) return;
+            LastError = x.GetType().Name + ": " + x.Message; Latch.Hit(x, path);
+            if (Latch.Off && path == QebLatch.Frame) { backCount = 0; try { Publish(); } catch (Exception) { } }   // the marks belong to the game thread
         }
 
         // ------------------------------------------------------------------ per visible+lit cell (game thread)
         internal static void VisitLiveCell(Cell cell, ConsoleChar ch, int x, int y, GameObject player, bool near)
         {
-            if (failed || backCount >= MaxEntries) return;
+            if (Latch.Off || backCount >= MaxEntries) return;
             try
             {
                 GameObject o = QebMapGround.Drawn(cell, true, player, near);
@@ -211,7 +209,7 @@ namespace QudEvolutionBenchmark
                 if (m.Bubble) tCount++;
                 if (m.Flame) fCount++;
             }
-            catch (Exception e) { Fail(e); }
+            catch (Exception e) { if (!broke) { broke = true; Fail(e, QebLatch.Frame); } }   // many cells can break for one reason
         }
 
         static Rel Relation(GameObject o, GameObject player)
@@ -402,6 +400,7 @@ namespace QudEvolutionBenchmark
                 return;
             }
             if (failed) return;
+            if (QebMapOverlay.Latch.Off) { Hide(); return; }
             try
             {
                 QebMapOverlay.Copy(local, ref localCount, ref version, ref tick, ref reducedMotion);
@@ -459,14 +458,11 @@ namespace QudEvolutionBenchmark
                 mesh.bounds = new Bounds(new Vector3((minX + maxX) * 0.5f, (minY + maxY) * 0.5f, (minZ + maxZ) * 0.5f),
                     new Vector3(maxX - minX, maxY - minY, Math.Max(0.01f, maxZ - minZ)));
                 if (!meshRenderer.enabled) meshRenderer.enabled = true;
-                QebMapOverlay.Quads = quads;
+                QebMapOverlay.Quads = quads; QebMapOverlay.Latch.Good(QebLatch.Window);
             }
             catch (Exception x)
             {
-                failed = true;
-                Hide();
-                QebMapOverlay.LastError = "draw: " + x.Message;
-                MetricsManager.LogWarning("QEB map overlay: drawing disabled for this session after an error: " + x);
+                Hide(); QebMapOverlay.Fail(x, QebLatch.Window);
             }
         }
 

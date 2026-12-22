@@ -102,8 +102,6 @@ namespace QudEvolutionBenchmark
             pending = plan;
             return plan;
         }
-        // Commit point. M = max(M, E_before); idempotent (max, never a sum).
-        public static void RecordAtCommit(GameObject o) { if (pending != null && ReferenceEquals(pending.Actor, o)) RecordAtCommit(o, pending); }
         public static void RecordAtCommit(GameObject o, Plan plan)
         {
             if (o == null || plan == null || !ReferenceEquals(plan.Actor, o)) return;

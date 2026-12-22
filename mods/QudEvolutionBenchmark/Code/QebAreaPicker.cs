@@ -204,8 +204,7 @@ namespace QudEvolutionBenchmark
         // A creature the player can see (never leaks hidden actors), alive with a Brain; the caster counts too.
         static GameObject CreatureOn(GameObject actor, Cell c)
         {
-            var objs = c.Objects;
-            for (int i = 0, n = objs.Count; i < n; i++) { var o = objs[i]; if (o.Brain != null && ApexCombat.Alive(o) && (o == actor || ApexCombat.Seen(actor, o))) return o; }
+            foreach (var o in ApexCombat.Creatures(c)) if (o == actor || ApexCombat.Seen(actor, o)) return o;
             return null;
         }
         static GameObject TerrainOn(Cell c, int tier)
@@ -376,8 +375,7 @@ namespace QudEvolutionBenchmark
             for (int cy = y0; cy <= y1; cy++)
                 for (int cx = x0; cx <= x1; cx++)
                 {
-                    var objs = z.GetCell(cx, cy).Objects; bool foe = false;
-                    for (int i = 0, n = objs.Count; i < n && !foe; i++) { var o = objs[i]; foe = o != actor && o.Brain != null && ApexCombat.Alive(o) && o.IsVisible() && QebWorld.Hostile(actor, o); }
+                    bool foe = false; foreach (var o in ApexCombat.Creatures(z.GetCell(cx, cy), actor)) if (o.IsVisible() && QebWorld.Hostile(actor, o)) { foe = true; break; }
                     if (!foe) continue;
                     int d = (cx - origin.X) * (cx - origin.X) + (cy - origin.Y) * (cy - origin.Y);
                     // Order key: (distance, y, x). "After the cursor" in that order, else wrap to the first.

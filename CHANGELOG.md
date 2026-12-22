@@ -4,6 +4,20 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.9.3.2 maintenance release (2026-12-22)
+
+Gameplay mod 0.9.3.2, QEB Xuanhuan Visual Overhaul 0.7.1 and QEB Celestial Effects 0.5.4.2. Corrections and internal order only: no new content, no changed balance values.
+
+- **A part that breaks no longer takes others with it.** The quest helper, the look information, the equipment comparison, the ability help, the map marks and Always Award XP are each switched off alone, only after the third fault, and the game says so. Before, one fault was enough, without a word. Other faults are written to the log and the rest goes on.
+- **Names over the map:** the names of techniques, hit signs, mastery ranks and breakthroughs no longer show colour codes such as `{{C|…}}` when combat animations are on (technique names and hit signs: only when Celestial Effects does not draw the technique).
+- **A technique that breaks off** costs its turn and its cooldown exactly once. Before, it could be free or cost twice, and a Domain or an ultimate could stay open for ever.
+- **After the game reloads its configuration**, overlays, animated tiles, visible equipment, delayed damage and the effects of the companion mods keep working.
+- **Faster first use:** the largest data file is read once instead of five times. A data file with a fault is refused as a whole, with file and line in the log; it no longer leaves half a table behind.
+- **Less stutter with the Xuanhuan companion:** the interface artwork searched all objects of the game many times a second. On the map it now does so much less often, and rarely more than once in a frame.
+- **Two parts of the game** that need the same data at the same moment always get the complete table.
+- **Inside:** wild Monsters and human cultivators share one set of rules for remembering, checking and choosing a target; number reading, path search and creature search exist once. 1,512 recorded combat situations give the same decisions as in 0.9.3.1.
+- **Saves:** no saved field was added, removed or changed. Saves of 0.9.3.1 and older load unchanged. Going back to 0.9.3.1 is not tested.
+
 ## 0.9.3.1 maintenance release (2026-12-22)
 
 Gameplay mod 0.9.3.1; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects 0.5.4.1 are the unchanged archives. Corrections only: no new content, no changed balance values.
@@ -137,7 +151,7 @@ Gameplay mod 0.7.0 and QEB Xuanhuan Visual Overhaul 0.7.0 (high-resolution twins
 
 ## 0.6.5 "Xuanhuan World Identity" (2026-12-13)
 
-Gameplay mod 0.6.5 and QEB Xuanhuan Visual Overhaul 0.7.0; QEB Celestial Effects 0.5.4.1 is the unchanged archive. A presentation release: no new gameplay, no Harmony patch, no change to world generation, quests, factions, travel or saves.
+Gameplay mod 0.6.5 and QEB Xuanhuan Visual Overhaul 0.6.5; QEB Celestial Effects 0.5.4.1 is the unchanged archive. A presentation release: no new gameplay, no Harmony patch, no change to world generation, quests, factions, travel or saves.
 
 - **New:** original world-map art for 87 terrain, ruin, landmark and historic-site tiles (16x24 and a 32x48 high-resolution twin each). The art is drawn only while the world map is open and uses its own tile keys, so tiles of the Diaspora DLC and of local maps are untouched. Rivers, lakes and reefs keep their earlier art.
 - **New:** Xuanhuan names for 38 groups of terrain (regions, landmarks, settlements) and rewritten descriptions, shown when you Look. Generic regions read *Ivory Salt Sea (salt dunes)*; named places keep their own name first (*Joppa (Salt-Farm Hamlet)*). The original name is always present, and a dim line under a description shows it too.
@@ -147,7 +161,7 @@ Gameplay mod 0.6.5 and QEB Xuanhuan Visual Overhaul 0.7.0; QEB Celestial Effects
 
 ## 0.6.4 "Cultivation Societies" (2026-12-13)
 
-Gameplay mod 0.6.4 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.6.4 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. No Harmony patch; no native or Diaspora data is changed.
 
 - **New:** the twelve wild cultivation factions become **societies**. A society is hidden until you see, look at or defeat one of its members; it is then listed in the
@@ -163,7 +177,7 @@ Gameplay mod 0.6.4 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Ef
 
 ## 0.6.3.1 "Combat Safety and Reliability" (2026-12-13)
 
-Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. A focused corrective release of 0.6.3: no new abilities, lineages, forms, items, art or shaders, no change to the combat AI's choices.
 
 - **Fixed:** if an animation, particle or sound effect failed *after* a creature had already cast a technique, the game could treat the action
@@ -178,7 +192,7 @@ Gameplay mod 0.6.3.1 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial 
 
 ## 0.6.3 "Cultivation Combat AI" (2026-12-13)
 
-Gameplay mod 0.6.3 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.6.3 only; QEB Xuanhuan Visual Overhaul 0.6.2 and QEB Celestial Effects
 0.5.4.1 are the unchanged archives. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) use their lineage techniques in combat through the
@@ -202,7 +216,7 @@ Gameplay mod 0.6.3 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Ef
 
 ## 0.6.2 "Spiritual Hunting" (2026-12-12)
 
-Gameplay mod 0.6.2 and QEB Xuanhuan Visual Overhaul 0.7.0 (adds the high-definition twins of
+Gameplay mod 0.6.2 and QEB Xuanhuan Visual Overhaul 0.6.2 (adds the high-definition twins of
 the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmony patch.
 
 - **New:** wild cultivation Monsters (22 lineages, 958 forms) leave **spiritual remains** (native corpse-type items,
@@ -221,7 +235,7 @@ the new items); QEB Celestial Effects 0.5.4.1 is the unchanged archive. No Harmo
 
 ## 0.6.1.6 "Diaspora Compatibility" hotfix (2026-12-12)
 
-Gameplay mod 0.6.1.6 only; QEB Xuanhuan Visual Overhaul 0.7.0 and QEB Celestial Effects
+Gameplay mod 0.6.1.6 only; QEB Xuanhuan Visual Overhaul 0.6.1.5 and QEB Celestial Effects
 0.5.4.1 are the unchanged 0.6.1.5 archives.
 
 - **Fixed:** 0.6.1.5 did not compile on the default 1.0 branch (Caves of Qud 2.0.211): a compatibility helper returned

@@ -67,43 +67,37 @@ namespace QudEvolutionBenchmark
         public static string LastDiscovery = "", LastPatrol = "", LastBuild = "";
 
         static bool loaded;
-        public static readonly List<QebSectDef> All = new List<QebSectDef>();
-        public static readonly List<QebRealmDef> Realms = new List<QebRealmDef>();
-        static readonly Dictionary<string, QebSectDef> byId = new Dictionary<string, QebSectDef>();
-        static readonly Dictionary<string, QebRealmDef> realmById = new Dictionary<string, QebRealmDef>();
-        public static readonly List<string> SeatRows = new List<string>();
-        public static readonly List<int[]> RankRules = new List<int[]>();   // rank, merit, rep
-        public static readonly List<string> DeliverPool = new List<string>();
-        static readonly Dictionary<string, string[]> terrainPrefix = new Dictionary<string, string[]>();
+        public static List<QebSectDef> All = new List<QebSectDef>();
+        public static List<QebRealmDef> Realms = new List<QebRealmDef>();
+        static Dictionary<string, QebSectDef> byId = new Dictionary<string, QebSectDef>();
+        static Dictionary<string, QebRealmDef> realmById = new Dictionary<string, QebRealmDef>();
+        public static List<string> SeatRows = new List<string>();
+        public static List<int[]> RankRules = new List<int[]>();   // rank, merit, rep
+        public static List<string> DeliverPool = new List<string>();
+        static Dictionary<string, string[]> terrainPrefix = new Dictionary<string, string[]>();
         public static int[] DeliverCount = { 2, 3, 4, 5 }, HuntCount = { 3, 4, 6, 8 }, HuntStageMin = { 0, 1, 2, 3 };
         public static int JoinRepMin = -100, JoinRepGrant = 50, LeaveRepPenalty = -150, RivalRepShift = -60, DonationCap = 20, CapWindow = 3000, AssignCooldown = 400,
             InfirmaryCooldown = 600, HuntKillCap = 12, PatrolPct = 60, TerritoryRadius = 8, SeatSpacing = 7, SeatOriginX = 22, SeatOriginY = 4;
 
-        static int I(XmlElement e, string a, int d) { string v = e.GetAttribute(a); return v.Length == 0 ? d : int.Parse(v, CultureInfo.InvariantCulture); }
+        static int I(XmlElement e, string a, int d) { return QebXml.Int(e, a, d); }
         static void Fill(ICollection<string> set, string csv) { foreach (var s in (csv ?? "").Split(',')) if (s.Length > 0) set.Add(s); }
         static int[] Ints(string csv) { return csv.Split(',').Select(x => int.Parse(x.Trim(), CultureInfo.InvariantCulture)).ToArray(); }
 
         public static void Load()
         {
             if (loaded) return;
-            var files = DataManager.GetXMLFilesWithRoot("qebSects");
-            if (files.Count != 1) throw new InvalidOperationException("Exactly one qebSects file required, found " + files.Count);
-            var doc = new XmlDocument(); doc.Load(files[0].Path);
-            if (doc.DocumentElement.GetAttribute("SchemaVersion") != "1") throw new InvalidOperationException("Unknown qebSects schema.");
-            foreach (XmlNode n in doc.DocumentElement.ChildNodes)
+            var root = QebXml.Load("qebSects", "1").DocumentElement; QebXml.Check(root, "terrain", "Group", "Prefix"); QebXml.Check(root, "sect"); QebXml.Check(root, "realm"); XmlElement rules = null; int[][] counts = null;
+            var All = new List<QebSectDef>(); var Realms = new List<QebRealmDef>(); var SeatRows = new List<string>(); var RankRules = new List<int[]>(); var DeliverPool = new List<string>();
+            var byId = new Dictionary<string, QebSectDef>(); var realmById = new Dictionary<string, QebRealmDef>(); var terrainPrefix = new Dictionary<string, string[]>();
+            foreach (XmlNode n in root.ChildNodes)
             {
                 var e = n as XmlElement; if (e == null) continue;
                 switch (e.Name)
                 {
-                    case "rules":
-                        JoinRepMin = I(e, "JoinRepMin", JoinRepMin); JoinRepGrant = I(e, "JoinRepGrant", JoinRepGrant); LeaveRepPenalty = I(e, "LeaveRepPenalty", LeaveRepPenalty);
-                        RivalRepShift = I(e, "RivalRepShift", RivalRepShift); DonationCap = I(e, "DonationCap", DonationCap); CapWindow = I(e, "CapWindow", CapWindow);
-                        AssignCooldown = I(e, "AssignCooldown", AssignCooldown); InfirmaryCooldown = I(e, "InfirmaryCooldown", InfirmaryCooldown); HuntKillCap = I(e, "HuntKillCap", HuntKillCap);
-                        PatrolPct = I(e, "PatrolPct", PatrolPct); TerritoryRadius = I(e, "TerritoryRadius", TerritoryRadius); SeatSpacing = I(e, "SeatSpacing", SeatSpacing);
-                        SeatOriginX = I(e, "SeatOriginX", SeatOriginX); SeatOriginY = I(e, "SeatOriginY", SeatOriginY); break;
+                    case "rules": foreach (XmlAttribute a in e.Attributes) I(e, a.Name, 0); rules = e; break;
                     case "rank": RankRules.Add(new[] { I(e, "Rank", 0), I(e, "Merit", 0), I(e, "Rep", 0) }); break;
                     case "deliver": DeliverPool.Add(e.GetAttribute("Item")); break;
-                    case "counts": DeliverCount = Ints(e.GetAttribute("Deliver")); HuntCount = Ints(e.GetAttribute("Hunt")); HuntStageMin = Ints(e.GetAttribute("HuntStage")); break;
+                    case "counts": counts = new[] { Ints(e.GetAttribute("Deliver")), Ints(e.GetAttribute("Hunt")), Ints(e.GetAttribute("HuntStage")) }; break;
                     case "terrain": terrainPrefix[e.GetAttribute("Group")] = e.GetAttribute("Prefix").Split(','); break;
                     case "seatmap": foreach (XmlElement r in e.GetElementsByTagName("row")) SeatRows.Add(r.InnerText); break;
                     case "sect":
@@ -129,6 +123,16 @@ namespace QudEvolutionBenchmark
                 }
             }
             if (All.Count == 0 || SeatRows.Count == 0) throw new InvalidOperationException("Empty qebSects data.");
+            if (rules != null)
+            {
+                JoinRepMin = I(rules, "JoinRepMin", JoinRepMin); JoinRepGrant = I(rules, "JoinRepGrant", JoinRepGrant); LeaveRepPenalty = I(rules, "LeaveRepPenalty", LeaveRepPenalty);
+                RivalRepShift = I(rules, "RivalRepShift", RivalRepShift); DonationCap = I(rules, "DonationCap", DonationCap); CapWindow = I(rules, "CapWindow", CapWindow);
+                AssignCooldown = I(rules, "AssignCooldown", AssignCooldown); InfirmaryCooldown = I(rules, "InfirmaryCooldown", InfirmaryCooldown); HuntKillCap = I(rules, "HuntKillCap", HuntKillCap);
+                PatrolPct = I(rules, "PatrolPct", PatrolPct); TerritoryRadius = I(rules, "TerritoryRadius", TerritoryRadius); SeatSpacing = I(rules, "SeatSpacing", SeatSpacing);
+                SeatOriginX = I(rules, "SeatOriginX", SeatOriginX); SeatOriginY = I(rules, "SeatOriginY", SeatOriginY);
+            }
+            if (counts != null) { DeliverCount = counts[0]; HuntCount = counts[1]; HuntStageMin = counts[2]; }
+            QebSects.All = All; QebSects.Realms = Realms; QebSects.SeatRows = SeatRows; QebSects.RankRules = RankRules; QebSects.DeliverPool = DeliverPool; QebSects.byId = byId; QebSects.realmById = realmById; QebSects.terrainPrefix = terrainPrefix;
             loaded = true;
         }
 

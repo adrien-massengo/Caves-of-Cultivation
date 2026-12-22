@@ -173,8 +173,5 @@ namespace QudEvolutionBenchmark
         /// <summary>Roll 0..99 for attempt number `counter` of a character with `seed`. The same save always gives the same roll.</summary>
         public static int Roll(long seed, int counter) { return (int)(Mix(unchecked((ulong)seed) ^ Mix((ulong)counter + 0x51ED270BUL)) % 100UL); }
 
-        // ------------------------------------------------------------------ simulation helpers (used by unit tests and calibration)
-        /// <summary>Expected number of rounds for A (offence oa, hit damage da per round) to kill a creature with hp against durability dd.</summary>
-        public static double RoundsToKill(QebCvRules r, double hp, double dmgPerRound, double attackerG, double defenderG) { return hp / Math.Max(1e-9, dmgPerRound * Ratio(r, attackerG, defenderG)); }
     }
 }

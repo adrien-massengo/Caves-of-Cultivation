@@ -76,7 +76,6 @@ namespace QudEvolutionBenchmark
         public static QebCvNpcModel PeekModel() { try { return Model; } catch (Exception) { return null; } }
 
         public static int PendingStage = -1;      // set by the population slot for the one creature it is about to create, consumed by QebCvNpc at creation
-        public static string PendingSect = "";
 
         static ulong Fnv(string s)
         {
@@ -244,7 +243,7 @@ namespace QudEvolutionBenchmark
         }
 
         // ------------------------------------------------------------------ per-turn: spiritual energy
-        sealed class State { public long NextTurn, LastMove, ModeUntil; public int Mode; public string LastCell = ""; public readonly Dictionary<string, long> Backoff = new Dictionary<string, long>(); }
+        sealed class State : QebNpcMind { public long LastMove, ModeUntil; public int Mode; public string LastCell = ""; }
         static readonly QebPerCreature<State> states = new QebPerCreature<State>();
         static State StateOf(GameObject o) { return states.Of(o); }
 
@@ -260,15 +259,6 @@ namespace QudEvolutionBenchmark
         }
 
         // ------------------------------------------------------------------ the combat AI
-        static bool Valid(GameObject actor, GameObject t) { return ValidWhy(actor, t) == null; }
-        /// <summary>null = a valid combat target for this actor; otherwise the first reason it is not (the same tests, in the same order, as always: diagnostics read it).</summary>
-        static string ValidWhy(GameObject actor, GameObject t)
-        {
-            if (t == null) return "no-target"; if (t == actor) return "self"; if (!ApexCombat.Alive(t)) return "target-dead";
-            if (!QebWorld.Hostile(actor, t)) return "not-hostile"; if (QebWorld.Ally(actor, t)) return "ally";
-            var a = actor.CurrentCell; var c = t.CurrentCell; if (a == null || c == null) return "no-cell"; if (a.ParentZone != c.ParentZone) return "other-zone";
-            return actor.HasLOSTo(t) ? null : "no-line-of-sight";
-        }
         static bool Defensive(QebMaTech t) { return t.Cat == 'D' || t.Cat == 'E'; }
         static string Group(QebMaTech t) { return t.Family; }
 
@@ -277,10 +267,8 @@ namespace QudEvolutionBenchmark
         public static int GatedTarget, GatedGap, DensityRolls, DensityKept; public static string LastGate = "";
         static int No(string reason) { if (trace != null) trace.Append(" [").Append(reason).Append(']'); return 0; }
 
-        sealed class Pick { public string BestId, SecondId; public int Best, Second; public Cell BestAim, SecondAim; }
-
         /// <summary>The whole decision for one actor and one target. count: true for the real native call (counters), false for a dry run. why: when not null receives one line per gate and per technique.</summary>
-        static Pick Decide(GameObject actor, GameObject target, bool defensive, bool count, StringBuilder why)
+        static QebNpcChoice Decide(GameObject actor, GameObject target, bool defensive, bool count, StringBuilder why)
         {
             var prevTrace = trace; trace = why;
             try
@@ -290,7 +278,7 @@ namespace QudEvolutionBenchmark
                 if (actor.CurrentCell == null) { if (why != null) why.Append("gate:actor-has-no-cell\n"); return null; }
                 var part = actor.GetPart<QebCvNpc>(); if (part == null || !part.Done) { if (why != null) why.Append("gate:profile-not-initialised\n"); return null; }
                 var cv = actor.GetPart<QebCultivation>(); var mart = QebMa.Peek(actor); if (cv == null || !cv.Started || mart == null) { if (why != null) why.Append("gate:no-cultivation-or-martial-state\n"); return null; }
-                string vw = ValidWhy(actor, target); if (vw != null) { if (count) { Gated++; GatedTarget++; LastGate = "target:" + vw; } if (why != null) why.Append("gate:target-invalid:" + vw + "\n"); return null; }
+                string vw = QebNpcTarget.Why(actor, target); if (vw != null) { if (count) { Gated++; GatedTarget++; LastGate = "target:" + vw; } if (why != null) why.Append("gate:target-invalid:" + vw + "\n"); return null; }
                 var st = StateOf(actor); long now = XRLCore.CurrentTurn; var R = Model.Rules;
                 if (now < st.NextTurn) { if (count) { Gated++; GatedGap++; LastGate = "gap"; } if (why != null) why.Append("gate:ai-gap " + (st.NextTurn - now) + " turn(s) left\n"); return null; }
                 if (count) Offers++;
@@ -298,12 +286,12 @@ namespace QudEvolutionBenchmark
                 int hp = actor.GetHPPercent(); int dist = actor.DistanceTo(target);
                 if (why != null) why.Append("state:hp%=" + hp + " dist=" + dist + " realm=" + cv.Major + " targetRealm=" + QebCv.LikelyMajor(target) + " se=" + Math.Round(cv.SE) + "/" + Math.Round(cv.Capacity()) + " list=" + (defensive ? "defensive" : "offensive") + "\n");
                 var prof = Model.Profile(part.Profile); QebNpcStyle sty; if (prof == null || !Model.Styles.TryGetValue(prof.Style, out sty)) sty = Model.Styles["balanced"];
-                var pk = new Pick();
+                var pk = new QebNpcChoice();
                 for (int i = 0; i < slots.Count && i < R.LoadoutMax; i++)
                 {
                     string id = slots[i]; var t = QebMa.Model.Tech(id); if (t == null) continue;
                     if (why != null) why.Append("tech:" + id + " cat=" + t.Cat + " fam=" + t.Fam.Id);
-                    long until; if (st.Backoff.TryGetValue(id, out until) && now < until) { if (why != null) why.Append(" -> backoff " + (until - now) + " turn(s)\n"); continue; }
+                    long wait = st.Wait(id, now); if (wait > 0) { if (why != null) why.Append(" -> backoff " + wait + " turn(s)\n"); continue; }
                     bool def = Defensive(t);
                     if (t.Cat == 'V') def = false;                                         // movement is judged below: approach goes in the offensive list, retreat in the defensive one
                     if (t.Cat != 'V' && def != defensive) { if (why != null) why.Append(" -> belongs to the other list\n"); continue; }
@@ -311,8 +299,7 @@ namespace QudEvolutionBenchmark
                     Cell aim; int score = Score(actor, target, t, cv, st, hp, dist, defensive, now, sty, out aim);
                     if (why != null) why.Append(" -> score " + score + "\n");
                     if (score <= 0) continue;
-                    if (score > pk.Best) { pk.Second = pk.Best; pk.SecondId = pk.BestId; pk.SecondAim = pk.BestAim; pk.Best = score; pk.BestId = id; pk.BestAim = aim; }
-                    else if (score > pk.Second) { pk.Second = score; pk.SecondId = id; pk.SecondAim = aim; }
+                    pk.Take(id, score, aim);
                 }
                 return pk;
             }
@@ -325,9 +312,7 @@ namespace QudEvolutionBenchmark
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
             try
             {
-                var pk = Decide(actor, E.Target ?? actor.Target, defensive, true, null); if (pk == null) return;
-                if (pk.BestId != null) { E.Add(Cmd + pk.BestId, Math.Max(1, Math.Min(5, pk.Best / 20)), null, false, false, E.Target ?? actor.Target, pk.BestAim); Proposed++; }
-                if (pk.SecondId != null) { E.Add(Cmd + pk.SecondId, Math.Max(1, Math.Min(3, pk.Second / 30)), null, false, false, E.Target ?? actor.Target, pk.SecondAim); Proposed++; }
+                var target = E.Target ?? actor.Target; var pk = Decide(actor, target, defensive, true, null); if (pk != null) pk.Offer(E, Cmd, target, ref Proposed);
             }
             catch (Exception ex) { MetricsManager.LogWarning("QebCvNpcWorld.Offer: " + ex); }
             finally { OfferTicks += System.Diagnostics.Stopwatch.GetTimestamp() - t0; OfferCalls++; }
@@ -478,23 +463,23 @@ namespace QudEvolutionBenchmark
                 string id = command.Substring(Cmd.Length); var t = QebMa.Model.Tech(id); var st = StateOf(actor); long now = XRLCore.CurrentTurn;
                 if (t == null || now < st.NextTurn) { Refusals++; return false; }
                 var mart = QebMa.Peek(actor); if (mart == null || !mart.Equipped(id)) { Refusals++; return false; }     // fixed validated loadout only
-                if (t.Cat != 'D' && t.Cat != 'E' || t.Fam.Id == "slip") { if (!Valid(actor, target)) { Refusals++; return false; } }
+                if (t.Cat != 'D' && t.Cat != 'E' || t.Fam.Id == "slip") { if (!QebNpcTarget.Valid(actor, target)) { Refusals++; return false; } }
                 bool needsAim = t.Fam.Rng > 0 && t.Fam.Id != "slip";
                 if (needsAim && (aimCell == null || aimCell.ParentZone != actor.CurrentCell.ParentZone)) { Refusals++; return false; }
                 if (needsAim && (t.Fam.Id == "burst" || t.Fam.Id == "descent" || t.Fam.Id == "arc" || t.Fam.Id == "pierce"))
                 {
                     // the area is revalidated at the moment of commitment (v0.9.3 recovery): the offer was made earlier in the same decision; a creature that is not an enemy must still be outside it
                     var rp = QebMa.Plan(actor, t, aimCell);
-                    if (rp.Refusal != null || rp.Shape != null && Spares(actor, rp.Shape) || (t.Fam.Id == "burst" || t.Fam.Id == "descent") && rp.Shape != null && rp.Shape.Cells.Contains(actor.CurrentCell)) { Refusals++; LastRefusal = actor.Blueprint + ":" + id + ":revalidation"; st.Backoff[id] = now + 3; return false; }
+                    if (rp.Refusal != null || rp.Shape != null && Spares(actor, rp.Shape) || (t.Fam.Id == "burst" || t.Fam.Id == "descent") && rp.Shape != null && rp.Shape.Cells.Contains(actor.CurrentCell)) { Refusals++; LastRefusal = actor.Blueprint + ":" + id + ":revalidation"; st.Refused(id, now); return false; }
                 }
                 bool visible = false; try { visible = actor.IsVisible(); } catch (Exception) { }
                 bool committed = QebMa.Execute(actor, id, needsAim ? aimCell : null, false);
-                if (!committed) { Refusals++; LastRefusal = actor.Blueprint + ":" + id; st.Backoff[id] = now + 3; return false; }
+                if (!committed) { Refusals++; LastRefusal = actor.Blueprint + ":" + id; st.Refused(id, now); return false; }
                 try
                 {
                     st.NextTurn = now + Model.Rules.AiGap; Casts++; LastCast = actor.Blueprint + ":" + id; LastCastActor = actor.ID;
                     if (t.Cat == 'V' || t.Fam.Id == "slip") { st.LastMove = now; st.Mode = t.Fam.Id == "slip" || actor.GetHPPercent() < Model.Rules.RetreatHp ? 2 : 1; st.ModeUntil = now + 12; }
-                    if (visible) { string who = actor.t(); who = who.Length > 0 ? char.ToUpperInvariant(who[0]) + who.Substring(1) : who; XRL.Messages.MessageQueue.AddPlayerMessage(who + " uses " + t.Name + "."); }
+                    if (visible) XRL.Messages.MessageQueue.AddPlayerMessage(QebNpcTarget.Who(actor) + " uses " + t.Name + ".");
                 }
                 catch (Exception ex) { PostCommitFaults++; MetricsManager.LogWarning("QebCvNpcWorld.Execute (after commit, ignored): " + ex); }
                 return true;

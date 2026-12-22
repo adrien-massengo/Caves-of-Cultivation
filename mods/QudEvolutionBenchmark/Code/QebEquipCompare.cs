@@ -83,7 +83,7 @@ namespace QudEvolutionBenchmark
     {
         sealed class Handler : IEventHandler
         {
-            public bool HandleEvent(OwnerGetShortDescriptionEvent E) { QebEquipCompare.OnDescribe(E); return true; }
+            public bool HandleEvent(OwnerGetShortDescriptionEvent E) { QebEquipCompare.OnDescribe(E); Latch.Good(QebLatch.Event); return true; }
         }
 
         sealed class Profile
@@ -105,7 +105,8 @@ namespace QudEvolutionBenchmark
         static readonly int[] BonusPriority = { 20, 30, 31, 32, 33, 40, 41, 42, 43, 44, 45, 25, 50, 46 };
         static readonly string[] Bands = { "Very High", "High", "Medium", "Low", "Very Low" };
         static readonly Handler handler = new Handler();
-        static bool faulted, startLogged;
+        internal static readonly QebLatch Latch = new QebLatch("the equipment comparison");
+        static bool startLogged;
 
         // Diagnostics (read by the test controller by reflection; never saved).
         public static int Computations, BlocksAppended, TagsApplied, TagsRestored, TaggedNow;
@@ -116,22 +117,15 @@ namespace QudEvolutionBenchmark
         public static void Init()
         {
             Computations = 0; BlocksAppended = 0; TagsApplied = 0; TagsRestored = 0; TaggedNow = 0;
-            LastTag = ""; LastBlock = ""; LastDecision = ""; UiPolls = 0; UiFlags = 0; UiRows = 0; UiItems = 0; faulted = false;
-            QebPlayerHook.Add(handler, OwnerGetShortDescriptionEvent.ID, Wanted);
+            LastTag = ""; LastBlock = ""; LastDecision = ""; UiPolls = 0; UiFlags = 0; UiRows = 0; UiItems = 0;
+            QebPlayerHook.Add(handler, OwnerGetShortDescriptionEvent.ID, Wanted, Latch);
             QebEquipCompareUi.Boot();
             if (!startLogged) { startLogged = true; MetricsManager.LogInfo("QEB equipment comparison: ready (option " + QebPresentationOptions.EquipmentComparison + ")."); }
         }
 
-        // Option on, Bright Qud's own comparison not active, no error this session.
-        public static bool Active { get { return !faulted && QebPresentationOptions.EquipmentComparisonOn && !QebCompat.StepAsideEquipmentComparison; } }
-        static bool Wanted() { return !faulted && QebPresentationOptions.EquipmentComparisonOn; }
-
-        internal static void Fault(string where, Exception x)
-        {
-            if (faulted) return;
-            faulted = true;
-            MetricsManager.LogWarning("QEB equipment comparison: disabled for this session after an error in " + where + ": " + x);
-        }
+        // Option on, Bright Qud's own comparison not active, not switched off by errors.
+        public static bool Active { get { return !Latch.Off && QebPresentationOptions.EquipmentComparisonOn && !QebCompat.StepAsideEquipmentComparison; } }
+        static bool Wanted() { return QebPresentationOptions.EquipmentComparisonOn; }
 
         // ---------------------------------------------------------------- comparison
 
@@ -584,7 +578,7 @@ namespace QudEvolutionBenchmark
 
         static void OnDescribe(OwnerGetShortDescriptionEvent E)
         {
-            if (faulted || E == null) return;
+            if (Latch.Off || E == null) return;
             try
             {
                 if (!Active) return;
@@ -598,7 +592,7 @@ namespace QudEvolutionBenchmark
                 BlocksAppended++;
                 LastBlock = text;
             }
-            catch (Exception x) { Fault("description", x); }
+            catch (Exception x) { Latch.Hit(x, QebLatch.Event); }
         }
 
         // TEST ONLY diagnostics (called by the test controller by reflection, on the game thread).

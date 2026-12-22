@@ -72,44 +72,11 @@ namespace QudEvolutionBenchmark
         }
 
         // Numbers: a stage-indexed int (QebMechParams.At), else a prose value's leading integer, else def.
-        public static int Num(QebMechContext c, QebMechAtom a, string key, int def)
-        {
-            const int none = int.MinValue + 7;
-            int v = c.Int(a, key, none); if (v != none) return v;
-            var p = (a ?? c.Atom ?? c.Tech.Atoms[0]).Params; return p.Lead(key, def);
-        }
+        public static int Num(QebMechContext c, QebMechAtom a, string key, int def) { return QebParam.Num(c, a, key, def, QebRow.Never, QebProse.Lead); }
         public static int Num(QebMechContext c, QebMechAtom a, string k1, string k2, int def) { return Num(c, a, k1, Num(c, a, k2, def)); }
         public static int Clamp(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
-        // A percent read from an int ("50"), a fraction ("0.35"), or a stage array of either ("0.3,0.35,0.4,0.5").
-        public static int Pct(QebMechContext c, QebMechAtom a, string key, int def)
-        {
-            var p = (a ?? c.Atom ?? c.Tech.Atoms[0]).Params; string s = p.Str(key); if (s == null) return def;
-            int i = c.Int(a, key, int.MinValue); if (i != int.MinValue) return i;
-            int[] v = Fractions(s); if (v == null) return p.Lead(key, def);
-            return v[Clamp(StageIndex(p, v.Length, c.Stage), 0, v.Length - 1)];
-        }
-        static readonly Dictionary<string, int[]> fractions = new Dictionary<string, int[]>(StringComparer.Ordinal);
-        static int[] Fractions(string s)
-        {
-            int[] r; if (fractions.TryGetValue(s, out r)) return r;
-            var parts = s.Split(','); r = new int[parts.Length];
-            for (int i = 0; i < parts.Length; i++)
-            {
-                double d; if (!double.TryParse(parts[i].Trim(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out d)) { r = null; break; }
-                r[i] = (int)Math.Round(d <= 1.0 && d >= 0 && parts[i].IndexOf('.') >= 0 ? d * 100 : d);
-            }
-            if (fractions.Count < 512) fractions[s] = r;
-            return r;
-        }
-        // Stage index for an array of n entries: the technique's stages/tiers array when it has n entries, else the
-        // QebMechParams.At length convention (6: 0..5, 5: 1..5, 4: 2..5, 3: 3..5).
-        public static int StageIndex(QebMechParams p, int n, int stage)
-        {
-            int[] st = p.Ints("stages") ?? (p.Parent == null ? null : p.Parent.Ints("stages"));
-            if (st == null || st.Length != n) st = p.Ints("tiers") ?? (p.Parent == null ? null : p.Parent.Ints("tiers"));
-            if (st != null && st.Length == n) { int pick = 0; for (int i = 0; i < n; i++) if (st[i] <= stage) pick = i; return pick; }
-            return n >= 6 ? stage : n == 5 ? stage - 1 : n == 4 ? stage - 2 : n == 3 ? stage - 3 : n == 2 ? stage - 4 : 0;
-        }
+        public static int Pct(QebMechContext c, QebMechAtom a, string key, int def) { return QebParam.Pct(c, a, key, def, QebRow.Never); }
+        public static int StageIndex(QebMechParams p, int n, int stage) { return p.StageIndex(n, stage, 4); }
         // Damage range: low/high params, else a "damage" pair or stage list of pairs ("12,18", "20,28|28,38|38,52",
         // "22-32|30-42"), else the defaults. Values are catalog values (callers pass them through c.Roll / c.Scale).
         public static void Range(QebMechContext c, QebMechAtom a, string key, int dlo, int dhi, out int lo, out int hi)
@@ -823,17 +790,15 @@ namespace XRL.World.Effects
 
         // ---------------- seeded hatch queue (8 slots, drained at the end of the player turn) ----------------
         struct Hatch { public GameObject Caster; public string Source; public Cell Cell; public int Stage, Rank; public long Turn; }
-        static readonly Hatch[] hatches = new Hatch[8]; static int hatchCount; static bool hatchHooked; static XRLGame hatchGame;
-        static readonly Action<XRLCore> hatchDrain = DrainHatches;
+        static readonly Hatch[] hatches = new Hatch[8]; static int hatchCount; static XRLGame hatchGame;
         static void QueueHatch(GameObject caster, string source, Cell cell, int stage, int rank)
         {
             if (hatchGame != The.Game) { ResetPending(); hatchGame = The.Game; }
             if (hatchCount >= hatches.Length) return;
-            if (!hatchHooked) { hatchHooked = true; XRLCore.RegisterOnEndPlayerTurnCallback(hatchDrain); }
             hatches[hatchCount++] = new Hatch { Caster = caster, Source = source, Cell = cell, Stage = stage, Rank = rank, Turn = XRLCore.CurrentTurn };
         }
         public static void ResetPending() { for (int i = 0; i < hatches.Length; i++) hatches[i] = default(Hatch); hatchCount = 0; }
-        static void DrainHatches(XRLCore core)
+        internal static void DrainHatches(XRLCore core)
         {
             if (hatchCount == 0) return;
             if (hatchGame != The.Game) { ResetPending(); return; }
@@ -908,14 +873,6 @@ namespace XRL.World.Effects
             var fx = obj.Effects;
             for (int i = 0, n = fx.Count; i < n; i++) { var m = fx[i] as QebNamedMark; if (m != null && m != this && m.Name == Name && m.CasterID == CasterID) return false; }
             return true;
-        }
-        // Public reader API (other M4 groups: counterfeit/excise, judge, ledger readers): the largest bonus percent of a
-        // mark of `name` (null = any name) that `caster` holds on `target`; 0 when none.
-        public static int BonusPct(GameObject caster, GameObject target, string name = null)
-        {
-            if (caster == null || target == null) return 0; var fx = target.Effects; string cid = caster.ID; int best = 0;
-            for (int i = 0, n = fx.Count; i < n; i++) { var m = fx[i] as QebNamedMark; if (m != null && m.Duration > 0 && m.CasterID == cid && (name == null || m.Name == name) && m.Bonus > best) best = m.Bonus; }
-            return best;
         }
         public static bool Has(GameObject caster, GameObject target, string name = null)
         {

@@ -46,36 +46,16 @@ namespace QudEvolutionBenchmark
         public static bool Law(QebMechContext c) { return c.Phase == QebMechPhase.DomainBeat || c.Phase == QebMechPhase.UltimateFront; }
         // Refuse only as an explicit resolver cast; riders and law phases affect nobody instead.
         public static int Fail(QebMechContext c, string why) { if (c.AtomIndex == 0 && c.Phase == QebMechPhase.Cast) { c.Reason = c.Reason ?? why; return -1; } return 0; }
-        public static string Text(QebMechContext c, QebMechAtom a, string key)
-        {
-            var s = (a ?? c.Atom ?? c.Tech.Atoms[0]).Params.Str(key);
-            if (s == null && a != null && a.Index > 0) s = c.Tech.Params.Str(key);
-            return s;
-        }
+        public static string Text(QebMechContext c, QebMechAtom a, string key) { return QebParam.Src(c, a, key, QebRow.Rider).Params.Str(key); }
         public static bool Mode(QebMechContext c, QebMechAtom a, string word)
         {
             var m = (a ?? c.Atom ?? c.Tech.Atoms[0]).Params.Str("mode");
             return m != null && (m == word || QebMx.ListHas(m, word));
         }
-        // An integer: the atom's own key (stage-indexed or prose linear form), then the technique root's (riders), else def.
-        // QebMechRead.Num convention: stage-indexed lists, "<x>_by_rank" lists by effective rank, prose linear forms.
-        public static int Num(QebMechContext c, QebMechAtom a, string key, int def)
-        {
-            var at = a.Params.Has(key) ? a : a.Index > 0 && c.Tech.Params.Has(key) ? c.Tech.Atoms[0] : null;
-            return at == null ? def : QebMechRead.Num(c, at, key, def);
-        }
-        public static int First(QebMechContext c, QebMechAtom a, string[] keys, int def)
-        {
-            for (int i = 0; i < keys.Length; i++) { int v = Num(c, a, keys[i], int.MinValue); if (v != int.MinValue) return v; }
-            return def;
-        }
-        // A percent from "50", "0.35" or a stage list of either; the root's key for riders.
-        public static int Pct(QebMechContext c, QebMechAtom a, string key, int def)
-        {
-            if (a.Params.Has(key)) return QebMx.Pct(c, a, key, def);
-            if (a.Index > 0 && c.Tech.Params.Has(key)) return QebMx.Pct(c, c.Tech.Atoms[0], key, def);
-            return def;
-        }
+        // The atom's own key, then the technique's row for riders; linear prose.
+        public static int Num(QebMechContext c, QebMechAtom a, string key, int def) { return QebParam.Num(c, a, key, def, QebRow.Rider, QebProse.Linear); }
+        public static int First(QebMechContext c, QebMechAtom a, string[] keys, int def) { return QebParam.First(c, a, keys, def, QebRow.Rider); }
+        public static int Pct(QebMechContext c, QebMechAtom a, string key, int def) { return QebParam.Pct(c, a, key, def, QebRow.Rider); }
         // First "a-b" (or "a,b") integer pair inside prose ("70-96 Physical", "150-200 Holy + 15 ..."). Allocation-free.
         public static bool ProsePair(string s, out int lo, out int hi)
         {
@@ -154,10 +134,9 @@ namespace QudEvolutionBenchmark
                 for (int dx = -r; dx <= r; dx++)
                 {
                     var cell = ApexGeo.At(z, from.X + dx, from.Y + dy); if (cell == null) continue;
-                    var objs = cell.Objects;
-                    for (int i = 0, n = objs.Count; i < n; i++)
+                    foreach (var o in ApexCombat.Creatures(cell, actor))
                     {
-                        var o = objs[i]; if (o == actor || o == except || o.Brain == null || !ApexCombat.Alive(o)) continue;
+                        if (o == except) continue;
                         if (hostileOnly ? !QebWorld.Hostile(actor, o) : QebWorld.Ally(actor, o)) continue;
                         if (QebWorld.Protected(o, false)) continue;
                         int d = Math.Max(Math.Abs(dx), Math.Abs(dy)); if (d < bd) { bd = d; best = o; }
@@ -668,8 +647,7 @@ namespace QudEvolutionBenchmark
                 {
                     var cell = ApexGeo.At(z, o.X + dx, o.Y + dy); if (cell == null || cell == o) continue;
                     if (player ? !cell.IsVisible() : !ApexGeo.Clear(o, cell)) continue;
-                    var objs = cell.Objects;
-                    for (int i = 0, n = objs.Count; i < n && severed.Count < cap; i++) { var h = objs[i]; if (h.Brain != null && h != c.Actor && ApexCombat.Alive(h) && !severed.Contains(h)) severed.Add(h); }
+                    foreach (var h in ApexCombat.Creatures(cell, c.Actor)) if (severed.Count < cap && !severed.Contains(h)) severed.Add(h);
                 }
         }
 

@@ -60,7 +60,6 @@ namespace QudEvolutionBenchmark
         // its listeners throws; integration review). Remove-then-add keeps a single registration across re-inits.
         static readonly Action<XRLCore> scanTurn = c => ScanActiveZone();
         static readonly Action<XRLCore, ScreenBuffer> afterRender = AfterRender;
-        static bool renderHooked;
         static Dictionary<string, Rec> recs;
         static Dictionary<string, string> unknown;
         // v0.6.5: place records (world-map terrain objects), matched by the nearest ancestor blueprint; null entries cache a miss.
@@ -74,6 +73,7 @@ namespace QudEvolutionBenchmark
         // Test-only override: -1 = read the option, 0 = force off, 1 = force on (engine probe; never set by the mod).
         public static int ForceItems = -1, ForceCreatures = -1, ForceGeoNames = -1, ForceGeoDescriptions = -1;
 
+        static readonly QebLatch latch = new QebLatch("the Xuanhuan names");
         [ModSensitiveCacheInit]
         public static void Init()
         {
@@ -83,7 +83,7 @@ namespace QudEvolutionBenchmark
                 Load();
                 XRLCore.RemoveOnBeginPlayerTurnCallback(scanTurn);
                 XRLCore.RegisterOnBeginPlayerTurnCallback(scanTurn);
-                if (!renderHooked) { XRLCore.RegisterAfterRenderCallback(afterRender); renderHooked = true; }
+                QebFrame.Add("names", afterRender, false, latch);
             }
             catch (Exception x) { recs = null; LoadState = "inert: " + x.Message; MetricsManager.LogWarning("QEB names: " + LoadState); }
         }
@@ -92,9 +92,7 @@ namespace QudEvolutionBenchmark
         {
             var files = DataManager.GetXMLFilesWithRoot("qebNames");
             if (files.Count == 0) { LoadState = "inert: no qebNames data"; return; }
-            var doc = new XmlDocument();
-            doc.Load(files[0].Path);
-            if (doc.DocumentElement.GetAttribute("SchemaVersion") != "1") { LoadState = "inert: unknown schema"; return; }
+            var doc = QebXml.Read(files[0].Path, "1");
             var map = new Dictionary<string, Rec>(2048);
             var unk = new Dictionary<string, string>();
             int items = 0, creatures = 0;
@@ -134,9 +132,7 @@ namespace QudEvolutionBenchmark
             {
                 var files = DataManager.GetXMLFilesWithRoot("qebPlaces");
                 if (files.Count == 0) return;
-                var doc = new XmlDocument();
-                doc.Load(files[0].Path);
-                if (doc.DocumentElement.GetAttribute("SchemaVersion") != "1") return;
+                var doc = QebXml.Read(files[0].Path, "1");
                 var map = new Dictionary<string, Rec>(64);
                 foreach (XmlNode n in doc.DocumentElement.ChildNodes)
                 {
@@ -318,7 +314,6 @@ namespace QudEvolutionBenchmark
         }
 
         // ---------------- registration ----------------
-        public static bool HasRecord(string blueprint) { return recs != null && blueprint != null && recs.ContainsKey(blueprint); }
 
         public static Rec RecordFor(string blueprint)
         {

@@ -51,9 +51,8 @@ namespace QudEvolutionBenchmark
                 {
                     try
                     {
-                        var files = DataManager.GetXMLFilesWithRoot("qebMartial");
-                        if (files.Count != 1) throw new InvalidOperationException("Exactly one qebMartial file required, found " + files.Count);
-                        var doc = new XmlDocument(); doc.Load(files[0].Path); model = QebMaModel.Parse(doc);
+                        var doc = QebXml.Load("qebMartial"); var root = doc.DocumentElement; QebXml.Check(root, "grade"); QebXml.Check(root, "mastery"); QebXml.Check(root, "element");
+                        QebXml.Check(root, "family", "Id", "Cat"); QebXml.Check(root, "tech", "Id", "Cat"); model = QebMaModel.Parse(doc);
                     }
                     catch (Exception x) { loadError = x.Message; MetricsManager.LogError("QebMa.Load: " + x); throw; }
                 }
@@ -213,15 +212,14 @@ namespace QudEvolutionBenchmark
             {
                 var c = actor.CurrentCell; var z = c == null ? null : c.ParentZone; if (z == null) return false;
                 var sh = new ApexShape(z, 400); ApexGeo.Disk(sh, c, 10, ApexShape.Main);
-                foreach (var cell in sh.Cells) { var objs = cell.Objects; for (int i = 0, n = objs.Count; i < n; i++) { var x = objs[i]; if (x != actor && x.Brain != null && ApexCombat.Alive(x) && QebWorld.Hostile(actor, x) && !QebWorld.Ally(actor, x) && ApexCombat.Seen(actor, x)) return true; } }
+                foreach (var cell in sh.Cells) foreach (var x in ApexCombat.Creatures(cell, actor)) if (QebWorld.Hostile(actor, x) && !QebWorld.Ally(actor, x) && ApexCombat.Seen(actor, x)) return true;
             }
             catch (Exception) { }
             return false;
         }
         static GameObject Foe(GameObject actor, Cell c)
         {
-            if (c == null) return null; var objs = c.Objects;
-            for (int i = 0, n = objs.Count; i < n; i++) { var x = objs[i]; if (x != actor && x.Brain != null && ApexCombat.Alive(x) && QebWorld.Hostile(actor, x) && !QebWorld.Ally(actor, x) && !x.IsImportant() && ApexCombat.Seen(actor, x)) return x; }
+            foreach (var x in ApexCombat.Creatures(c, actor)) if (QebWorld.Hostile(actor, x) && !QebWorld.Ally(actor, x) && !x.IsImportant() && ApexCombat.Seen(actor, x)) return x;
             return null;
         }
         static Cell SlipDest(GameObject actor, int range)
@@ -281,7 +279,7 @@ namespace QudEvolutionBenchmark
             int before = M.MasteryStage(t.Grade, mart.Points(t.Id));
             mart.SetPoints(t.Id, mart.Points(t.Id) + pts); mart.SetAward(t.Id, now);
             int after = M.MasteryStage(t.Grade, mart.Points(t.Id));
-            if (after > before && actor.IsPlayer()) { XRL.Messages.MessageQueue.AddPlayerMessage("{{Y|Your mastery of " + t.Name + " deepens: " + M.Mastery[after].Name + ".}}"); try { actor.ParticleText("{{Y|" + M.Mastery[after].Name + "}}", 'Y'); } catch (Exception) { } }
+            if (after > before && actor.IsPlayer()) { XRL.Messages.MessageQueue.AddPlayerMessage("{{Y|Your mastery of " + t.Name + " deepens: " + M.Mastery[after].Name + ".}}"); QebSafeFx.Float(actor, M.Mastery[after].Name, 'Y'); }
         }
 
         static string Label(QebMaTech t) { return t.Name; }

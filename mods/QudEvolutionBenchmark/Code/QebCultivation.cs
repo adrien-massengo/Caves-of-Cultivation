@@ -49,9 +49,8 @@ namespace QudEvolutionBenchmark
         {
             try
             {
-                var files = DataManager.GetXMLFilesWithRoot("qebCultivation");
-                if (files.Count != 1) throw new InvalidOperationException("Exactly one qebCultivation file required, found " + files.Count);
-                var doc = new XmlDocument(); doc.Load(files[0].Path);
+                var doc = QebXml.Load("qebCultivation"); QebXml.Check(doc.DocumentElement, "scripture", "Id", "Spec", "Element");
+                foreach (var r in new[] { "realm", "talent", "grade", "spec", "element", "prop", "mastery", "origin" }) QebXml.Check(doc.DocumentElement, r);
                 model = QebCvModel.Parse(doc);
             }
             catch (Exception x)
@@ -421,7 +420,7 @@ namespace XRL.World.Parts
             {
                 LastMastery = now;
                 QebCv.Say("{{Y|Your mastery of " + sc.Name + " deepens: " + M.Mastery[now].Name + ".}}");
-                try { ParentObject.ParticleText("{{Y|" + M.Mastery[now].Name + "}}", 'Y'); } catch (Exception) { }
+                QebSafeFx.Float(ParentObject, M.Mastery[now].Name, 'Y');
             }
         }
 
@@ -471,7 +470,7 @@ namespace XRL.World.Parts
             try
             {
                 QebCv.Say(ok ? "{{Y|You break through to " + StageName + "!}}" : "{{r|Your breakthrough fails and the Qi rebounds.}}");
-                ParentObject.ParticleText(ok ? "{{Y|Breakthrough}}" : "{{r|Rebound}}", ok ? 'Y' : 'r');
+                QebSafeFx.Float(ParentObject, ok ? "Breakthrough" : "Rebound", ok ? 'Y' : 'r');
                 if (ok && major)
                 {
                     try { JournalAPI.AddAccomplishment("You broke through to the " + StageName + " stage of cultivation.", null, null, null, "general", MuralCategory.Generic, MuralWeight.Low, null, -1L, true); } catch (Exception) { }
@@ -683,7 +682,7 @@ namespace XRL.World.Parts
             {
                 SetStudy(id, 0);
                 QebCv.Say("{{Y|You have comprehended " + s.Name + ".}}");
-                try { ParentObject.ParticleText("{{Y|Comprehended}}", 'Y'); } catch (Exception) { }
+                QebSafeFx.Float(ParentObject, "Comprehended", 'Y');
                 if (ParentObject.IsPlayer() && Popup.ShowYesNo("You have learned {{W|" + s.Name + "}} (" + M.Grades[s.Grade].Name + ").\n\nTake it up as your scripture now?\nYour accumulated Progress is kept; your spiritual energy is limited to what it can hold; it needs " + R.SettleTurns + " turns of cultivation to settle. Your current scripture's mastery is kept and you may change back.") == DialogResult.Yes)
                 { string t; if (Activate(id, false, out t, true)) QebCv.Say("{{Y|" + t + "}}"); else QebCv.Say("{{y|" + t + "}}"); }   // the study action is still the current action while it completes
             }

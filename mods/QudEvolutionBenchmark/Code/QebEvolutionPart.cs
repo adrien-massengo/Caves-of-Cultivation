@@ -12,19 +12,18 @@ namespace QudEvolutionBenchmark {
  public sealed class XElement {
   readonly XmlElement node;
   XElement(XmlElement node) {this.node=node;}
-  public static XElement Load(string path) {var doc=new XmlDocument();doc.Load(path);return new XElement(doc.DocumentElement);}
+  public static XElement Of(XmlDocument doc) {return new XElement(doc.DocumentElement);}
   public string Attribute(string name) {return node.GetAttribute(name);}
+  public int Int(string name) {return QebXml.Int(node,name);}
   public IEnumerable<XElement> Elements(string name) {foreach(XmlNode child in node.ChildNodes)if(child is XmlElement element && element.Name==name)yield return new XElement(element);}
   public XElement Element(string name) {return Elements(name).Single();}
   public override string ToString() {return node.OuterXml;}
  }
  public static class Catalog {
-  static XElement root;
-  public static XElement Root { get { if(root==null) {
-   var files=DataManager.GetXMLFilesWithRoot("qebEvolution");
-   if(files.Count!=1) throw new InvalidOperationException("Exactly one QEB catalog required.");
+  static volatile XElement root;
+  public static XElement Root { get { if(root==null) lock(QebXml.Gate) { if(root!=null) return root;
    // v0.5.4: publish the root only after it validated (a failed load never leaves a half-loaded catalog behind).
-   var loaded=XElement.Load(files[0].Path); string schema=(string)loaded.Attribute("SchemaVersion"); if(schema!="3"&&schema!="2") throw new InvalidOperationException("Unknown QEB catalog version "+schema+".");
+   var loaded=XElement.Of(QebXml.Evolution); string schema=(string)loaded.Attribute("SchemaVersion"); if(schema!="3"&&schema!="2") throw new InvalidOperationException("Unknown QEB catalog version "+schema+".");
    Validate(loaded);root=loaded;
   } return root; } }
   // v0.5.0: the catalog root may declare StarterCount (default 14, the historical
@@ -62,8 +61,8 @@ namespace QudEvolutionBenchmark {
    }
    // A ranked form offers at most Continue + Holy + Demonic.
    foreach(var kv in from)if(kv.Value.Count>3&&N(byId[kv.Key],"Rank")>0)throw new InvalidOperationException("Too many QEB successors.");
-   forms=byId;edgesInto=into;edgesFrom=from;starterCount=declared;
-   mutations=new Dictionary<string,XElement>();foreach(var m in root.Element("mutations").Elements("mutation"))mutations[S(m,"Id")]=m;
+   var organs=new Dictionary<string,XElement>();foreach(var m in root.Element("mutations").Elements("mutation"))organs[S(m,"Id")]=m;
+   forms=byId;edgesInto=into;edgesFrom=from;starterCount=declared;mutations=organs;
    // v0.5.4: the permanent attribute progression table and every edge's plan are validated with the graph.
    Progression.Load(root,byId,edges);
   }
@@ -72,7 +71,7 @@ namespace QudEvolutionBenchmark {
   public static string Alignment(XElement f){string a=S(f,"Alignment");return a==""?"Primary":a;}
   public static string Ancestry(XElement f){string a=S(f,"Ancestry");return a!=""?a:S(f,"Path");}
   public static string S(XElement e,string k) {return (string)e.Attribute(k)??"";}
-  public static int N(XElement e,string k) {return int.Parse(S(e,k));}
+  public static int N(XElement e,string k) {return e.Int(k);}
   public static XElement Form(string id) {var r=Root;XElement f;if(id==null||!forms.TryGetValue(id,out f))throw new InvalidOperationException("Unknown QEB form "+id);return f;}
   public static bool HasForm(string id) {var r=Root;return id!=null&&forms.ContainsKey(id);}
   public static XElement Mutation(string id) {var r=Root;XElement m;if(id==null||!mutations.TryGetValue(id,out m))throw new InvalidOperationException("Unknown QEB mutation "+id);return m;}
@@ -445,6 +444,17 @@ namespace XRL.World.Parts {
    p.UseEnergy(1000);
    return "";
   }
+  // Organs the owner may train: the current form's catalog organs plus an attuned heritage organ.
+  internal List<string> OwnedOrganIds() {
+   var ids=Catalog.Form(FormId).Elements("mutation").Select(x=>Catalog.S(x,"Id")).Distinct().ToList();
+   string heritage=HeritageOrgan();
+   if(heritage!=null&&ParentObject.GetPart<Mutations>()?.GetMutationByName(Catalog.S(Catalog.Mutation(heritage),"Class"))!=null)ids.Add(heritage);
+   return ids;
+  }
+  static int AttributeDelta(XElement old,XElement stat) {
+   return Catalog.N(stat,"Value")-Catalog.N(old.Elements("stat").Single(s=>Catalog.S(s,"Name")==Catalog.S(stat,"Name")),"Value");
+  }
+  static int HealthDelta(XElement old,XElement target) {return Catalog.N(target,"HP")-Catalog.N(old,"HP");}
   void Train() {
    int level=ParentObject.Stat("Level");
    if(!TrainingContext()) {Popup.Show("Training requires your living original form in a healthy evolution state.");return;}

@@ -70,8 +70,7 @@ namespace QudEvolutionBenchmark
         }
         public static GameObject CreatureOn(GameObject actor, Cell cell)
         {
-            if (cell == null) return null; var objs = cell.Objects;
-            for (int i = 0, n = objs.Count; i < n; i++) { var o = objs[i]; if (o != actor && o.Brain != null && ApexCombat.Alive(o)) return o; }
+            foreach (var o in ApexCombat.Creatures(cell, actor)) return o;
             return null;
         }
         // Destination refusal text for a mover, or null. Pure.

@@ -195,13 +195,6 @@ namespace QudEvolutionBenchmark
             if (c.Actor == null || c.Phase != QebMechPhase.Passive) return 0;   // innate only (JSON: brood folds through zone changes)
             return Pulse(c, "carry", 0) != null ? 1 : 0;
         }
-        // Public reader: true when `cell` lies in a settled Comb of `owner`.
-        public static bool InComb(GameObject owner, Cell cell)
-        {
-            if (owner == null || cell == null) return false; var fx = owner.Effects;
-            for (int i = 0, n = fx.Count; i < n; i++) { var p = fx[i] as QebHivePulse; if (p != null && p.Role == "comb" && p.Settled(cell)) return true; }
-            return false;
-        }
 
         // ---------------- hive.converge ----------------
         static readonly List<GameObject> droneA = new List<GameObject>(24), droneB = new List<GameObject>(24), targets = new List<GameObject>(48);
@@ -988,7 +981,6 @@ namespace XRL.World.Effects
             return e.Count - before;
         }
         public static int Close(GameObject o) { var e = Find<QebBores>(o, null); if (e == null) return 0; int n = e.Count; o.RemoveEffect(e); return n; }
-        public static int Of(GameObject o) { var e = Find<QebBores>(o, null); return e == null ? 0 : e.Count; }
         public override int GetEffectType() { return TYPE_GENERAL; }
         public override string GetDetails() { return Count + " open Bore" + (Count == 1 ? "" : "s") + ": +" + Count + " bite on natural hits, +" + 4 * Count + "% damage taken."; }
         public override bool WantEvent(int ID, int cascade) { return ID == BeforeTookDamageEvent.ID || base.WantEvent(ID, cascade); }
@@ -1180,8 +1172,7 @@ namespace XRL.World.Effects
                 int e2 = 2 * err; if (e2 >= dy) { err += dy; x += sx; } if (e2 <= dx) { err += dx; y += sy; }
                 if (x == x1 && y == y1) break;
                 var cell = ApexGeo.At(z, x, y); if (cell == null) break;
-                var objs = cell.Objects;
-                for (int i = 0, n = objs.Count; i < n && into.Count < cap; i++) { var h = objs[i]; if (h != owner && h.Brain != null && ApexCombat.Alive(h) && !into.Contains(h)) into.Add(h); }
+                foreach (var h in ApexCombat.Creatures(cell, owner)) if (into.Count < cap && !into.Contains(h)) into.Add(h);
             }
         }
         static readonly List<GameObject> caught = new List<GameObject>(24);
@@ -1222,8 +1213,7 @@ namespace XRL.World.Effects
                         for (int dx = -1; dx <= 1; dx++)
                         {
                             var cell = ApexGeo.At(z, nx[i] + dx, ny[i] + dy); if (cell == null) continue;
-                            var objs = cell.Objects;
-                            for (int j = 0, m = objs.Count; j < m && caught.Count < 24; j++) { var h = objs[j]; if (h != o && h.Brain != null && ApexCombat.Alive(h) && !caught.Contains(h)) caught.Add(h); }
+                            foreach (var h in ApexCombat.Creatures(cell, o)) if (caught.Count < 24 && !caught.Contains(h)) caught.Add(h);
                         }
                 for (int i = 0; i < caught.Count; i++)
                 {

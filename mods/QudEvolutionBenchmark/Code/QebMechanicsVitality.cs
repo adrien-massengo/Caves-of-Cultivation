@@ -216,8 +216,7 @@ namespace QudEvolutionBenchmark
                     for (int dx = -r; dx <= r; dx++)
                     {
                         var cell = ApexGeo.At(o.ParentZone, o.X + dx, o.Y + dy); if (cell == null) continue;
-                        var objs = cell.Objects;
-                        for (int j = 0, m = objs.Count; j < m; j++) { var h = objs[j]; if (h != c.Actor && h.Brain != null && ApexCombat.Alive(h) && !QebWorld.Ally(c.Actor, h) && QebVital.SeededOrEntwined(h)) return null; }
+                        foreach (var h in ApexCombat.Creatures(cell, c.Actor)) if (!QebWorld.Ally(c.Actor, h) && QebVital.SeededOrEntwined(h)) return null;
                     }
                 return "no Seeded or Entwined creature is within " + r + ".";
             }

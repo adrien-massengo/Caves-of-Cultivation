@@ -54,7 +54,7 @@ namespace QudEvolutionBenchmark
         public QebCvScripture Scripture(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
-            if (byId == null) { byId = new Dictionary<string, QebCvScripture>(); foreach (var s in Scriptures) byId[s.Id] = s; }
+            if (byId == null) { var all = new Dictionary<string, QebCvScripture>(); foreach (var s in Scriptures) all[s.Id] = s; byId = all; }   // complete before another thread sees it
             QebCvScripture r; return byId.TryGetValue(id, out r) ? r : null;
         }
         public QebCvOrigin Origin(string id) { foreach (var o in Origins) if (o.Id == id) return o; return null; }

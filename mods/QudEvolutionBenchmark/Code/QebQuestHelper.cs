@@ -76,12 +76,13 @@ namespace QudEvolutionBenchmark
         static readonly List<QuestStep> steps = new List<QuestStep>(16);
         static readonly StringBuilder sb = new StringBuilder(1024);
         static int lastSig, renderStamp = -1;
-        static bool sigValid, registered, faulted, startLogged;
+        internal static readonly QebLatch Latch = new QebLatch("the quest helper");
+        static bool sigValid, startLogged;
         static string lastMarkup = "";
 
         sealed class Handler : IEventHandler
         {
-            public bool HandleEvent(CommandEvent E) { QebQuestHelper.OnCommand(E); return true; }
+            public bool HandleEvent(CommandEvent E) { QebQuestHelper.OnCommand(E); Latch.Good(QebLatch.Event); return true; }
         }
         static readonly Handler handler = new Handler();
 
@@ -95,10 +96,9 @@ namespace QudEvolutionBenchmark
             try
             {
                 AppDomain.CurrentDomain.SetData(OwnerKey, Token);
-                if (!registered) { registered = true; XRLCore.RegisterAfterRenderCallback(AfterRender); }
-                QebPlayerHook.OnTurn(Turn);
-                QebPlayerHook.Add(handler, PooledEvent<CommandEvent>.ID, Wanted);
-                faulted = false;
+                QebFrame.Add("quest helper", AfterRender, false, Latch);
+                QebPlayerHook.OnTurn(Turn, Latch);
+                QebPlayerHook.Add(handler, PooledEvent<CommandEvent>.ID, Wanted, Latch);
                 ResetModel();
                 if (!startLogged) { startLogged = true; MetricsManager.LogInfo("QEB quest helper: ready (option " + QebPresentationOptions.QuestHelper + ")."); }
             }
@@ -128,7 +128,7 @@ namespace QudEvolutionBenchmark
         /// <summary>Option on and not replaced by Bright Qud's quest banner.</summary>
         public static bool On { get { return QebPresentationOptions.QuestHelperOn && !QebCompat.StepAsideQuestHelper; } }
 
-        static bool Wanted() { return !faulted && IsOwner && On; }
+        static bool Wanted() { return IsOwner && On; }
 
         // ================================================================== public API (game thread unless noted)
 
@@ -287,7 +287,7 @@ namespace QudEvolutionBenchmark
 
         static void AfterRender(XRLCore core, ScreenBuffer buffer)
         {
-            if (faulted || !IsOwner) return;
+            if (Latch.Off || !IsOwner) return;
             int now = Environment.TickCount;
             if (renderStamp != -1 && unchecked(now - renderStamp) < RenderCheckMs) return;
             renderStamp = now;
@@ -298,12 +298,12 @@ namespace QudEvolutionBenchmark
                 Flush();
                 Refresh();
             }
-            catch (Exception x) { Fault(x); }
+            catch (Exception x) { Fault(x, QebLatch.Frame); }
         }
 
         static void Turn()
         {
-            if (faulted || !IsOwner) return;
+            if (Latch.Off || !IsOwner) return;
             try
             {
                 if (!On) { if (loadedGame != null || pubVisible) Unload(); return; }
@@ -315,15 +315,13 @@ namespace QudEvolutionBenchmark
                 Flush();
                 Refresh();
             }
-            catch (Exception x) { Fault(x); }
+            catch (Exception x) { Fault(x, QebLatch.Turn); }
         }
 
-        static void Fault(Exception x)
+        static void Fault(Exception x, int path)
         {
-            if (faulted) return;
-            faulted = true;
-            try { Publish(""); } catch (Exception) { }
-            MetricsManager.LogWarning("QEB quest helper: disabled for this session after an error: " + x);
+            sigValid = false; try { Publish(""); } catch (Exception) { }   // the next good refresh shows the text again
+            Latch.Hit(x, path);
         }
 
         // Cheap: at most three dictionary lookups and their steps (no allocation unless something changed).
@@ -511,7 +509,7 @@ namespace QudEvolutionBenchmark
 
         static void OnCommand(CommandEvent E)
         {
-            if (E == null || faulted || !IsOwner) return;
+            if (E == null || Latch.Off || !IsOwner) return;
             string cmd = E.Command;
             if (cmd != ListCommand && cmd != ViewCommand) return;
             CommandCount++;
@@ -523,7 +521,7 @@ namespace QudEvolutionBenchmark
                 Flush();
                 Refresh();
             }
-            catch (Exception x) { Fault(x); }
+            catch (Exception x) { Fault(x, QebLatch.Event); }
         }
 
         static string KeyHint(string command)

@@ -471,7 +471,7 @@ namespace XRL.World.Parts.Mutation
         }
         string TakeToken(bool distinctFirst = false)
         {
-            if (Tokens.Count == 0) return null; string t = Tokens[0]; Tokens.RemoveAt(0); TokensSpent++; return t;
+            if (Tokens.Count == 0) return null; QebCast.Effect(); string t = Tokens[0]; Tokens.RemoveAt(0); TokensSpent++; return t;
         }
 
         // ---------------- ancestry priming ----------------
@@ -574,12 +574,12 @@ namespace XRL.World.Parts.Mutation
             if (Stage < t.Unlock || id == Guid.Empty || !IsMyActivatedAbilityUsable(id, actor)) return false;
             var evo = actor.GetPart<QebEvolutionPart>(); if (evo != null && evo.Journal != "") return false;
             if (t.MechError != null) { ApexCombat.Note(actor, t.Name + ": this technique is disabled (" + t.MechError + ")."); return false; }
-            active = true;
+            int due = CooldownOf(slot); active = true;
             var scope = QebScale.Enter(Stage, E);   // C-02 rider/mental scope, restored in finally
             // M4b K-5: a signature/support row with a Mechanic resolves through the library (aim, preview, resolver,
             // riders); Domain and ultimate rows keep the law kernel (their riders run per beat/front). Historical rows
             // have no Mechanic, so mech is always null for them and this method behaves exactly as before.
-            var mech = slot < 2 ? t.Mech : null; QebMechContext mc = null;
+            var mech = slot < 2 ? t.Mech : null; QebMechContext mc = null; var cast = new QebCast();
             try
             {
                 if (mech != null)
@@ -592,17 +592,23 @@ namespace XRL.World.Parts.Mutation
                 if (aim == null || aim.Cell == null) return false;   // cancelled: free
                 if (aim.Cell.ParentZone != actor.CurrentCell.ParentZone) { ApexCombat.Note(actor, t.Name + ": choose a point in this zone."); return false; }
                 Cell fxFrom = QebFxBus.Active ? actor.CurrentCell : null;   // v0.5.2: pre-cast cell for the effect bus only
+                cast.Open();
                 var outcome = mech != null ? MechOutcome(mc, t, aim.Cell) : slot == 0 ? Signature(aim.Cell) : slot == 1 ? Support(aim.Cell) : slot == 2 ? CastDomain(aim.Cell) : CastUltimate(aim.Cell);
                 if (outcome == null || !outcome.Committed) { if (outcome != null && outcome.Reason != null) ApexCombat.Note(actor, t.Name + ": " + outcome.Reason); return false; }
-                CooldownMyActivatedAbility(id, outcome.Cooldown >= 0 ? outcome.Cooldown : t.Cooldown, actor);
-                UseEnergy(t.Energy, "Physical Mutation");
+                cast.Pay(this, actor, id, outcome.Cooldown >= 0 ? outcome.Cooldown : due, t.Energy);
                 if (outcome.Message != null) ApexCombat.Note(actor, outcome.Message);
                 // v0.5.2: the legacy sequence plays unless a renderer took this cast (H01).
                 QebSafeFx.Post("law.cast", () => { if (!QebFxBus.Active || (QebFxEmit.CastLaw(this, t, outcome, fxFrom, aim.Cell, mc) & QebFxTake.TechniqueParticles) == 0) QebLawVisuals.Play(this, t, outcome); });
                 return true;
             }
-            catch (Exception e) { MetricsManager.LogWarning("QEB law " + t.Id + ": " + e); return false; }
+            catch (Exception e) { MetricsManager.LogWarning("QEB law " + t.Id + ": " + e); return cast.Broke(this, actor, id, mc != null && mc.Cooldown >= 0 ? mc.Cooldown : due, t.Energy, t.Name); }
             finally { QebMechanics.End(mc); active = false; QebScale.Exit(scope); }
+        }
+        // Read before the cast: a drawn ultimate consumes the Domain that decides its cooldown.
+        int CooldownOf(int slot)
+        {
+            var t = Profile.Techniques[slot]; int tier = Math.Max(3, Math.Min(5, Stage)); var o = ParentObject;
+            return slot == 2 ? t.DomainCooldown[Math.Max(0, Math.Min(t.DomainCooldown.Length - 1, tier - 3))] : slot == 3 && o.CurrentCell != null && UltimateAssisted(o.CurrentCell) ? t.AssistCooldown : t.Cooldown;
         }
         // M4b K-5: one library cast as a law outcome (refusal = nothing spent; c.Cooldown -1 = catalog cooldown).
         static LawOutcome MechOutcome(QebMechContext c, LawTechnique t, Cell cell)
@@ -845,23 +851,17 @@ namespace XRL.World.Parts.Mutation
             f.Shape = DomainDisc(f.Frame, f.Radius, stage);   // the same builder the AoE preview draws (K3)
             if (f.Shape.Cells.Count < 4) return LawOutcome.Reject("there is no ground here to claim.");
             QebDomain.TerrainCells(f.Shape, f.Terrain, ApexShape.AnyRole, f.TerrainCells);
-            Field = f; QebSafeFx.Post("law.track", () => QebLawVisuals.Track(this));
+            QebCast.Effect(); Field = f; QebSafeFx.Post("law.track", () => QebLawVisuals.Track(this));
             QebSafeFx.Post("law.domain.open", () => { if (QebFxBus.Active) { QebFxEmit.LawDomainOpened(this, f, t); QebFxEmit.LawPassive(this, false); } });   // H02, then H08: the Domain suspends the rim at once
-            return new LawOutcome { Committed = true, Shape = f.Shape, Cooldown = t.DomainCooldown[Math.Max(0, Math.Min(t.DomainCooldown.Length - 1, tier - 3))],
+            return new LawOutcome { Committed = true, Shape = f.Shape,
                 Message = f.Name + " claims the ground around you (radius " + f.Radius + ", " + f.Shape.Cells.Count + " cells, " + f.BeatsTotal + " beats, up to " + f.Cap + " per beat, " + QebDomain.PolicyName(f.Policy) + (f.Follow ? "; it moves with you" : "; anchored here") + (PassivePreferred ? "; passive suspended" : "") + "). The first beat follows your next action." };
         }
         static double DefaultFacing(GameObject o)
         {
             GameObject best = null; int d0 = 99;
             foreach (var cell in o.CurrentCell.GetLocalAdjacentCells(8, false))
-            {
-                var objs = cell.Objects;
-                for (int i = 0, n = objs.Count; i < n; i++)
-                {
-                    var x = objs[i];
-                    if (x.Brain != null && ApexCombat.Alive(x) && ApexCombat.Hostile(o, x) && (!o.IsPlayer() || x.IsVisible()) && ApexGeo.Dist(o.CurrentCell, cell) < d0) { d0 = ApexGeo.Dist(o.CurrentCell, cell); best = x; }
-                }
-            }
+                foreach (var x in ApexCombat.Creatures(cell))
+                    if (ApexCombat.Hostile(o, x) && ApexCombat.Seen(o, x) && ApexGeo.Dist(o.CurrentCell, cell) < d0) { d0 = ApexGeo.Dist(o.CurrentCell, cell); best = x; }
             return best == null ? 0 : ApexGeo.Angle(o.CurrentCell, best.CurrentCell);
         }
         // Caster-following disc (Anchor="caster"): rebuild the territory in place around the new centre.
@@ -938,7 +938,7 @@ namespace XRL.World.Parts.Mutation
             int pct = ApexModes.Percent(enhanced ? ApexModes.EnhancedUltimateDamagePercent : 100, QebScale.UltimatePct(E));
             // M7f (QebBoon): "Spend all Auspice for +4% damage per point". Paid here: every refusal is above this line.
             string boonSaid; int boon = QebBoon.SpendAllPct(o, t.Mech, out boonSaid);
-            if (boon > 0) { pct = ApexModes.Percent(pct, 100 + boon); if (o.IsPlayer()) ApexCombat.Note(o, t.Name + ": " + boonSaid); }
+            if (boon > 0) { QebCast.Effect(); pct = ApexModes.Percent(pct, 100 + boon); if (o.IsPlayer()) ApexCombat.Note(o, t.Name + ": " + boonSaid); }
             int low = p.UltLow + 2 * G + (assisted ? p.AssistLow : 0), high = p.UltHigh + 2 * G + (assisted ? p.AssistHigh : 0);
             int tokenBonus = 0;
             if (Taotie && assisted) { var spent = new HashSet<string>(); while (Tokens.Count > 0 && spent.Count < 3) { string k = TakeToken(); if (spent.Add(k)) tokenBonus += 4; } }
@@ -953,16 +953,25 @@ namespace XRL.World.Parts.Mutation
             // Three announced fronts by distance from the caster: beats +2, +3, +4.
             var ordered = shape.Cells.OrderBy(c => ApexGeo.Dist(origin, c)).ToList(); int per = Math.Max(1, (ordered.Count + 2) / 3);
             for (int i = 0; i < 3; i++) w.Fronts.Add(ordered.Skip(i * per).Take(i == 2 ? int.MaxValue : per).ToList());
-            if (assisted) { Field.Consumed = true; EndField("consumed by " + t.Name, false); }
+            QebCast.Effect(); if (assisted) { Field.Consumed = true; EndField("consumed by " + t.Name, false); }
             Windup = w; QebSafeFx.Post("law.track", () => QebLawVisuals.Track(this));
             QebSafeFx.Post("law.gather", () => { if (QebFxBus.Active) { QebFxEmit.LawGathered(this, w, t, target, w.ResolveAt - serial); QebFxEmit.LawPassive(this, false); } });   // H05, then H08
-            return new LawOutcome { Committed = true, Shape = shape, Cooldown = assisted ? t.AssistCooldown : t.Cooldown,
+            return new LawOutcome { Committed = true, Shape = shape,
                 Message = t.Name + (assisted ? " draws the Domain into itself" : " gathers") + (tokenBonus > 0 ? ", pouring " + tokenBonus / 4 + " captured tokens" : "") + ": three fronts fall over the next turns; leave the marked ground." };
         }
         void ResolveFront()
         {
             var w = Windup; var o = ParentObject; var p = Profile;
             if (w == null || !ApexCombat.Alive(o) || o.CurrentCell == null || o.CurrentCell.ParentZone != w.Shape.Zone) { Windup = null; QebLawVisuals.Forget(this); if (w != null && QebFxBus.Active) QebFxEmit.UltimateEnded(o, w.FxId, QebFxEnd.Dispersed); return; }
+            try { StrikeFront(w, o, p); }
+            finally   // a front that breaks is spent like any other
+            {
+                w.Front++; w.ResolveAt = serial + 1;
+                if (w.Front >= 3) { Windup = null; QebLawVisuals.Forget(this); ApexCombat.Note(o, w.Label + " resolves: " + w.Struck.Count + " creatures struck once each."); QebSafeFx.Post("law.ended", () => { if (QebFxBus.Active) QebFxEmit.UltimateEnded(o, w.FxId, QebFxEnd.Resolved); }); }
+            }
+        }
+        void StrikeFront(LawWindup w, GameObject o, LawProfile p)
+        {
             // review-kernel-fix F6: per-turn front resolution reuses organ-owned scratch (shape, hit and affected
             // lists) instead of allocating them every turn of the windup.
             var front = w.Fronts[w.Front]; var hit = frontHit ?? (frontHit = new List<GameObject>(16)); hit.Clear();
@@ -991,8 +1000,6 @@ namespace XRL.World.Parts.Mutation
             if (w.Terrain > 0 && w.Ground.Count > 0) QebDomain.TerrainPass(o, w.Ground, ref w.TerrainCursor, w.Terrain, p.Damage, ApexCombat.Roll(w.Low, w.High), w.Policy, ref w.Budget);
             if (o.IsPlayer()) ApexCombat.Note(o, w.Label + " front " + (w.Front + 1) + "/3: " + hit.Count + " struck.");
             QebSafeFx.Post("law.front", () => { if (!QebFxBus.Active || (QebFxEmit.LawFront(this, w, front, hit) & QebFxTake.UltimateParticles) == 0) QebLawVisuals.Front(this, w, front, hit); });   // H06
-            w.Front++; w.ResolveAt = serial + 1;
-            if (w.Front >= 3) { Windup = null; QebLawVisuals.Forget(this); ApexCombat.Note(o, w.Label + " resolves: " + w.Struck.Count + " creatures struck once each."); QebSafeFx.Post("law.ended", () => { if (QebFxBus.Active) QebFxEmit.UltimateEnded(o, w.FxId, QebFxEnd.Resolved); }); }
         }
 
         // ---------------- lineage Domain laws (Holy/Demonic ascensions) ----------------
@@ -1285,7 +1292,7 @@ namespace XRL.World.Parts.Mutation
             if (o == null) { ResetTransient(); return; }
             // C-02: beats, law rules, ultimate fronts and the passive pulse resolve inside this organ's scope.
             var scope = QebScale.Enter(Stage, E);
-            try { TickCore(o); } finally { QebScale.Exit(scope); }
+            try { TickCore(o); } catch (Exception x) { QebFault.Log("turn of " + GetType().Name, x); } finally { QebScale.Exit(scope); }   // or the other parts of the creature miss their turn
         }
         void TickCore(GameObject o)
         {
@@ -1302,9 +1309,12 @@ namespace XRL.World.Parts.Mutation
                 else
                 {
                     f.Beat++; f.BeatsLeft--;
-                    if (f.Follow || ApexGeo.Dist(o.CurrentCell, f.Anchor) <= QebDomain.Tether(f.Radius)) Beat(f);
-                    else if (o.IsPlayer()) ApexCombat.Note(o, f.Name + " lies dormant while you are beyond its tether.");
-                    if (Field == f && f.BeatsLeft <= 0) EndField("its beats are spent");
+                    try
+                    {
+                        if (f.Follow || ApexGeo.Dist(o.CurrentCell, f.Anchor) <= QebDomain.Tether(f.Radius)) Beat(f);
+                        else if (o.IsPlayer()) ApexCombat.Note(o, f.Name + " lies dormant while you are beyond its tether.");
+                    }
+                    finally { if (Field == f && f.BeatsLeft <= 0) EndField("its beats are spent"); }   // also when the last beat breaks
                 }
             }
             var w = Windup;
@@ -1418,7 +1428,7 @@ namespace XRL.World.Parts.Mutation
         {
             var o = ParentObject; if (active || o == null || !ApexCombat.Alive(o) || ActivatedAbilityID == Guid.Empty || !IsMyActivatedAbilityUsable(ActivatedAbilityID, o)) return false;
             var evo = o.GetPart<QebEvolutionPart>(); if (evo != null && evo.Journal != "") return false;
-            active = true;
+            active = true; var cast = new QebCast();
             try
             {
                 var c = o.CurrentCell; string kind = Kind; bool done; string msg;
@@ -1430,7 +1440,7 @@ namespace XRL.World.Parts.Mutation
                     else aim = QebAreaPicker.Pick(kind == "starter.fan" ? FanPreview(o) : StepPreview(o, kind));
                 }
                 if (aim == null || aim.ParentZone != c.ParentZone) return false;
-                var hit = new List<GameObject>(); ApexShape shape = null;
+                var hit = new List<GameObject>(); ApexShape shape = null; cast.Open();
                 if (kind == "starter.fan")
                 {
                     if (FanRefusal(c, aim) != null) { ApexCombat.Note(o, Ability.GetAttribute("Name") + ": " + FanRefusal(c, aim)); return false; }
@@ -1472,13 +1482,12 @@ namespace XRL.World.Parts.Mutation
                 }
                 ApexCombat.Note(o, msg);
                 if (!done) return false;
-                CooldownMyActivatedAbility(ActivatedAbilityID, Cooldown, o);
-                UseEnergy(int.Parse(Ability.GetAttribute("Energy")), "Physical Mutation");
+                cast.Pay(this, o, ActivatedAbilityID, Cooldown, int.Parse(Ability.GetAttribute("Energy")));
                 // v0.5.2: the legacy sequence plays unless a renderer took this cast (H01).
                 QebSafeFx.Post("law.starter", () => { if (!QebFxBus.Active || (QebFxEmit.CastStarter(this, Ability.GetAttribute("Id"), kind, Ability.GetAttribute("Damage"), o, c, aim, shape, hit) & QebFxTake.TechniqueParticles) == 0) QebLawVisuals.Starter(Ability.GetAttribute("Id"), o, shape, hit); });
                 return true;
             }
-            catch (Exception e) { MetricsManager.LogWarning("QEB starter " + DescriptorID + ": " + e); return false; }
+            catch (Exception e) { MetricsManager.LogWarning("QEB starter " + DescriptorID + ": " + e); return cast.Broke(this, o, ActivatedAbilityID, Cooldown, int.Parse(Ability.GetAttribute("Energy")), Ability.GetAttribute("Name")); }
             finally { active = false; }
         }
     }

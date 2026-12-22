@@ -63,7 +63,6 @@ namespace QebXuanhuanVisual
         }
 
         static readonly object Token = new object();
-        static bool registered;
         static Dictionary<string, Anim> byKey;                       // normalised base key -> animation
         static Dictionary<string, Anim> byTile;                      // tile string as rendered -> animation or null
         static readonly string[,] lastTile = new string[W, H];       // per-cell memo (reference compare)
@@ -82,11 +81,7 @@ namespace QebXuanhuanVisual
                 nextRead = 0; bqKnown = false;
                 // Only this assembly's callback acts: an older copy left registered by a mod reload sees another owner.
                 AppDomain.CurrentDomain.SetData(OwnerKey, Token);
-                if (!registered)
-                {
-                    registered = true;
-                    XRLCore.RegisterAfterRenderCallback(AfterRender);
-                }
+                XRLCore.RegisterAfterRenderCallback(AfterRender);   // the game empties its list just before every start-up (ModManager.ResetModSensitiveStaticCaches)
             }
             catch (Exception x)
             {

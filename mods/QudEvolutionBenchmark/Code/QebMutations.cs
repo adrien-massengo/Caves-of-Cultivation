@@ -9,47 +9,6 @@ using XRL.World.Effects;
 
 namespace XRL.World.Parts.Mutation
 {
-    // All design descriptors come from EvolutionCatalog.xml, never a second graph.
-    public static class QebAbilityData
-    {
-        static readonly Dictionary<string, XmlElement> mutations = new Dictionary<string, XmlElement>();
-        static readonly Dictionary<string, XmlElement> abilities = new Dictionary<string, XmlElement>();
-        static bool loaded;
-        static void Load()
-        {
-            if (loaded) return;
-            foreach (var file in DataManager.GetXMLFilesWithRoot("qebEvolution"))
-            {
-                var doc = new XmlDocument(); doc.Load(file.Path);
-                foreach (XmlElement e in doc.SelectNodes("/qebEvolution/mutations/mutation")) mutations.Add(e.GetAttribute("Id"), e);
-                foreach (XmlElement e in doc.SelectNodes("/qebEvolution/abilities/ability")) abilities.Add(e.GetAttribute("Id"), e);
-            }
-            if (mutations.Count == 0 || abilities.Count == 0) throw new InvalidOperationException("QEB ability catalog incomplete");
-            // Ownership is the source of truth: every ability names an existing owner,
-            // every single-ability organ points back to its ability, and every
-            // cultivation organ lists exactly the techniques it owns.
-            foreach (var pair in abilities)
-            {
-                string owner = pair.Value.GetAttribute("Owner");
-                if (owner != "qeb.part.evolution" && !mutations.ContainsKey(owner)) throw new InvalidOperationException("QEB ability without owner: " + pair.Key);
-                if (owner != "qeb.part.evolution" && mutations[owner].GetAttribute("Kind") == "cultivation" && !mutations[owner].GetAttribute("Techniques").Split(',').Contains(pair.Key))
-                    throw new InvalidOperationException("QEB technique not listed by its organ: " + pair.Key);
-            }
-            // Every active organ resolves to exactly its declared owner; menu is separate.
-            foreach (var pair in mutations)
-            {
-                string id = pair.Value.GetAttribute("Ability");
-                if (id != "none" && id != "" && (!abilities.ContainsKey(id) || abilities[id].GetAttribute("Owner") != pair.Key))
-                    throw new InvalidOperationException("QEB organ/ability ownership mismatch: " + pair.Key);
-            }
-            loaded = true;
-        }
-        public static XmlElement Mutation(string id) { Load(); return mutations[id]; }
-        public static int MutationCount { get { Load(); return mutations.Count; } }
-        public static int AbilityCount { get { Load(); return abilities.Count; } }
-        public static XmlElement Ability(string id) { Load(); return abilities[id]; }
-    }
-
     [Serializable]
     public abstract class QebMutation : BaseMutation, QudEvolutionBenchmark.IQebNpcOrgan
     {
@@ -406,6 +365,16 @@ namespace XRL.World.Parts.Mutation
         }
         bool Activate()
         {
+            var cast = new QudEvolutionBenchmark.QebCast(); var actor = ParentObject;
+            try { cast.Open(); return Perform(ref cast); }
+            catch (Exception x)
+            {
+                MetricsManager.LogWarning("QEB organ " + DescriptorID + ": " + x);
+                return cast.Broke(this, actor, ActivatedAbilityID, AbilityCooldown, 1000, Ability.GetAttribute("Name"));
+            }
+        }
+        bool Perform(ref QudEvolutionBenchmark.QebCast cast)
+        {
             if (!IsMyActivatedAbilityUsable(ActivatedAbilityID)) return false;
             var actor = ParentObject;
             if (actor.CurrentCell == null || actor.Stat("Hitpoints") <= 0) return false;
@@ -418,18 +387,18 @@ namespace XRL.World.Parts.Mutation
             if (kind == "heal")
             {
                 if (actor.GetStat("Hitpoints").Penalty <= 0) return false;
-                if (actor.Heal(3 + 2 * p) > 0) cueCell = actor.CurrentCell;
+                QudEvolutionBenchmark.QebCast.Effect(); if (actor.Heal(3 + 2 * p) > 0) cueCell = actor.CurrentCell;
             }
             else if (kind == "guard")
             {
                 // Reject instead of refreshing an existing guard: no duration/magnitude stacking.
                 if (actor.HasEffect<QebGuard>() || actor.HasEffect<QebStoneAnchor>()) return false;
-                if (!actor.ApplyEffect(new QebGuard(GuardMagnitude))) return false;
+                QudEvolutionBenchmark.QebCast.Effect(); if (!actor.ApplyEffect(new QebGuard(GuardMagnitude))) return false;
                 cueCell = actor.CurrentCell;
             }
             else if (kind == "orbitshield")
             {
-                if (!actor.ApplyEffect(new QebOrbitShield(e, s), actor)) return false;
+                QudEvolutionBenchmark.QebCast.Effect(); if (!actor.ApplyEffect(new QebOrbitShield(e, s), actor)) return false;
                 cueCell = actor.CurrentCell;
             }
             else if (kind == "rime")
@@ -440,7 +409,7 @@ namespace XRL.World.Parts.Mutation
                     if (!GameObject.Validate(target) || target.IsInGraveyard() || target.Stat("Hitpoints") <= 0) continue;
                     int magnitude = RimeSlow(e, s) * (100 - Math.Max(0, Math.Min(100, target.Stat("ColdResistance")))) / 100;
                     var chill = new QebRimeChill(magnitude); chill.Duration += Turns(s);
-                    if (magnitude > 0 && target.ApplyEffect(chill, actor)) applied = true;
+                    if (magnitude > 0) { QudEvolutionBenchmark.QebCast.Effect(); if (target.ApplyEffect(chill, actor)) applied = true; }
                 }
                 if (!applied) return false;
                 cueCell=actor.CurrentCell;
@@ -455,7 +424,7 @@ namespace XRL.World.Parts.Mutation
                     var hitpoints = target.GetStat("Hitpoints");
                     if (hitpoints == null) continue;
                     int before = hitpoints.Value;
-                    target.TakeDamage(FurnaceDamage(e, s), "from Furnace Pulse!", Attributes: "Heat", Owner: actor, Attacker: actor, Source: actor);
+                    QudEvolutionBenchmark.QebCast.Effect(); target.TakeDamage(FurnaceDamage(e, s), "from Furnace Pulse!", Attributes: "Heat", Owner: actor, Attacker: actor, Source: actor);
                     if (hitpoints.Value < before) injured = true;
                 }
                 if (!injured) return false;
@@ -463,7 +432,7 @@ namespace XRL.World.Parts.Mutation
             }
             else if (kind == "anchor")
             {
-                if (!actor.ApplyEffect(new QebStoneAnchor(e, s), actor)) return false;
+                QudEvolutionBenchmark.QebCast.Effect(); if (!actor.ApplyEffect(new QebStoneAnchor(e, s), actor)) return false;
                 cueCell = actor.CurrentCell;
             }
             else if (kind == "scuttle")
@@ -480,7 +449,7 @@ namespace XRL.World.Parts.Mutation
             {
                 if (actor.HasEffect<QebAirVeil>()) return false;
                 var veil = new QebAirVeil(VeilDV(e, s)); veil.Duration += Turns(s);
-                if (!actor.ApplyEffect(veil, actor)) return false;
+                QudEvolutionBenchmark.QebCast.Effect(); if (!actor.ApplyEffect(veil, actor)) return false;
                 cueCell = actor.CurrentCell;
             }
             else if (kind == "coil")
@@ -489,7 +458,7 @@ namespace XRL.World.Parts.Mutation
                 var target = ControlTarget(cell, 1);
                 if (target == null || ControlGate(kind, target, e, s) != null) return false;
                 var grip = new QebCoilGrip(CoilSlow(e, s), actor.ID); grip.Duration += Turns(s);
-                if (!target.ApplyEffect(grip, actor)) return false;
+                QudEvolutionBenchmark.QebCast.Effect(); if (!target.ApplyEffect(grip, actor)) return false;
                 cueCell = cell;visualTarget=target;
             }
             else if (kind == "trick")
@@ -500,7 +469,7 @@ namespace XRL.World.Parts.Mutation
                 // native ApplyEffect veto spend neither energy nor cooldown.
                 if (target == null || ControlGate(kind, target, e, s) != null) return false;
                 var feint = new QebDistraction(FeintDV(e, s)); feint.Duration += Turns(s);
-                if (!target.ApplyEffect(feint, actor)) return false;
+                QudEvolutionBenchmark.QebCast.Effect(); if (!target.ApplyEffect(feint, actor)) return false;
                 cueCell = cell;visualTarget=target;
             }
             else if (kind == "push")
@@ -521,6 +490,7 @@ namespace XRL.World.Parts.Mutation
                 var target = RangedTarget(cell);
                 if (target == null) return false;
                 // One damage roll; use engine armor/mental penetration for hit rejection.
+                QudEvolutionBenchmark.QebCast.Effect();
                 bool hit = kind == "mental" ? QudEvolutionBenchmark.QebMental.Penetrates(actor, target, Rank, e)
                     : XRL.Rules.Stat.RollDamagePenetrations(XRL.Rules.Stats.GetCombatAV(target), 3 + p, 3 + p) > 0;
                 if (hit)
@@ -535,10 +505,9 @@ namespace XRL.World.Parts.Mutation
                     if (hitpoints != null && hitpoints.Value < beforeDamage) {cueCell = cell;visualTarget=target;}
                 }
             }
-            CooldownMyActivatedAbility(ActivatedAbilityID, AbilityCooldown);
             // Move(EnergyCost:0) preserves native collisions/hazards without a
             // walking charge. One UseEnergy here uses native 90-110% variance.
-            UseEnergy(1000, "Physical Mutation");
+            cast.Pay(this, actor, ActivatedAbilityID, AbilityCooldown, 1000);
             // v0.5.2 (H01): raised for every committed cast, also a miss (cueCell == null); the legacy cue plays unless a renderer took it.
             QudEvolutionBenchmark.QebSafeFx.Post("classic.cast", () => {
             var fxTaken = QudEvolutionBenchmark.QebFxBus.Active ? QudEvolutionBenchmark.QebFxEmit.CastLegacy(this, Ability.GetAttribute("Id"), kind, Ability.GetAttribute("Damage"), s, e, actor, visualOrigin, fxAim, cueCell, visualTarget) : QudEvolutionBenchmark.QebFxTake.None;
@@ -604,7 +573,7 @@ namespace XRL.World.Parts.Mutation
             var actor = ParentObject; GameObject target; string direction; Cell next;
             if (PushPlan(cell, out target, out direction, out next) != null) return false;
             var origin = target.CurrentCell;
-            bool pushed = target.GetPart<Physics>().Push(direction, PushForce(Effective, Rank), MaxDistance: 1, IgnoreGravity: false, Involuntary: true, Actor: actor);
+            QudEvolutionBenchmark.QebCast.Effect(); bool pushed = target.GetPart<Physics>().Push(direction, PushForce(Effective, Rank), MaxDistance: 1, IgnoreGravity: false, Involuntary: true, Actor: actor);
             return pushed && target.CurrentCell != origin;
         }
         // Pure gates of the two control kinds (shared by the preview and Activate): null = the effect may be applied.
@@ -683,51 +652,11 @@ namespace XRL.World.Parts.Mutation
             var target = AimCell(Ability.GetAttribute("Type"), range, false);
             return MoveAlongSafePath(target, range);
         }
-        // Pure bounded breadth-first route (shared by the preview and MoveAlongSafePath): the steps to target, or null.
-        List<Cell> SafePathPlan(Cell target, int range)
-        {
-            var actor = ParentObject;
-            if (target == null || actor.CurrentCell == null || target.ParentZone != actor.CurrentCell.ParentZone || !target.IsEmptyFor(actor) || !actor.HasLOSTo(target)) return null;
-            // Bounded breadth-first path through empty adjacent cells.
-            var queue = new Queue<Cell>(); var previous = new Dictionary<Cell, Cell>(); var depth = new Dictionary<Cell, int>();
-            var start = actor.CurrentCell; queue.Enqueue(start); previous[start] = null; depth[start] = 0;
-            while (queue.Count > 0 && !previous.ContainsKey(target))
-            {
-                var c = queue.Dequeue(); if (depth[c] >= range) continue;
-                foreach (var next in c.GetLocalAdjacentCells())
-                {
-                    if (next.ParentZone != start.ParentZone || previous.ContainsKey(next) || !next.IsEmptyFor(actor) || next.IsSolidFor(actor) || !actor.HasLOSTo(next)) continue;
-                    previous[next] = c; depth[next] = depth[c] + 1; queue.Enqueue(next);
-                }
-            }
-            if (!previous.ContainsKey(target)) return null;
-            var steps = new List<Cell>(); for (var c = target; c != start; c = previous[c]) steps.Add(c); steps.Reverse();
-            return steps;
-        }
-        // Shared by the picker route and bounded engine fixtures; selection stays in MoveSafely.
-        // Any completed step commits the activation; a later veto stops movement but
-        // does not refund a successful escape. Zero completed steps charge nothing.
-        bool MoveAlongSafePath(Cell target, int range)
-        {
-            var actor = ParentObject;
-            // Every actual step uses normal Move with confirmations/hazard checks; never assigns CurrentCell.
-            var steps = SafePathPlan(target, range);
-            if (steps == null) return false;
-            bool moved = false;
-            foreach (var step in steps)
-            {
-                if (!step.IsEmptyFor(actor)) break;
-                // Installed GetDirectionFromCell(Target) returns receiver -> Target.
-                // Reversing these cells walked away from the validated path.
-                string direction = actor.CurrentCell.GetDirectionFromCell(step);
-                if (!actor.Move(direction, Forced: false, System: false, IgnoreGravity: false, NoStack: true, AllowDashing: false, DoConfirmations: true, EnergyCost: 0)) break;
-                moved = true;
-                // A movement callback may redirect the actor. Commit the completed
-                // step but stop instead of following stale coordinates.
-                if (actor.CurrentCell != step) break;
-            }
-            return moved;
-        }
+        // The checked route (shared by the preview and MoveAlongSafePath): the steps to target, or null.
+        List<Cell> SafePathPlan(Cell target, int range) { return QudEvolutionBenchmark.ApexGeo.Path(ParentObject, ParentObject.CurrentCell, target, range, true); }
+        // Shared by the picker route and bounded engine fixtures; selection stays in MoveSafely. Any completed step
+        // commits the activation; a later veto does not refund it. Zero completed steps charge nothing.
+        bool MoveAlongSafePath(Cell target, int range) { return QudEvolutionBenchmark.ApexGeo.Walk(ParentObject, SafePathPlan(target, range)) > 0; }
     }
     [Serializable] public sealed class QebAscendant : QebMutation { public override string DescriptorID { get { return "qeb.m.ascendant"; } } }
     [Serializable] public sealed class QebSlimeSecondary : QebMutation { public override string DescriptorID { get { return "qeb.m.slime.secondary"; } } }

@@ -88,13 +88,13 @@ namespace QudEvolutionBenchmark
         public const string BlueprintPrefix = "QEB_Eco_";
 
         static bool loaded;
-        static readonly Dictionary<string, string> coreGroup = new Dictionary<string, string>();
-        static readonly Dictionary<string, string> theme = new Dictionary<string, string>();
-        static readonly Dictionary<string, QebEcoRecipe> recipes = new Dictionary<string, QebEcoRecipe>();
-        static readonly List<QebEcoRecipe> recipeList = new List<QebEcoRecipe>();
-        static readonly Dictionary<string, QebEcoPath> paths = new Dictionary<string, QebEcoPath>();
-        static readonly List<QebEcoPath> pathList = new List<QebEcoPath>();
-        static readonly Dictionary<string, QebEcoManual> manuals = new Dictionary<string, QebEcoManual>();
+        static Dictionary<string, string> coreGroup = new Dictionary<string, string>();
+        static Dictionary<string, string> theme = new Dictionary<string, string>();
+        static Dictionary<string, QebEcoRecipe> recipes = new Dictionary<string, QebEcoRecipe>();
+        static List<QebEcoRecipe> recipeList = new List<QebEcoRecipe>();
+        static Dictionary<string, QebEcoPath> paths = new Dictionary<string, QebEcoPath>();
+        static List<QebEcoPath> pathList = new List<QebEcoPath>();
+        static Dictionary<string, QebEcoManual> manuals = new Dictionary<string, QebEcoManual>();
         // Blueprint -> attributes (null = not an economy item). Bounded: at most one entry per blueprint that exists in the game.
         static readonly Dictionary<string, QebEcoAttr> attrCache = new Dictionary<string, QebEcoAttr>();
         public static int LoadMs;
@@ -106,7 +106,7 @@ namespace QudEvolutionBenchmark
         public static QebEcoManual Manual(string id) { Load(); QebEcoManual m; return manuals.TryGetValue(id ?? "", out m) ? m : null; }
 
         static string A(XmlElement e, string a) { return e.GetAttribute(a); }
-        static int I(XmlElement e, string a) { string v = e.GetAttribute(a); return v.Length == 0 ? 0 : int.Parse(v, CultureInfo.InvariantCulture); }
+        static int I(XmlElement e, string a) { return QebXml.Int(e, a, 0); }
 
         static void ReadSlots(XmlElement parent, List<QebEcoSlot> into)
         {
@@ -121,18 +121,16 @@ namespace QudEvolutionBenchmark
         {
             if (loaded) return;
             int t0 = Environment.TickCount;
-            var files = DataManager.GetXMLFilesWithRoot("qebEconomy");
-            if (files.Count != 1) throw new InvalidOperationException("Exactly one qebEconomy file required, found " + files.Count);
-            var doc = new XmlDocument(); doc.Load(files[0].Path);
-            var root = doc.DocumentElement;
-            if (root.GetAttribute("SchemaVersion") != "1") throw new InvalidOperationException("Unknown qebEconomy schema.");
+            var root = QebXml.Load("qebEconomy", "1").DocumentElement; var coreGroup = new Dictionary<string, string>(); var theme = new Dictionary<string, string>(); var manuals = new Dictionary<string, QebEcoManual>();
+            var recipes = new Dictionary<string, QebEcoRecipe>(); var recipeList = new List<QebEcoRecipe>(); var paths = new Dictionary<string, QebEcoPath>(); var pathList = new List<QebEcoPath>();
             foreach (XmlElement sec in root.ChildNodes.OfType())
             {
                 switch (sec.Name)
                 {
-                    case "coregroups": foreach (XmlElement m in sec.ChildNodes.OfType()) coreGroup[A(m, "Family")] = A(m, "Group"); break;
-                    case "themes": foreach (XmlElement m in sec.ChildNodes.OfType()) theme[A(m, "Lineage")] = A(m, "Theme"); break;
+                    case "coregroups": QebXml.Check(sec, "map", "Family"); foreach (XmlElement m in sec.ChildNodes.OfType()) coreGroup[A(m, "Family")] = A(m, "Group"); break;
+                    case "themes": QebXml.Check(sec, "map", "Lineage"); foreach (XmlElement m in sec.ChildNodes.OfType()) theme[A(m, "Lineage")] = A(m, "Theme"); break;
                     case "manuals":
+                        QebXml.Check(sec, "manual");
                         foreach (XmlElement m in sec.ChildNodes.OfType())
                         {
                             var man = new QebEcoManual { Id = A(m, "Id") };
@@ -141,6 +139,7 @@ namespace QudEvolutionBenchmark
                         }
                         break;
                     case "recipes":
+                        QebXml.Check(sec, "recipe");
                         foreach (XmlElement e in sec.ChildNodes.OfType())
                         {
                             var r = new QebEcoRecipe { Id = A(e, "Id"), Cat = A(e, "Cat"), Name = A(e, "Name"), Tier = I(e, "Tier"), Standing = I(e, "Standing"), Unlock = A(e, "Unlock"), Out = A(e, "Out"), OutQty = I(e, "OutQty"), Target = A(e, "Target") };
@@ -148,6 +147,7 @@ namespace QudEvolutionBenchmark
                         }
                         break;
                     case "paths":
+                        QebXml.Check(sec, "path");
                         foreach (XmlElement e in sec.ChildNodes.OfType())
                         {
                             var p = new QebEcoPath { Id = A(e, "Id"), Applies = A(e, "Applies"), Name = A(e, "Name"), Gist = A(e, "Gist"), Align = A(e, "Align"), MaxTier = I(e, "MaxTier") };
@@ -163,6 +163,7 @@ namespace QudEvolutionBenchmark
                 }
             }
             if (recipeList.Count == 0 || pathList.Count == 0) throw new InvalidOperationException("Empty qebEconomy data.");
+            QebEco.coreGroup = coreGroup; QebEco.theme = theme; QebEco.manuals = manuals; QebEco.recipes = recipes; QebEco.recipeList = recipeList; QebEco.paths = paths; QebEco.pathList = pathList;
             loaded = true; LoadMs = Environment.TickCount - t0;
         }
 
@@ -247,15 +248,9 @@ namespace QudEvolutionBenchmark
             return null;
         }
 
-        public static string KindLabel(QebEcoAttr a)
-        {
-            if (a == null) return "";
-            return a.Kind;
-        }
 
         // ------------------------------------------------------------------ world scaling (option off => no NEW herbs, finds or merchant goods)
         static readonly Dictionary<PopulationObject, string> originalChance = new Dictionary<PopulationObject, string>();
-        public static int WorldPatched, WorldSyncs;
         static bool lastEnabled = true;
 
         public const string GroupName = "QebEco";
@@ -266,7 +261,7 @@ namespace QudEvolutionBenchmark
             if (obj != null && obj.Blueprint != null && (inEco || obj.Blueprint.StartsWith(BlueprintPrefix, StringComparison.Ordinal)))
             {
                 string orig; if (!originalChance.TryGetValue(obj, out orig)) { orig = obj.Chance; originalChance[obj] = orig; }
-                obj.Chance = enabled ? orig : "0"; WorldPatched++;
+                obj.Chance = enabled ? orig : "0";
             }
             var grp = item as PopulationGroup;
             if (grp != null) { bool ours = inEco || string.Equals(grp.Name, GroupName, StringComparison.Ordinal); foreach (var child in grp.Items) Visit(child, enabled, ours); }
@@ -278,14 +273,13 @@ namespace QudEvolutionBenchmark
             {
                 bool on = Enabled();
                 if (!force && on == lastEnabled && originalChance.Count > 0) return;
-                WorldPatched = 0;
                 foreach (var kv in PopulationManager.Populations)
                 {
                     string name = kv.Key;
                     if (!(name.StartsWith("Village Apothecary ", StringComparison.Ordinal) || name.StartsWith("Village Tinker ", StringComparison.Ordinal) || originalChanceHasTable(name, kv.Value))) continue;
                     foreach (var item in kv.Value.Items) Visit(item, on);
                 }
-                lastEnabled = on; WorldSyncs++;
+                lastEnabled = on;
             }
             catch (Exception ex) { MetricsManager.LogError("QebEco.SyncWorld: " + ex); }
         }
@@ -306,7 +300,6 @@ namespace QudEvolutionBenchmark
         /// <summary>v0.7.1 migration (idempotent, pack only): items made by v0.7.0 carry the old, capped price in their own saved Commerce part. This sets the price of
         /// the PLAYER's carried or worn Cultivation Economy items to their current blueprint value; it touches no other field and nothing outside the player's gear.
         /// Items elsewhere (shop shelves, the ground, other zones) keep their saved price until they are picked up or the game is reloaded while carried.</summary>
-        public static int ValuesSynced;
         public static int SyncOwnedValues()
         {
             int n = 0;
@@ -327,7 +320,6 @@ namespace QudEvolutionBenchmark
                     if (want > 0 && tag != null && double.TryParse(tag, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out was)
                         && Math.Abs(c.Value - was) < 0.0001 && Math.Abs(c.Value - want) > 0.0001) { c.Value = want; n++; }
                 }
-                ValuesSynced += n;
             }
             catch (Exception ex) { MetricsManager.LogError("QebEco.SyncOwnedValues: " + ex); }
             return n;
