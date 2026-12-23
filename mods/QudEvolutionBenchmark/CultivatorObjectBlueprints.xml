@@ -9,7 +9,7 @@
   </object>
   <object Name="QEB_CvNpc_azure_cloud_outer" Inherits="QEB_SectNpcBase_azure_cloud">
     <part Name="Brain" Wanders="false" Factions="QebSect_azure_cloud-100" />
-    <part Name="Render" DisplayName="Azure Cloud Pavilion outer disciple" Tile="QEB/Npc/azure_cloud_outer.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion outer disciple" Tile="QEB/Npc/azure_cloud_outer.png" ColorString="&amp;y" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="Azure Cloud Pavilion outer disciple. A young disciple of the Azure Cloud Pavilion in plain robes, who is still being taught how to stand. This one wears the colours of Azure Cloud Sword Pavilion." />
     <part Name="ConversationScript" ConversationID="QebCv_azure_cloud_outer" />
     <part Name="QebSectNpc" Sect="azure_cloud" Role="outer" />
@@ -21,7 +21,7 @@
   </object>
   <object Name="QEB_CvNpc_azure_cloud_core" Inherits="QEB_SectNpcBase_azure_cloud">
     <part Name="Brain" Wanders="false" Factions="QebSect_azure_cloud-100" />
-    <part Name="Render" DisplayName="Azure Cloud Pavilion core disciple" Tile="QEB/Npc/azure_cloud_core.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion core disciple" Tile="QEB/Npc/azure_cloud_core.png" ColorString="&amp;y" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="Azure Cloud Pavilion core disciple. A senior disciple of the Azure Cloud Pavilion, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Azure Cloud Sword Pavilion." />
     <part Name="ConversationScript" ConversationID="QebCv_azure_cloud_core" />
     <part Name="QebSectNpc" Sect="azure_cloud" Role="core" />
@@ -33,7 +33,7 @@
   </object>
   <object Name="QEB_CvNpc_azure_cloud_specialist" Inherits="QEB_SectNpcBase_azure_cloud">
     <part Name="Brain" Wanders="false" Factions="QebSect_azure_cloud-100" />
-    <part Name="Render" DisplayName="Azure Cloud Pavilion sword-qi adept" Tile="QEB/Npc/azure_cloud_specialist.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion sword-qi adept" Tile="QEB/Npc/azure_cloud_specialist.png" ColorString="&amp;y" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="Azure Cloud Pavilion sword-qi adept. A sword adept of the pavilion, who has given up the common drills for the long study of a single sword-qi. This one wears the colours of Azure Cloud Sword Pavilion." />
     <part Name="ConversationScript" ConversationID="QebCv_azure_cloud_specialist" />
     <part Name="QebSectNpc" Sect="azure_cloud" Role="specialist" />
@@ -45,7 +45,7 @@
   </object>
   <object Name="QEB_CvNpc_azure_cloud_envoy" Inherits="QEB_SectNpcBase_azure_cloud">
     <part Name="Brain" Wanders="true" Factions="QebSect_azure_cloud-100" />
-    <part Name="Render" DisplayName="Azure Cloud Pavilion travelling envoy" Tile="QEB/Npc/azure_cloud_envoy.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion travelling envoy" Tile="QEB/Npc/azure_cloud_envoy.png" ColorString="&amp;y" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="Azure Cloud Pavilion travelling envoy. A traveller carrying the seal of the Azure Cloud Pavilion: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Azure Cloud Sword Pavilion." />
     <part Name="ConversationScript" ConversationID="QebCv_azure_cloud_envoy" />
     <part Name="QebSectNpc" Sect="azure_cloud" Role="envoy" />
@@ -57,7 +57,7 @@
   </object>
   <object Name="QEB_CvNpc_jade_spring_outer" Inherits="QEB_SectNpcBase_jade_spring">
     <part Name="Brain" Wanders="false" Factions="QebSect_jade_spring-100" />
-    <part Name="Render" DisplayName="Jade Spring Hall outer disciple" Tile="QEB/Npc/jade_spring_outer.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Jade Spring Hall outer disciple" Tile="QEB/Npc/jade_spring_outer.png" ColorString="&amp;y" DetailColor="g" RenderString="@" />
     <part Name="Description" Short="Jade Spring Hall outer disciple. A young disciple of the Jade Spring Hall in plain robes, who is still being taught how to stand. This one wears the colours of Jade Spring Medicine Hall." />
     <part Name="ConversationScript" ConversationID="QebCv_jade_spring_outer" />
     <part Name="QebSectNpc" Sect="jade_spring" Role="outer" />
@@ -69,7 +69,7 @@
   </object>
   <object Name="QEB_CvNpc_jade_spring_core" Inherits="QEB_SectNpcBase_jade_spring">
     <part Name="Brain" Wanders="false" Factions="QebSect_jade_spring-100" />
-    <part Name="Render" DisplayName="Jade Spring Hall core disciple" Tile="QEB/Npc/jade_spring_core.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Jade Spring Hall core disciple" Tile="QEB/Npc/jade_spring_core.png" ColorString="&amp;y" DetailColor="g" RenderString="@" />
     <part Name="Description" Short="Jade Spring Hall core disciple. A senior disciple of the Jade Spring Hall, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Jade Spring Medicine Hall." />
     <part Name="ConversationScript" ConversationID="QebCv_jade_spring_core" />
     <part Name="QebSectNpc" Sect="jade_spring" Role="core" />
@@ -81,7 +81,7 @@
   </object>
   <object Name="QEB_CvNpc_jade_spring_specialist" Inherits="QEB_SectNpcBase_jade_spring">
     <part Name="Brain" Wanders="false" Factions="QebSect_jade_spring-100" />
-    <part Name="Render" DisplayName="Jade Spring Hall ward physician" Tile="QEB/Npc/jade_spring_specialist.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Jade Spring Hall ward physician" Tile="QEB/Npc/jade_spring_specialist.png" ColorString="&amp;y" DetailColor="g" RenderString="@" />
     <part Name="Description" Short="Jade Spring Hall ward physician. A physician of the hall who walks the roads to tend the sick; her craft is mending and her guards are patient ones. This one wears the colours of Jade Spring Medicine Hall." />
     <part Name="ConversationScript" ConversationID="QebCv_jade_spring_specialist" />
     <part Name="QebSectNpc" Sect="jade_spring" Role="specialist" />
@@ -93,7 +93,7 @@
   </object>
   <object Name="QEB_CvNpc_jade_spring_envoy" Inherits="QEB_SectNpcBase_jade_spring">
     <part Name="Brain" Wanders="true" Factions="QebSect_jade_spring-100" />
-    <part Name="Render" DisplayName="Jade Spring Hall travelling envoy" Tile="QEB/Npc/jade_spring_envoy.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Jade Spring Hall travelling envoy" Tile="QEB/Npc/jade_spring_envoy.png" ColorString="&amp;y" DetailColor="g" RenderString="@" />
     <part Name="Description" Short="Jade Spring Hall travelling envoy. A traveller carrying the seal of the Jade Spring Hall: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Jade Spring Medicine Hall." />
     <part Name="ConversationScript" ConversationID="QebCv_jade_spring_envoy" />
     <part Name="QebSectNpc" Sect="jade_spring" Role="envoy" />
@@ -105,7 +105,7 @@
   </object>
   <object Name="QEB_CvNpc_iron_mountain_outer" Inherits="QEB_SectNpcBase_iron_mountain">
     <part Name="Brain" Wanders="false" Factions="QebSect_iron_mountain-100" />
-    <part Name="Render" DisplayName="Iron Mountain Temple outer disciple" Tile="QEB/Npc/iron_mountain_outer.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Iron Mountain Temple outer disciple" Tile="QEB/Npc/iron_mountain_outer.png" ColorString="&amp;y" DetailColor="w" RenderString="@" />
     <part Name="Description" Short="Iron Mountain Temple outer disciple. A young disciple of the Iron Mountain Temple in plain robes, who is still being taught how to stand. This one wears the colours of Iron Mountain Body Temple." />
     <part Name="ConversationScript" ConversationID="QebCv_iron_mountain_outer" />
     <part Name="QebSectNpc" Sect="iron_mountain" Role="outer" />
@@ -117,7 +117,7 @@
   </object>
   <object Name="QEB_CvNpc_iron_mountain_core" Inherits="QEB_SectNpcBase_iron_mountain">
     <part Name="Brain" Wanders="false" Factions="QebSect_iron_mountain-100" />
-    <part Name="Render" DisplayName="Iron Mountain Temple core disciple" Tile="QEB/Npc/iron_mountain_core.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Iron Mountain Temple core disciple" Tile="QEB/Npc/iron_mountain_core.png" ColorString="&amp;y" DetailColor="w" RenderString="@" />
     <part Name="Description" Short="Iron Mountain Temple core disciple. A senior disciple of the Iron Mountain Temple, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Iron Mountain Body Temple." />
     <part Name="ConversationScript" ConversationID="QebCv_iron_mountain_core" />
     <part Name="QebSectNpc" Sect="iron_mountain" Role="core" />
@@ -129,7 +129,7 @@
   </object>
   <object Name="QEB_CvNpc_iron_mountain_specialist" Inherits="QEB_SectNpcBase_iron_mountain">
     <part Name="Brain" Wanders="false" Factions="QebSect_iron_mountain-100" />
-    <part Name="Render" DisplayName="Iron Mountain Temple stone-guard of the temple" Tile="QEB/Npc/iron_mountain_specialist.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Iron Mountain Temple stone-guard of the temple" Tile="QEB/Npc/iron_mountain_specialist.png" ColorString="&amp;y" DetailColor="w" RenderString="@" />
     <part Name="Description" Short="Iron Mountain Temple stone-guard of the temple. A temple warrior who has spent years learning to stand where he is put, and to make the standing hurt. This one wears the colours of Iron Mountain Body Temple." />
     <part Name="ConversationScript" ConversationID="QebCv_iron_mountain_specialist" />
     <part Name="QebSectNpc" Sect="iron_mountain" Role="specialist" />
@@ -141,7 +141,7 @@
   </object>
   <object Name="QEB_CvNpc_iron_mountain_envoy" Inherits="QEB_SectNpcBase_iron_mountain">
     <part Name="Brain" Wanders="true" Factions="QebSect_iron_mountain-100" />
-    <part Name="Render" DisplayName="Iron Mountain Temple travelling envoy" Tile="QEB/Npc/iron_mountain_envoy.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Iron Mountain Temple travelling envoy" Tile="QEB/Npc/iron_mountain_envoy.png" ColorString="&amp;y" DetailColor="w" RenderString="@" />
     <part Name="Description" Short="Iron Mountain Temple travelling envoy. A traveller carrying the seal of the Iron Mountain Temple: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Iron Mountain Body Temple." />
     <part Name="ConversationScript" ConversationID="QebCv_iron_mountain_envoy" />
     <part Name="QebSectNpc" Sect="iron_mountain" Role="envoy" />
@@ -153,7 +153,7 @@
   </object>
   <object Name="QEB_CvNpc_blood_lotus_outer" Inherits="QEB_SectNpcBase_blood_lotus">
     <part Name="Brain" Wanders="false" Factions="QebSect_blood_lotus-100" />
-    <part Name="Render" DisplayName="Blood Lotus Hall outer disciple" Tile="QEB/Npc/blood_lotus_outer.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Blood Lotus Hall outer disciple" Tile="QEB/Npc/blood_lotus_outer.png" ColorString="&amp;y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="Blood Lotus Hall outer disciple. A young disciple of the Blood Lotus Hall in plain robes, who is still being taught how to stand. This one wears the colours of Blood Lotus Hall." />
     <part Name="ConversationScript" ConversationID="QebCv_blood_lotus_outer" />
     <part Name="QebSectNpc" Sect="blood_lotus" Role="outer" />
@@ -165,7 +165,7 @@
   </object>
   <object Name="QEB_CvNpc_blood_lotus_core" Inherits="QEB_SectNpcBase_blood_lotus">
     <part Name="Brain" Wanders="false" Factions="QebSect_blood_lotus-100" />
-    <part Name="Render" DisplayName="Blood Lotus Hall core disciple" Tile="QEB/Npc/blood_lotus_core.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Blood Lotus Hall core disciple" Tile="QEB/Npc/blood_lotus_core.png" ColorString="&amp;y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="Blood Lotus Hall core disciple. A senior disciple of the Blood Lotus Hall, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Blood Lotus Hall." />
     <part Name="ConversationScript" ConversationID="QebCv_blood_lotus_core" />
     <part Name="QebSectNpc" Sect="blood_lotus" Role="core" />
@@ -177,7 +177,7 @@
   </object>
   <object Name="QEB_CvNpc_blood_lotus_specialist" Inherits="QEB_SectNpcBase_blood_lotus">
     <part Name="Brain" Wanders="false" Factions="QebSect_blood_lotus-100" />
-    <part Name="Render" DisplayName="Blood Lotus Hall blood adept" Tile="QEB/Npc/blood_lotus_specialist.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Blood Lotus Hall blood adept" Tile="QEB/Npc/blood_lotus_specialist.png" ColorString="&amp;y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="Blood Lotus Hall blood adept. An adept of the hall, who prefers the slow bleeding of an opponent to the quick kill, and drinks what the wound gives. This one wears the colours of Blood Lotus Hall." />
     <part Name="ConversationScript" ConversationID="QebCv_blood_lotus_specialist" />
     <part Name="QebSectNpc" Sect="blood_lotus" Role="specialist" />
@@ -189,7 +189,7 @@
   </object>
   <object Name="QEB_CvNpc_blood_lotus_envoy" Inherits="QEB_SectNpcBase_blood_lotus">
     <part Name="Brain" Wanders="true" Factions="QebSect_blood_lotus-100" />
-    <part Name="Render" DisplayName="Blood Lotus Hall travelling envoy" Tile="QEB/Npc/blood_lotus_envoy.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Blood Lotus Hall travelling envoy" Tile="QEB/Npc/blood_lotus_envoy.png" ColorString="&amp;y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="Blood Lotus Hall travelling envoy. A traveller carrying the seal of the Blood Lotus Hall: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Blood Lotus Hall." />
     <part Name="ConversationScript" ConversationID="QebCv_blood_lotus_envoy" />
     <part Name="QebSectNpc" Sect="blood_lotus" Role="envoy" />
@@ -201,7 +201,7 @@
   </object>
   <object Name="QEB_CvNpc_nine_springs_outer" Inherits="QEB_SectNpcBase_nine_springs">
     <part Name="Brain" Wanders="false" Factions="QebSect_nine_springs-100" />
-    <part Name="Render" DisplayName="Ghost Court outer disciple" Tile="QEB/Npc/nine_springs_outer.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Ghost Court outer disciple" Tile="QEB/Npc/nine_springs_outer.png" ColorString="&amp;y" DetailColor="m" RenderString="@" />
     <part Name="Description" Short="Ghost Court outer disciple. A young disciple of the Ghost Court in plain robes, who is still being taught how to stand. This one wears the colours of Nine Springs Ghost Court." />
     <part Name="ConversationScript" ConversationID="QebCv_nine_springs_outer" />
     <part Name="QebSectNpc" Sect="nine_springs" Role="outer" />
@@ -213,7 +213,7 @@
   </object>
   <object Name="QEB_CvNpc_nine_springs_core" Inherits="QEB_SectNpcBase_nine_springs">
     <part Name="Brain" Wanders="false" Factions="QebSect_nine_springs-100" />
-    <part Name="Render" DisplayName="Ghost Court core disciple" Tile="QEB/Npc/nine_springs_core.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Ghost Court core disciple" Tile="QEB/Npc/nine_springs_core.png" ColorString="&amp;y" DetailColor="m" RenderString="@" />
     <part Name="Description" Short="Ghost Court core disciple. A senior disciple of the Ghost Court, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Nine Springs Ghost Court." />
     <part Name="ConversationScript" ConversationID="QebCv_nine_springs_core" />
     <part Name="QebSectNpc" Sect="nine_springs" Role="core" />
@@ -225,7 +225,7 @@
   </object>
   <object Name="QEB_CvNpc_nine_springs_specialist" Inherits="QEB_SectNpcBase_nine_springs">
     <part Name="Brain" Wanders="false" Factions="QebSect_nine_springs-100" />
-    <part Name="Render" DisplayName="Ghost Court grave medium" Tile="QEB/Npc/nine_springs_specialist.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Ghost Court grave medium" Tile="QEB/Npc/nine_springs_specialist.png" ColorString="&amp;y" DetailColor="m" RenderString="@" />
     <part Name="Description" Short="Ghost Court grave medium. A medium of the court, who speaks to the buried and lets them answer through the living. This one wears the colours of Nine Springs Ghost Court." />
     <part Name="ConversationScript" ConversationID="QebCv_nine_springs_specialist" />
     <part Name="QebSectNpc" Sect="nine_springs" Role="specialist" />
@@ -237,7 +237,7 @@
   </object>
   <object Name="QEB_CvNpc_nine_springs_envoy" Inherits="QEB_SectNpcBase_nine_springs">
     <part Name="Brain" Wanders="true" Factions="QebSect_nine_springs-100" />
-    <part Name="Render" DisplayName="Ghost Court travelling envoy" Tile="QEB/Npc/nine_springs_envoy.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Ghost Court travelling envoy" Tile="QEB/Npc/nine_springs_envoy.png" ColorString="&amp;y" DetailColor="m" RenderString="@" />
     <part Name="Description" Short="Ghost Court travelling envoy. A traveller carrying the seal of the Ghost Court: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Nine Springs Ghost Court." />
     <part Name="ConversationScript" ConversationID="QebCv_nine_springs_envoy" />
     <part Name="QebSectNpc" Sect="nine_springs" Role="envoy" />
@@ -249,7 +249,7 @@
   </object>
   <object Name="QEB_CvNpc_myriad_forge_outer" Inherits="QEB_SectNpcBase_myriad_forge">
     <part Name="Brain" Wanders="false" Factions="QebSect_myriad_forge-100" />
-    <part Name="Render" DisplayName="Myriad Forge outer disciple" Tile="QEB/Npc/myriad_forge_outer.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Myriad Forge outer disciple" Tile="QEB/Npc/myriad_forge_outer.png" ColorString="&amp;y" DetailColor="O" RenderString="@" />
     <part Name="Description" Short="Myriad Forge outer disciple. A young disciple of the Myriad Forge in plain robes, who is still being taught how to stand. This one wears the colours of Myriad Forge Guild." />
     <part Name="ConversationScript" ConversationID="QebCv_myriad_forge_outer" />
     <part Name="QebSectNpc" Sect="myriad_forge" Role="outer" />
@@ -261,7 +261,7 @@
   </object>
   <object Name="QEB_CvNpc_myriad_forge_core" Inherits="QEB_SectNpcBase_myriad_forge">
     <part Name="Brain" Wanders="false" Factions="QebSect_myriad_forge-100" />
-    <part Name="Render" DisplayName="Myriad Forge core disciple" Tile="QEB/Npc/myriad_forge_core.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Myriad Forge core disciple" Tile="QEB/Npc/myriad_forge_core.png" ColorString="&amp;y" DetailColor="O" RenderString="@" />
     <part Name="Description" Short="Myriad Forge core disciple. A senior disciple of the Myriad Forge, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Myriad Forge Guild." />
     <part Name="ConversationScript" ConversationID="QebCv_myriad_forge_core" />
     <part Name="QebSectNpc" Sect="myriad_forge" Role="core" />
@@ -273,7 +273,7 @@
   </object>
   <object Name="QEB_CvNpc_myriad_forge_specialist" Inherits="QEB_SectNpcBase_myriad_forge">
     <part Name="Brain" Wanders="false" Factions="QebSect_myriad_forge-100" />
-    <part Name="Render" DisplayName="Myriad Forge forge artisan" Tile="QEB/Npc/myriad_forge_specialist.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Myriad Forge forge artisan" Tile="QEB/Npc/myriad_forge_specialist.png" ColorString="&amp;y" DetailColor="O" RenderString="@" />
     <part Name="Description" Short="Myriad Forge forge artisan. An artisan of the guild, whose hammer-work has become a fighting art of fire and metal. This one wears the colours of Myriad Forge Guild." />
     <part Name="ConversationScript" ConversationID="QebCv_myriad_forge_specialist" />
     <part Name="QebSectNpc" Sect="myriad_forge" Role="specialist" />
@@ -285,7 +285,7 @@
   </object>
   <object Name="QEB_CvNpc_myriad_forge_envoy" Inherits="QEB_SectNpcBase_myriad_forge">
     <part Name="Brain" Wanders="true" Factions="QebSect_myriad_forge-100" />
-    <part Name="Render" DisplayName="Myriad Forge travelling envoy" Tile="QEB/Npc/myriad_forge_envoy.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Myriad Forge travelling envoy" Tile="QEB/Npc/myriad_forge_envoy.png" ColorString="&amp;y" DetailColor="O" RenderString="@" />
     <part Name="Description" Short="Myriad Forge travelling envoy. A traveller carrying the seal of the Myriad Forge: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Myriad Forge Guild." />
     <part Name="ConversationScript" ConversationID="QebCv_myriad_forge_envoy" />
     <part Name="QebSectNpc" Sect="myriad_forge" Role="envoy" />
@@ -297,7 +297,7 @@
   </object>
   <object Name="QEB_CvNpc_still_water_outer" Inherits="QEB_SectNpcBase_still_water">
     <part Name="Brain" Wanders="false" Factions="QebSect_still_water-100" />
-    <part Name="Render" DisplayName="Still Water Hermitage outer disciple" Tile="QEB/Npc/still_water_outer.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Still Water Hermitage outer disciple" Tile="QEB/Npc/still_water_outer.png" ColorString="&amp;y" DetailColor="c" RenderString="@" />
     <part Name="Description" Short="Still Water Hermitage outer disciple. A young disciple of the Still Water Hermitage in plain robes, who is still being taught how to stand. This one wears the colours of Still Water Hermitage." />
     <part Name="ConversationScript" ConversationID="QebCv_still_water_outer" />
     <part Name="QebSectNpc" Sect="still_water" Role="outer" />
@@ -309,7 +309,7 @@
   </object>
   <object Name="QEB_CvNpc_still_water_core" Inherits="QEB_SectNpcBase_still_water">
     <part Name="Brain" Wanders="false" Factions="QebSect_still_water-100" />
-    <part Name="Render" DisplayName="Still Water Hermitage core disciple" Tile="QEB/Npc/still_water_core.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Still Water Hermitage core disciple" Tile="QEB/Npc/still_water_core.png" ColorString="&amp;y" DetailColor="c" RenderString="@" />
     <part Name="Description" Short="Still Water Hermitage core disciple. A senior disciple of the Still Water Hermitage, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Still Water Hermitage." />
     <part Name="ConversationScript" ConversationID="QebCv_still_water_core" />
     <part Name="QebSectNpc" Sect="still_water" Role="core" />
@@ -321,7 +321,7 @@
   </object>
   <object Name="QEB_CvNpc_still_water_specialist" Inherits="QEB_SectNpcBase_still_water">
     <part Name="Brain" Wanders="false" Factions="QebSect_still_water-100" />
-    <part Name="Render" DisplayName="Still Water Hermitage quiet hermit" Tile="QEB/Npc/still_water_specialist.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Still Water Hermitage quiet hermit" Tile="QEB/Npc/still_water_specialist.png" ColorString="&amp;y" DetailColor="c" RenderString="@" />
     <part Name="Description" Short="Still Water Hermitage quiet hermit. A member of the hermitage who walks the world only for the length of a breath, and is rarely where the blow lands. This one wears the colours of Still Water Hermitage." />
     <part Name="ConversationScript" ConversationID="QebCv_still_water_specialist" />
     <part Name="QebSectNpc" Sect="still_water" Role="specialist" />
@@ -333,7 +333,7 @@
   </object>
   <object Name="QEB_CvNpc_still_water_envoy" Inherits="QEB_SectNpcBase_still_water">
     <part Name="Brain" Wanders="true" Factions="QebSect_still_water-100" />
-    <part Name="Render" DisplayName="Still Water Hermitage travelling envoy" Tile="QEB/Npc/still_water_envoy.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Still Water Hermitage travelling envoy" Tile="QEB/Npc/still_water_envoy.png" ColorString="&amp;y" DetailColor="c" RenderString="@" />
     <part Name="Description" Short="Still Water Hermitage travelling envoy. A traveller carrying the seal of the Still Water Hermitage: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Still Water Hermitage." />
     <part Name="ConversationScript" ConversationID="QebCv_still_water_envoy" />
     <part Name="QebSectNpc" Sect="still_water" Role="envoy" />
@@ -345,7 +345,7 @@
   </object>
   <object Name="QEB_CvNpc_wanderer" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="wandering cultivator" Tile="QEB/Npc/wanderer.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="wandering cultivator" Tile="QEB/Npc/wanderer.png" ColorString="&amp;w" DetailColor="K" RenderString="@" />
     <part Name="Description" Short="A cultivator on the long road, with a worn robe, a few techniques and no house to name." />
     <part Name="ConversationScript" ConversationID="QebCv_wanderer" />
     <part Name="QebCvNpc" Profile="wanderer" />
@@ -356,7 +356,7 @@
   </object>
   <object Name="QEB_CvNpc_apprentice" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="mortal apprentice" Tile="QEB/Npc/apprentice.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="mortal apprentice" Tile="QEB/Npc/apprentice.png" ColorString="&amp;y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="A young person who has found a fragment of a method and is trying to turn it into a path, usually in the wrong place and with the wrong friends." />
     <part Name="ConversationScript" ConversationID="QebCv_apprentice" />
     <part Name="QebCvNpc" Profile="apprentice" />
@@ -367,7 +367,7 @@
   </object>
   <object Name="QEB_CvNpc_seeker" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="inheritance seeker" Tile="QEB/Npc/seeker.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="inheritance seeker" Tile="QEB/Npc/seeker.png" ColorString="&amp;O" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="A cultivator with a map, a lantern and a story about a grave that holds a master's legacy." />
     <part Name="ConversationScript" ConversationID="QebCv_seeker" />
     <part Name="QebCvNpc" Profile="seeker" />
@@ -378,7 +378,7 @@
   </object>
   <object Name="QEB_CvNpc_martialist" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="travelling martial practitioner" Tile="QEB/Npc/martialist.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="travelling martial practitioner" Tile="QEB/Npc/martialist.png" ColorString="&amp;o" DetailColor="K" RenderString="@" />
     <part Name="Description" Short="A fighter who has taken a cultivator's breathing into a street-fighter's habits." />
     <part Name="ConversationScript" ConversationID="QebCv_martialist" />
     <part Name="QebCvNpc" Profile="martialist" />
@@ -402,7 +402,7 @@
   </object>
   <object Name="QEB_CvNpc_alchemist" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="hedge alchemist" Tile="QEB/Npc/alchemist.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="hedge alchemist" Tile="QEB/Npc/alchemist.png" ColorString="&amp;o" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="An alchemist of no house, with a small furnace on a pole and a smell of burnt herbs." />
     <part Name="ConversationScript" ConversationID="QebCv_alchemist" />
     <part Name="QebCvNpc" Profile="alchemist" />
@@ -415,7 +415,7 @@
   </object>
   <object Name="QEB_CvNpc_artisan" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="artifact smith" Tile="QEB/Npc/artisan.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="artifact smith" Tile="QEB/Npc/artisan.png" ColorString="&amp;O" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="A travelling smith with a hammer on her back who makes and mends what cultivators need." />
     <part Name="ConversationScript" ConversationID="QebCv_artisan" />
     <part Name="QebCvNpc" Profile="artisan" />
@@ -428,7 +428,7 @@
   </object>
   <object Name="QEB_CvNpc_ascetic" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="wandering ascetic" Tile="QEB/Npc/ascetic.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="wandering ascetic" Tile="QEB/Npc/ascetic.png" ColorString="&amp;Y" DetailColor="R" RenderString="@" />
     <part Name="Description" Short="A barefoot practitioner who walks the wilds without a weapon and will not explain why." />
     <part Name="ConversationScript" ConversationID="QebCv_ascetic" />
     <part Name="QebCvNpc" Profile="ascetic" />
@@ -439,7 +439,7 @@
   </object>
   <object Name="QEB_CvNpc_talisman" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="talisman adept" Tile="QEB/Npc/talisman.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="talisman adept" Tile="QEB/Npc/talisman.png" ColorString="&amp;Y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="A practitioner of paper charms and brush-work, with ink on her cuffs and a ward drawn on every door she sleeps behind." />
     <part Name="ConversationScript" ConversationID="QebCv_talisman" />
     <part Name="QebCvNpc" Profile="talisman" />
@@ -450,7 +450,7 @@
   </object>
   <object Name="QEB_CvNpc_swordhermit" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="mountain swordsman" Tile="QEB/Npc/swordhermit.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="mountain swordsman" Tile="QEB/Npc/swordhermit.png" ColorString="&amp;w" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="A swordsman who lives alone in the high places and has stopped caring what the lowlands think of him." />
     <part Name="ConversationScript" ConversationID="QebCv_swordhermit" />
     <part Name="QebCvNpc" Profile="swordhermit" />
@@ -461,7 +461,7 @@
   </object>
   <object Name="QEB_CvNpc_rogue_blade" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="true" Wanders="true" Factions="QebRogueCultivators-100" />
-    <part Name="Render" DisplayName="rogue cultivator" Tile="QEB/Npc/rogue_blade.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="rogue cultivator" Tile="QEB/Npc/rogue_blade.png" ColorString="&amp;o" DetailColor="K" RenderString="@" />
     <part Name="Description" Short="A cultivator who takes what the road gives, and who will take more from a traveller who looks weak." />
     <part Name="ConversationScript" ConversationID="QebCv_rogue_blade" />
     <part Name="QebCvNpc" Profile="rogue_blade" />
@@ -472,7 +472,7 @@
   </object>
   <object Name="QEB_CvNpc_rogue_adept" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="true" Wanders="true" Factions="QebRogueCultivators-100" />
-    <part Name="Render" DisplayName="rogue adept" Tile="QEB/Npc/rogue_adept.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="rogue adept" Tile="QEB/Npc/rogue_adept.png" ColorString="&amp;M" DetailColor="g" RenderString="@" />
     <part Name="Description" Short="A cultivator of shadow and poison who left a house in a hurry and is not in a hurry to be found." />
     <part Name="ConversationScript" ConversationID="QebCv_rogue_adept" />
     <part Name="QebCvNpc" Profile="rogue_adept" />
@@ -483,7 +483,7 @@
   </object>
   <object Name="QEB_CvNpc_rogue_lord" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="true" Wanders="true" Factions="QebRogueCultivators-100" />
-    <part Name="Render" DisplayName="rogue sect-lord" Tile="QEB/Npc/rogue_lord.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="rogue sect-lord" Tile="QEB/Npc/rogue_lord.png" ColorString="&amp;o" DetailColor="K" RenderString="@" />
     <part Name="Description" Short="A powerful outlaw who rules a hollow somewhere and takes its tribute from the road." />
     <part Name="ConversationScript" ConversationID="QebCv_rogue_lord" />
     <part Name="QebCvNpc" Profile="rogue_lord" />
@@ -494,7 +494,7 @@
   </object>
   <object Name="QEB_CvNpc_hermit" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="reclusive expert" Tile="QEB/Npc/hermit.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="reclusive expert" Tile="QEB/Npc/hermit.png" ColorString="&amp;C" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="A cultivator of great ability who left the world to be left alone, and who answers a polite question politely." />
     <part Name="ConversationScript" ConversationID="QebCv_hermit" />
     <part Name="QebCvNpc" Profile="hermit" />
@@ -505,7 +505,7 @@
   </object>
   <object Name="QEB_CvNpc_ancient" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
-    <part Name="Render" DisplayName="ancient cultivator" Tile="QEB/Npc/ancient.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="ancient cultivator" Tile="QEB/Npc/ancient.png" ColorString="&amp;Y" DetailColor="O" RenderString="@" />
     <part Name="Description" Short="An old and very quiet presence, whose robes are older than the roads and who is looking at something you cannot see." />
     <part Name="ConversationScript" ConversationID="QebCv_ancient" />
     <part Name="QebCvNpc" Profile="ancient" />

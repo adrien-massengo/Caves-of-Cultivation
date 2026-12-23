@@ -15,7 +15,7 @@ namespace QudEvolutionBenchmark
 {
     public static class QebMaUi
     {
-        public static IRenderable Tile(string name) { return new Renderable("QEB/Martial/" + name + ".png", " ", "&y", null, 'W'); }
+        public static IRenderable Tile(string name) { return QebTint.Icon("QEB/Martial/" + name + ".png"); }
         public static string CatName(char c) { return c == 'O' ? "Offensive" : c == 'D' ? "Defensive" : c == 'E' ? "Evasive" : c == 'S' ? "Sustained" : "Movement"; }
         static string Price(GameObject actor, QebMaTech t) { return t.Sustained ? "+" + QebMaMath.OrbitPlaces(t) + " floating" : N(QebMa.StatsFor(actor, t).SE) + " SE"; }
         static string GradeColor(int g) { return g == 0 ? "y" : g == 1 ? "G" : g == 2 ? "C" : "Y"; }

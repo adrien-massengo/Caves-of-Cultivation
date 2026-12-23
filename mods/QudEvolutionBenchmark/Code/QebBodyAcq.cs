@@ -67,7 +67,7 @@ namespace QudEvolutionBenchmark
                 {
                     string state = body != null && body.Knows(m.Id) ? "{{g|learned}}" : cv.HasGrant(GrantKey(m.Id)) ? "{{g|entrusted}}" : AcquireBlock(p, m) == null ? "{{G|ready to be taught}}" : "{{r|not yet}}";
                     opts.Add("{{W|" + m.Name + "}}  " + state + "\n{{y|" + M.Grades[m.Grade].Name + ", " + m.Element + ", " + M.Specs[m.Spec].Label + "}}");
-                    icons.Add(new ConsoleLib.Console.Renderable(m.Tile, " ", "&y", null, 'W'));
+                    icons.Add(QebTint.Icon(m.Tile));
                 }
                 opts.Add("{{c|Leave}}");
                 int pick = Popup.PickOption(sect.Name + " - the body", "\"The house has its ways of tempering the body. Each is taught to those who have earned it.\"", Options: opts, Icons: icons, AllowEscape: true, RespectOptionNewlines: true, MaxWidth: 90);

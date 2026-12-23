@@ -216,7 +216,7 @@ namespace XRL.World.Parts
             var t = Art; string text = t.Text + " (" + ParentObject.GetDisplayName(Stripped: true, Single: true) + ")";
             if (e == null)
             {
-                id = who.AddActivatedAbility(t.Name, Command, "Spiritual Arsenal", Description: text, Icon: "*", AffectedByWillpower: false, TickPerTurn: true, AIDisable: true, Silent: true, UITileDefault: ConsoleLib.Console.Renderable.UITile(t.Tile));      // silent: the game would stop with a dialogue each time something is put on
+                id = who.AddActivatedAbility(t.Name, Command, "Spiritual Arsenal", Description: text, Icon: "*", AffectedByWillpower: false, TickPerTurn: true, AIDisable: true, Silent: true, UITileDefault: QebTint.Ability(t.Tile));      // silent: the game would stop with a dialogue each time something is put on
                 Ability = id == Guid.Empty ? "" : id.ToString();
                 if (id != Guid.Empty && who.IsPlayer()) XRL.Messages.MessageQueue.AddPlayerMessage("{{W|" + ParentObject.GetDisplayName(Stripped: true, Single: true) + "}} wakes in your keeping. Its art: {{C|" + t.Name + "}}.");
                 int left = Math.Max(Recovering, Settling); if (id != Guid.Empty && left > 0) who.CooldownActivatedAbility(id, left);

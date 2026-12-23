@@ -65,6 +65,10 @@ The maintainers keep a read-only checker that compares a new game build with the
 dependencies, and every game function the mods call) and lists the in-game tests to repeat. A game update is never
 assumed compatible because a version number matches.
 
+## 0.9.6.1
+
+- Pictures, their colours and the colours of menu icons only. No saved field, identifier, option or data file was added, changed or removed. No Harmony patch. The companions 0.8.0 and 0.5.4.2 are unchanged.
+
 ## 0.9.6
 
 - New saved data only in new parts and new game states; no saved field, identifier or data file of an older version was changed or removed. One new option (`OptionQebInheritances`). No Harmony patch. The companions 0.8.0 and 0.5.4.2 work with 0.9.6.

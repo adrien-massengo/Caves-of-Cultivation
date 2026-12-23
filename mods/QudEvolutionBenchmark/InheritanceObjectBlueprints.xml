@@ -38,7 +38,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Inh_Exit_drowned_bell" Inherits="QEB_Inh_Passage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="LightSource" Lit="true" Radius="3" />
     <part Name="QebInhGate" Inheritance="drowned_bell" Mode="exit" />
@@ -106,7 +106,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Inh_Exit_ember_root" Inherits="QEB_Inh_Passage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="LightSource" Lit="true" Radius="3" />
     <part Name="QebInhGate" Inheritance="ember_root" Mode="exit" />
@@ -174,7 +174,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Inh_Exit_thousand_steps" Inherits="QEB_Inh_Passage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="LightSource" Lit="true" Radius="3" />
     <part Name="QebInhGate" Inheritance="thousand_steps" Mode="exit" />
@@ -242,7 +242,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Inh_Exit_thunder_cradle" Inherits="QEB_Inh_Passage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="LightSource" Lit="true" Radius="3" />
     <part Name="QebInhGate" Inheritance="thunder_cradle" Mode="exit" />
@@ -310,7 +310,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Inh_Exit_hungry_valley" Inherits="QEB_Inh_Passage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="LightSource" Lit="true" Radius="3" />
     <part Name="QebInhGate" Inheritance="hungry_valley" Mode="exit" />
@@ -378,7 +378,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Inh_Exit_broken_mandate" Inherits="QEB_Inh_Passage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="LightSource" Lit="true" Radius="3" />
     <part Name="QebInhGate" Inheritance="broken_mandate" Mode="exit" />
@@ -446,7 +446,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Inh_Exit_folded_sky" Inherits="QEB_Inh_Passage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="LightSource" Lit="true" Radius="3" />
     <part Name="QebInhGate" Inheritance="folded_sky" Mode="exit" />
@@ -514,7 +514,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Inh_Exit_empty_seat" Inherits="QEB_Inh_Passage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="LightSource" Lit="true" Radius="3" />
     <part Name="QebInhGate" Inheritance="empty_seat" Mode="exit" />

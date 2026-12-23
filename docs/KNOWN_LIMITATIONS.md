@@ -4,6 +4,12 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.6.1
+
+- **Older saves:** people and things that already exist keep their old two colours and show the new drawing; heaven-grade manuals among them stay plain white with cut-out lines. New ones have the new colours.
+- **A flask of beast blood** from an older save does not stack with a new one.
+- **Two colours for each picture** is a rule of the game. A picture on the map cannot show more.
+
 ## Version 0.9.6
 
 - **No human play-test.** How hard guardians and keepers are is calculated and checked by scripted runs, not played by people over a long game.

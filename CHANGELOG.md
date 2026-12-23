@@ -4,6 +4,16 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.9.6.1 maintenance release (2026-12-23)
+
+Gameplay mod 0.9.6.1; QEB Xuanhuan Visual Overhaul 0.8.0 and QEB Celestial Effects 0.5.4.2 are the unchanged archives. Pictures and their colours only: no new content, no changed balance values.
+
+- **543 pictures repaired** (sects, cultivators, scriptures, techniques, body methods, artifacts). The game shows a picture in two colours only; these had been drawn in many colours and lost most of their lines, and 43 were a single flat colour.
+- **Every sect wears its own colour**: people, banners and tokens. Technique manuals and scriptures are brown, green, blue or gold by grade.
+- **Icons in menus and on the ability bar** have the colours of their subject instead of one grey and gold for all.
+
+**Saves:** saves of 0.9.6 and older load unchanged. People and things that already exist in a save keep their old two colours and show the new drawing; the ability bar takes the new colours when you load. A flask of beast blood from an older save does not stack with a new one.
+
 ## 0.9.6 "Ancient Inheritances" (2026-12-23)
 
 Gameplay mod 0.9.6; QEB Xuanhuan Visual Overhaul 0.8.0 and QEB Celestial Effects 0.5.4.2 are the unchanged archives.

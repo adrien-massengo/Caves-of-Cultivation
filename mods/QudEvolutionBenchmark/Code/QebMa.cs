@@ -430,7 +430,7 @@ namespace QudEvolutionBenchmark
             foreach (var id in want)
             {
                 var t = Model.Tech(id); if (t == null || t.Sustained || mart.AbilityOf(id) != Guid.Empty && actor.ActivatedAbilities != null && actor.ActivatedAbilities.AbilityByGuid != null && actor.ActivatedAbilities.AbilityByGuid.ContainsKey(mart.AbilityOf(id))) continue;
-                var g = actor.AddActivatedAbility(t.Name, Command(id), Category, Description: t.Text, Icon: "*", AffectedByWillpower: false, TickPerTurn: true, AIDisable: true, UITileDefault: ConsoleLib.Console.Renderable.UITile(t.Tile));
+                var g = actor.AddActivatedAbility(t.Name, Command(id), Category, Description: t.Text, Icon: "*", AffectedByWillpower: false, TickPerTurn: true, AIDisable: true, UITileDefault: QebTint.Ability(t.Tile));
                 mart.SetAbility(id, g);
                 int left = mart.CdOf(id); if (left > 0) { try { actor.CooldownActivatedAbility(g, left); } catch (Exception) { } } mart.SetCd(id, 0);   // the remaining cooldown comes back with the ability
             }

@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.9.6
+# Caves of Cultivation 0.9.6.1
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,13 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.9.6.1 - Pictures repaired (maintenance)
+No new content and no changed balance value. The game shows a picture in two colours only. 543 pictures of sects, cultivators, scriptures, techniques, body methods and artifacts had been drawn in many colours and
+lost most of their lines on the screen; some manuals were plain white.
+- They are now made for the two colours of the game. Every sect wears its own colour; manuals and scriptures are brown, green, blue or gold by grade.
+- Icons in the menus and on the ability bar have the colours of their subject instead of one grey and gold for all.
+- Saves of 0.9.6 and older load unchanged. Things and people that already exist in a save keep their old two colours and show the new drawing; the ability bar takes the new colours when you load. A flask of beast blood from an older save does not stack with a new one.
 
 ## 0.9.6 - Ancient Inheritances
 Eight hidden realms that no sect keeps: a drowned tomb, two elemental sanctuaries, two ruined sects, two forbidden lands and one last seat.

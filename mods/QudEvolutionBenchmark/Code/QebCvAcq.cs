@@ -110,7 +110,7 @@ namespace QudEvolutionBenchmark
                     cv.Discover(s.Id);
                     string state = cv.Knows(s.Id) ? "{{g|learned}}" : cv.HasGrant(GrantKey(s.Id)) ? "{{g|entrusted}}" : AcquireBlock(p, cv, s) == null ? "{{G|ready to be taught}}" : "{{r|not yet}}";
                     opts.Add("{{W|" + s.Name + "}}  " + state + "\n{{y|" + M.Grades[s.Grade].Name + ", " + s.Element + ", " + M.Specs[s.Spec].Label + "}}");
-                    icons.Add(new ConsoleLib.Console.Renderable(s.Tile, " ", "&y", null, 'W'));
+                    icons.Add(QebTint.Icon(s.Tile));
                 }
                 bool ma = QebMa.Enabled(); if (ma) { opts.Add("{{W|Martial techniques}}\n{{y|The fighting arts of the house: manuals, what each needs, and who may be taught.}}"); icons.Add(QebMaUi.Tile("skill_martial")); }
                 bool tempering = QebBodyCore.Enabled() && QebBodyAcquire.OfHouse(sect.Id).Count > 0; int bodyAt = list.Count + (ma ? 1 : 0);

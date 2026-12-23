@@ -39,10 +39,10 @@ namespace QudEvolutionBenchmark
         public static IRenderable RealmIcon(int major)
         {
             var r = QebCv.Model.Realms[Math.Max(0, Math.Min(major, QebCv.Model.Realms.Count - 1))];
-            return new Renderable("QEB/Cultivation/realm_" + r.Glyph + ".png", " ", "&y", null, 'W');
+            return QebTint.Icon("QEB/Cultivation/realm_" + r.Glyph + ".png");
         }
 
-        public static IRenderable Tile(string name) { return new Renderable("QEB/Cultivation/" + name + ".png", " ", "&y", null, 'W'); }
+        public static IRenderable Tile(string name) { return QebTint.Icon("QEB/Cultivation/" + name + ".png"); }
 
         /// <summary>A one-button popup with an icon (the game's Show has none).</summary>
         public static void Notice(string title, string text, string tile)
@@ -100,7 +100,7 @@ namespace QudEvolutionBenchmark
                 var icons = new List<IRenderable> { Tile("fx_absorb"), Tile("fx_breakthrough"), RealmIcon(Math.Min(cv.Major + 1, 6)), Tile(cv.ScriptureDef == null ? "skill_qi" : "scr_" + cv.ScriptureDef.Id) };
                 if (ma) icons.Add(QebMaUi.Tile("skill_martial"));
                 if (tempering) icons.Add(QebBodyUi.Tile("skill_body"));
-                if (arsenal) icons.Add(new Renderable("QEB/Arsenal/skill_arsenal.png", " ", "&y", null, 'W'));
+                if (arsenal) icons.Add(QebTint.Icon("QEB/Arsenal/skill_arsenal.png"));
                 icons.Add(Tile("skill_cultivation"));
                 int pick = Popup.PickOption("Cultivation", Status(cv), Options: opts, Hotkeys: keys, Icons: icons, IntroIcon: RealmIcon(cv.Major), AllowEscape: true, RespectOptionNewlines: true, DefaultSelected: last, MaxWidth: 90);
                 if (pick < 0) return;

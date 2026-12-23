@@ -18,7 +18,7 @@ namespace QudEvolutionBenchmark
     {
         static QebBodyModel M { get { return QebBodyCore.Model; } }
         static QebBodyRules R { get { return QebBodyCore.R; } }
-        public static IRenderable Tile(string name) { return new Renderable("QEB/Body/" + name + ".png", " ", "&y", null, 'W'); }
+        public static IRenderable Tile(string name) { return QebTint.Icon("QEB/Body/" + name + ".png"); }
         static string N(double v) { return ((long)Math.Floor(v + 1e-9)).ToString(); }
         static string X(double v) { return v >= 1000 ? ((long)Math.Round(v)).ToString() : v.ToString("0.##"); }
 
@@ -173,7 +173,7 @@ namespace QudEvolutionBenchmark
             while (true)
             {
                 var opts = new List<string>(); var icons = new List<IRenderable>();
-                foreach (var id in ids) { var m = M.Method(id); opts.Add("{{W|" + m.Name + "}}" + (id == body.Method ? "  {{g|in practice}}" : "")); icons.Add(new Renderable(m.Tile, " ", "&y", null, 'W')); }
+                foreach (var id in ids) { var m = M.Method(id); opts.Add("{{W|" + m.Name + "}}" + (id == body.Method ? "  {{g|in practice}}" : "")); icons.Add(QebTint.Icon(m.Tile)); }
                 int pick = Popup.PickOption("Methods", "", Options: opts, Icons: icons, AllowEscape: true, MaxWidth: 90);
                 if (pick < 0 || pick >= ids.Count) return false;
                 var x = M.Method(ids[pick]); string block = body.SwitchBlock(x.Id, false);
@@ -190,7 +190,7 @@ namespace QudEvolutionBenchmark
             foreach (var o in manuals)
             {
                 var m = M.Method(o.GetPart<QebBodyManual>().Method); if (m == null) continue;
-                defs.Add(m); opts.Add("{{W|" + m.Name + "}}\n{{y|" + (QebBody.StudyBlock(p, m.Id) ?? "Ready to study.") + "}}"); icons.Add(new Renderable(m.Tile, " ", "&y", null, 'W'));
+                defs.Add(m); opts.Add("{{W|" + m.Name + "}}\n{{y|" + (QebBody.StudyBlock(p, m.Id) ?? "Ready to study.") + "}}"); icons.Add(QebTint.Icon(m.Tile));
             }
             int pick = Popup.PickOption("Manuals you carry", "", Options: opts, Icons: icons, AllowEscape: true, RespectOptionNewlines: true, MaxWidth: 90);
             if (pick < 0 || pick >= defs.Count) return false;

@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.9.6** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.9.6.1** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -166,6 +166,7 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 | 0.9.4 | Body Cultivation | **Released** |
 | 0.9.5 | Spiritual Arsenal | **Released** |
 | 0.9.6 | Ancient Inheritances | **Released** |
+| 0.9.6.1 | Maintenance (pictures repaired, no new content) | **Released** |
 | 0.9.7 | The Great Cultivation Overhaul | Planned |
 | 1.0.0 | Caves of Cultivation | Planned |
 
@@ -277,6 +278,12 @@ Status: **Released** · Builds on: 0.9.5
 - [x] Original environmental artwork, guardians and visual identities.
 
 See [docs/ANCIENT_INHERITANCES.md](docs/ANCIENT_INHERITANCES.md).
+
+### 0.9.6.1 - Maintenance
+
+Status: **Released** · Builds on: 0.9.6
+
+- [x] 543 pictures of sects, cultivators, scriptures, techniques, body methods and artifacts redone for the two colours in which the game shows a picture. No new content; the milestones below are unchanged.
 
 ### 0.9.7 - The Great Cultivation Overhaul
 

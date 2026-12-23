@@ -90,10 +90,10 @@ namespace QudEvolutionBenchmark
             {
                 QebArs.Sync(who); var worn = QebArs.Worn(who); int awake = 0; var opts = new List<string>(); var icons = new List<IRenderable>();
                 foreach (var a in worn) { if (a.Share > 0) awake++; opts.Add(a.ParentObject.DisplayName + "\n{{y|" + State(a, who) + "}}"); icons.Add(a.ParentObject.RenderForUI()); }
-                opts.Add("{{W|How it works}}"); icons.Add(new Renderable("QEB/Arsenal/skill_arsenal.png", " ", "&y", null, 'W'));
+                opts.Add("{{W|How it works}}"); icons.Add(QebTint.Icon("QEB/Arsenal/skill_arsenal.png"));
                 string b = QebArs.Refusal(who);
                 int pick = Popup.PickOption("Spiritual arsenal", b != null ? "{{r|" + b + "}}" : "Awake: {{W|" + awake + " of " + QebArs.AttuneMax(who) + "}}." + (worn.Count == 0 ? " You wear no artifact. Forge one in the Cultivation Economy menu, or look among tinkers, smiths and ruins." : ""),
-                    Options: opts, Icons: icons, IntroIcon: new Renderable("QEB/Arsenal/skill_arsenal.png", " ", "&y", null, 'W'), AllowEscape: true, RespectOptionNewlines: true, MaxWidth: 90);
+                    Options: opts, Icons: icons, IntroIcon: QebTint.Icon("QEB/Arsenal/skill_arsenal.png"), AllowEscape: true, RespectOptionNewlines: true, MaxWidth: 90);
                 if (pick < 0) return;
                 if (pick >= worn.Count) Popup.Show(Help()); else Popup.Show(Rules(worn[pick], who), worn[pick].Def.Name);
             }

@@ -22,30 +22,30 @@
     <part Name="Description" Short="A tall stone tablet. The inscription is a long list of names, and a short list of rules." />
   </object>
   <object Name="QEB_SectBoard" Inherits="QEB_SectDecor">
-    <part Name="Render" DisplayName="notice board" Tile="QEB/Sect/board.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="notice board" Tile="QEB/Sect/board.png" ColorString="&amp;y" DetailColor="r" />
     <part Name="Description" Short="A board of pinned slips: duties, warnings and the names of those who have not paid their dues." />
   </object>
   <object Name="QEB_SectGate_orthodox" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="orthodox gate" Tile="QEB/Sect/gate_orthodox.png" ColorString="&amp;y" DetailColor="K" RenderLayer="3" />
+    <part Name="Render" DisplayName="orthodox gate" Tile="QEB/Sect/gate_orthodox.png" ColorString="&amp;C" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="An upright stone gate, its lintel carved with a single line." />
   </object>
   <object Name="QEB_SectGate_demonic" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="demonic gate" Tile="QEB/Sect/gate_demonic.png" ColorString="&amp;y" DetailColor="K" RenderLayer="3" />
+    <part Name="Render" DisplayName="demonic gate" Tile="QEB/Sect/gate_demonic.png" ColorString="&amp;M" DetailColor="K" RenderLayer="3" />
     <part Name="Description" Short="A black gate, spiked along the top, with something dark worked into the stone." />
   </object>
   <object Name="QEB_SectGate_independent" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="independent gate" Tile="QEB/Sect/gate_independent.png" ColorString="&amp;y" DetailColor="K" RenderLayer="3" />
+    <part Name="Render" DisplayName="independent gate" Tile="QEB/Sect/gate_independent.png" ColorString="&amp;o" DetailColor="K" RenderLayer="3" />
     <part Name="Description" Short="A plain wooden gate, well used, hung on honest hinges." />
   </object>
   <object Name="QEB_SectBanner_azure_cloud" Inherits="QEB_SectDecor">
-    <part Name="Render" DisplayName="Azure Cloud Pavilion banner" Tile="QEB/Sect/azure_cloud_banner.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion banner" Tile="QEB/Sect/azure_cloud_banner.png" ColorString="&amp;y" DetailColor="b" />
     <part Name="Description" Short="The banner of Azure Cloud Sword Pavilion: sword discipline." />
     <part Name="QebSectBanner" Sect="azure_cloud" />
   </object>
   <object Name="QEB_SectToken_azure_cloud" Inherits="Item">
     <tag Name="BaseObject" Value="*noinherit" />
     <removetag Name="DynamicObjectsTable:Items" />
-    <part Name="Render" DisplayName="Azure Cloud Pavilion token" Tile="QEB/Sect/azure_cloud_token.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion token" Tile="QEB/Sect/azure_cloud_token.png" ColorString="&amp;y" DetailColor="b" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1" />
     <part Name="Description" Short="A plaque marking you as one of Azure Cloud Sword Pavilion. It does nothing by itself; read its description to see your standing." />
@@ -59,7 +59,7 @@
     <part Name="Brain" Wanders="false" Factions="QebSect_azure_cloud-100" />
   </object>
   <object Name="QEB_Sect_azure_cloud_warden" Inherits="QEB_SectNpcBase_azure_cloud">
-    <part Name="Render" DisplayName="Azure Cloud Pavilion gate warden" Tile="QEB/Sect/azure_cloud_warden.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion gate warden" Tile="QEB/Sect/azure_cloud_warden.png" ColorString="&amp;y" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="Azure Cloud Pavilion gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Azure Cloud Sword Pavilion." />
     <part Name="ConversationScript" ConversationID="QebSect_azure_cloud_warden" />
     <part Name="QebSectNpc" Sect="azure_cloud" Role="warden" />
@@ -69,7 +69,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_azure_cloud_disciple" Inherits="QEB_SectNpcBase_azure_cloud">
-    <part Name="Render" DisplayName="Azure Cloud Pavilion disciple" Tile="QEB/Sect/azure_cloud_disciple.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion disciple" Tile="QEB/Sect/azure_cloud_disciple.png" ColorString="&amp;y" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="Azure Cloud Pavilion disciple. A student of the house, going about the house's business. This one wears the colours of Azure Cloud Sword Pavilion." />
     <part Name="ConversationScript" ConversationID="QebSect_azure_cloud_disciple" />
     <part Name="QebSectNpc" Sect="azure_cloud" Role="disciple" />
@@ -79,7 +79,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_azure_cloud_steward" Inherits="QEB_SectNpcBase_azure_cloud">
-    <part Name="Render" DisplayName="Azure Cloud Pavilion steward" Tile="QEB/Sect/azure_cloud_steward.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion steward" Tile="QEB/Sect/azure_cloud_steward.png" ColorString="&amp;y" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="Azure Cloud Pavilion steward. Keeps the house's stores and ledgers. This one wears the colours of Azure Cloud Sword Pavilion." />
     <part Name="ConversationScript" ConversationID="QebSect_azure_cloud_steward" />
     <part Name="QebSectNpc" Sect="azure_cloud" Role="steward" />
@@ -90,7 +90,7 @@
     <tag Name="Merchant" />
   </object>
   <object Name="QEB_Sect_azure_cloud_elder" Inherits="QEB_SectNpcBase_azure_cloud">
-    <part Name="Render" DisplayName="Azure Cloud Pavilion elder" Tile="QEB/Sect/azure_cloud_elder.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion elder" Tile="QEB/Sect/azure_cloud_elder.png" ColorString="&amp;y" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="Azure Cloud Pavilion elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Azure Cloud Sword Pavilion." />
     <part Name="ConversationScript" ConversationID="QebSect_azure_cloud_elder" />
     <part Name="QebSectNpc" Sect="azure_cloud" Role="elder" />
@@ -100,7 +100,7 @@
     <inventoryobject Blueprint="Chain Mail" />
   </object>
   <object Name="QEB_Sect_azure_cloud_master" Inherits="QEB_SectNpcBase_azure_cloud">
-    <part Name="Render" DisplayName="Azure Cloud Pavilion sect master" Tile="QEB/Sect/azure_cloud_master.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Azure Cloud Pavilion sect master" Tile="QEB/Sect/azure_cloud_master.png" ColorString="&amp;y" DetailColor="b" RenderString="@" />
     <part Name="Description" Short="Azure Cloud Pavilion sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Azure Cloud Sword Pavilion." />
     <part Name="ConversationScript" ConversationID="QebSect_azure_cloud_master" />
     <part Name="QebSectNpc" Sect="azure_cloud" Role="master" />
@@ -116,14 +116,14 @@
     <part Name="Brain" Wanders="true" Factions="QebSect_azure_cloud-100" />
   </object>
   <object Name="QEB_SectBanner_jade_spring" Inherits="QEB_SectDecor">
-    <part Name="Render" DisplayName="Jade Spring Hall banner" Tile="QEB/Sect/jade_spring_banner.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Jade Spring Hall banner" Tile="QEB/Sect/jade_spring_banner.png" ColorString="&amp;y" DetailColor="g" />
     <part Name="Description" Short="The banner of Jade Spring Medicine Hall: alchemy and healing." />
     <part Name="QebSectBanner" Sect="jade_spring" />
   </object>
   <object Name="QEB_SectToken_jade_spring" Inherits="Item">
     <tag Name="BaseObject" Value="*noinherit" />
     <removetag Name="DynamicObjectsTable:Items" />
-    <part Name="Render" DisplayName="Jade Spring Hall token" Tile="QEB/Sect/jade_spring_token.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Jade Spring Hall token" Tile="QEB/Sect/jade_spring_token.png" ColorString="&amp;y" DetailColor="g" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1" />
     <part Name="Description" Short="A plaque marking you as one of Jade Spring Medicine Hall. It does nothing by itself; read its description to see your standing." />
@@ -137,7 +137,7 @@
     <part Name="Brain" Wanders="false" Factions="QebSect_jade_spring-100" />
   </object>
   <object Name="QEB_Sect_jade_spring_warden" Inherits="QEB_SectNpcBase_jade_spring">
-    <part Name="Render" DisplayName="Jade Spring Hall gate warden" Tile="QEB/Sect/jade_spring_warden.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Jade Spring Hall gate warden" Tile="QEB/Sect/jade_spring_warden.png" ColorString="&amp;y" DetailColor="g" RenderString="@" />
     <part Name="Description" Short="Jade Spring Hall gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Jade Spring Medicine Hall." />
     <part Name="ConversationScript" ConversationID="QebSect_jade_spring_warden" />
     <part Name="QebSectNpc" Sect="jade_spring" Role="warden" />
@@ -147,7 +147,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_jade_spring_disciple" Inherits="QEB_SectNpcBase_jade_spring">
-    <part Name="Render" DisplayName="Jade Spring Hall disciple" Tile="QEB/Sect/jade_spring_disciple.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Jade Spring Hall disciple" Tile="QEB/Sect/jade_spring_disciple.png" ColorString="&amp;y" DetailColor="g" RenderString="@" />
     <part Name="Description" Short="Jade Spring Hall disciple. A student of the house, going about the house's business. This one wears the colours of Jade Spring Medicine Hall." />
     <part Name="ConversationScript" ConversationID="QebSect_jade_spring_disciple" />
     <part Name="QebSectNpc" Sect="jade_spring" Role="disciple" />
@@ -157,7 +157,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_jade_spring_steward" Inherits="QEB_SectNpcBase_jade_spring">
-    <part Name="Render" DisplayName="Jade Spring Hall steward" Tile="QEB/Sect/jade_spring_steward.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Jade Spring Hall steward" Tile="QEB/Sect/jade_spring_steward.png" ColorString="&amp;y" DetailColor="g" RenderString="@" />
     <part Name="Description" Short="Jade Spring Hall steward. Keeps the house's stores and ledgers. This one wears the colours of Jade Spring Medicine Hall." />
     <part Name="ConversationScript" ConversationID="QebSect_jade_spring_steward" />
     <part Name="QebSectNpc" Sect="jade_spring" Role="steward" />
@@ -168,7 +168,7 @@
     <tag Name="Merchant" />
   </object>
   <object Name="QEB_Sect_jade_spring_elder" Inherits="QEB_SectNpcBase_jade_spring">
-    <part Name="Render" DisplayName="Jade Spring Hall elder" Tile="QEB/Sect/jade_spring_elder.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Jade Spring Hall elder" Tile="QEB/Sect/jade_spring_elder.png" ColorString="&amp;y" DetailColor="g" RenderString="@" />
     <part Name="Description" Short="Jade Spring Hall elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Jade Spring Medicine Hall." />
     <part Name="ConversationScript" ConversationID="QebSect_jade_spring_elder" />
     <part Name="QebSectNpc" Sect="jade_spring" Role="elder" />
@@ -178,7 +178,7 @@
     <inventoryobject Blueprint="Chain Mail" />
   </object>
   <object Name="QEB_Sect_jade_spring_master" Inherits="QEB_SectNpcBase_jade_spring">
-    <part Name="Render" DisplayName="Jade Spring Hall sect master" Tile="QEB/Sect/jade_spring_master.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Jade Spring Hall sect master" Tile="QEB/Sect/jade_spring_master.png" ColorString="&amp;y" DetailColor="g" RenderString="@" />
     <part Name="Description" Short="Jade Spring Hall sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Jade Spring Medicine Hall." />
     <part Name="ConversationScript" ConversationID="QebSect_jade_spring_master" />
     <part Name="QebSectNpc" Sect="jade_spring" Role="master" />
@@ -194,14 +194,14 @@
     <part Name="Brain" Wanders="true" Factions="QebSect_jade_spring-100" />
   </object>
   <object Name="QEB_SectBanner_iron_mountain" Inherits="QEB_SectDecor">
-    <part Name="Render" DisplayName="Iron Mountain Temple banner" Tile="QEB/Sect/iron_mountain_banner.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Iron Mountain Temple banner" Tile="QEB/Sect/iron_mountain_banner.png" ColorString="&amp;y" DetailColor="w" />
     <part Name="Description" Short="The banner of Iron Mountain Body Temple: body tempering and war arts." />
     <part Name="QebSectBanner" Sect="iron_mountain" />
   </object>
   <object Name="QEB_SectToken_iron_mountain" Inherits="Item">
     <tag Name="BaseObject" Value="*noinherit" />
     <removetag Name="DynamicObjectsTable:Items" />
-    <part Name="Render" DisplayName="Iron Mountain Temple token" Tile="QEB/Sect/iron_mountain_token.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Iron Mountain Temple token" Tile="QEB/Sect/iron_mountain_token.png" ColorString="&amp;y" DetailColor="w" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1" />
     <part Name="Description" Short="A plaque marking you as one of Iron Mountain Body Temple. It does nothing by itself; read its description to see your standing." />
@@ -215,7 +215,7 @@
     <part Name="Brain" Wanders="false" Factions="QebSect_iron_mountain-100" />
   </object>
   <object Name="QEB_Sect_iron_mountain_warden" Inherits="QEB_SectNpcBase_iron_mountain">
-    <part Name="Render" DisplayName="Iron Mountain Temple gate warden" Tile="QEB/Sect/iron_mountain_warden.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Iron Mountain Temple gate warden" Tile="QEB/Sect/iron_mountain_warden.png" ColorString="&amp;y" DetailColor="w" RenderString="@" />
     <part Name="Description" Short="Iron Mountain Temple gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Iron Mountain Body Temple." />
     <part Name="ConversationScript" ConversationID="QebSect_iron_mountain_warden" />
     <part Name="QebSectNpc" Sect="iron_mountain" Role="warden" />
@@ -225,7 +225,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_iron_mountain_disciple" Inherits="QEB_SectNpcBase_iron_mountain">
-    <part Name="Render" DisplayName="Iron Mountain Temple disciple" Tile="QEB/Sect/iron_mountain_disciple.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Iron Mountain Temple disciple" Tile="QEB/Sect/iron_mountain_disciple.png" ColorString="&amp;y" DetailColor="w" RenderString="@" />
     <part Name="Description" Short="Iron Mountain Temple disciple. A student of the house, going about the house's business. This one wears the colours of Iron Mountain Body Temple." />
     <part Name="ConversationScript" ConversationID="QebSect_iron_mountain_disciple" />
     <part Name="QebSectNpc" Sect="iron_mountain" Role="disciple" />
@@ -235,7 +235,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_iron_mountain_steward" Inherits="QEB_SectNpcBase_iron_mountain">
-    <part Name="Render" DisplayName="Iron Mountain Temple steward" Tile="QEB/Sect/iron_mountain_steward.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Iron Mountain Temple steward" Tile="QEB/Sect/iron_mountain_steward.png" ColorString="&amp;y" DetailColor="w" RenderString="@" />
     <part Name="Description" Short="Iron Mountain Temple steward. Keeps the house's stores and ledgers. This one wears the colours of Iron Mountain Body Temple." />
     <part Name="ConversationScript" ConversationID="QebSect_iron_mountain_steward" />
     <part Name="QebSectNpc" Sect="iron_mountain" Role="steward" />
@@ -246,7 +246,7 @@
     <tag Name="Merchant" />
   </object>
   <object Name="QEB_Sect_iron_mountain_elder" Inherits="QEB_SectNpcBase_iron_mountain">
-    <part Name="Render" DisplayName="Iron Mountain Temple elder" Tile="QEB/Sect/iron_mountain_elder.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Iron Mountain Temple elder" Tile="QEB/Sect/iron_mountain_elder.png" ColorString="&amp;y" DetailColor="w" RenderString="@" />
     <part Name="Description" Short="Iron Mountain Temple elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Iron Mountain Body Temple." />
     <part Name="ConversationScript" ConversationID="QebSect_iron_mountain_elder" />
     <part Name="QebSectNpc" Sect="iron_mountain" Role="elder" />
@@ -256,7 +256,7 @@
     <inventoryobject Blueprint="Chain Mail" />
   </object>
   <object Name="QEB_Sect_iron_mountain_master" Inherits="QEB_SectNpcBase_iron_mountain">
-    <part Name="Render" DisplayName="Iron Mountain Temple sect master" Tile="QEB/Sect/iron_mountain_master.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Iron Mountain Temple sect master" Tile="QEB/Sect/iron_mountain_master.png" ColorString="&amp;y" DetailColor="w" RenderString="@" />
     <part Name="Description" Short="Iron Mountain Temple sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Iron Mountain Body Temple." />
     <part Name="ConversationScript" ConversationID="QebSect_iron_mountain_master" />
     <part Name="QebSectNpc" Sect="iron_mountain" Role="master" />
@@ -272,14 +272,14 @@
     <part Name="Brain" Wanders="true" Factions="QebSect_iron_mountain-100" />
   </object>
   <object Name="QEB_SectBanner_blood_lotus" Inherits="QEB_SectDecor">
-    <part Name="Render" DisplayName="Blood Lotus Hall banner" Tile="QEB/Sect/blood_lotus_banner.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Blood Lotus Hall banner" Tile="QEB/Sect/blood_lotus_banner.png" ColorString="&amp;y" DetailColor="r" />
     <part Name="Description" Short="The banner of Blood Lotus Hall: predatory cultivation." />
     <part Name="QebSectBanner" Sect="blood_lotus" />
   </object>
   <object Name="QEB_SectToken_blood_lotus" Inherits="Item">
     <tag Name="BaseObject" Value="*noinherit" />
     <removetag Name="DynamicObjectsTable:Items" />
-    <part Name="Render" DisplayName="Blood Lotus Hall token" Tile="QEB/Sect/blood_lotus_token.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Blood Lotus Hall token" Tile="QEB/Sect/blood_lotus_token.png" ColorString="&amp;y" DetailColor="r" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1" />
     <part Name="Description" Short="A plaque marking you as one of Blood Lotus Hall. It does nothing by itself; read its description to see your standing." />
@@ -293,7 +293,7 @@
     <part Name="Brain" Wanders="false" Factions="QebSect_blood_lotus-100" />
   </object>
   <object Name="QEB_Sect_blood_lotus_warden" Inherits="QEB_SectNpcBase_blood_lotus">
-    <part Name="Render" DisplayName="Blood Lotus Hall gate warden" Tile="QEB/Sect/blood_lotus_warden.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Blood Lotus Hall gate warden" Tile="QEB/Sect/blood_lotus_warden.png" ColorString="&amp;y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="Blood Lotus Hall gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Blood Lotus Hall." />
     <part Name="ConversationScript" ConversationID="QebSect_blood_lotus_warden" />
     <part Name="QebSectNpc" Sect="blood_lotus" Role="warden" />
@@ -303,7 +303,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_blood_lotus_disciple" Inherits="QEB_SectNpcBase_blood_lotus">
-    <part Name="Render" DisplayName="Blood Lotus Hall disciple" Tile="QEB/Sect/blood_lotus_disciple.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Blood Lotus Hall disciple" Tile="QEB/Sect/blood_lotus_disciple.png" ColorString="&amp;y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="Blood Lotus Hall disciple. A student of the house, going about the house's business. This one wears the colours of Blood Lotus Hall." />
     <part Name="ConversationScript" ConversationID="QebSect_blood_lotus_disciple" />
     <part Name="QebSectNpc" Sect="blood_lotus" Role="disciple" />
@@ -313,7 +313,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_blood_lotus_steward" Inherits="QEB_SectNpcBase_blood_lotus">
-    <part Name="Render" DisplayName="Blood Lotus Hall steward" Tile="QEB/Sect/blood_lotus_steward.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Blood Lotus Hall steward" Tile="QEB/Sect/blood_lotus_steward.png" ColorString="&amp;y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="Blood Lotus Hall steward. Keeps the house's stores and ledgers. This one wears the colours of Blood Lotus Hall." />
     <part Name="ConversationScript" ConversationID="QebSect_blood_lotus_steward" />
     <part Name="QebSectNpc" Sect="blood_lotus" Role="steward" />
@@ -324,7 +324,7 @@
     <tag Name="Merchant" />
   </object>
   <object Name="QEB_Sect_blood_lotus_elder" Inherits="QEB_SectNpcBase_blood_lotus">
-    <part Name="Render" DisplayName="Blood Lotus Hall elder" Tile="QEB/Sect/blood_lotus_elder.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Blood Lotus Hall elder" Tile="QEB/Sect/blood_lotus_elder.png" ColorString="&amp;y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="Blood Lotus Hall elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Blood Lotus Hall." />
     <part Name="ConversationScript" ConversationID="QebSect_blood_lotus_elder" />
     <part Name="QebSectNpc" Sect="blood_lotus" Role="elder" />
@@ -334,7 +334,7 @@
     <inventoryobject Blueprint="Chain Mail" />
   </object>
   <object Name="QEB_Sect_blood_lotus_master" Inherits="QEB_SectNpcBase_blood_lotus">
-    <part Name="Render" DisplayName="Blood Lotus Hall sect master" Tile="QEB/Sect/blood_lotus_master.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Blood Lotus Hall sect master" Tile="QEB/Sect/blood_lotus_master.png" ColorString="&amp;y" DetailColor="r" RenderString="@" />
     <part Name="Description" Short="Blood Lotus Hall sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Blood Lotus Hall." />
     <part Name="ConversationScript" ConversationID="QebSect_blood_lotus_master" />
     <part Name="QebSectNpc" Sect="blood_lotus" Role="master" />
@@ -350,14 +350,14 @@
     <part Name="Brain" Wanders="true" Factions="QebSect_blood_lotus-100" />
   </object>
   <object Name="QEB_SectBanner_nine_springs" Inherits="QEB_SectDecor">
-    <part Name="Render" DisplayName="Ghost Court banner" Tile="QEB/Sect/nine_springs_banner.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Ghost Court banner" Tile="QEB/Sect/nine_springs_banner.png" ColorString="&amp;y" DetailColor="m" />
     <part Name="Description" Short="The banner of Nine Springs Ghost Court: soul and tomb arts." />
     <part Name="QebSectBanner" Sect="nine_springs" />
   </object>
   <object Name="QEB_SectToken_nine_springs" Inherits="Item">
     <tag Name="BaseObject" Value="*noinherit" />
     <removetag Name="DynamicObjectsTable:Items" />
-    <part Name="Render" DisplayName="Ghost Court token" Tile="QEB/Sect/nine_springs_token.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Ghost Court token" Tile="QEB/Sect/nine_springs_token.png" ColorString="&amp;y" DetailColor="m" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1" />
     <part Name="Description" Short="A plaque marking you as one of Nine Springs Ghost Court. It does nothing by itself; read its description to see your standing." />
@@ -371,7 +371,7 @@
     <part Name="Brain" Wanders="false" Factions="QebSect_nine_springs-100" />
   </object>
   <object Name="QEB_Sect_nine_springs_warden" Inherits="QEB_SectNpcBase_nine_springs">
-    <part Name="Render" DisplayName="Ghost Court gate warden" Tile="QEB/Sect/nine_springs_warden.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Ghost Court gate warden" Tile="QEB/Sect/nine_springs_warden.png" ColorString="&amp;y" DetailColor="m" RenderString="@" />
     <part Name="Description" Short="Ghost Court gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Nine Springs Ghost Court." />
     <part Name="ConversationScript" ConversationID="QebSect_nine_springs_warden" />
     <part Name="QebSectNpc" Sect="nine_springs" Role="warden" />
@@ -381,7 +381,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_nine_springs_disciple" Inherits="QEB_SectNpcBase_nine_springs">
-    <part Name="Render" DisplayName="Ghost Court disciple" Tile="QEB/Sect/nine_springs_disciple.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Ghost Court disciple" Tile="QEB/Sect/nine_springs_disciple.png" ColorString="&amp;y" DetailColor="m" RenderString="@" />
     <part Name="Description" Short="Ghost Court disciple. A student of the house, going about the house's business. This one wears the colours of Nine Springs Ghost Court." />
     <part Name="ConversationScript" ConversationID="QebSect_nine_springs_disciple" />
     <part Name="QebSectNpc" Sect="nine_springs" Role="disciple" />
@@ -391,7 +391,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_nine_springs_steward" Inherits="QEB_SectNpcBase_nine_springs">
-    <part Name="Render" DisplayName="Ghost Court steward" Tile="QEB/Sect/nine_springs_steward.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Ghost Court steward" Tile="QEB/Sect/nine_springs_steward.png" ColorString="&amp;y" DetailColor="m" RenderString="@" />
     <part Name="Description" Short="Ghost Court steward. Keeps the house's stores and ledgers. This one wears the colours of Nine Springs Ghost Court." />
     <part Name="ConversationScript" ConversationID="QebSect_nine_springs_steward" />
     <part Name="QebSectNpc" Sect="nine_springs" Role="steward" />
@@ -402,7 +402,7 @@
     <tag Name="Merchant" />
   </object>
   <object Name="QEB_Sect_nine_springs_elder" Inherits="QEB_SectNpcBase_nine_springs">
-    <part Name="Render" DisplayName="Ghost Court elder" Tile="QEB/Sect/nine_springs_elder.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Ghost Court elder" Tile="QEB/Sect/nine_springs_elder.png" ColorString="&amp;y" DetailColor="m" RenderString="@" />
     <part Name="Description" Short="Ghost Court elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Nine Springs Ghost Court." />
     <part Name="ConversationScript" ConversationID="QebSect_nine_springs_elder" />
     <part Name="QebSectNpc" Sect="nine_springs" Role="elder" />
@@ -412,7 +412,7 @@
     <inventoryobject Blueprint="Chain Mail" />
   </object>
   <object Name="QEB_Sect_nine_springs_master" Inherits="QEB_SectNpcBase_nine_springs">
-    <part Name="Render" DisplayName="Ghost Court sect master" Tile="QEB/Sect/nine_springs_master.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Ghost Court sect master" Tile="QEB/Sect/nine_springs_master.png" ColorString="&amp;y" DetailColor="m" RenderString="@" />
     <part Name="Description" Short="Ghost Court sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Nine Springs Ghost Court." />
     <part Name="ConversationScript" ConversationID="QebSect_nine_springs_master" />
     <part Name="QebSectNpc" Sect="nine_springs" Role="master" />
@@ -428,14 +428,14 @@
     <part Name="Brain" Wanders="true" Factions="QebSect_nine_springs-100" />
   </object>
   <object Name="QEB_SectBanner_myriad_forge" Inherits="QEB_SectDecor">
-    <part Name="Render" DisplayName="Myriad Forge banner" Tile="QEB/Sect/myriad_forge_banner.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Myriad Forge banner" Tile="QEB/Sect/myriad_forge_banner.png" ColorString="&amp;y" DetailColor="O" />
     <part Name="Description" Short="The banner of Myriad Forge Guild: artisans and artifact makers." />
     <part Name="QebSectBanner" Sect="myriad_forge" />
   </object>
   <object Name="QEB_SectToken_myriad_forge" Inherits="Item">
     <tag Name="BaseObject" Value="*noinherit" />
     <removetag Name="DynamicObjectsTable:Items" />
-    <part Name="Render" DisplayName="Myriad Forge token" Tile="QEB/Sect/myriad_forge_token.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Myriad Forge token" Tile="QEB/Sect/myriad_forge_token.png" ColorString="&amp;y" DetailColor="O" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1" />
     <part Name="Description" Short="A plaque marking you as one of Myriad Forge Guild. It does nothing by itself; read its description to see your standing." />
@@ -449,7 +449,7 @@
     <part Name="Brain" Wanders="false" Factions="QebSect_myriad_forge-100" />
   </object>
   <object Name="QEB_Sect_myriad_forge_warden" Inherits="QEB_SectNpcBase_myriad_forge">
-    <part Name="Render" DisplayName="Myriad Forge gate warden" Tile="QEB/Sect/myriad_forge_warden.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Myriad Forge gate warden" Tile="QEB/Sect/myriad_forge_warden.png" ColorString="&amp;y" DetailColor="O" RenderString="@" />
     <part Name="Description" Short="Myriad Forge gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Myriad Forge Guild." />
     <part Name="ConversationScript" ConversationID="QebSect_myriad_forge_warden" />
     <part Name="QebSectNpc" Sect="myriad_forge" Role="warden" />
@@ -459,7 +459,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_myriad_forge_disciple" Inherits="QEB_SectNpcBase_myriad_forge">
-    <part Name="Render" DisplayName="Myriad Forge disciple" Tile="QEB/Sect/myriad_forge_disciple.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Myriad Forge disciple" Tile="QEB/Sect/myriad_forge_disciple.png" ColorString="&amp;y" DetailColor="O" RenderString="@" />
     <part Name="Description" Short="Myriad Forge disciple. A student of the house, going about the house's business. This one wears the colours of Myriad Forge Guild." />
     <part Name="ConversationScript" ConversationID="QebSect_myriad_forge_disciple" />
     <part Name="QebSectNpc" Sect="myriad_forge" Role="disciple" />
@@ -469,7 +469,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_myriad_forge_steward" Inherits="QEB_SectNpcBase_myriad_forge">
-    <part Name="Render" DisplayName="Myriad Forge steward" Tile="QEB/Sect/myriad_forge_steward.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Myriad Forge steward" Tile="QEB/Sect/myriad_forge_steward.png" ColorString="&amp;y" DetailColor="O" RenderString="@" />
     <part Name="Description" Short="Myriad Forge steward. Keeps the house's stores and ledgers. This one wears the colours of Myriad Forge Guild." />
     <part Name="ConversationScript" ConversationID="QebSect_myriad_forge_steward" />
     <part Name="QebSectNpc" Sect="myriad_forge" Role="steward" />
@@ -480,7 +480,7 @@
     <tag Name="Merchant" />
   </object>
   <object Name="QEB_Sect_myriad_forge_elder" Inherits="QEB_SectNpcBase_myriad_forge">
-    <part Name="Render" DisplayName="Myriad Forge elder" Tile="QEB/Sect/myriad_forge_elder.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Myriad Forge elder" Tile="QEB/Sect/myriad_forge_elder.png" ColorString="&amp;y" DetailColor="O" RenderString="@" />
     <part Name="Description" Short="Myriad Forge elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Myriad Forge Guild." />
     <part Name="ConversationScript" ConversationID="QebSect_myriad_forge_elder" />
     <part Name="QebSectNpc" Sect="myriad_forge" Role="elder" />
@@ -490,7 +490,7 @@
     <inventoryobject Blueprint="Chain Mail" />
   </object>
   <object Name="QEB_Sect_myriad_forge_master" Inherits="QEB_SectNpcBase_myriad_forge">
-    <part Name="Render" DisplayName="Myriad Forge sect master" Tile="QEB/Sect/myriad_forge_master.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Myriad Forge sect master" Tile="QEB/Sect/myriad_forge_master.png" ColorString="&amp;y" DetailColor="O" RenderString="@" />
     <part Name="Description" Short="Myriad Forge sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Myriad Forge Guild." />
     <part Name="ConversationScript" ConversationID="QebSect_myriad_forge_master" />
     <part Name="QebSectNpc" Sect="myriad_forge" Role="master" />
@@ -506,14 +506,14 @@
     <part Name="Brain" Wanders="true" Factions="QebSect_myriad_forge-100" />
   </object>
   <object Name="QEB_SectBanner_still_water" Inherits="QEB_SectDecor">
-    <part Name="Render" DisplayName="Still Water Hermitage banner" Tile="QEB/Sect/still_water_banner.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Still Water Hermitage banner" Tile="QEB/Sect/still_water_banner.png" ColorString="&amp;y" DetailColor="c" />
     <part Name="Description" Short="The banner of Still Water Hermitage: seclusion and the unwritten way." />
     <part Name="QebSectBanner" Sect="still_water" />
   </object>
   <object Name="QEB_SectToken_still_water" Inherits="Item">
     <tag Name="BaseObject" Value="*noinherit" />
     <removetag Name="DynamicObjectsTable:Items" />
-    <part Name="Render" DisplayName="Still Water Hermitage token" Tile="QEB/Sect/still_water_token.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Render" DisplayName="Still Water Hermitage token" Tile="QEB/Sect/still_water_token.png" ColorString="&amp;y" DetailColor="c" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1" />
     <part Name="Description" Short="A plaque marking you as one of Still Water Hermitage. It does nothing by itself; read its description to see your standing." />
@@ -527,7 +527,7 @@
     <part Name="Brain" Wanders="false" Factions="QebSect_still_water-100" />
   </object>
   <object Name="QEB_Sect_still_water_warden" Inherits="QEB_SectNpcBase_still_water">
-    <part Name="Render" DisplayName="Still Water Hermitage gate warden" Tile="QEB/Sect/still_water_warden.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Still Water Hermitage gate warden" Tile="QEB/Sect/still_water_warden.png" ColorString="&amp;y" DetailColor="c" RenderString="@" />
     <part Name="Description" Short="Still Water Hermitage gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Still Water Hermitage." />
     <part Name="ConversationScript" ConversationID="QebSect_still_water_warden" />
     <part Name="QebSectNpc" Sect="still_water" Role="warden" />
@@ -537,7 +537,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_still_water_disciple" Inherits="QEB_SectNpcBase_still_water">
-    <part Name="Render" DisplayName="Still Water Hermitage disciple" Tile="QEB/Sect/still_water_disciple.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Still Water Hermitage disciple" Tile="QEB/Sect/still_water_disciple.png" ColorString="&amp;y" DetailColor="c" RenderString="@" />
     <part Name="Description" Short="Still Water Hermitage disciple. A student of the house, going about the house's business. This one wears the colours of Still Water Hermitage." />
     <part Name="ConversationScript" ConversationID="QebSect_still_water_disciple" />
     <part Name="QebSectNpc" Sect="still_water" Role="disciple" />
@@ -547,7 +547,7 @@
     <inventoryobject Blueprint="Leather Armor" />
   </object>
   <object Name="QEB_Sect_still_water_steward" Inherits="QEB_SectNpcBase_still_water">
-    <part Name="Render" DisplayName="Still Water Hermitage steward" Tile="QEB/Sect/still_water_steward.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Still Water Hermitage steward" Tile="QEB/Sect/still_water_steward.png" ColorString="&amp;y" DetailColor="c" RenderString="@" />
     <part Name="Description" Short="Still Water Hermitage steward. Keeps the house's stores and ledgers. This one wears the colours of Still Water Hermitage." />
     <part Name="ConversationScript" ConversationID="QebSect_still_water_steward" />
     <part Name="QebSectNpc" Sect="still_water" Role="steward" />
@@ -558,7 +558,7 @@
     <tag Name="Merchant" />
   </object>
   <object Name="QEB_Sect_still_water_elder" Inherits="QEB_SectNpcBase_still_water">
-    <part Name="Render" DisplayName="Still Water Hermitage elder" Tile="QEB/Sect/still_water_elder.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Still Water Hermitage elder" Tile="QEB/Sect/still_water_elder.png" ColorString="&amp;y" DetailColor="c" RenderString="@" />
     <part Name="Description" Short="Still Water Hermitage elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Still Water Hermitage." />
     <part Name="ConversationScript" ConversationID="QebSect_still_water_elder" />
     <part Name="QebSectNpc" Sect="still_water" Role="elder" />
@@ -568,7 +568,7 @@
     <inventoryobject Blueprint="Chain Mail" />
   </object>
   <object Name="QEB_Sect_still_water_master" Inherits="QEB_SectNpcBase_still_water">
-    <part Name="Render" DisplayName="Still Water Hermitage sect master" Tile="QEB/Sect/still_water_master.png" ColorString="&amp;y" DetailColor="K" RenderString="@" />
+    <part Name="Render" DisplayName="Still Water Hermitage sect master" Tile="QEB/Sect/still_water_master.png" ColorString="&amp;y" DetailColor="c" RenderString="@" />
     <part Name="Description" Short="Still Water Hermitage sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Still Water Hermitage." />
     <part Name="ConversationScript" ConversationID="QebSect_still_water_master" />
     <part Name="QebSectNpc" Sect="still_water" Role="master" />
@@ -587,51 +587,51 @@
     <tag Name="BaseObject" Value="*noinherit" />
   </object>
   <object Name="QEB_RealmGate_azure_sword_tomb" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;B" DetailColor="Y" RenderLayer="3" />
     <part Name="Description" Short="A shimmering oval of cold light, hung in the air. It leads to the Azure Sword Tomb. A tomb cut into the cloud peak where the pavilion's first masters laid down their swords. The blades are gone. The vow they were laid down under is not." />
     <part Name="QebRealmGate" Realm="azure_sword_tomb" Mode="enter" />
   </object>
   <object Name="QEB_RealmReturn_azure_sword_tomb" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="QebRealmGate" Realm="azure_sword_tomb" Mode="exit" />
   </object>
   <object Name="QEB_RealmCache_azure_sword_tomb" Inherits="QEB_RealmCacheBase">
-    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;b" DetailColor="O" />
     <part Name="Description" Short="A small coffer of dark wood with a gold lock that has long since stopped holding anything shut." />
     <inventoryobject Blueprint="QEB_Eco_JadeVeinGrass" Number="1-2" />
     <inventoryobject Blueprint="QEB_Eco_QiGatheringMoss" Number="1-2" />
     <inventoryobject Blueprint="QEB_Eco_CinnabarPowder" Number="1-2" />
   </object>
   <object Name="QEB_RealmGate_nine_springs_hollow" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;B" DetailColor="Y" RenderLayer="3" />
     <part Name="Description" Short="A shimmering oval of cold light, hung in the air. It leads to the Nine Springs Hollow. A sunken hollow where nine springs of black water meet. The Ghost Court keeps its books here, and so, it is said, does something older than the Court." />
     <part Name="QebRealmGate" Realm="nine_springs_hollow" Mode="enter" />
   </object>
   <object Name="QEB_RealmReturn_nine_springs_hollow" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="QebRealmGate" Realm="nine_springs_hollow" Mode="exit" />
   </object>
   <object Name="QEB_RealmCache_nine_springs_hollow" Inherits="QEB_RealmCacheBase">
-    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;b" DetailColor="O" />
     <part Name="Description" Short="A small coffer of dark wood with a gold lock that has long since stopped holding anything shut." />
     <inventoryobject Blueprint="QEB_Eco_GraveBloomCap" Number="1-2" />
     <inventoryobject Blueprint="QEB_Eco_CinnabarPowder" Number="1-2" />
     <inventoryobject Blueprint="QEB_Eco_BloodGinseng" Number="1-2" />
   </object>
   <object Name="QEB_RealmGate_jade_spirit_garden" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;B" DetailColor="Y" RenderLayer="3" />
     <part Name="Description" Short="A shimmering oval of cold light, hung in the air. It leads to the Jade Spirit Garden. A walled garden older than the hall that tends it, where grade-three herbs still grow wild. Its keeper does not like thieves, but tolerates gardeners." />
     <part Name="QebRealmGate" Realm="jade_spirit_garden" Mode="enter" />
   </object>
   <object Name="QEB_RealmReturn_jade_spirit_garden" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="QebRealmGate" Realm="jade_spirit_garden" Mode="exit" />
   </object>
   <object Name="QEB_RealmCache_jade_spirit_garden" Inherits="QEB_RealmCacheBase">
-    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;b" DetailColor="O" />
     <part Name="Description" Short="A small coffer of dark wood with a gold lock that has long since stopped holding anything shut." />
     <inventoryobject Blueprint="QEB_Eco_MendingLotus" Number="1-2" />
     <inventoryobject Blueprint="QEB_Eco_JadeVeinGrass" Number="1-2" />
@@ -639,23 +639,23 @@
     <inventoryobject Blueprint="QEB_Eco_QiGatheringMoss" Number="1-2" />
   </object>
   <object Name="QEB_RealmGate_frozen_star_sanctum" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;B" DetailColor="Y" RenderLayer="3" />
     <part Name="Description" Short="A shimmering oval of cold light, hung in the air. It leads to the Frozen Star Sanctum. A sanctum no sect admits to keeping. Those who find the way there found it by listening, and the way closes behind those who come without respect." />
     <part Name="QebRealmGate" Realm="frozen_star_sanctum" Mode="enter" />
   </object>
   <object Name="QEB_RealmReturn_frozen_star_sanctum" Inherits="QEB_SectPassage">
-    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="W" RenderLayer="3" />
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
     <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
     <part Name="QebRealmGate" Realm="frozen_star_sanctum" Mode="exit" />
   </object>
   <object Name="QEB_RealmCache_frozen_star_sanctum" Inherits="QEB_RealmCacheBase">
-    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;b" DetailColor="O" />
     <part Name="Description" Short="A small coffer of dark wood with a gold lock that has long since stopped holding anything shut." />
     <inventoryobject Blueprint="QEB_Eco_AmuletHeaven" Number="1-2" />
     <inventoryobject Blueprint="QEB_Eco_MendingLotus" Number="1-2" />
   </object>
   <object Name="QEB_Relic_AzureSwordIntent" Inherits="QEB_EcoBase">
-    <part Name="Render" DisplayName="azure sword-intent jade" Tile="QEB/Sect/RelicAzure.png" ColorString="&amp;b" DetailColor="B" />
+    <part Name="Render" DisplayName="azure sword-intent jade" Tile="QEB/Sect/RelicAzure.png" ColorString="&amp;b" DetailColor="Y" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1400" />
     <part Name="Description" Short="A rare spiritual treasure (grade 4), a relic of a hidden realm. A palm-sized plaque of azure jade, scored with a single unbroken line. It holds the last intent of the first sword master. Activate: for 25 turns, +5 Strength. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
@@ -665,7 +665,7 @@
     <tag Name="QebEcoGrade" Value="4" />
   </object>
   <object Name="QEB_Relic_NineSpringsLantern" Inherits="QEB_EcoBase">
-    <part Name="Render" DisplayName="nine-springs lantern" Tile="QEB/Sect/RelicLantern.png" ColorString="&amp;m" DetailColor="M" />
+    <part Name="Render" DisplayName="nine-springs lantern" Tile="QEB/Sect/RelicLantern.png" ColorString="&amp;b" DetailColor="w" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1400" />
     <part Name="Description" Short="A rare spiritual treasure (grade 4), a relic of a hidden realm. A lantern that burns with no flame, only a cold violet light. The Ghost Court says each spring gave it one wick. Activate: for 25 turns, +10 MA. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
@@ -675,7 +675,7 @@
     <tag Name="QebEcoGrade" Value="4" />
   </object>
   <object Name="QEB_Relic_JadeGardenSeed" Inherits="QEB_EcoBase">
-    <part Name="Render" DisplayName="jade garden seed-pearl" Tile="QEB/Sect/RelicSeed.png" ColorString="&amp;g" DetailColor="G" />
+    <part Name="Render" DisplayName="jade garden seed-pearl" Tile="QEB/Sect/RelicSeed.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1400" />
     <part Name="Description" Short="A rare spiritual treasure (grade 4), a relic of a hidden realm. A seed the size of a pearl that has never sprouted, because it is waiting for the right garden. Activate: for 25 turns, +20 Speed. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
@@ -685,7 +685,7 @@
     <tag Name="QebEcoGrade" Value="4" />
   </object>
   <object Name="QEB_Relic_FrozenStarHeart" Inherits="QEB_EcoBase">
-    <part Name="Render" DisplayName="frozen star-heart" Tile="QEB/Sect/RelicStar.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="frozen star-heart" Tile="QEB/Sect/RelicStar.png" ColorString="&amp;b" DetailColor="y" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="1600" />
     <part Name="Description" Short="A rare spiritual treasure (grade 4), a relic of a hidden realm. A shard of star-fire that has gone cold and stays cold. Holding it, the cold of lesser things seems rude. Activate: for 25 turns, +60 cold resistance. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />

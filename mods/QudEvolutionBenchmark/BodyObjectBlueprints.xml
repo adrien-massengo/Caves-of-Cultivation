@@ -7,133 +7,133 @@
     <part Name="Physics" Weight="1" Category="Trade Goods" />
   </object>
   <object Name="QEB_Body_Man_stone_lifting" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Stone-Lifting Stance Manual" Tile="QEB/Body/man_stone_lifting.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Stone-Lifting Stance Manual" Tile="QEB/Body/man_stone_lifting.png" ColorString="&amp;R" DetailColor="y" />
     <part Name="Commerce" Value="30" />
     <part Name="Description" Short="Lift the same stone each dawn until the stance no longer shakes. The first lesson of the Temple. A method of Iron Mountain Body Temple: Mortal-grade body refinement, rooted guard of earth, giving a sturdier body and more armour. The method itself gives +1 AV. Training pace x1, and it can carry you to the Iron Sinew realm. It grants the body art Mountain-Rooted Body. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="stone_lifting" />
   </object>
   <object Name="QEB_Body_Man_copper_hide" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Hundred-Forging Copper Hide" Tile="QEB/Body/man_copper_hide.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Hundred-Forging Copper Hide" Tile="QEB/Body/man_copper_hide.png" ColorString="&amp;r" DetailColor="y" />
     <part Name="Commerce" Value="140" />
     <part Name="Description" Short="The skin is struck and oiled a hundred times over, as a smith folds copper. A method of Iron Mountain Body Temple: Earth-grade body refinement, rooted guard of metal, giving a sturdier body and more armour. The method itself gives +1 AV, +8 heat resistance. Training pace x1.4, major breakthroughs +5, and it can carry you to the Silver Marrow realm. It grants the body art Mountain-Rooted Body. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="copper_hide" />
   </object>
   <object Name="QEB_Body_Man_jade_bone" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Nine-Turn Jade Bone Mantra" Tile="QEB/Body/man_jade_bone.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Nine-Turn Jade Bone Mantra" Tile="QEB/Body/man_jade_bone.png" ColorString="&amp;r" DetailColor="Y" />
     <part Name="Commerce" Value="700" />
     <part Name="Description" Short="Nine turns of a low mantra, each sinking deeper, until the bones ring like jade. A method of Iron Mountain Body Temple: Sky-grade body refinement, giant's strength of earth, giving harder bodily blows and more Strength. The method itself gives +1 AV, +10 cold resistance. Training pace x2, major breakthroughs +10, and it can carry you to the Golden Blood realm. It grants the body art Bone-Splitting Force. Learning it needs the Copper Skin realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="jade_bone" />
   </object>
   <object Name="QEB_Body_Man_vajra_mountain" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Vajra Mountain Undying Body" Tile="QEB/Body/man_vajra_mountain.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Vajra Mountain Undying Body" Tile="QEB/Body/man_vajra_mountain.png" ColorString="&amp;W" DetailColor="r" />
     <part Name="Commerce" Value="3500" />
     <part Name="Description" Short="The body sits as a mountain sits. Weather, blade and years pass over it. A method of Iron Mountain Body Temple: Heaven-grade body refinement, rooted guard of earth, giving a sturdier body and more armour. The method itself gives +2 AV, +1 DV, +10 heat resistance, +10 cold resistance, +10 electrical resistance, +10 acid resistance. Training pace x3, major breakthroughs +15, and it can carry you to the Vajra Body realm. It grants the body art Mountain-Rooted Body. Learning it needs the Iron Sinew realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="vajra_mountain" />
   </object>
   <object Name="QEB_Body_Man_cloud_sinew" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Cloud-Walking Sinew Method" Tile="QEB/Body/man_cloud_sinew.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Cloud-Walking Sinew Method" Tile="QEB/Body/man_cloud_sinew.png" ColorString="&amp;B" DetailColor="W" />
     <part Name="Commerce" Value="140" />
     <part Name="Description" Short="Sword disciples walk on wet paper until it no longer tears. A method of Azure Cloud Sword Pavilion: Earth-grade body refinement, long sinew of wind, giving quicker movement, a better defence and more Agility. The method itself gives +5 move speed, +1 DV. Training pace x1.4, major breakthroughs +5, and it can carry you to the Silver Marrow realm. It grants the body art Loosened Sinew Stride. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="cloud_sinew" />
   </object>
   <object Name="QEB_Body_Man_herb_marrow" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Hundred-Herb Marrow Washing" Tile="QEB/Body/man_herb_marrow.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Hundred-Herb Marrow Washing" Tile="QEB/Body/man_herb_marrow.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="700" />
     <part Name="Description" Short="A hundred herbs are steeped in turn to wash the marrow of old harm. A method of Jade Spring Medicine Hall: Sky-grade body refinement, undying flesh of wood, giving faster regeneration and more Toughness. The method itself gives +8 cold resistance, +15 acid resistance. Training pace x2, major breakthroughs +10, and it can carry you to the Golden Blood realm. It grants the body art Blood-Kindling Recovery. Learning it needs the Copper Skin realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="herb_marrow" />
   </object>
   <object Name="QEB_Body_Man_blood_furnace" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Crimson Lotus Blood Furnace" Tile="QEB/Body/man_blood_furnace.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Crimson Lotus Blood Furnace" Tile="QEB/Body/man_blood_furnace.png" ColorString="&amp;r" DetailColor="C" />
     <part Name="Commerce" Value="700" />
     <part Name="Description" Short="The heart is stoked like a furnace and the blood is made to answer it. A method of Blood Lotus Hall: Sky-grade body refinement, undying flesh of blood, giving faster regeneration and more Toughness. The method itself gives +1 AV, +15 heat resistance. Training pace x2, major breakthroughs +10, and it can carry you to the Golden Blood realm. It grants the body art Blood-Kindling Recovery. Learning it needs the Copper Skin realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="blood_furnace" />
   </object>
   <object Name="QEB_Body_Man_cold_bone" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Yellow Springs Cold Bone Method" Tile="QEB/Body/man_cold_bone.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Yellow Springs Cold Bone Method" Tile="QEB/Body/man_cold_bone.png" ColorString="&amp;m" DetailColor="W" />
     <part Name="Commerce" Value="140" />
     <part Name="Description" Short="Lie in water drawn from a grave well until the chill has nothing left to take. A method of Nine Springs Ghost Court: Earth-grade body refinement, furnace body of yin, giving resistance to the elements and more Toughness. The method itself gives +12 cold resistance. Training pace x1.4, major breakthroughs +5, and it can carry you to the Silver Marrow realm. It grants the body art Furnace Skin. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="cold_bone" />
   </object>
   <object Name="QEB_Body_Man_forge_body" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Furnace-Quenched Body" Tile="QEB/Body/man_forge_body.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Furnace-Quenched Body" Tile="QEB/Body/man_forge_body.png" ColorString="&amp;R" DetailColor="Y" />
     <part Name="Commerce" Value="700" />
     <part Name="Description" Short="What the Forge does to a blade it does, slowly, to a disciple. A method of Myriad Forge Guild: Sky-grade body refinement, furnace body of fire, giving resistance to the elements and more Toughness. The method itself gives +15 heat resistance, +8 acid resistance. Training pace x2, major breakthroughs +10, and it can carry you to the Golden Blood realm. It grants the body art Furnace Skin. Learning it needs the Copper Skin realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="forge_body" />
   </object>
   <object Name="QEB_Body_Man_still_hide" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Still Pool Hide" Tile="QEB/Body/man_still_hide.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Still Pool Hide" Tile="QEB/Body/man_still_hide.png" ColorString="&amp;B" DetailColor="O" />
     <part Name="Commerce" Value="140" />
     <part Name="Description" Short="Stand motionless in a still pool until a blow spreads through you as a ripple does. A method of Still Water Hermitage: Earth-grade body refinement, rooted guard of water, giving a sturdier body and more armour. The method itself gives +8 cold resistance, +6 acid resistance. Training pace x1.4, major breakthroughs +5, and it can carry you to the Silver Marrow realm. It grants the body art Mountain-Rooted Body. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="still_hide" />
   </object>
   <object Name="QEB_Body_Man_quarryman" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Quarryman's Rounds" Tile="QEB/Body/man_quarryman.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Quarryman's Rounds" Tile="QEB/Body/man_quarryman.png" ColorString="&amp;r" DetailColor="Y" />
     <part Name="Commerce" Value="30" />
     <part Name="Description" Short="The breathing and swing of quarry crews, written down by one who could write. An independent method: Mortal-grade body refinement, giant's strength of earth, giving harder bodily blows and more Strength. The method itself gives +4 acid resistance. Training pace x1, and it can carry you to the Iron Sinew realm. It grants the body art Bone-Splitting Force. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="quarryman" />
   </object>
   <object Name="QEB_Body_Man_river_bather" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: River-Bather's Hide" Tile="QEB/Body/man_river_bather.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: River-Bather's Hide" Tile="QEB/Body/man_river_bather.png" ColorString="&amp;b" DetailColor="Y" />
     <part Name="Commerce" Value="30" />
     <part Name="Description" Short="Cold water, coarse sand and patience. An independent method: Mortal-grade body refinement, rooted guard of water, giving a sturdier body and more armour. The method itself gives +6 cold resistance, +4 acid resistance. Training pace x1, and it can carry you to the Iron Sinew realm. It grants the body art Mountain-Rooted Body. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="river_bather" />
   </object>
   <object Name="QEB_Body_Man_caravan" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Caravan Runner's Sinew Drill" Tile="QEB/Body/man_caravan.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Caravan Runner's Sinew Drill" Tile="QEB/Body/man_caravan.png" ColorString="&amp;c" DetailColor="Y" />
     <part Name="Commerce" Value="30" />
     <part Name="Description" Short="Drills that keep a runner ahead of the water wagons. An independent method: Mortal-grade body refinement, long sinew of wind, giving quicker movement, a better defence and more Agility. The method itself gives +3 move speed. Training pace x1, and it can carry you to the Iron Sinew realm. It grants the body art Loosened Sinew Stride. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="caravan" />
   </object>
   <object Name="QEB_Body_Man_salt_cured" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Salt-Cured Hide Method" Tile="QEB/Body/man_salt_cured.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Salt-Cured Hide Method" Tile="QEB/Body/man_salt_cured.png" ColorString="&amp;b" DetailColor="W" />
     <part Name="Commerce" Value="140" />
     <part Name="Description" Short="Brine baths and sun, the way hides are cured. It stings. An independent method: Earth-grade body refinement, furnace body of water, giving resistance to the elements and more Toughness. The method itself gives +6 cold resistance, +12 acid resistance. Training pace x1.4, major breakthroughs +5, and it can carry you to the Silver Marrow realm. It grants the body art Furnace Skin. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="salt_cured" />
   </object>
   <object Name="QEB_Body_Man_tiger_crouch" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Tiger-Crouch Bone Forging" Tile="QEB/Body/man_tiger_crouch.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Tiger-Crouch Bone Forging" Tile="QEB/Body/man_tiger_crouch.png" ColorString="&amp;r" DetailColor="y" />
     <part Name="Commerce" Value="140" />
     <part Name="Description" Short="Hold the crouch before the pounce until the bones take its shape. An independent method: Earth-grade body refinement, giant's strength of metal, giving harder bodily blows and more Strength. The method itself gives +1 AV, +2 move speed. Training pace x1.4, major breakthroughs +5, and it can carry you to the Silver Marrow realm. It grants the body art Bone-Splitting Force. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="tiger_crouch" />
   </object>
   <object Name="QEB_Body_Man_thunder_marrow" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Thunder-Quenched Marrow Art" Tile="QEB/Body/man_thunder_marrow.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Thunder-Quenched Marrow Art" Tile="QEB/Body/man_thunder_marrow.png" ColorString="&amp;b" DetailColor="y" />
     <part Name="Commerce" Value="700" />
     <part Name="Description" Short="Practised on high ground while storms walk past. An independent method: Sky-grade body refinement, furnace body of metal, giving resistance to the elements and more Toughness. The method itself gives +8 heat resistance, +15 electrical resistance. Training pace x2, major breakthroughs +10, and it can carry you to the Golden Blood realm. It grants the body art Furnace Skin. Learning it needs the Copper Skin realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="thunder_marrow" />
   </object>
   <object Name="QEB_Body_Man_white_ape" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: White Ape Long-Sinew Classic" Tile="QEB/Body/man_white_ape.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: White Ape Long-Sinew Classic" Tile="QEB/Body/man_white_ape.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="700" />
     <part Name="Description" Short="Long reaches and longer leaps, learned by watching a white ape. An independent method: Sky-grade body refinement, long sinew of wood, giving quicker movement, a better defence and more Agility. The method itself gives +7 move speed, +2 DV. Training pace x2, major breakthroughs +10, and it can carry you to the Golden Blood realm. It grants the body art Loosened Sinew Stride. Learning it needs the Copper Skin realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="white_ape" />
   </object>
   <object Name="QEB_Body_Man_ninefold_wyrm" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Ninefold Wyrm Body" Tile="QEB/Body/man_ninefold_wyrm.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Ninefold Wyrm Body" Tile="QEB/Body/man_ninefold_wyrm.png" ColorString="&amp;W" DetailColor="b" />
     <part Name="Commerce" Value="3500" />
     <part Name="Description" Short="Nine coils and nine sheddings. Few finish the third. An independent method: Heaven-grade body refinement, giant's strength of water, giving harder bodily blows and more Strength. The method itself gives +2 AV, +15 heat resistance, +15 cold resistance, +10 electrical resistance. Training pace x3, major breakthroughs +15, and it can carry you to the Vajra Body realm. It grants the body art Bone-Splitting Force. Learning it needs the Iron Sinew realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="ninefold_wyrm" />
   </object>
   <object Name="QEB_Body_Man_deathless_toad" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Deathless Toad Breathing" Tile="QEB/Body/man_deathless_toad.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Deathless Toad Breathing" Tile="QEB/Body/man_deathless_toad.png" ColorString="&amp;W" DetailColor="m" />
     <part Name="Commerce" Value="3500" />
     <part Name="Description" Short="The breath of a toad that sleeps through a hundred winters. An independent method: Heaven-grade body refinement, undying flesh of yin, giving faster regeneration and more Toughness. The method itself gives +1 AV, +12 cold resistance, +15 acid resistance. Training pace x3, major breakthroughs +15, and it can carry you to the Vajra Body realm. It grants the body art Blood-Kindling Recovery. Learning it needs the Iron Sinew realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="deathless_toad" />
   </object>
   <object Name="QEB_Body_Man_roc_body" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Wind-Rending Roc Body" Tile="QEB/Body/man_roc_body.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Wind-Rending Roc Body" Tile="QEB/Body/man_roc_body.png" ColorString="&amp;B" DetailColor="W" />
     <part Name="Commerce" Value="3500" />
     <part Name="Description" Short="Shoulders and back are opened as if for wings that rend the wind. An independent method: Heaven-grade body refinement, long sinew of wind, giving quicker movement, a better defence and more Agility. The method itself gives +10 move speed, +3 DV, +10 electrical resistance. Training pace x3, major breakthroughs +15, and it can carry you to the Vajra Body realm. It grants the body art Loosened Sinew Stride. Learning it needs the Iron Sinew realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="roc_body" />
   </object>
   <object Name="QEB_Body_Man_sun_furnace" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="body manual: Sun-Swallowing Furnace Body" Tile="QEB/Body/man_sun_furnace.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="body manual: Sun-Swallowing Furnace Body" Tile="QEB/Body/man_sun_furnace.png" ColorString="&amp;O" DetailColor="b" />
     <part Name="Commerce" Value="3500" />
     <part Name="Description" Short="Swallow the noon light and keep it banked below the ribs. An independent method: Heaven-grade body refinement, furnace body of fire, giving resistance to the elements and more Toughness. The method itself gives +15 heat resistance, +15 cold resistance, +15 electrical resistance, +15 acid resistance. Training pace x3, major breakthroughs +15, and it can carry you to the Vajra Body realm. It grants the body art Furnace Skin. Learning it needs the Iron Sinew realm or higher, in body or in spirit. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the method." />
     <part Name="QebBodyManual" Method="sun_furnace" />
   </object>
   <object Name="QEB_Body_Blood1" Inherits="QEB_Body_Base">
-    <part Name="Render" DisplayName="mortal-grade refined beast blood" Tile="QEB/Body/blood1.png" ColorString="&amp;r" DetailColor="R" />
+    <part Name="Render" DisplayName="mortal-grade refined beast blood" Tile="QEB/Body/blood1.png" ColorString="&amp;r" DetailColor="Y" />
     <part Name="Physics" Weight="1" />
     <part Name="Commerce" Value="89" />
     <part Name="Description" Short="Mortal-grade refined beast blood, a medicine of body cultivation. Adds 150 Essence at once. It scalds: you lose 10% of your current hit points, never your life. A dose is refused, and not used up, when less than half of it would fit. Use it from the inventory. It is made from a body core (beast, brood, devouring or draconic) and the remains of a hunted beast (or the remnant butchered from them)." />
@@ -142,7 +142,7 @@
     <tag Name="QebEcoGrade" Value="1" />
   </object>
   <object Name="QEB_Body_Blood2" Inherits="QEB_Body_Base">
-    <part Name="Render" DisplayName="earth-grade refined beast blood" Tile="QEB/Body/blood2.png" ColorString="&amp;r" DetailColor="R" />
+    <part Name="Render" DisplayName="earth-grade refined beast blood" Tile="QEB/Body/blood2.png" ColorString="&amp;r" DetailColor="Y" />
     <part Name="Physics" Weight="1" />
     <part Name="Commerce" Value="123" />
     <part Name="Description" Short="Earth-grade refined beast blood, a medicine of body cultivation. Adds 600 Essence at once. It scalds: you lose 10% of your current hit points, never your life. A dose is refused, and not used up, when less than half of it would fit. Use it from the inventory. It is made from a body core (beast, brood, devouring or draconic) and the remains of a hunted beast." />
@@ -151,7 +151,7 @@
     <tag Name="QebEcoGrade" Value="2" />
   </object>
   <object Name="QEB_Body_Blood3" Inherits="QEB_Body_Base">
-    <part Name="Render" DisplayName="sky-grade refined beast blood" Tile="QEB/Body/blood3.png" ColorString="&amp;r" DetailColor="R" />
+    <part Name="Render" DisplayName="sky-grade refined beast blood" Tile="QEB/Body/blood3.png" ColorString="&amp;r" DetailColor="Y" />
     <part Name="Physics" Weight="1" />
     <part Name="Commerce" Value="412" />
     <part Name="Description" Short="Sky-grade refined beast blood, a medicine of body cultivation. Adds 2400 Essence at once. It scalds: you lose 10% of your current hit points, never your life. A dose is refused, and not used up, when less than half of it would fit. Use it from the inventory. It is made from a body core (beast, brood, devouring or draconic) and the remains of a hunted beast." />
@@ -160,7 +160,7 @@
     <tag Name="QebEcoGrade" Value="3" />
   </object>
   <object Name="QEB_Body_Blood4" Inherits="QEB_Body_Base">
-    <part Name="Render" DisplayName="heaven-grade refined beast blood" Tile="QEB/Body/blood4.png" ColorString="&amp;r" DetailColor="R" />
+    <part Name="Render" DisplayName="heaven-grade refined beast blood" Tile="QEB/Body/blood4.png" ColorString="&amp;r" DetailColor="Y" />
     <part Name="Physics" Weight="1" />
     <part Name="Commerce" Value="1373" />
     <part Name="Description" Short="Heaven-grade refined beast blood, a medicine of body cultivation. Adds 9600 Essence at once. It scalds: you lose 10% of your current hit points, never your life. A dose is refused, and not used up, when less than half of it would fit. Use it from the inventory. It is made from a body core (beast, brood, devouring or draconic) and the remains of a hunted beast." />

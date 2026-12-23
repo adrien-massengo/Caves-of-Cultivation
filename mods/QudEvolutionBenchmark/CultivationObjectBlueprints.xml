@@ -27,7 +27,7 @@
     <part Name="Description" Short="A pale green pendant worn smooth by three generations of thumbs. It proves nothing to a stranger and everything to a family." />
   </object>
   <object Name="QEB_Cv_Scr_azure_cloud_0" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Azure Cloud Breathing Verse" Tile="QEB/Cultivation/scr_azure_cloud_0.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Azure Cloud Breathing Verse" Tile="QEB/Cultivation/scr_azure_cloud_0.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="An introductory scripture of Azure Cloud Sword Pavilion, passed to outer disciples. Its method favours the keen edge and draws on wind. Mortal-grade, wind, keen edge. While it is your scripture: refines Qi into Progress 3% faster; +1 defensive value. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="azure_cloud_0" Quality="1" />
@@ -35,7 +35,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_azure_cloud_1" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Cloud-Cleaving Sword Heart Canon" Tile="QEB/Cultivation/scr_azure_cloud_1.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Cloud-Cleaving Sword Heart Canon" Tile="QEB/Cultivation/scr_azure_cloud_1.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="An Earth-grade scripture of Azure Cloud Sword Pavilion, passed to inner disciples. Its method favours the keen edge and draws on wind. Earth-grade, wind, keen edge. While it is your scripture: refines Qi into Progress 5% faster; +1 defensive value; +2 points of major breakthrough success. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="azure_cloud_1" Quality="1" />
@@ -43,7 +43,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_azure_cloud_2" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Nine Heavens Sword Intent Classic" Tile="QEB/Cultivation/scr_azure_cloud_2.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Nine Heavens Sword Intent Classic" Tile="QEB/Cultivation/scr_azure_cloud_2.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="A Sky-grade scripture of Azure Cloud Sword Pavilion, passed to core disciples. Its method favours the keen edge and draws on wind. Sky-grade, wind, keen edge. While it is your scripture: refines Qi into Progress 7% faster; +2 defensive value; +3 points of major breakthrough success; absorbs 6% more Qi on the surface (outside caves and ruins). Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="azure_cloud_2" Quality="1" />
@@ -51,7 +51,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_azure_cloud_3" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Unbroken Azure Firmament Scripture" Tile="QEB/Cultivation/scr_azure_cloud_3.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Unbroken Azure Firmament Scripture" Tile="QEB/Cultivation/scr_azure_cloud_3.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A Heaven-grade scripture of Azure Cloud Sword Pavilion, passed to elders. Its method favours the keen edge and draws on wind. Heaven-grade, wind, keen edge. While it is your scripture: refines Qi into Progress 11% faster; +3 defensive value; +4 points of major breakthrough success; absorbs 10% more Qi on the surface (outside caves and ruins). Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="azure_cloud_3" Quality="1" />
@@ -59,7 +59,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_jade_spring_0" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Jade Spring Gentle Breath Rhyme" Tile="QEB/Cultivation/scr_jade_spring_0.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Jade Spring Gentle Breath Rhyme" Tile="QEB/Cultivation/scr_jade_spring_0.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="An introductory scripture of Jade Spring Medicine Hall, passed to outer disciples. Its method favours the patient refining and draws on wood. Mortal-grade, wood, patient refining. While it is your scripture: a failed breakthrough costs 10% less Progress, rest time and injury; unbroken cultivation tires you 10% later. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="jade_spring_0" Quality="1" />
@@ -67,7 +67,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_jade_spring_1" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Verdant Marrow Restoration Canon" Tile="QEB/Cultivation/scr_jade_spring_1.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Verdant Marrow Restoration Canon" Tile="QEB/Cultivation/scr_jade_spring_1.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="An Earth-grade scripture of Jade Spring Medicine Hall, passed to inner disciples. Its method favours the patient refining and draws on wood. Earth-grade, wood, patient refining. While it is your scripture: a failed breakthrough costs 20% less Progress, rest time and injury; unbroken cultivation tires you 15% later; holds 4% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="jade_spring_1" Quality="1" />
@@ -75,7 +75,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_jade_spring_2" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Ten Thousand Herbs Returning Scripture" Tile="QEB/Cultivation/scr_jade_spring_2.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Ten Thousand Herbs Returning Scripture" Tile="QEB/Cultivation/scr_jade_spring_2.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="A Sky-grade scripture of Jade Spring Medicine Hall, passed to core disciples. Its method favours the patient refining and draws on wood. Sky-grade, wood, patient refining. While it is your scripture: a failed breakthrough costs 30% less Progress, rest time and injury; unbroken cultivation tires you 25% later; holds 8% more spiritual energy; alchemy and refinement save 1 unit of the largest ingredient (bounded). Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="jade_spring_2" Quality="1" />
@@ -83,7 +83,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_jade_spring_3" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Everspring Heaven-Mending Classic" Tile="QEB/Cultivation/scr_jade_spring_3.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Everspring Heaven-Mending Classic" Tile="QEB/Cultivation/scr_jade_spring_3.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A Heaven-grade scripture of Jade Spring Medicine Hall, passed to elders. Its method favours the patient refining and draws on wood. Heaven-grade, wood, patient refining. While it is your scripture: a failed breakthrough costs 45% less Progress, rest time and injury; unbroken cultivation tires you 35% later; holds 12% more spiritual energy; alchemy and refinement save 1 unit of the largest ingredient (bounded). Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="jade_spring_3" Quality="1" />
@@ -91,7 +91,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_iron_mountain_0" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Iron Mountain Standing Breath Method" Tile="QEB/Cultivation/scr_iron_mountain_0.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Iron Mountain Standing Breath Method" Tile="QEB/Cultivation/scr_iron_mountain_0.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="An introductory scripture of Iron Mountain Body Temple, passed to outer disciples. Its method favours the steady guard and draws on earth. Mortal-grade, earth, steady guard. While it is your scripture: +1 armor value. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="iron_mountain_0" Quality="1" />
@@ -99,7 +99,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_iron_mountain_1" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Granite Bone Tempering Canon" Tile="QEB/Cultivation/scr_iron_mountain_1.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Granite Bone Tempering Canon" Tile="QEB/Cultivation/scr_iron_mountain_1.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="An Earth-grade scripture of Iron Mountain Body Temple, passed to inner disciples. Its method favours the steady guard and draws on earth. Earth-grade, earth, steady guard. While it is your scripture: +1 armor value; holds 5% more spiritual energy; unbroken cultivation tires you 15% later. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="iron_mountain_1" Quality="1" />
@@ -107,7 +107,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_iron_mountain_2" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Nine-Turn Mountain Body Scripture" Tile="QEB/Cultivation/scr_iron_mountain_2.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Nine-Turn Mountain Body Scripture" Tile="QEB/Cultivation/scr_iron_mountain_2.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="A Sky-grade scripture of Iron Mountain Body Temple, passed to core disciples. Its method favours the steady guard and draws on earth. Sky-grade, earth, steady guard. While it is your scripture: +2 armor value; holds 10% more spiritual energy; unbroken cultivation tires you 25% later; +10% heat resistance. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="iron_mountain_2" Quality="1" />
@@ -115,7 +115,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_iron_mountain_3" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Unmoving Heaven-Pillar Classic" Tile="QEB/Cultivation/scr_iron_mountain_3.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Unmoving Heaven-Pillar Classic" Tile="QEB/Cultivation/scr_iron_mountain_3.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A Heaven-grade scripture of Iron Mountain Body Temple, passed to elders. Its method favours the steady guard and draws on earth. Heaven-grade, earth, steady guard. While it is your scripture: +3 armor value; holds 15% more spiritual energy; unbroken cultivation tires you 40% later; +15% heat resistance; +15% cold resistance. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="iron_mountain_3" Quality="1" />
@@ -123,7 +123,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_blood_lotus_0" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Blood Lotus Seed Breathing Verse" Tile="QEB/Cultivation/scr_blood_lotus_0.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Blood Lotus Seed Breathing Verse" Tile="QEB/Cultivation/scr_blood_lotus_0.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="An introductory scripture of Blood Lotus Hall, passed to outer disciples. Its method favours the quick breath and draws on blood. Mortal-grade, blood, quick breath. While it is your scripture: absorbs 4% more Qi underground. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="blood_lotus_0" Quality="1" />
@@ -131,7 +131,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_blood_lotus_1" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Crimson Petal Devouring Canon" Tile="QEB/Cultivation/scr_blood_lotus_1.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Crimson Petal Devouring Canon" Tile="QEB/Cultivation/scr_blood_lotus_1.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="An Earth-grade scripture of Blood Lotus Hall, passed to inner disciples. Its method favours the quick breath and draws on blood. Earth-grade, blood, quick breath. While it is your scripture: absorbs 7% more Qi underground; refines Qi into Progress 4% faster; mastery grows 8% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="blood_lotus_1" Quality="1" />
@@ -139,7 +139,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_blood_lotus_2" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Red River Rebirth Scripture" Tile="QEB/Cultivation/scr_blood_lotus_2.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Red River Rebirth Scripture" Tile="QEB/Cultivation/scr_blood_lotus_2.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="A Sky-grade scripture of Blood Lotus Hall, passed to core disciples. Its method favours the quick breath and draws on blood. Sky-grade, blood, quick breath. While it is your scripture: absorbs 10% more Qi underground; refines Qi into Progress 6% faster; +3 points of major breakthrough success; mastery grows 14% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="blood_lotus_2" Quality="1" />
@@ -147,7 +147,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_blood_lotus_3" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Heaven-Swallowing Blood Lotus Classic" Tile="QEB/Cultivation/scr_blood_lotus_3.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Heaven-Swallowing Blood Lotus Classic" Tile="QEB/Cultivation/scr_blood_lotus_3.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A Heaven-grade scripture of Blood Lotus Hall, passed to elders. Its method favours the quick breath and draws on blood. Heaven-grade, blood, quick breath. While it is your scripture: absorbs 18% more Qi underground; refines Qi into Progress 10% faster; +5 points of major breakthrough success; mastery grows 25% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="blood_lotus_3" Quality="1" />
@@ -155,7 +155,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_nine_springs_0" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Nine Springs Lantern Breath Verse" Tile="QEB/Cultivation/scr_nine_springs_0.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Nine Springs Lantern Breath Verse" Tile="QEB/Cultivation/scr_nine_springs_0.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="An introductory scripture of Nine Springs Ghost Court, passed to outer disciples. Its method favours the patient refining and draws on yin. Mortal-grade, yin, patient refining. While it is your scripture: +1 mental armor. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="nine_springs_0" Quality="1" />
@@ -163,7 +163,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_nine_springs_1" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Hollow Lamp Soul-Steeping Canon" Tile="QEB/Cultivation/scr_nine_springs_1.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Hollow Lamp Soul-Steeping Canon" Tile="QEB/Cultivation/scr_nine_springs_1.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="An Earth-grade scripture of Nine Springs Ghost Court, passed to inner disciples. Its method favours the patient refining and draws on yin. Earth-grade, yin, patient refining. While it is your scripture: +2 mental armor; +8% cold resistance; refines Qi into Progress 4% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="nine_springs_1" Quality="1" />
@@ -171,7 +171,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_nine_springs_2" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Underworld Corridor Scripture" Tile="QEB/Cultivation/scr_nine_springs_2.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Underworld Corridor Scripture" Tile="QEB/Cultivation/scr_nine_springs_2.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="A Sky-grade scripture of Nine Springs Ghost Court, passed to core disciples. Its method favours the patient refining and draws on yin. Sky-grade, yin, patient refining. While it is your scripture: +3 mental armor; +15% cold resistance; refines Qi into Progress 6% faster; absorbs 6% more Qi underground. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="nine_springs_2" Quality="1" />
@@ -179,7 +179,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_nine_springs_3" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Nine Springs Heaven-Bridging Classic" Tile="QEB/Cultivation/scr_nine_springs_3.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Nine Springs Heaven-Bridging Classic" Tile="QEB/Cultivation/scr_nine_springs_3.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A Heaven-grade scripture of Nine Springs Ghost Court, passed to elders. Its method favours the patient refining and draws on yin. Heaven-grade, yin, patient refining. While it is your scripture: +4 mental armor; +25% cold resistance; refines Qi into Progress 9% faster; absorbs 12% more Qi underground; a failed breakthrough costs 20% less Progress, rest time and injury. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="nine_springs_3" Quality="1" />
@@ -187,7 +187,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_myriad_forge_0" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Myriad Forge Bellows Breathing Rhyme" Tile="QEB/Cultivation/scr_myriad_forge_0.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Myriad Forge Bellows Breathing Rhyme" Tile="QEB/Cultivation/scr_myriad_forge_0.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="An introductory scripture of Myriad Forge Guild, passed to outer disciples. Its method favours the even temper and draws on fire. Mortal-grade, fire, even temper. While it is your scripture: +6% heat resistance. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="myriad_forge_0" Quality="1" />
@@ -195,7 +195,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_myriad_forge_1" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Anvil-Song Tempering Canon" Tile="QEB/Cultivation/scr_myriad_forge_1.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Anvil-Song Tempering Canon" Tile="QEB/Cultivation/scr_myriad_forge_1.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="An Earth-grade scripture of Myriad Forge Guild, passed to inner disciples. Its method favours the even temper and draws on fire. Earth-grade, fire, even temper. While it is your scripture: +10% heat resistance; alchemy and refinement save 1 unit of the largest ingredient (bounded); holds 3% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="myriad_forge_1" Quality="1" />
@@ -203,7 +203,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_myriad_forge_2" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Ten Thousand Furnaces Scripture" Tile="QEB/Cultivation/scr_myriad_forge_2.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Ten Thousand Furnaces Scripture" Tile="QEB/Cultivation/scr_myriad_forge_2.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="A Sky-grade scripture of Myriad Forge Guild, passed to core disciples. Its method favours the even temper and draws on fire. Sky-grade, fire, even temper. While it is your scripture: +15% heat resistance; alchemy and refinement save 1 unit of the largest ingredient (bounded); holds 8% more spiritual energy; absorbs 6% more Qi in a sect's lands and hidden realms. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="myriad_forge_2" Quality="1" />
@@ -211,7 +211,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_myriad_forge_3" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Heaven-Forging Genesis Classic" Tile="QEB/Cultivation/scr_myriad_forge_3.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Heaven-Forging Genesis Classic" Tile="QEB/Cultivation/scr_myriad_forge_3.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A Heaven-grade scripture of Myriad Forge Guild, passed to elders. Its method favours the even temper and draws on fire. Heaven-grade, fire, even temper. While it is your scripture: +25% heat resistance; alchemy and refinement save 1 unit of the largest ingredient (bounded); holds 12% more spiritual energy; absorbs 12% more Qi in a sect's lands and hidden realms; +3 points of major breakthrough success. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="myriad_forge_3" Quality="1" />
@@ -219,7 +219,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_still_water_0" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Still Water Mirror Breath Verse" Tile="QEB/Cultivation/scr_still_water_0.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Still Water Mirror Breath Verse" Tile="QEB/Cultivation/scr_still_water_0.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="An introductory scripture of Still Water Hermitage, passed to outer disciples. Its method favours the even temper and draws on water. Mortal-grade, water, even temper. While it is your scripture: unbroken cultivation tires you 20% later. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="still_water_0" Quality="1" />
@@ -227,7 +227,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_still_water_1" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Unrippled Pond Reflection Canon" Tile="QEB/Cultivation/scr_still_water_1.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Unrippled Pond Reflection Canon" Tile="QEB/Cultivation/scr_still_water_1.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="An Earth-grade scripture of Still Water Hermitage, passed to inner disciples. Its method favours the even temper and draws on water. Earth-grade, water, even temper. While it is your scripture: unbroken cultivation tires you 30% later; +1 points of major breakthrough success; holds 4% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="still_water_1" Quality="1" />
@@ -235,7 +235,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_still_water_2" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Moonless Lake Stillness Canon" Tile="QEB/Cultivation/scr_still_water_2.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Moonless Lake Stillness Canon" Tile="QEB/Cultivation/scr_still_water_2.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="A Sky-grade scripture of Still Water Hermitage, passed to core disciples. Its method favours the even temper and draws on water. Sky-grade, water, even temper. While it is your scripture: unbroken cultivation tires you 45% later; +3 points of major breakthrough success; holds 10% more spiritual energy; absorbs 8% more Qi in a sect's lands and hidden realms. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="still_water_2" Quality="1" />
@@ -243,7 +243,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_still_water_3" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Unmoved Heart Windless Sea Classic" Tile="QEB/Cultivation/scr_still_water_3.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Unmoved Heart Windless Sea Classic" Tile="QEB/Cultivation/scr_still_water_3.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A Heaven-grade scripture of Still Water Hermitage, passed to elders. Its method favours the even temper and draws on water. Heaven-grade, water, even temper. While it is your scripture: unbroken cultivation tires you 60% later; +4 points of major breakthrough success; holds 15% more spiritual energy; absorbs 14% more Qi in a sect's lands and hidden realms; a failed breakthrough costs 30% less Progress, rest time and injury. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="still_water_3" Quality="1" />
@@ -251,7 +251,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_roadside" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Roadside Breathing Rhyme" Tile="QEB/Cultivation/scr_roadside.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Roadside Breathing Rhyme" Tile="QEB/Cultivation/scr_roadside.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="A walking-song with a breath counted into every verse, taught from one wanderer to the next. Mortal-grade, wind, even temper. While it is your scripture: absorbs 6% more Qi on the surface (outside caves and ruins); +2 move speed. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="roadside" Quality="1" />
@@ -259,7 +259,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_saltmarsh" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Salt Marsh Fasting Pulse" Tile="QEB/Cultivation/scr_saltmarsh.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Salt Marsh Fasting Pulse" Tile="QEB/Cultivation/scr_saltmarsh.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="A slow method of drawing the pulse down through hunger and thirst until the body gives up what it was hoarding. Mortal-grade, water, patient refining. While it is your scripture: unbroken cultivation tires you 25% later; a failed breakthrough costs 10% less Progress, rest time and injury. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="saltmarsh" Quality="1" />
@@ -267,7 +267,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_hearthstone" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Hearthstone Warming Method" Tile="QEB/Cultivation/scr_hearthstone.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Hearthstone Warming Method" Tile="QEB/Cultivation/scr_hearthstone.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="Sit by a stone that holds the day's heat and learn to hold it the same way. Plain, durable, unfashionable. Mortal-grade, earth, steady guard. While it is your scripture: +1 armor value; +8% heat resistance. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="hearthstone" Quality="1" />
@@ -275,7 +275,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_emberheart" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Ember Heart Sutra" Tile="QEB/Cultivation/scr_emberheart.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Ember Heart Sutra" Tile="QEB/Cultivation/scr_emberheart.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
     <part Name="Description" Short="A short, hot, impatient sutra copied out in a dozen hands, each a little more careless than the last. Mortal-grade, fire, quick breath. While it is your scripture: +10% heat resistance; absorbs 5% more Qi underground. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="emberheart" Quality="1" />
@@ -283,7 +283,7 @@
     <tag Name="QebScriptureRarity" Value="common" />
   </object>
   <object Name="QEB_Cv_Scr_wayfarer" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Wayfarer's Nine Turns" Tile="QEB/Cultivation/scr_wayfarer.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Wayfarer's Nine Turns" Tile="QEB/Cultivation/scr_wayfarer.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="A road-worn Earth-grade method: nine turns of breath for nine turns of the path, each sharper than the last. Earth-grade, metal, keen edge. While it is your scripture: +1 defensive value; refines Qi into Progress 4% faster; +3 move speed. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="wayfarer" Quality="1" />
@@ -291,7 +291,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_lantern_bearer" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Lantern-Bearer's Mending Breath" Tile="QEB/Cultivation/scr_lantern_bearer.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Lantern-Bearer's Mending Breath" Tile="QEB/Cultivation/scr_lantern_bearer.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="Written for night-nurses who sat up with the dying: a patient breath that mends what a bad night has torn. Earth-grade, wood, patient refining. While it is your scripture: a failed breakthrough costs 25% less Progress, rest time and injury; unbroken cultivation tires you 15% later; holds 5% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="lantern_bearer" Quality="1" />
@@ -299,7 +299,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_red_dust" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Red Dust Reaver's Pulse" Tile="QEB/Cultivation/scr_red_dust.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Red Dust Reaver's Pulse" Tile="QEB/Cultivation/scr_red_dust.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="A raiders' method kept on a strip of tanned hide. It quickens the blood on the road and asks nothing of a gentle temper. Earth-grade, blood, keen edge. While it is your scripture: refines Qi into Progress 5% faster; +2 points of major breakthrough success; absorbs 6% more Qi on the surface (outside caves and ruins). Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="red_dust" Quality="1" />
@@ -307,7 +307,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_smith_quench" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Smith's Quenching Verse" Tile="QEB/Cultivation/scr_smith_quench.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Smith's Quenching Verse" Tile="QEB/Cultivation/scr_smith_quench.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="Sung over a forge while the iron cools. It teaches the breath to be hot where it must be and still where it must be. Earth-grade, fire, even temper. While it is your scripture: +12% heat resistance; alchemy and refinement save 1 unit of the largest ingredient (bounded); holds 5% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="smith_quench" Quality="1" />
@@ -315,7 +315,7 @@
     <tag Name="QebScriptureRarity" Value="uncommon" />
   </object>
   <object Name="QEB_Cv_Scr_quiet_wheel" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Quiet Wheel Sky Canon" Tile="QEB/Cultivation/scr_quiet_wheel.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Quiet Wheel Sky Canon" Tile="QEB/Cultivation/scr_quiet_wheel.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="A Sky-grade canon said to have been written on the inside of a mill wheel by someone who never wished to be found. Sky-grade, wood, quick breath. While it is your scripture: absorbs 8% more Qi underground; unbroken cultivation tires you 20% later. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="quiet_wheel" Quality="1" />
@@ -323,7 +323,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_cloudstep" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Thousand-Li Cloudstep Canon" Tile="QEB/Cultivation/scr_cloudstep.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Thousand-Li Cloudstep Canon" Tile="QEB/Cultivation/scr_cloudstep.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="A canon of light, long strides and thin air. Its students are said to have worn out their roads before their boots. Sky-grade, wind, quick breath. While it is your scripture: +6 move speed; absorbs 10% more Qi on the surface (outside caves and ruins); +2 defensive value. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="cloudstep" Quality="1" />
@@ -331,7 +331,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_lantern_veil" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Veil of Silent Lanterns Canon" Tile="QEB/Cultivation/scr_lantern_veil.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Veil of Silent Lanterns Canon" Tile="QEB/Cultivation/scr_lantern_veil.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="Nine lanterns, none lit. The method teaches the mind to keep its own dark and to let nothing walk in. Sky-grade, yin, steady guard. While it is your scripture: +3 mental armor; +15% cold resistance; refines Qi into Progress 5% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="lantern_veil" Quality="1" />
@@ -339,7 +339,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_mountain_heart" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Mountain-Heart Pillar Canon" Tile="QEB/Cultivation/scr_mountain_heart.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Mountain-Heart Pillar Canon" Tile="QEB/Cultivation/scr_mountain_heart.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="A canon of standing still until the standing becomes a mountain's patience; it recovers well from being hurried. Sky-grade, earth, steady guard. While it is your scripture: +2 armor value; holds 12% more spiritual energy; unbroken cultivation tires you 30% later; +2 points of major breakthrough success. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="mountain_heart" Quality="1" />
@@ -347,7 +347,7 @@
     <tag Name="QebScriptureRarity" Value="rare" />
   </object>
   <object Name="QEB_Cv_Scr_heaven_without_name" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Scripture of the Nameless Heaven" Tile="QEB/Cultivation/scr_heaven_without_name.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Scripture of the Nameless Heaven" Tile="QEB/Cultivation/scr_heaven_without_name.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A Heaven-grade scripture whose title page was torn away long ago, so that no school can claim it. Heaven-grade, yin, patient refining. While it is your scripture: refines Qi into Progress 10% faster; +4 points of major breakthrough success; holds 15% more spiritual energy; +3 mental armor. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="heaven_without_name" Quality="1" />
@@ -355,7 +355,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_starmetal" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Heaven-Piercing Starmetal Classic" Tile="QEB/Cultivation/scr_starmetal.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Heaven-Piercing Starmetal Classic" Tile="QEB/Cultivation/scr_starmetal.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="Said to be hammered, not written: a classic of star-iron intent that tempers the hand that holds it and the work in the hand. Heaven-grade, metal, keen edge. While it is your scripture: refines Qi into Progress 12% faster; +3 defensive value; alchemy and refinement save 1 unit of the largest ingredient (bounded); +20% heat resistance; +3 points of major breakthrough success. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="starmetal" Quality="1" />
@@ -363,7 +363,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_green_seed" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Primordial Green Seed Scripture" Tile="QEB/Cultivation/scr_green_seed.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Primordial Green Seed Scripture" Tile="QEB/Cultivation/scr_green_seed.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A scripture older than the gardens it grew in. It does not teach how to grow strong; it teaches how to be restored. Heaven-grade, wood, even temper. While it is your scripture: a failed breakthrough costs 40% less Progress, rest time and injury; unbroken cultivation tires you 35% later; holds 20% more spiritual energy; absorbs 14% more Qi underground. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="green_seed" Quality="1" />
@@ -371,7 +371,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_boundless_sea" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Boundless Sea Tide Classic" Tile="QEB/Cultivation/scr_boundless_sea.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Boundless Sea Tide Classic" Tile="QEB/Cultivation/scr_boundless_sea.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A classic of the open water: breath rises and falls with a tide that is not yours, and takes you with it. Heaven-grade, water, quick breath. While it is your scripture: absorbs 15% more Qi on the surface (outside caves and ruins); holds 22% more spiritual energy; unbroken cultivation tires you 45% later; +4 points of major breakthrough success; +6 move speed. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="boundless_sea" Quality="1" />
@@ -379,7 +379,7 @@
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
   <object Name="QEB_Cv_Scr_sleeping_ember" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Sutra of the Sleeping Ember" Tile="QEB/Cultivation/scr_sleeping_ember.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Sutra of the Sleeping Ember" Tile="QEB/Cultivation/scr_sleeping_ember.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
     <part Name="Description" Short="Burnt into the inside of a hollow root. It teaches a fire to sleep under its own ash and to wake when it is needed. Earth-grade, fire, patient refining. While it is your scripture: +14% heat resistance; refines Qi into Progress 5% faster; a failed breakthrough costs 15% less Progress, rest time and injury. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="sleeping_ember" Quality="1" />
@@ -388,7 +388,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Cv_Scr_small_thunders" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Canon of Small Thunders" Tile="QEB/Cultivation/scr_small_thunders.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Canon of Small Thunders" Tile="QEB/Cultivation/scr_small_thunders.png" ColorString="&amp;B" DetailColor="Y" />
     <part Name="Commerce" Value="600" />
     <part Name="Description" Short="Scratched on an iron drum. Every chapter is short, loud and over before you have understood it, and you do understand it, a moment later. Sky-grade, metal, keen edge. While it is your scripture: refines Qi into Progress 7% faster; +2 defensive value; +3 points of major breakthrough success; +4 move speed. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="small_thunders" Quality="1" />
@@ -397,7 +397,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Cv_Scr_unspoken_decree" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Classic of the Unspoken Decree" Tile="QEB/Cultivation/scr_unspoken_decree.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Classic of the Unspoken Decree" Tile="QEB/Cultivation/scr_unspoken_decree.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A decree of heaven that was never read aloud. Whoever learns it by heart cannot be given an order by anything smaller. Heaven-grade, metal, steady guard. While it is your scripture: +4 mental armor; +5 points of major breakthrough success; +2 armor value; refines Qi into Progress 6% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="unspoken_decree" Quality="1" />
@@ -406,7 +406,7 @@
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
   <object Name="QEB_Cv_Scr_empty_seat" Inherits="QEB_Cv_Base">
-    <part Name="Render" DisplayName="scripture: Scripture of the Empty Seat" Tile="QEB/Cultivation/scr_empty_seat.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Render" DisplayName="scripture: Scripture of the Empty Seat" Tile="QEB/Cultivation/scr_empty_seat.png" ColorString="&amp;O" DetailColor="Y" />
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="One page, and nothing on it but the grain of the wood. It takes years to read, and nobody has ever finished it standing up. Heaven-grade, earth, even temper. While it is your scripture: mastery grows 25% faster; holds 18% more spiritual energy; refines Qi into Progress 12% faster; unbroken cultivation tires you 30% later. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="empty_seat" Quality="1" />

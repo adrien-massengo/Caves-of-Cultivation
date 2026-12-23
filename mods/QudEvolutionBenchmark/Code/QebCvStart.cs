@@ -178,8 +178,8 @@ namespace QudEvolutionBenchmark
         {
             var labels = new List<string>();
             var icons = new List<IRenderable>();
-            foreach (var t in M.Talents) { labels.Add("{{W|" + t.Name + "}}\n{{y|" + t.Text + " (" + TalentLine(t) + ".)}}"); icons.Add(new Renderable("QEB/Cultivation/talent_" + t.Id + ".png", " ", "&y", null, 'W')); }
-            icons.Add(new Renderable("QEB/Cultivation/realm_sun.png", " ", "&y", null, 'W'));
+            foreach (var t in M.Talents) { labels.Add("{{W|" + t.Name + "}}\n{{y|" + t.Text + " (" + TalentLine(t) + ".)}}"); icons.Add(QebTint.Icon("QEB/Cultivation/talent_" + t.Id + ".png")); }
+            icons.Add(QebTint.Icon("QEB/Cultivation/realm_sun.png"));
             labels.Add("{{c|Let fate decide}}\n{{y|Mortal " + M.Talents[0].Weight + "%, Earth " + M.Talents[1].Weight + "%, Sky " + M.Talents[2].Weight + "%, Heaven " + M.Talents[3].Weight + "%.}}");
             int pick = Popup.PickOption("Spiritual talent",
                 "Your spirit root decides how readily Qi comes to you: how fast you absorb it, how much you can hold, and how often a major breakthrough succeeds. It never limits how far you can go.\n\nChoose your talent, or leave it to fate.",
@@ -225,8 +225,8 @@ namespace QudEvolutionBenchmark
             quality = origin.Id == "heir" ? 2 : 1;
             var starters = Starters(M);
             var labels = new List<string>(); var icons = new List<IRenderable>();
-            foreach (var s in starters) icons.Add(new Renderable(s.Tile, " ", "&y", null, 'W'));
-            icons.Add(new Renderable("QEB/Cultivation/realm_dot.png", " ", "&y", null, 'W'));
+            foreach (var s in starters) icons.Add(QebTint.Icon(s.Tile));
+            icons.Add(QebTint.Icon("QEB/Cultivation/realm_dot.png"));
             foreach (var s in starters) labels.Add("{{W|" + s.Name + "}}\n{{y|" + s.Text + " (" + QebCvUi.Brief(s, quality) + ")}}");
             labels.Add("{{c|Whichever comes to hand}}");
             int pick = Popup.PickOption(origin.Id == "heir" ? "Your family's scripture" : "The scripture you found on the road",

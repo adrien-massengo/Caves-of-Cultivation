@@ -57,7 +57,7 @@ namespace QudEvolutionBenchmark
                 if (!show) return;
                 var m = body.MethodDef;
                 entry.DisplayName = a.Name; entry.Description = a.Text + " Now: " + Describe(Values(body)) + ". Costs " + a.Vigor + " Vigor, recovers in " + a.Cooldown + " turns.";
-                entry.UITileDefault = ConsoleLib.Console.Renderable.UITile("QEB/Body/art_" + m.Spec + ".png");
+                entry.UITileDefault = QebTint.Ability("QEB/Body/art_" + m.Spec + ".png");
             }
             catch (Exception x) { MetricsManager.LogError("QebBodyArts.Sync: " + x); }
         }
