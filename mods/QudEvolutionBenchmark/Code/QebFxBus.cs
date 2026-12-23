@@ -502,7 +502,7 @@ namespace QudEvolutionBenchmark
         {
             try
             {
-                var e = new QebFxTechnique { Engine = QebFxEngine.Legacy, Ability = "qeb.ma." + t.Id, Slot = "", Type = t.Family, Lineage = "martial", Alignment = AlignmentOf(actor), Element = t.Element, Stage = stage, Mastery = mastery };
+                var e = new QebFxTechnique { Engine = QebFxEngine.Legacy, Ability = (t.IsArt ? "qeb." : "qeb.ma.") + t.Id, Slot = "", Type = t.Family, Lineage = "martial", Alignment = AlignmentOf(actor), Element = t.Element, Stage = stage, Mastery = mastery };
                 Fill(e, actor);
                 Point(from ?? actor.CurrentCell, out e.OriginX, out e.OriginY, out e.OriginVisible); Point(aim, out e.AimX, out e.AimY, out e.AimVisible);
                 e.Cells = shape != null && shape.Cells.Count > 0 ? Cells(shape) : One(aim, ApexShape.Main); e.Struck = Where(hit);

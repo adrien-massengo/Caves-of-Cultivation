@@ -141,6 +141,7 @@ namespace QudEvolutionBenchmark
                     { var b = QebCvStart.MakeScripture(a.Scripture, 1); if (b != null) chest.ReceiveObject(b); }
                 QebMaAcquire.Stock(chest, realm, "realm_cache");
                 QebBodyAcquire.Stock(chest, realm, "realm_cache");      // v0.9.4: after the older stock, which is rolled as before
+                QebArs.Stock(chest, realm, "realm_cache");
             }
             catch (Exception x) { MetricsManager.LogError("QebCvAcquire.StockCache: " + x); }
         }
@@ -154,6 +155,7 @@ namespace QudEvolutionBenchmark
                     { var b = QebCvStart.MakeScripture(a.Scripture, 1); if (b != null) boss.ReceiveObject(b); }
                 QebMaAcquire.Stock(boss, realm, "realm_boss");
                 QebBodyAcquire.Stock(boss, realm, "realm_boss");
+                QebArs.Stock(boss, realm, "realm_boss");
             }
             catch (Exception x) { MetricsManager.LogError("QebCvAcquire.StockBoss: " + x); }
         }

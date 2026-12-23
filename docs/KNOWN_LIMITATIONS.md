@@ -4,6 +4,14 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.5
+
+- **No human play-test.** Balance of the arsenal is calculated and checked by scripted runs, not played by people over a long game.
+- **People of the world do not use arts of artifacts,** and the visual companion does not dress sect members and wandering cultivators.
+- **One floating thing is drawn.** With an orbit method up to five things float around you and all of them work, but the figure shows only one.
+- **Darkness counts:** an art or talisman that needs a target refuses a foe you cannot see. A two-handed weapon takes the torch out of your hand.
+- **Going back to 0.9.4** with a save of 0.9.5 is not supported.
+
 ## Version 0.9.4
 
 - **No human play-test.** Balance of Body Cultivation is calculated and checked by scripted runs, not played by people over a long game.

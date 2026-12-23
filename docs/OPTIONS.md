@@ -56,6 +56,7 @@ Turning it off stops herbs, formula slips and other economy goods from being gen
 |---|---|---|---|
 | Human cultivation (realms, Qi absorption, breakthroughs and realm power) | `OptionQebHumanCultivation` | Yes / No | Yes |
 | Body cultivation (tempering the body beside the spirit; new in 0.9.4) | `OptionQebBodyCultivation` | Yes / No | Yes |
+| Spiritual arsenal (artifacts and talismans that wake for a cultivator; new in 0.9.5) | `OptionQebArsenal` | Yes / No | Yes |
 
 Turned off, a Human Cultivator plays as an ordinary human: nothing is multiplied, Cultivate and breakthroughs refuse, and the Cultivation screen only explains that the feature is off. Every saved value (stage, progress, spiritual energy, scripture, talent) is kept and works again when the option is turned on. The option never changes characters that are not Human Cultivators. See [HUMAN_CULTIVATION.md](HUMAN_CULTIVATION.md).
 

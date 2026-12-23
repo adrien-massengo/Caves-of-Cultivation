@@ -44,6 +44,9 @@ namespace QudEvolutionBenchmark
         public static int RealmDur(QebMaModel m, int major) { return Math.Min(m.RI("RealmDurMax"), major / m.RI("RealmDurDiv")); }
         public static double CostRealm(QebMaModel m, int major) { return Math.Max(m.R("RealmCostMin"), 1.0 - m.R("RealmCostStep") * major); }
 
+        /// <summary>v0.9.5: the extra floating places an orbit method gives: one for Mortal grade to four for Heaven; none for anything else.</summary>
+        public static int OrbitPlaces(QebMaTech t) { return t == null || t.Family != "orbit" ? 0 : t.Grade + 1; }
+
         public static bool IsDamageFamily(string f)
         {
             switch (f) { case "bolt": case "arc": case "pierce": case "burst": case "lash": case "afflict": case "rend": case "descent": case "charge": case "riposte": return true; }
@@ -92,6 +95,11 @@ namespace QudEvolutionBenchmark
                 case "slip": s.Dv = Math.Min(g.DvCap, 4 + g.Dv + e.Dv); break;
                 case "deflect": s.DeflectPct = (int)Math.Min(g.DeflectCap, Math.Round((48 + 10 * g.Id) * ms.Power)); s.Charges = g.Id <= 1 ? 1 : g.Id; break;
                 case "riposte": s.Charges = 1; break;
+            }
+            if (t.IsArt)
+            {
+                s.Amount *= t.ArtPower; s.DotTotal *= t.ArtPower; s.CostFrac *= t.ArtCost;
+                s.SE = Math.Max(1.0, Math.Round(c.Capacity * s.CostFrac)); s.Cd = Math.Max(1, (int)Math.Round(s.Cd * t.ArtCd));
             }
             return s;
         }

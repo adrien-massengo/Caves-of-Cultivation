@@ -94,10 +94,13 @@ namespace QudEvolutionBenchmark
                 if (ma) { opts.Add("{{W|Spiritual martial arts}}\n{{y|Your techniques, their mastery, the loadout, and the techniques you can learn.}}"); keys.Add('m'); }
                 bool tempering = QebBodyCore.Enabled() && QebBodyCore.LoadError == null;
                 if (tempering) { opts.Add("{{W|Body cultivation}}\n{{y|Temper your body beside your spirit: training, medicine, breakthrough and body methods.}}"); keys.Add('o'); }
+                bool arsenal = QebArs.Enabled() && QebArs.LoadError == null;
+                if (arsenal) { opts.Add("{{W|Spiritual arsenal}}\n{{y|The artifacts you wear, which of them are awake, and their arts.}}"); keys.Add('a'); }
                 opts.Add("{{W|How cultivation works}}"); keys.Add('h');
                 var icons = new List<IRenderable> { Tile("fx_absorb"), Tile("fx_breakthrough"), RealmIcon(Math.Min(cv.Major + 1, 6)), Tile(cv.ScriptureDef == null ? "skill_qi" : "scr_" + cv.ScriptureDef.Id) };
                 if (ma) icons.Add(QebMaUi.Tile("skill_martial"));
                 if (tempering) icons.Add(QebBodyUi.Tile("skill_body"));
+                if (arsenal) icons.Add(new Renderable("QEB/Arsenal/skill_arsenal.png", " ", "&y", null, 'W'));
                 icons.Add(Tile("skill_cultivation"));
                 int pick = Popup.PickOption("Cultivation", Status(cv), Options: opts, Hotkeys: keys, Icons: icons, IntroIcon: RealmIcon(cv.Major), AllowEscape: true, RespectOptionNewlines: true, DefaultSelected: last, MaxWidth: 90);
                 if (pick < 0) return;
@@ -110,6 +113,7 @@ namespace QudEvolutionBenchmark
                     case 's': Scriptures(cv); if (XRL.World.Capabilities.AutoAct.IsActive()) return; break;
                     case 'm': QebMaUi.Open(cv.ParentObject); if (XRL.World.Capabilities.AutoAct.IsActive()) return; break;
                     case 'o': if (QebBodyUi.Open(cv.ParentObject)) return; break;
+                    case 'a': QebArsUi.Open(cv.ParentObject); break;
                     case 'h': Help(); break;
                 }
             }

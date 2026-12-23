@@ -4,6 +4,22 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.9.5 "Spiritual Arsenal" (2026-12-23)
+
+Gameplay mod 0.9.5 and QEB Xuanhuan Visual Overhaul 0.8.0; QEB Celestial Effects 0.5.4.2 is the unchanged archive.
+
+**The Spiritual Arsenal**: equipment that answers to a cultivator. See the [guide](docs/SPIRITUAL_ARSENAL.md).
+
+- **81 artifacts and talismans** in four grades: swords, sabres, spears, flying swords, shields, armour, robes, guardian relics, worn pieces, tools and paper talismans.
+- **Realm decides:** an artifact wakes for a Human Cultivator of the realm it asks for. A higher realm raises its gifts and makes its art cheaper and quicker, never multiplies damage a second time. Three to six pieces answer at once.
+- **Arts:** each artifact lends one ability, paid with spiritual energy. Talismans are burnt once from the inventory.
+- **Forging and refinement:** a recipe for every piece, seven jade slips, and the refinement *Vein Opening*. Forging pays those who hunt and gather; no older price changed.
+- **Four orbit methods:** a new kind of spiritual technique that gives more places for things that float around you: one more for Mortal grade, two for Earth, three for Sky, four for Heaven. It works by itself while it is in your loadout; only the best one counts. There are now 92 techniques.
+- 97 original icons, a page in the Cultivation screen, and the option *Spiritual arsenal*.
+- **Visual companion 0.8.0:** 14 new overlays for worn artifacts. Player characters who are Human Cultivators are now dressed too; until now their figures were left bare. It needs the option *Visible player equipment* (off by default).
+
+**Saves:** saves of 0.9.4 and older load unchanged; nothing of the arsenal appears by itself in what you carry. Going back to 0.9.4 with a save of 0.9.5 is not supported.
+
 ## 0.9.4 "Body Cultivation" (2026-12-22)
 
 Gameplay mod 0.9.4; QEB Xuanhuan Visual Overhaul 0.7.1 and QEB Celestial Effects 0.5.4.2 are the unchanged archives.

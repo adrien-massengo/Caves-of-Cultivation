@@ -28,14 +28,14 @@
 //    CurrentTile[x,y] (tile path last drawn; checked so an overlay is shown only while its NPC's tile is on screen),
 //    exSpriteBase material render queue via the sprite's MeshRenderer.sharedMaterial.
 //  * The gameplay mod's Monsters are skipped by name only (part "QebEvolutionPart", genotype "Monster" /
-//    "qeb.genotype.monster", tiles under "QEB/"); no reference to the gameplay assembly.
+//    "qeb.genotype.monster", tiles under "QEB/" except the player figures QEB/Cultivation/cv_*, v0.8.0); no reference to the gameplay assembly.
 //  * Bright Qud: steps aside when "BrightQud" is active with OptionBrightQudNpcDoll and OptionBrightQudSpritesCreatures
 //    both Yes (its doll only works with the creature sprite set on).
 // v0.6.0 (Workstream A): the HD overlay atlas follows the map layer's sampling rule (QxvHiRes.HdBilinear: bilinear only
 // while HD is shown below its own size, point from 1x upward), so zoomed-in overlays stay as crisp as the tiles under
 // them. Anchor regions (SPRITE_TECH_SPEC.md section 5) are checked against the creature art statically by
 // scripts/v060/render/gear_fit.py; overlays are unchanged and still drawn only for humanoid NPCs, never for tiles under
-// "QEB/" (Monster forms and the living-world Monsters).
+// "QEB/" (Monster forms and the living-world Monsters; since v0.8.0 except QEB/Cultivation/cv_*, the figures of Human Cultivators).
 //
 // v0.6.1 (Workstream B, Xuanhuan Arsenal) - extended, same architecture (after-render snapshot, triple buffer, one
 // batched mesh, per-blueprint cache, <= 33 scans per second, visible lit cells only, MaxNpc):
@@ -87,7 +87,10 @@ namespace QebXuanhuanVisual
             "cloak", "robe", "lamellar", "boots", "mask", "hood", "helm", "shield", "blade", "dagger", "axe", "blunt", "polearm", "bow", "gun",
             "blade_curved", "blade_great", "axe_great", "hammer", "hammer_great", "mace", "club", "staff", "spear", "whip", "fist", "crossbow",
             "gun_pistol", "gun_pistol_energy", "gun_long", "gun_long_energy", "gun_heavy", "shield_heavy", "armor_light", "armor_medium",
-            "armor_heavy", "back", "circlet", "eyewear", "gloves", "bracer", "floating" };
+            "armor_heavy", "back", "circlet", "eyewear", "gloves", "bracer", "floating",
+            // v0.9.5 Spiritual Arsenal (0.8.0): appended; the artifacts of Caves of Cultivation name them in gear_index.txt
+            "ars_jian", "ars_dao", "ars_spear", "ars_hammer", "ars_flying", "ars_shield", "ars_armour", "ars_robe", "ars_relic", "ars_crown", "ars_mask",
+            "ars_cloak", "ars_boots", "ars_tool" };
         const byte SCloak = 0, SRobe = 1, SLamellar = 2, SBoots = 3, SMask = 4, SHood = 5, SHelm = 6, SShield = 7,
                    SBlade = 8, SDagger = 9, SAxe = 10, SBlunt = 11, SPolearm = 12, SBow = 13, SGun = 14,
                    SBladeGreat = 16, SAxeGreat = 17, SHammerGreat = 19, SWhip = 24, SGunPistol = 27, SGunPistolEnergy = 28,
@@ -109,15 +112,15 @@ namespace QebXuanhuanVisual
                 int g; byte a; int r;
                 switch (s)
                 {
-                    case "hood": case "helm": case "circlet": g = QxvGearData.GHead; a = AHead; r = RHead; break;
-                    case "mask": case "eyewear": g = QxvGearData.GFace; a = AHead; r = RFace; break;
-                    case "robe": case "lamellar": case "armor_light": case "armor_medium": case "armor_heavy": g = QxvGearData.GBody; a = ABody; r = RBody; break;
-                    case "cloak": case "back": g = QxvGearData.GBack; a = ABody; r = RBack; break;
-                    case "boots": g = QxvGearData.GFeet; a = AFeet; r = RFeet; break;
+                    case "hood": case "helm": case "circlet": case "ars_crown": g = QxvGearData.GHead; a = AHead; r = RHead; break;
+                    case "mask": case "eyewear": case "ars_mask": g = QxvGearData.GFace; a = AHead; r = RFace; break;
+                    case "robe": case "lamellar": case "armor_light": case "armor_medium": case "armor_heavy": case "ars_armour": case "ars_robe": g = QxvGearData.GBody; a = ABody; r = RBody; break;
+                    case "cloak": case "back": case "ars_cloak": g = QxvGearData.GBack; a = ABody; r = RBack; break;
+                    case "boots": case "ars_boots": g = QxvGearData.GFeet; a = AFeet; r = RFeet; break;
                     case "gloves": g = QxvGearData.GArms; a = AHand; r = RGloves; break;
                     case "bracer": g = QxvGearData.GArms; a = ABody; r = RBracer; break;
-                    case "shield": case "shield_heavy": g = QxvGearData.GOff; a = AHand; r = RShield; break;
-                    case "floating": g = QxvGearData.GFloat; a = AFloat; r = RFloat; break;
+                    case "shield": case "shield_heavy": case "ars_shield": g = QxvGearData.GOff; a = AHand; r = RShield; break;
+                    case "floating": case "ars_flying": case "ars_relic": case "ars_tool": g = QxvGearData.GFloat; a = AFloat; r = RFloat; break;
                     default: g = QxvGearData.GMain; a = AHand; r = RMain; break;          // weapons
                 }
                 GroupOf[i] = g; AnchorOf[i] = a; RankOf[i] = r;
@@ -429,7 +432,8 @@ namespace QebXuanhuanVisual
             string tile = ch._Tile;
             QxvFormPlan plan = null;
             int mask;
-            if (tile.StartsWith("QEB/", StringComparison.OrdinalIgnoreCase))
+            // v0.8.0: the figures of Human Cultivators (one per origin) are people, measured like any other figure (Fit), not Monster forms.
+            if (tile.StartsWith("QEB/", StringComparison.OrdinalIgnoreCase) && !tile.StartsWith("QEB/Cultivation/cv_", StringComparison.OrdinalIgnoreCase))
             {
                 // Monster forms and the living-world Monsters: only what the form's body plan allows.
                 plan = QxvGearData.FormOf(tile);

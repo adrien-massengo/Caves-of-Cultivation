@@ -16,7 +16,8 @@ namespace QudEvolutionBenchmark
     public static class QebMaUi
     {
         public static IRenderable Tile(string name) { return new Renderable("QEB/Martial/" + name + ".png", " ", "&y", null, 'W'); }
-        public static string CatName(char c) { return c == 'O' ? "Offensive" : c == 'D' ? "Defensive" : c == 'E' ? "Evasive" : "Movement"; }
+        public static string CatName(char c) { return c == 'O' ? "Offensive" : c == 'D' ? "Defensive" : c == 'E' ? "Evasive" : c == 'S' ? "Sustained" : "Movement"; }
+        static string Price(GameObject actor, QebMaTech t) { return t.Sustained ? "+" + QebMaMath.OrbitPlaces(t) + " floating" : N(QebMa.StatsFor(actor, t).SE) + " SE"; }
         static string GradeColor(int g) { return g == 0 ? "y" : g == 1 ? "G" : g == 2 ? "C" : "Y"; }
         public static string Named(QebMaTech t) { return "{{" + GradeColor(t.Grade) + "|" + t.Name + "}}"; }
         static string N(double v) { return ((long)Math.Round(v)).ToString(); }
@@ -39,6 +40,7 @@ namespace QudEvolutionBenchmark
             var M = QebMa.Model; var g = M.Grades[t.Grade]; var sb = new StringBuilder();
             sb.Append(Named(t)).Append("   {{y|").Append(g.Name).Append(" grade, ").Append(CatName(t.Cat).ToLowerInvariant()).Append(", ").Append(t.El.Label).Append("}}\n");
             sb.Append(t.IsSect ? "{{y|Teaching of the " + (QebSects.Get(t.Sect) == null ? t.Sect : QebSects.Get(t.Sect).Name) + ".}}" : "{{y|An independent technique.}}").Append("\n\n").Append(t.Text).Append("\n");
+            if (t.Sustained) { if (actor != null && QebCv.IsCultivator(actor)) sb.Append(QebOrbit.State(actor, t)); return sb.ToString(); }
             if (actor != null && QebCv.IsCultivator(actor))
             {
                 var s = QebMa.StatsFor(actor, t); var cv = actor.GetPart<QebCultivation>();
@@ -99,7 +101,7 @@ namespace QudEvolutionBenchmark
         {
             Popup.Show("{{W|Spiritual martial arts}}\n\nA technique is learned from a manual (found, bought, taught by a sect or won in a hidden realm), then equipped as an ability. It spends spiritual energy and a cooldown, and its power comes from your level, its grade (Mortal, Earth, Sky, Heaven) and your mastery of it.\n\n" +
                 "{{W|Your realm}} multiplies the damage of every blow you strike, techniques included, exactly once; techniques never add a second realm multiplier. Barriers, stances, wards and evasions are bounded instead, so no realm makes you untouchable.\n\n" +
-                "{{W|Slots}}: one guard technique (barrier, stance or riposte), one ward, one mend and one evasion can be active at a time. A refused or cancelled technique costs nothing.\n\nMovement techniques never carry you through stairs, gates or doors that are shut, and never out of the area.");
+                "{{W|Slots}}: one guard technique (barrier, stance or riposte), one ward, one mend and one evasion can be active at a time. A refused or cancelled technique costs nothing.\n\n{{W|Orbit methods}} are never cast. While one is in the loadout and its realm is reached, one to four more things can float around you, by its grade; only the best one counts. If a place goes, what floated there returns to your pack; a thing that would perish or cannot be taken off keeps its place until it is gone.\n\nMovement techniques never carry you through stairs, gates or doors that are shut, and never out of the area.");
         }
 
         // ------------------------------------------------------------------ loadout
@@ -111,15 +113,15 @@ namespace QudEvolutionBenchmark
                 var slots = mart.SlotIds(); var opts = new List<string>(); var icons = new List<IRenderable>(); int max = M.RI("SlotMax");
                 for (int i = 0; i < max; i++)
                 {
-                    if (i < slots.Count) { var t = M.Tech(slots[i]); opts.Add((i + 1) + ". " + Named(t) + "  {{y|" + CatName(t.Cat).ToLowerInvariant() + ", " + QebMa.StatsFor(actor, t).SE + " SE}}\n{{y|Select to unequip.}}"); icons.Add(Tile(t.Tile.Substring("QEB/Martial/".Length).Replace(".png", ""))); }
+                    if (i < slots.Count) { var t = M.Tech(slots[i]); opts.Add((i + 1) + ". " + Named(t) + "  {{y|" + CatName(t.Cat).ToLowerInvariant() + ", " + Price(actor, t) + "}}\n{{y|Select to unequip.}}"); icons.Add(Tile(t.Tile.Substring("QEB/Martial/".Length).Replace(".png", ""))); }
                     else { opts.Add((i + 1) + ". {{K|empty}}\n{{y|Select to equip a known technique.}}"); icons.Add(Tile("ma_slot_empty")); }
                 }
-                int pick = Popup.PickOption("Loadout", "Equipped techniques are ready as abilities on your ability bar (Spiritual Martial Arts).", Options: opts, Icons: icons, AllowEscape: true, RespectOptionNewlines: true, DefaultSelected: last, MaxWidth: 90);
+                int pick = Popup.PickOption("Loadout", "Equipped techniques are ready as abilities on your ability bar (Spiritual Martial Arts). Orbit methods need no ability: they work by themselves.", Options: opts, Icons: icons, AllowEscape: true, RespectOptionNewlines: true, DefaultSelected: last, MaxWidth: 90);
                 if (pick < 0) return; last = pick;
                 if (pick < slots.Count) { QebMa.Unequip(actor, slots[pick]); continue; }
                 var free = mart.KnownIds().Where(id => !slots.Contains(id)).Select(id => M.Tech(id)).Where(t => t != null).OrderBy(t => t.Cat).ThenByDescending(t => t.Grade).ToList();
                 if (free.Count == 0) { Popup.Show("You know no technique that is not already equipped."); continue; }
-                var o2 = free.Select(t => Named(t) + "  {{y|" + M.Grades[t.Grade].Name + " " + CatName(t.Cat).ToLowerInvariant() + ", " + N(QebMa.StatsFor(actor, t).SE) + " SE}}").ToList();
+                var o2 = free.Select(t => Named(t) + "  {{y|" + M.Grades[t.Grade].Name + " " + CatName(t.Cat).ToLowerInvariant() + ", " + Price(actor, t) + "}}").ToList();
                 var ic2 = free.Select(t => Tile(t.Tile.Substring("QEB/Martial/".Length).Replace(".png", ""))).ToList();
                 int p2 = Popup.PickOption("Equip", "Choose a technique.", Options: o2, Icons: ic2, AllowEscape: true, MaxWidth: 90);
                 if (p2 < 0) continue;
@@ -135,7 +137,7 @@ namespace QudEvolutionBenchmark
             {
                 var list = mart.KnownIds().Select(id => M.Tech(id)).Where(t => t != null).OrderBy(t => t.Cat).ThenByDescending(t => t.Grade).ThenBy(t => t.Name).ToList();
                 if (list.Count == 0) { Popup.Show("You know no technique yet."); return; }
-                var opts = list.Select(t => Named(t) + "  {{y|" + M.Grades[t.Grade].Name + " " + CatName(t.Cat).ToLowerInvariant() + ", " + M.Mastery[M.MasteryStage(t.Grade, mart.Points(t.Id))].Name + (mart.Equipped(t.Id) ? ", equipped" : "") + "}}").ToList();
+                var opts = list.Select(t => Named(t) + "  {{y|" + M.Grades[t.Grade].Name + " " + CatName(t.Cat).ToLowerInvariant() + (t.Sustained ? "" : ", " + M.Mastery[M.MasteryStage(t.Grade, mart.Points(t.Id))].Name) + (mart.Equipped(t.Id) ? ", equipped" : "") + "}}").ToList();
                 var icons = list.Select(t => Tile(t.Tile.Substring("QEB/Martial/".Length).Replace(".png", ""))).ToList();
                 int pick = Popup.PickOption("Known techniques", "Select one to read it.", Options: opts, Icons: icons, AllowEscape: true, DefaultSelected: last, MaxWidth: 90);
                 if (pick < 0) return; last = pick;
@@ -193,12 +195,13 @@ namespace QudEvolutionBenchmark
         {
             if (QebFxBus.Active && (QebFxEmit.CastMartial(actor, t, QebMa.Context(actor).Stage, QebMa.MasteryOf(actor, t), from, aim, shape, hit) & QebFxTake.TechniqueParticles) != 0) return;
             string c = Color(t);
+            if (t.IsArt) QebArsFx.Play(actor, t, from, aim);
             QebSafeFx.Float(actor, t.Name, c[0]);
             if (hit != null) foreach (var h in hit) QebSafeFx.Float(h, "*", c[0]);
         }
         public static void Mark(ApexShape shape, string id)
         {
-            var t = QebMa.Model.Tech(id); string c = t == null ? "w" : Color(t);
+            var t = QebMa.Named(id); string c = t == null ? "w" : Color(t);
             foreach (var cell in shape.Cells) { try { cell.ParticleBlip("&" + c + "x", 8); } catch (Exception) { } }
         }
     }

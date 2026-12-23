@@ -57,6 +57,7 @@ Still Water Hermitage teaches its Sky and Heaven scriptures too, without any hig
 Press **Alt+C** (or choose *Cultivation* on the inventory screen). It shows realm, progress, spiritual energy, scripture and talent, and
 offers *Cultivate*, *Attempt breakthrough*, the *Realm ladder*, *Scripture* details and a short *How cultivation works*.
 Since 0.9.4 it also opens *Body cultivation*, the second path; see the [Body Cultivation guide](BODY_CULTIVATION.md).
+Since 0.9.5 it opens *Spiritual arsenal*, the artifacts you wear; see the [Spiritual Arsenal guide](SPIRITUAL_ARSENAL.md).
 
 ## Saves
 

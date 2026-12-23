@@ -54,7 +54,10 @@ namespace QudEvolutionBenchmark
                 var opts = new List<string> {
                     "Alchemy: cultivation pills", "Spiritual medicine", "Treasure forging", "Equipment and artifact refinement", "Recipe information",
                     craftableOnly ? "Show all formulae" : "Show only what I can make now", "Close" };
+                bool arsenal = QebArs.Enabled(); if (arsenal) { opts.Insert(3, "Artifact forging"); opts.Insert(4, "Talisman writing"); }
                 int pick = Popup.PickOption("Cultivation Economy", intro, Options: opts, AllowEscape: true, RespectOptionNewlines: true);
+                if (arsenal && (pick == 3 || pick == 4)) { RecipeList(actor, pick == 3 ? "arsenal" : "talisman", opts[pick]); continue; }
+                if (arsenal && pick > 4) pick -= 2;
                 if (pick < 0 || pick == 6) return;
                 if (pick == 0) RecipeList(actor, "pill", "Alchemy: cultivation pills");
                 else if (pick == 1) RecipeList(actor, "medicine", "Spiritual medicine");
@@ -118,7 +121,7 @@ namespace QudEvolutionBenchmark
                 sb.Append("{{W|").Append(r.Name).Append("}}  (tier ").Append(r.Tier).Append(", needs standing ").Append(r.Standing).Append(")\n");
                 if (!string.IsNullOrEmpty(r.Out)) { sb.Append("Makes: ").Append(plan.Summary).Append("\n"); string eff = EffectLine(r.Out); if (eff.Length > 0) sb.Append("Effect: ").Append(eff).Append("\n"); }
                 else sb.Append("Does: ").Append(plan.Summary).Append("\n");
-                if (!QebEco.IsUnlocked(r.Unlock)) sb.Append("{{K|Formula not learned: study the jade slip \"").Append(r.Unlock).Append("\".}}\n");
+                if (!QebEco.IsUnlocked(r.Unlock)) sb.Append("{{K|Formula not learned: study the jade slip \"").Append(SlipName(r.Unlock)).Append("\".}}\n");
             }
             else if (plan.Path != null && plan.Tier != null)
             {
@@ -135,11 +138,19 @@ namespace QudEvolutionBenchmark
             return sb.ToString();
         }
 
+        /// <summary>The name of the slip as it is sold and found, not its id.</summary>
+        static string SlipName(string unlock)
+        {
+            foreach (var p in new[] { "QEB_Ars_", "QEB_Eco_" }) { GameObjectBlueprint b; if (GameObjectFactory.Factory.Blueprints.TryGetValue(p + unlock, out b)) return ConsoleLib.Console.ColorUtility.StripFormatting(b.DisplayName()); }
+            return unlock;
+        }
+
         static string EffectLine(string bp)
         {
             try
             {
                 var o = GameObject.CreateSample(bp); var d = o == null ? null : o.GetPart<Description>(); if (d == null) return "";
+                var ars = o.GetPart<QebArtifact>(); if (ars != null) return QebArsUi.Rules(ars, Player); var paper = o.GetPart<QebTalisman>(); if (paper != null) return QebArsUi.Rules(paper, Player);      // grade, realm, gifts and art; short enough to leave the button in sight
                 string s = d.Short ?? ""; int i = s.IndexOf(". ", StringComparison.Ordinal);
                 return i < 0 ? "" : s.Substring(i + 2).Split(new[] { " Use it" }, StringSplitOptions.None)[0].Trim();
             }
@@ -237,10 +248,11 @@ namespace QudEvolutionBenchmark
         {
             var sb = new StringBuilder();
             sb.Append("Formulae marked {{g|known}} can be used now. {{K|Unknown}} ones are taught by jade slips found in caves and ruins, or bought from apothecaries and tinkers.\n\n");
-            foreach (string cat in new[] { "pill", "medicine", "treasure", "refill" })
+            foreach (string cat in new[] { "pill", "medicine", "treasure", "arsenal", "talisman", "refill" })
             {
-                sb.Append("{{W|").Append(cat == "pill" ? "Pills" : cat == "medicine" ? "Spiritual medicine" : cat == "treasure" ? "Treasures" : "Vessels").Append("}}\n");
-                foreach (var r in QebEco.Recipes) if (r.Cat == cat && !QebBodyCore.RecipeHidden(actor, r.Id)) sb.Append("  ").Append(QebEco.IsUnlocked(r.Unlock) ? "{{g|known}}  " : "{{K|unknown}}").Append(" ").Append(r.Name).Append("  (tier ").Append(r.Tier).Append(QebEco.IsUnlocked(r.Unlock) ? "" : "; slip: " + r.Unlock).Append(")\n");
+                if ((cat == "arsenal" || cat == "talisman") && !QebArs.Enabled()) continue;      // no empty headings
+                sb.Append("{{W|").Append(cat == "pill" ? "Pills" : cat == "medicine" ? "Spiritual medicine" : cat == "treasure" ? "Treasures" : cat == "arsenal" ? "Artifacts" : cat == "talisman" ? "Talismans" : "Vessels").Append("}}\n");
+                foreach (var r in QebEco.Recipes) if (r.Cat == cat && !QebBodyCore.RecipeHidden(actor, r.Id) && !QebArs.RecipeHidden(r)) sb.Append("  ").Append(QebEco.IsUnlocked(r.Unlock) ? "{{g|known}}  " : "{{K|unknown}}").Append(" ").Append(r.Name).Append("  (tier ").Append(r.Tier).Append(QebEco.IsUnlocked(r.Unlock) ? "" : "; slip: " + r.Unlock).Append(")\n");
             }
             sb.Append("\n{{W|Refinement paths}}\n");
             foreach (var p in QebEco.Paths)

@@ -32,6 +32,9 @@ namespace QudEvolutionBenchmark
         public char Cat; public int Grade, MinMajor; public bool Starter;
         public QebMaFamily Fam; public QebMaGrade G; public QebMaElement El;
         public bool IsSect { get { return !string.IsNullOrEmpty(Sect); } }
+        public bool Sustained { get { return Cat == 'S'; } }      // v0.9.5: works by itself while in the loadout (QebOrbit); it has no ability and is never cast
+        // v0.9.5: the art of an artifact is a technique outside the catalogue (QebArs.TechOf); these factors are 1 for every learned technique.
+        public bool IsArt; public double ArtPower = 1, ArtCost = 1, ArtCd = 1;
     }
     public sealed class QebMaAcqRow { public string Technique, Type, Realm; public double Chance; }
 

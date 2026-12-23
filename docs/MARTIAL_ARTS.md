@@ -6,7 +6,7 @@ The system belongs to Human Cultivators and has its own option, **Spiritual Mart
 
 ## What a technique is
 
-There are **88 techniques**: 56 taught by the seven sects (eight each) and 32 independent. Every technique has:
+There are **92 techniques**: 56 taught by the seven sects (eight each) and 36 independent. Four of the independent ones are the orbit methods of 0.9.5, which work differently and have their own section below. Every other technique has:
 
 - a **category**: Offensive, Defensive, Evasive or Movement;
 - a **grade**: Mortal, Earth, Sky or Heaven (a higher grade is stronger and costs more, and asks for a realm: Earth needs Qi Gathering, Sky needs Foundation Establishment, Heaven needs Golden Core);
@@ -28,6 +28,24 @@ Techniques you have **equipped** (eight slots; open the **Loadout**) become abil
 - **Movement is local.** Dashes, charges, blinks and leaps stay inside the current zone, stop short of creatures, refuse hazards, doors, stairs, realm gates, force fields and the zone edge. They never take you across a locked or hidden place.
 - A **descent** marks the ground first and strikes two turns later; foes who step away are spared.
 - Realm power is applied by the game once, as it always has been: a technique's damage grows with your realm exactly like your ordinary attacks, and is never multiplied a second time.
+
+## Orbit methods (0.9.5)
+
+A body has one place for things that float around it (*Floating Nearby*): a flying sword, a guardian relic, some tools. An **orbit method** gives you more.
+
+| Method | Grade | Realm | More places |
+|---|---|---|---|
+| Lone Star Orbit Method | Mortal | Mortal | 1 |
+| Twin Moon Orbit Method | Earth | Qi Gathering | 2 |
+| Three Lights Orbit Method | Sky | Foundation Establishment | 3 |
+| Four Symbols Orbit Canon | Heaven | Golden Core | 4 |
+
+- It is a **sustained** technique: it takes one of the eight loadout places, works by itself, costs no spiritual energy, has no ability and no mastery.
+- **They do not add up.** The best one in your loadout counts.
+- **Nothing is lost.** When a place goes (you take the method out of the loadout, lose the realm, or turn the option off), empty places go first, and what a filled one held returns to your pack. A thing that would perish when taken off (a symbiotic firefly, a luminous mote) or cannot be taken off keeps its place until it is gone.
+- To change to a better method without taking things off, put the better one into the loadout first and then take the old one out.
+- The number of artifacts that answer you at once stays as it is; see the [Spiritual Arsenal](SPIRITUAL_ARSENAL.md).
+- You learn them from manuals like any other independent technique. Other cultivators of the world do not use them.
 
 ## Getting techniques
 

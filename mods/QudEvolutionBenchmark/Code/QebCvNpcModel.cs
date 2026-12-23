@@ -268,6 +268,7 @@ namespace QudEvolutionBenchmark
             var pool = new List<QebMaTech>();
             foreach (var t in mm.Techs)
             {
+                if (t.Sustained) continue;      // v0.9.5: the orbit methods are the player's; the draw of every creature stays as it was
                 bool own = p.IsSect ? t.Sect == p.Sect : string.IsNullOrEmpty(t.Sect);
                 bool borrow = p.IsSect && p.Senior >= 1 && string.IsNullOrEmpty(t.Sect);          // a senior member of a house may carry one independent art
                 if (!own && !borrow) continue;

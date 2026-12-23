@@ -288,6 +288,8 @@ namespace XRL.World.Parts
         public override bool HandleEvent(BeginTakeActionEvent E)
         {
             if (Started && shown != (QebCv.Enabled() ? 1 : 2)) ApplyEffects();   // the option was switched
+            if (Started) QebOrbit.Sync(ParentObject);    // v0.9.5: the floating places of an orbit method; before the artifacts, which may lose one
+            if (Started) QebArs.Sync(ParentObject);      // v0.9.5: a changed realm, option or order of wearing; writes only differences
             if (ParentObject.IsPlayer() && ParentObject.CurrentCell != null && !ParentObject.CurrentZone.IsWorldMap() && QebCvStart.Due(this))
                 QebCvStart.Run(this);      // reports its own errors
             try { if (Started && ParentObject.IsPlayer() && QebMa.Enabled() && ParentObject.CurrentCell != null && !ParentObject.CurrentZone.IsWorldMap() && (QebMa.Peek(ParentObject) == null || !QebMa.Peek(ParentObject).HasGrant("ma.start"))) QebMa.StartGrants(ParentObject); }

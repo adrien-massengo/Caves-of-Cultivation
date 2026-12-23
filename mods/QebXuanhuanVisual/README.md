@@ -1,6 +1,7 @@
-# QEB Xuanhuan Visual Overhaul 0.7.1 (optional companion mod)
+# QEB Xuanhuan Visual Overhaul 0.8.0 (optional companion mod)
 
 
+**0.8.0**: visible equipment for the spiritual artifacts of Caves of Cultivation 0.9.5: 14 new overlays with 32x48 twins (swords, spears, shields, armour, robes and worn pieces), and player characters who are Human Cultivators are dressed as well: until now their own figures were taken for Monster forms and stayed bare. The people of the sects and the wandering cultivators keep their own look. Your own character is dressed when the option "Visible player equipment" is on (off by default). Nothing else changed from 0.7.1.
 **0.7.1**: animated tiles and visible equipment keep working after the game reloads its configuration, and the interface artwork searches for new objects much less often on the map and rarely more than once in a frame, which reduces a regular small stutter. No new art.
 **0.7.0**: adds the 32x48 high-definition twins of the 74 Cultivation Economy items (herbs, pills, medicines, treasures, equipment, jade slips) of Caves of Cultivation 0.7.0. Nothing else changed from 0.6.5.
 **0.6.5**: adds original world-map artwork (87 terrain and landmark tiles with 32x48 twins) that is drawn only while the world map is shown, under its own texture keys, with the option "Xuanhuan world-map artwork" in Caves of Cultivation 0.6.5. Nothing else changed.

@@ -77,6 +77,8 @@ namespace QudEvolutionBenchmark
             var cv = actor.GetPart<QebCultivation>(); var sc = cv == null ? null : cv.ScriptureDef; var mart = Peek(actor);
             return new QebMaCtx { Stage = cv == null ? 0 : cv.Stage, Level = actor.Level, Capacity = cv == null ? 0 : cv.Capacity(), ScriptureElement = sc == null ? null : sc.Element };
         }
+        /// <summary>A technique or the art of an artifact, by the id its effects carry.</summary>
+        public static QebMaTech Named(string id) { return id != null && id.StartsWith("ars.", StringComparison.Ordinal) ? QebArs.Tech(id) : Model.Tech(id); }
         public static int MasteryOf(GameObject actor, QebMaTech t) { var m = Peek(actor); return m == null ? 0 : Model.MasteryStage(t.Grade, m.Points(t.Id)); }
         public static QebMaStats StatsFor(GameObject actor, QebMaTech t)
         {
@@ -92,6 +94,7 @@ namespace QudEvolutionBenchmark
             var cv = actor.GetPart<QebCultivation>(); var mart = Peek(actor);
             if (cv == null || !cv.Started || mart == null) return "you have not begun to cultivate.";
             if (!mart.Knows(t.Id)) return "you do not know this technique.";
+            if (t.Sustained) return "it works by itself while it is in the loadout.";
             if (cv.Major < t.G.MinMajor) return "this technique needs the " + QebCvMath.RealmNames[t.G.MinMajor] + " realm.";
             var s = StatsFor(actor, t);
             if (cv.SE + 1e-9 < s.SE) return "not enough spiritual energy (" + (long)cv.SE + " of " + (long)s.SE + ").";
@@ -246,6 +249,14 @@ namespace QudEvolutionBenchmark
             var t = Model.Tech(techId); if (t == null || actor == null) return false;
             string why = Eligibility(actor, t);
             if (why != null) { ApexCombat.Note(actor, t.Name + ": " + why); return false; }
+            var mart = Peek(actor);
+            return Perform(actor, t, aim, interactive, "Physical Mutation", s => { var g = mart.AbilityOf(t.Id); if (g != Guid.Empty) actor.CooldownActivatedAbility(g, s.Cd); }, run => Award(actor, mart, t, run));
+        }
+
+        /// <summary>v0.9.5: aim, plan, resolve and the one payment, for a learned technique and for the art of an artifact alike. The caller has checked that the actor may use it;
+        /// recover starts the recovery (and uses up what is used up), after comes last and may be null.</summary>
+        public static bool Perform(GameObject actor, QebMaTech t, Cell aim, bool interactive, string energy, Action<QebMaStats> recover, Action<QebMaRun> after)
+        {
             var s = StatsFor(actor, t);
             bool needsAim = t.Fam.Rng > 0 && t.Fam.Id != "slip";
             if (needsAim && aim == null)
@@ -255,16 +266,16 @@ namespace QudEvolutionBenchmark
             }
             var plan = Plan(actor, t, aim);
             if (plan.Refusal != null) { ApexCombat.Note(actor, t.Name + ": " + plan.Refusal); return false; }
-            var cv = actor.GetPart<QebCultivation>(); var mart = Peek(actor); var run = new QebMaRun();
+            var cv = actor.GetPart<QebCultivation>(); var run = new QebMaRun();
             Cell from = actor.CurrentCell;
             try { Resolve(actor, plan, run); }
             catch (Exception x) { MetricsManager.LogError("QEB martial " + t.Id + (run.Committed ? " (after commit; nothing is re-run)" : "") + ": " + x); }
             if (!run.Committed) { if (run.Message != null) ApexCombat.Note(actor, t.Name + ": " + run.Message); return false; }
             // charged exactly once, whatever happened after the commit
             try { cv.SE = Math.Max(0, cv.SE - s.SE); } catch (Exception x) { MetricsManager.LogError("QEB martial charge (SE) " + t.Id + ": " + x); }
-            try { var g = mart.AbilityOf(t.Id); if (g != Guid.Empty) actor.CooldownActivatedAbility(g, s.Cd); } catch (Exception x) { MetricsManager.LogError("QEB martial charge (cooldown) " + t.Id + ": " + x); }
-            try { actor.UseEnergy(s.Energy, "Physical Mutation"); } catch (Exception x) { MetricsManager.LogError("QEB martial charge (energy) " + t.Id + ": " + x); }
-            try { Award(actor, mart, t, run); } catch (Exception x) { MetricsManager.LogError("QEB martial charge (mastery) " + t.Id + ": " + x); }
+            try { recover(s); } catch (Exception x) { MetricsManager.LogError("QEB martial charge (cooldown) " + t.Id + ": " + x); }
+            try { actor.UseEnergy(s.Energy, energy); } catch (Exception x) { MetricsManager.LogError("QEB martial charge (energy) " + t.Id + ": " + x); }
+            try { if (after != null) after(run); } catch (Exception x) { MetricsManager.LogError("QEB martial charge (mastery) " + t.Id + ": " + x); }
             if (run.Message != null) ApexCombat.Note(actor, run.Message);
             var shape = plan.Shape; var hit = run.Struck; var dest = plan.Dest ?? plan.Aim;
             QebSafeFx.Post("martial.cast", () => QebMaFx.Play(actor, t, s, from, dest, shape, hit));
@@ -396,7 +407,7 @@ namespace QudEvolutionBenchmark
                 int dealt = QebWorld.Strike(actor, tg, d.DType, d.Amount, d.Pen, d.Label, QebPolicy.Discriminating, ref b);
                 if (dealt > 0) hit.Add(tg);
             }
-            var t = Model.Tech(d.TechId);
+            var t = Named(d.TechId);
             if (actor.IsPlayer()) ApexCombat.Note(actor, d.Label + " falls" + (hit.Count > 0 ? " on " + hit.Count + (hit.Count == 1 ? " foe." : " foes.") : " on empty ground."));
             if (t != null) QebSafeFx.Post("martial.descent", () => QebMaFx.Play(actor, t, QebMaMath.Stats(Model, t, Context(actor)), c, c, sh, hit));
         }
@@ -418,11 +429,12 @@ namespace QudEvolutionBenchmark
             }
             foreach (var id in want)
             {
-                var t = Model.Tech(id); if (t == null || mart.AbilityOf(id) != Guid.Empty && actor.ActivatedAbilities != null && actor.ActivatedAbilities.AbilityByGuid != null && actor.ActivatedAbilities.AbilityByGuid.ContainsKey(mart.AbilityOf(id))) continue;
+                var t = Model.Tech(id); if (t == null || t.Sustained || mart.AbilityOf(id) != Guid.Empty && actor.ActivatedAbilities != null && actor.ActivatedAbilities.AbilityByGuid != null && actor.ActivatedAbilities.AbilityByGuid.ContainsKey(mart.AbilityOf(id))) continue;
                 var g = actor.AddActivatedAbility(t.Name, Command(id), Category, Description: t.Text, Icon: "*", AffectedByWillpower: false, TickPerTurn: true, AIDisable: true, UITileDefault: ConsoleLib.Console.Renderable.UITile(t.Tile));
                 mart.SetAbility(id, g);
                 int left = mart.CdOf(id); if (left > 0) { try { actor.CooldownActivatedAbility(g, left); } catch (Exception) { } } mart.SetCd(id, 0);   // the remaining cooldown comes back with the ability
             }
+            QebOrbit.Sync(actor);
         }
         public static string Equip(GameObject actor, string id)
         {
@@ -432,7 +444,7 @@ namespace QudEvolutionBenchmark
             if (l.Count >= Model.RI("SlotMax")) return "all " + Model.RI("SlotMax") + " slots are full.";
             l.Add(id); mart.SetSlots(l); Sync(actor); return null;
         }
-        public static void Unequip(GameObject actor, string id) { var mart = Peek(actor); if (mart != null && mart.Unequip(id)) Sync(actor); }
+        public static void Unequip(GameObject actor, string id) { var mart = Peek(actor); if (mart != null && mart.Unequip(id)) { int had = QebOrbit.Places(actor).Count; Sync(actor); var t = Model.Tech(id); if (t != null && t.Sustained && QebOrbit.Places(actor).Count == had) QebOrbit.Tell(actor); } }
 
         /// <summary>Teach a technique (once). The first technique goes straight to the loadout when there is room.</summary>
         public static bool Learn(GameObject actor, string id, bool announce)

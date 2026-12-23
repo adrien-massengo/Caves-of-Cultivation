@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.9.4** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.9.5** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -164,7 +164,7 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 | 0.9.3.1 | Maintenance (corrections, no new content) | **Released** |
 | 0.9.3.2 | Maintenance (corrections, no new content) | **Released** |
 | 0.9.4 | Body Cultivation | **Released** |
-| 0.9.5 | Spiritual Arsenal | Planned |
+| 0.9.5 | Spiritual Arsenal | **Released** |
 | 0.9.6 | Ancient Inheritances | Planned |
 | 0.9.7 | The Great Cultivation Overhaul | Planned |
 | 1.0.0 | Caves of Cultivation | Planned |
@@ -258,12 +258,14 @@ See [docs/BODY_CULTIVATION.md](docs/BODY_CULTIVATION.md).
 
 ### 0.9.5 - Spiritual Arsenal
 
-Status: **Planned** · Builds on: 0.9.4
+Status: **Released** · Builds on: 0.9.4
 
-- [ ] At least sixty spiritual weapons, artifacts and treasures (swords, spears, sabres, defensive treasures, talismans, flying swords, specialised tools).
-- [ ] Quality grades and realm-dependent effectiveness; activation, spiritual energy use and requirements.
-- [ ] Expand forging and refinement and the cultivation economy while preserving profitability for alchemists, refiners and artifact makers.
-- [ ] Original inventory icons, equipped sprites, descriptions and animations.
+- [x] At least sixty spiritual weapons, artifacts and treasures (swords, spears, sabres, defensive treasures, talismans, flying swords, specialised tools).
+- [x] Quality grades and realm-dependent effectiveness; activation, spiritual energy use and requirements.
+- [x] Expand forging and refinement and the cultivation economy while preserving profitability for alchemists, refiners and artifact makers.
+- [x] Original inventory icons, equipped sprites, descriptions and animations.
+
+See [docs/SPIRITUAL_ARSENAL.md](docs/SPIRITUAL_ARSENAL.md).
 
 ### 0.9.6 - Ancient Inheritances
 

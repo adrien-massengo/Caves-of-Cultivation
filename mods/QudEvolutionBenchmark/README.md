@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.9.4
+# Caves of Cultivation 0.9.5
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,17 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.9.5 - Spiritual Arsenal
+
+81 spiritual artifacts and talismans in four grades (Mortal, Earth, Sky, Heaven): swords, sabres, spears, flying swords, shields, armour,
+robes, guardian relics, tools and worn pieces. Anyone can use them as ordinary equipment. For a Human Cultivator of the asked realm an
+artifact wakes: it gives its gifts and lends its art as an ability, paid with spiritual energy. Three to six answer at once, depending on
+your realm; a higher realm raises the gifts and lowers cost and recovery, never the damage a second time. Talismans are burnt once, from
+the inventory. The Cultivation Economy menu forges artifacts and writes talismans, seven jade slips teach the higher grades, and Vein
+Opening refines the art itself. Four new spiritual techniques, the orbit methods, give one place more (Mortal) to four more (Heaven) for things
+that float around you; only the best one counts. Tinkers, stewards, ruins and hidden realms hold some. The Cultivation screen (Alt+C) has a page for what
+you wear. Saves of 0.9.4 and older load unchanged. One option turns the arsenal off without deleting anything.
 
 ## 0.9.4 - Body Cultivation
 

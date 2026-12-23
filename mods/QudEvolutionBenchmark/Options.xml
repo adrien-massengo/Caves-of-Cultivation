@@ -27,6 +27,9 @@
   <option ID="OptionQebBodyCultivation" DisplayText="Body cultivation (tempering the body beside the spirit)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
     <helptext>A second path for Human Cultivators: training, medicine, seven body realms, body methods and body arts, beside spiritual cultivation. Turned off, or with Human cultivation off, the body gives nothing and its actions do nothing. Nothing is deleted: realm, Temper, Essence, methods and mastery are kept, and turning it on again gives them back exactly as they were. It never changes Monster characters.</helptext>
   </option>
+  <option ID="OptionQebArsenal" DisplayText="Spiritual arsenal (artifacts and talismans that wake for a cultivator)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
+    <helptext>Spirit swords, sabres, spears, flying swords, guardian treasures, worn pieces, tools and talismans. They lend a Human Cultivator their gifts and arts from the realm they ask for. Turned off, they remain as ordinary equipment, their gifts and arts are gone, talismans cannot be used, and nothing new of the kind is found, sold or forged. Nothing is deleted, and turning it on again wakes them. Monster characters can always use them as ordinary equipment.</helptext>
+  </option>
 
   <!-- World and Tiles -->
   <option ID="OptionQebSectionWorld" DisplayText="=== World and Tile Presentation ===" Category="Caves of Cultivation" Type="Button" OnClick="QudEvolutionBenchmark.QebOptionSections.Heading">
@@ -115,7 +118,7 @@
   </option>
   <!-- Spiritual Martial Arts (v0.9.2) -->
   <option ID="OptionQebSpiritualMartialArts" DisplayText="Spiritual martial arts (techniques, manuals, mastery and the technique loadout)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">
-    <helptext>Turns on the 88 spiritual techniques of Human Cultivators: manuals to study, the technique loadout in the Cultivation screen, and the abilities they make. Needs Human cultivation. Turned off, techniques already learned are kept but cannot be used, and no manuals are given, sold or found; nothing is lost.</helptext>
+    <helptext>Turns on the 92 spiritual techniques of Human Cultivators: manuals to study, the technique loadout in the Cultivation screen, and the abilities they make. Needs Human cultivation. Turned off, techniques already learned are kept but cannot be used, and no manuals are given, sold or found; nothing is lost.</helptext>
   </option>
   <!-- Living Cultivator World (v0.9.3) -->
   <option ID="OptionQebHumanCultivatorWorld" DisplayText="Human cultivators in the world (wanderers, sect members and rogues)" Category="Caves of Cultivation" Type="Checkbox" Default="Yes">

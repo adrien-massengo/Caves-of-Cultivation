@@ -158,8 +158,9 @@ namespace QudEvolutionBenchmark
                 if (actor == null || r == null) return Refuse(p, "No operation selected.");
                 if (!QebEco.Enabled()) return Refuse(p, "The Cultivation Economy option is turned off. Items, learned formulae and refinements you already have keep working.");
                 if (QebBodyCore.RecipeHidden(actor, r.Id)) return Refuse(p, QebBodyCore.Refusal(actor));
+                if (QebArs.RecipeHidden(r)) return Refuse(p, "The spiritual arsenal is turned off in the options.");
                 if (!QebEco.IsUnlocked(r.Unlock)) return Refuse(p, "You have not learned this formula yet. Study its jade slip (found in ruins and caves, or bought from an apothecary).");
-                int st = QebEco.Standing(actor);
+                int st = QebEco.Standing(actor) + QebArs.Craft(actor, QebArs.CraftLine(r.Cat));      // an awake tool lifts the standing, never the yield or the price
                 if (st < r.Standing) return Refuse(p, "Your cultivation standing (" + st + ") is too low; this formula needs standing " + r.Standing + " (level " + (r.Standing * 6) + " or the matching Monster stage).");
                 if (r.Cat == "refill")
                 {
@@ -214,6 +215,8 @@ namespace QudEvolutionBenchmark
                 if (path.Applies == "armor" && t.GetPart<Armor>() == null) return "That is not armour.";
                 if (path.Applies == "weapon" && t.GetPart<MeleeWeapon>() == null) return "That is not a melee weapon.";
                 if (path.Applies == "artifact" && (t.GetPart<QebTreasure>() == null || t.GetPart<QebTreasure>().Cooldown <= 0)) return "That is not a reusable spiritual treasure.";
+                if (path.Applies == "spirit" && (t.GetPart<QebArtifact>() == null || t.GetPart<QebArtifact>().Def == null)) return "That is not an artifact with an art of its own.";
+                if (path.Applies == "spirit" && !QebArs.Enabled()) return "The spiritual arsenal is turned off in the options.";
             }
             return null;
         }
@@ -227,7 +230,7 @@ namespace QudEvolutionBenchmark
                 if (actor == null || path == null || tier == null) return Refuse(p, "No operation selected.");
                 if (!QebEco.Enabled()) return Refuse(p, "The Cultivation Economy option is turned off. Items, learned formulae and refinements you already have keep working.");
                 if (!QebEco.IsUnlocked(tier.Unlock)) return Refuse(p, "You have not learned this refinement layer yet (jade slip: " + (tier.Unlock == "basic" ? "none needed" : tier.Unlock) + ").");
-                int st = QebEco.Standing(actor);
+                int st = QebEco.Standing(actor) + QebArs.Craft(actor, "refine");
                 if (st < tier.Standing) return Refuse(p, "Your cultivation standing (" + st + ") is too low; layer " + tierN + " needs standing " + tier.Standing + ".");
                 string bad = Ineligible(actor, target, path); if (bad != null) return Refuse(p, bad);
                 var cur = target.GetPart<QebRefinement>();
@@ -269,6 +272,7 @@ namespace QudEvolutionBenchmark
                     case "Dmg": sb.Append(v >= 0 ? "+" : "").Append(v).Append(" damage"); break;
                     case "Hit": sb.Append(v >= 0 ? "+" : "").Append(v).Append(" to-hit"); break;
                     case "Pen": sb.Append(v >= 0 ? "+" : "").Append(v).Append(" penetration"); break;
+                    case "Vein": sb.Append("its art costs and recovers ").Append(v).Append("% less"); break;
                     case "Cd": sb.Append("-").Append(v).Append("% cooldown"); break;
                 }
             }

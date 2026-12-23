@@ -705,4 +705,36 @@
     <tag Name="QebTechniqueGrade" Value="3" />
     <tag Name="QebTechniqueRarity" Value="legendary" />
   </object>
+  <object Name="QEB_Ma_Man_free_lone_star_orbit" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Lone Star Orbit Method" Tile="QEB/Martial/man_free_lone_star_orbit.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Commerce" Value="30" />
+    <part Name="Description" Short="One treasure circles you as a lone star circles the pole, and asks for no hand to hold it. An independent technique: Mortal-grade sustained orbit. It gives you one more place for things that float around you (Floating Nearby), such as flying swords and guardian relics. Works by itself while it is in your loadout and costs no spiritual energy. Only the best orbit method counts; they do not add up. Needs the Mortal realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.lone_star_orbit" />
+    <tag Name="QebTechniqueGrade" Value="0" />
+    <tag Name="QebTechniqueRarity" Value="common" />
+  </object>
+  <object Name="QEB_Ma_Man_free_twin_moon_orbit" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Twin Moon Orbit Method" Tile="QEB/Martial/man_free_twin_moon_orbit.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="Two moons on one path: when the first sets behind you, the second rises before you. An independent technique: Earth-grade sustained orbit. It gives you two more places for things that float around you (Floating Nearby), such as flying swords and guardian relics. Works by itself while it is in your loadout and costs no spiritual energy. Only the best orbit method counts; they do not add up. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.twin_moon_orbit" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Ma_Man_free_three_lights_orbit" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Three Lights Orbit Method" Tile="QEB/Martial/man_free_three_lights_orbit.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="Sun, moon and stars keep three roads round the same traveller and never meet. An independent technique: Sky-grade sustained orbit. It gives you three more places for things that float around you (Floating Nearby), such as flying swords and guardian relics. Works by itself while it is in your loadout and costs no spiritual energy. Only the best orbit method counts; they do not add up. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.three_lights_orbit" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Ma_Man_free_four_symbols_orbit" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Four Symbols Orbit Canon" Tile="QEB/Martial/man_free_four_symbols_orbit.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Commerce" Value="3500" />
+    <part Name="Description" Short="Dragon, tiger, bird and tortoise take the four quarters of the sky, and you stand where they look. An independent technique: Heaven-grade sustained orbit. It gives you four more places for things that float around you (Floating Nearby), such as flying swords and guardian relics. Works by itself while it is in your loadout and costs no spiritual energy. Only the best orbit method counts; they do not add up. Needs the Golden Core realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.four_symbols_orbit" />
+    <tag Name="QebTechniqueGrade" Value="3" />
+    <tag Name="QebTechniqueRarity" Value="legendary" />
+  </object>
 </objects>
