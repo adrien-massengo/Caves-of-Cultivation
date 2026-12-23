@@ -4,7 +4,7 @@
 
 | Caves of Qud | Steam branch | Caves of Cultivation code | Tested |
 |---|---|---|---|
-| **2.0.213.26** (game version 1.2) | `diaspora` (opt-in) | 2.0.213 code path | yes: Diaspora DLC enabled (0.9.5); earlier versions also with the DLC disabled and without the companions |
+| **2.0.213.26** (game version 1.2) | `diaspora` (opt-in) | 2.0.213 code path | yes: Diaspora DLC enabled (0.9.5, 0.9.6); earlier versions also with the DLC disabled and without the companions |
 | 2.0.211.58 (game version 1.0) | default | the 0.6.1 code for everything game-specific; the Spiritual Hunting code (0.6.2) has no version-specific branch; the Cultivation Combat AI (0.6.3) is compiled out there (inert stub) | **Not supported.** 0.9.0 to 0.9.3 do not compile there (found and corrected in 0.9.3.1). No version since 0.6.1 has been compiled against or run on this build. Sects, societies, cultivators in the world and the combat AI of wild Monsters are not part of the mod there; the options and the compatibility report say so |
 | anything else | — | — | untested |
 
@@ -64,6 +64,11 @@ animations are Windows-only).
 The maintainers keep a read-only checker that compares a new game build with the last verified one (game data, our
 dependencies, and every game function the mods call) and lists the in-game tests to repeat. A game update is never
 assumed compatible because a version number matches.
+
+## 0.9.6
+
+- New saved data only in new parts and new game states; no saved field, identifier or data file of an older version was changed or removed. One new option (`OptionQebInheritances`). No Harmony patch. The companions 0.8.0 and 0.5.4.2 work with 0.9.6.
+- Tested on Caves of Qud 2.0.213.26. Not tried on the default 2.0.211 branch.
 
 ## 0.9.5
 

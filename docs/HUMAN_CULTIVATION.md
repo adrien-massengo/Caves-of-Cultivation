@@ -45,8 +45,8 @@ scaled: falls, fire and hunger are not. Monsters and legendary creatures do not 
 
 ## Scriptures
 
-44 original scriptures in four grades (Mortal, Earth, Sky, Heaven; higher grades are strictly better), each with an element (which
-slightly raises an attribute from Golden Core onward) and a specialisation. Seven are the sects' (four each, one of every grade) and sixteen are independent. You start with one and learn more from
+48 original scriptures in four grades (Mortal, Earth, Sky, Heaven; higher grades are strictly better), each with an element (which
+slightly raises an attribute from Golden Core onward) and a specialisation. Seven are the sects' (four each, one of every grade), sixteen are independent, and four are legacies of the [Ancient Inheritances](ANCIENT_INHERITANCES.md). You start with one and learn more from
 **manuals**: real items you study (a turn-consuming action that stops when you are hurt or a hostile appears, and keeps your progress),
 then take up. Each scripture keeps its own five-stage mastery, earned only by practice. Sects teach their own through their elders; the
 Still Water Hermitage teaches its Sky and Heaven scriptures too, without any higher rank. Details, grades and rules are in the

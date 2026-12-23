@@ -224,7 +224,7 @@ namespace QudEvolutionBenchmark
                 int grade = Math.Max(0, rng.Weighted(gw));
                 while (grade > 0 && cm.StudyBlocked(new QebCvScripture { Grade = grade }, major)) grade--;
                 var pool = new List<QebCvScripture>();
-                foreach (var c in cm.Scriptures) if (c.Grade == grade && (p.IsSect ? c.Sect == p.Sect : c.Sect.Length == 0)) pool.Add(c);
+                foreach (var c in cm.Scriptures) if (c.Grade == grade && !c.Kept && (p.IsSect ? c.Sect == p.Sect : c.Sect.Length == 0)) pool.Add(c);
                 if (pool.Count > 0)
                 {
                     var pw = new double[pool.Count];
@@ -268,7 +268,7 @@ namespace QudEvolutionBenchmark
             var pool = new List<QebMaTech>();
             foreach (var t in mm.Techs)
             {
-                if (t.Sustained) continue;      // v0.9.5: the orbit methods are the player's; the draw of every creature stays as it was
+                if (t.Sustained || t.Kept) continue;      // the orbit methods (v0.9.5) and the legacies of the inheritances (v0.9.6) are the player's; the draw of every creature stays as it was
                 bool own = p.IsSect ? t.Sect == p.Sect : string.IsNullOrEmpty(t.Sect);
                 bool borrow = p.IsSect && p.Senior >= 1 && string.IsNullOrEmpty(t.Sect);          // a senior member of a house may carry one independent art
                 if (!own && !borrow) continue;

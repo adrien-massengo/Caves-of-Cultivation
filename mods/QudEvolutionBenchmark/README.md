@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.9.5
+# Caves of Cultivation 0.9.6
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,15 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.9.6 - Ancient Inheritances
+Eight hidden realms that no sect keeps: a drowned tomb, two elemental sanctuaries, two ruined sects, two forbidden lands and one last seat.
+- **Finding them:** each has one gate in the wilderness, in a place you have never visited. You find it by sight, by a stone rubbing from ruins and caves, or from the keeper of an easier realm.
+- **Entering:** a gate asks a Human Cultivator for a realm (Qi Gathering to Mahayana) and anybody else for a level. The last seat also asks for the seals of three keepers; they are shown, not spent.
+- **Inside:** guardians, coffers and one keeper. The keeper carries a treasure and a teaching that exist nowhere else: four new scriptures and four new techniques.
+- **Leaving:** the golden gate always leads back, also with the option turned off. No gate can be destroyed, pushed or swallowed; the gates of the sects are now as safe.
+- Each realm is built once and never refilled. Original walls, floors, landmarks, gates and keepers for all eight.
+- One option turns it off: **Ancient inheritances**. Saves of 0.9.5 and older load unchanged.
 
 ## 0.9.5 - Spiritual Arsenal
 

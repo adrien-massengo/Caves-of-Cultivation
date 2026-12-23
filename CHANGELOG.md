@@ -4,6 +4,21 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.9.6 "Ancient Inheritances" (2026-12-23)
+
+Gameplay mod 0.9.6; QEB Xuanhuan Visual Overhaul 0.8.0 and QEB Celestial Effects 0.5.4.2 are the unchanged archives.
+
+**Ancient Inheritances**: eight hidden realms that no sect keeps. See the [guide](docs/ANCIENT_INHERITANCES.md).
+
+- **Eight realms** from Qi Gathering to Mahayana: a drowned tomb, two elemental sanctuaries, two ruined sects, two forbidden lands and one last seat. Each has its own map, walls, floors, landmark, gate, guardians and keeper.
+- **Found, not given:** by sight in the wilderness, by stone rubbings from ruins and caves, or from the keeper of an easier realm. The Empty Seat also asks for the seals of three keepers.
+- **Open to everybody:** a gate asks a Human Cultivator for a realm and anybody else for a level.
+- **Legacies that exist nowhere else:** eight treasures, four scriptures and four techniques. There are now 48 scriptures and 96 techniques.
+- **A safe way back:** the golden gate always works. No gate can be destroyed, pushed or swallowed; newly built gates of the four hidden realms of the sects now have the same protection.
+- 63 original pictures and the option *Ancient inheritances*.
+
+**Saves:** saves of 0.9.5 and older load unchanged; the gates appear only where you have never been. Going back to 0.9.5 with a save of 0.9.6 is not supported.
+
 ## 0.9.5 "Spiritual Arsenal" (2026-12-23)
 
 Gameplay mod 0.9.5 and QEB Xuanhuan Visual Overhaul 0.8.0; QEB Celestial Effects 0.5.4.2 is the unchanged archive.

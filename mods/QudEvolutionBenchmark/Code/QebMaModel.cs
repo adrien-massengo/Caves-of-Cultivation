@@ -29,7 +29,7 @@ namespace QudEvolutionBenchmark
     public sealed class QebMaTech
     {
         public string Id, Name, Family, Element, Sect, Tile, ManualTile, Blueprint, Text, Req;
-        public char Cat; public int Grade, MinMajor; public bool Starter;
+        public char Cat; public int Grade, MinMajor; public bool Starter, Kept;      // Kept (v0.9.6): the legacy of an ancient inheritance; nothing draws it by chance
         public QebMaFamily Fam; public QebMaGrade G; public QebMaElement El;
         public bool IsSect { get { return !string.IsNullOrEmpty(Sect); } }
         public bool Sustained { get { return Cat == 'S'; } }      // v0.9.5: works by itself while in the loadout (QebOrbit); it has no ability and is never cast
@@ -84,7 +84,7 @@ namespace QudEvolutionBenchmark
                     case "tech":
                         m.Techs.Add(new QebMaTech { Id = e.GetAttribute("Id"), Name = e.GetAttribute("Name"), Cat = e.GetAttribute("Cat")[0], Grade = I(e, "Grade"), Family = e.GetAttribute("Family"), Element = e.GetAttribute("Element"),
                             Sect = e.GetAttribute("Sect"), Tile = e.GetAttribute("Tile"), ManualTile = e.GetAttribute("ManualTile"), Blueprint = e.GetAttribute("Blueprint"), Text = e.GetAttribute("Text"), Req = e.GetAttribute("Req"),
-                            Starter = e.GetAttribute("Starter") == "true", MinMajor = I(e, "MinMajor") }); break;
+                            Starter = e.GetAttribute("Starter") == "true", Kept = e.GetAttribute("Kept") == "true", MinMajor = I(e, "MinMajor") }); break;
                     case "acq": m.Acq.Add(new QebMaAcqRow { Technique = e.GetAttribute("Technique"), Type = e.GetAttribute("Type"), Realm = e.GetAttribute("Realm"), Chance = D(e, "Chance") }); break;
                 }
             }

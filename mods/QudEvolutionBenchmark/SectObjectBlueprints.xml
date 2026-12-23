@@ -6,8 +6,11 @@
     <tag Name="QebSect" />
   </object>
   <object Name="QEB_SectPassage" Inherits="Furniture">
-    <part Name="Physics" Takeable="false" Solid="false" Weight="9999" />
+    <part Name="Physics" Takeable="false" Solid="false" Weight="999999" FlameTemperature="999999" VaporTemperature="999999" />
+    <part Name="NoDamage" />
+    <tag Name="ExcavatoryTerrainFeature" />
     <tag Name="BaseObject" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
     <tag Name="QebSect" />
   </object>
   <object Name="QEB_SectPillar" Inherits="QEB_SectDecor">

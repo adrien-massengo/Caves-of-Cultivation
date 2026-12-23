@@ -264,7 +264,7 @@ namespace QudEvolutionBenchmark
         }
 
         static bool IsTerrainObject(GameObject o) { return o != null && o.Blueprint != null && o.Blueprint.StartsWith("Terrain", StringComparison.Ordinal); }
-        static string TerrainGroupOf(Cell cell)
+        internal static string TerrainGroupOf(Cell cell)
         {
             foreach (var o in cell.Objects)
             {
@@ -273,9 +273,9 @@ namespace QudEvolutionBenchmark
             }
             return null;
         }
-        static bool PlainCell(Cell cell) { if (cell == null) return false; foreach (var o in cell.Objects) if (!IsTerrainObject(o)) return false; return true; }
+        internal static bool PlainCell(Cell cell) { if (cell == null) return false; foreach (var o in cell.Objects) if (!IsTerrainObject(o)) return false; return true; }
 
-        static bool ZoneFree(string zoneId)
+        internal static bool ZoneFree(string zoneId)
         {
             var zm = The.ZoneManager;
             if (zm.IsZoneBuilt(zoneId) || zm.CachedZonesContains(zoneId)) return false;

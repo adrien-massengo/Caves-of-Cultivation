@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.9.5** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.9.6** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -165,7 +165,7 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 | 0.9.3.2 | Maintenance (corrections, no new content) | **Released** |
 | 0.9.4 | Body Cultivation | **Released** |
 | 0.9.5 | Spiritual Arsenal | **Released** |
-| 0.9.6 | Ancient Inheritances | Planned |
+| 0.9.6 | Ancient Inheritances | **Released** |
 | 0.9.7 | The Great Cultivation Overhaul | Planned |
 | 1.0.0 | Caves of Cultivation | Planned |
 
@@ -269,12 +269,14 @@ See [docs/SPIRITUAL_ARSENAL.md](docs/SPIRITUAL_ARSENAL.md).
 
 ### 0.9.6 - Ancient Inheritances
 
-Status: **Planned** · Builds on: 0.9.5
+Status: **Released** · Builds on: 0.9.5
 
-- [ ] At least eight original hidden realms (tombs, elemental sanctuaries, ruined sects, forbidden lands, legendary inheritances) across difficulty ranges; all existing realms preserved.
-- [ ] Guardians, rare scriptures, techniques, treasures and unique rewards; realm requirements, discovery mechanisms and safe return paths.
-- [ ] The most valuable inheritances are challenging and rare.
-- [ ] Original environmental artwork, guardians and visual identities.
+- [x] At least eight original hidden realms (tombs, elemental sanctuaries, ruined sects, forbidden lands, legendary inheritances) across difficulty ranges; all existing realms preserved.
+- [x] Guardians, rare scriptures, techniques, treasures and unique rewards; realm requirements, discovery mechanisms and safe return paths.
+- [x] The most valuable inheritances are challenging and rare.
+- [x] Original environmental artwork, guardians and visual identities.
+
+See [docs/ANCIENT_INHERITANCES.md](docs/ANCIENT_INHERITANCES.md).
 
 ### 0.9.7 - The Great Cultivation Overhaul
 

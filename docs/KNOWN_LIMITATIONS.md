@@ -4,6 +4,15 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.6
+
+- **No human play-test.** How hard guardians and keepers are is calculated and checked by scripted runs, not played by people over a long game.
+- **A gate can miss its land.** If a world has no free ground left there (the marsh is small), the gate stands in another land.
+- **Zones you have not visited yet** may hold other finds than they would have held with 0.9.5, because the tables of ruins and caves have one more entry.
+- **Gates of the sects already built in an older save** cannot be pushed or swallowed any more, but heavy damage can still destroy them. Newly built ones are safe.
+- **Guardians in the hidden realms of the sects** keep the loyalties of their lineage, as before; those of the inheritances have none.
+- **Going back to 0.9.5** with a save of 0.9.6 is not supported.
+
 ## Version 0.9.5
 
 - **No human play-test.** Balance of the arsenal is calculated and checked by scripted runs, not played by people over a long game.

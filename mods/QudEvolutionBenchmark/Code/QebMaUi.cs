@@ -39,7 +39,7 @@ namespace QudEvolutionBenchmark
         {
             var M = QebMa.Model; var g = M.Grades[t.Grade]; var sb = new StringBuilder();
             sb.Append(Named(t)).Append("   {{y|").Append(g.Name).Append(" grade, ").Append(CatName(t.Cat).ToLowerInvariant()).Append(", ").Append(t.El.Label).Append("}}\n");
-            sb.Append(t.IsSect ? "{{y|Teaching of the " + (QebSects.Get(t.Sect) == null ? t.Sect : QebSects.Get(t.Sect).Name) + ".}}" : "{{y|An independent technique.}}").Append("\n\n").Append(t.Text).Append("\n");
+            sb.Append(t.IsSect ? "{{y|Teaching of the " + (QebSects.Get(t.Sect) == null ? t.Sect : QebSects.Get(t.Sect).Name) + ".}}" : t.Kept ? "{{y|The legacy of an ancient inheritance.}}" : "{{y|An independent technique.}}").Append("\n\n").Append(t.Text).Append("\n");
             if (t.Sustained) { if (actor != null && QebCv.IsCultivator(actor)) sb.Append(QebOrbit.State(actor, t)); return sb.ToString(); }
             if (actor != null && QebCv.IsCultivator(actor))
             {

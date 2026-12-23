@@ -378,4 +378,40 @@
     <tag Name="QebScriptureGrade" Value="3" />
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
+  <object Name="QEB_Cv_Scr_sleeping_ember" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Sutra of the Sleeping Ember" Tile="QEB/Cultivation/scr_sleeping_ember.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="Burnt into the inside of a hollow root. It teaches a fire to sleep under its own ash and to wake when it is needed. Earth-grade, fire, patient refining. While it is your scripture: +14% heat resistance; refines Qi into Progress 5% faster; a failed breakthrough costs 15% less Progress, rest time and injury. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="sleeping_ember" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Cv_Scr_small_thunders" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Canon of Small Thunders" Tile="QEB/Cultivation/scr_small_thunders.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="Scratched on an iron drum. Every chapter is short, loud and over before you have understood it, and you do understand it, a moment later. Sky-grade, metal, keen edge. While it is your scripture: refines Qi into Progress 7% faster; +2 defensive value; +3 points of major breakthrough success; +4 move speed. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="small_thunders" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Cv_Scr_unspoken_decree" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Classic of the Unspoken Decree" Tile="QEB/Cultivation/scr_unspoken_decree.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="A decree of heaven that was never read aloud. Whoever learns it by heart cannot be given an order by anything smaller. Heaven-grade, metal, steady guard. While it is your scripture: +4 mental armor; +5 points of major breakthrough success; +2 armor value; refines Qi into Progress 6% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="unspoken_decree" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Cv_Scr_empty_seat" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of the Empty Seat" Tile="QEB/Cultivation/scr_empty_seat.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="One page, and nothing on it but the grain of the wood. It takes years to read, and nobody has ever finished it standing up. Heaven-grade, earth, even temper. While it is your scripture: mastery grows 25% faster; holds 18% more spiritual energy; refines Qi into Progress 12% faster; unbroken cultivation tires you 30% later. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="empty_seat" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
 </objects>

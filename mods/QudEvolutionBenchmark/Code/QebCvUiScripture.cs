@@ -160,6 +160,7 @@ namespace QudEvolutionBenchmark
         static string Hint(QebCvScripture s)
         {
             if (s.Sect.Length > 0) { var d = QebSects.Get(s.Sect); return "Taught by " + (d == null ? "its house" : d.Name) + " to those who have earned it: the elder's library lists what is still wanting." + (s.Grade == 0 ? " Its steward sells the introductory scripture." : ""); }
+            if (s.Kept) return "The legacy of an ancient inheritance. Its keeper holds the only copy; nobody sells it.";
             switch (s.Grade)
             {
                 case 0: return "Common: sold by book merchants, and carried by wanderers.";

@@ -737,4 +737,40 @@
     <tag Name="QebTechniqueGrade" Value="3" />
     <tag Name="QebTechniqueRarity" Value="legendary" />
   </object>
+  <object Name="QEB_Ma_Man_free_bell_toll" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Drowned Bell Toll" Tile="QEB/Martial/man_free_bell_toll.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="One stroke of a bell under deep water: nothing is heard, and everything is moved. A legacy of The Drowned Bell Tomb: Earth-grade offensive burst of water. An explosion of force at a chosen cell; every foe inside is struck once. Flowing blows that carry the foe a cell; its recovery is the strongest; its ward turns cold aside. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.bell_toll" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ma_Man_free_stair_sweep" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Stair-Sweeping Broom Hand" Tile="QEB/Martial/man_free_stair_sweep.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="Nine hundred years of sweeping a stair, in one motion of the wrist. A legacy of The Sect of a Thousand Steps: Sky-grade offensive lash of wind. A blow that also shoves the creature away from you. Cutting blows that slip past armour (+3 penetration); its steps and bounds reach one cell further and its evasions are lighter. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.stair_sweep" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ma_Man_free_long_fast" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Circulation of the Long Fast" Tile="QEB/Martial/man_free_long_fast.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="The body learns to live on what it has already eaten, and finds that this was a great deal. A legacy of The Hungry Valley: Sky-grade defensive mend of blood. Spiritual circulation that restores a bounded share of your hit points over several turns. Useless at full health. Cutting blows; its afflictions wear down the foe's armour; rending techniques make the foe bleed over time; a bounded share of the damage is drawn back as vitality. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.long_fast" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ma_Man_free_folded_crossing" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Folded Sky Crossing" Tile="QEB/Martial/man_free_folded_crossing.png" ColorString="&amp;Y" DetailColor="Y" />
+    <part Name="Commerce" Value="3500" />
+    <part Name="Description" Short="Two corners of the sky are laid upon each other. You step over the edge of the paper. A legacy of The Folded Sky: Heaven-grade movement leap of space. A bound over creatures, water and low ground to an empty cell you can see. Shear damage that ignores armour (at reduced power); its steps reach one cell further. Needs the Golden Core realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.folded_crossing" />
+    <tag Name="QebTechniqueGrade" Value="3" />
+    <tag Name="QebTechniqueRarity" Value="legendary" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
 </objects>

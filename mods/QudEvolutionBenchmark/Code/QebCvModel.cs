@@ -21,6 +21,7 @@ namespace QudEvolutionBenchmark
     public sealed class QebCvScripture
     {
         public string Id, Name, Element, Spec, Sect, Source, Text, Blueprint, Tile, Tags, Req; public int Grade;
+        public bool Kept;        // v0.9.6: the legacy of an ancient inheritance; nothing draws it by chance
         public bool Starter;     // introductory scripture of its sect (grade 0) or an independent starter wanderers may choose
         public Dictionary<string, double> Props = new Dictionary<string, double>();
         public double Prop(string id) { double v; return Props.TryGetValue(id, out v) ? v : 0.0; }
@@ -127,7 +128,7 @@ namespace QudEvolutionBenchmark
                     case "scripture":
                         m.Scriptures.Add(new QebCvScripture { Id = e.GetAttribute("Id"), Name = e.GetAttribute("Name"), Grade = I(e, "Grade", 0), Element = e.GetAttribute("Element"), Spec = e.GetAttribute("Spec"),
                             Sect = e.GetAttribute("Sect"), Source = e.GetAttribute("Source"), Text = e.GetAttribute("Text"), Blueprint = e.GetAttribute("Blueprint"), Tile = e.GetAttribute("Tile"),
-                            Tags = e.GetAttribute("Tags"), Req = e.GetAttribute("Req"), Props = ParseProps(e.GetAttribute("Props")), Starter = e.GetAttribute("Starter") == "true" });
+                            Tags = e.GetAttribute("Tags"), Req = e.GetAttribute("Req"), Props = ParseProps(e.GetAttribute("Props")), Starter = e.GetAttribute("Starter") == "true", Kept = e.GetAttribute("Kept") == "true" });
                         break;
                     case "acq": m.Acq.Add(new QebCvAcq { Scripture = e.GetAttribute("Scripture"), Type = e.GetAttribute("Type"), Realm = e.GetAttribute("Realm"), Chance = D(e, "Chance", 100) }); break;
                     case "origin":

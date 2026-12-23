@@ -1,0 +1,61 @@
+# Ancient Inheritances (0.9.6)
+
+Eight hidden realms that no sect keeps. Each has one gate somewhere in the wilderness, a map of its own, guardians, coffers, one keeper, and a
+legacy that exists nowhere else. The option *Ancient inheritances* turns the system off without deleting anything.
+
+This page names places and rewards. Stop here if you would rather find them yourself.
+
+## The eight
+
+| Inheritance | Kind | Asks a cultivator for | Asks anybody else for | Its gate lies in |
+|---|---|---|---|---|
+| The Drowned Bell Tomb | tomb | Qi Gathering | level 5 | the marsh |
+| The Ember Root Sanctuary | elemental sanctuary | Qi Gathering | level 5 | the jungle |
+| The Sect of a Thousand Steps | ruined sect | Foundation Establishment | level 10 | the hills |
+| The Thunder Cradle | elemental sanctuary | Golden Core | level 16 | the canyons |
+| The Hungry Valley | forbidden land | Golden Core | level 16 | the dunes |
+| The Court of the Broken Mandate | ruined sect | Nascent Soul | level 22 | the flower fields |
+| The Folded Sky | forbidden land | Soul Refinement | level 28 | the canyons |
+| The Empty Seat | legendary inheritance | Mahayana, and three seals | level 34, and three seals | anywhere |
+
+A cultivator is measured by the higher of spirit and body. The places are chosen once for each game. If a world has no free ground left in the land a gate belongs to, it stands in another.
+
+## Finding them
+
+- **By sight.** A gate you have seen stands in your journal from then on.
+- **By stone rubbings.** Ruins and caves hold a few, the more rarely the harder the realm. Reading one marks the place in your journal and uses it up.
+- **By succession.** Each keeper except the last carries the rubbing of a harder realm.
+- **The Empty Seat** is known only to the keepers of the Broken Mandate and the Folded Sky.
+
+## Going in and coming out
+
+- A gate names what it asks before you step through. A refusal costs nothing.
+- The golden gate beside the place where you arrive **always leads back**, whatever your realm, also with the option turned off. The realm does not close, collapse or run on a timer.
+- No gate can be destroyed, pushed or swallowed. Newly built gates of the four hidden realms of the sects are now as safe.
+- The Empty Seat asks for the seals of three different keepers. You show them; they are not used up.
+
+## Inside
+
+Guardians are hostile to every visitor and never to each other. They are measured when the realm is first opened: for a Human Cultivator they have the realm the gate asks for, and the keeper stands at the top of it.
+For anybody else they are ordinary creatures of their level, from about 8 in the easiest realms to 33 in the hardest.
+
+A realm is built once and never refilled. A keeper who has fallen stays fallen.
+
+## Legacies
+
+| Inheritance | Treasure | Teaching |
+|---|---|---|
+| The Drowned Bell Tomb | clapper of the drowned bell | *Drowned Bell Toll*, Earth technique, a burst of water |
+| The Ember Root Sanctuary | bud of the first ember | *Sutra of the Sleeping Ember*, Earth scripture |
+| The Sect of a Thousand Steps | sandal bell of the last disciple | *Stair-Sweeping Broom Hand*, Sky technique, a lash of wind |
+| The Thunder Cradle | ring of the thunder cradle | *Canon of Small Thunders*, Sky scripture |
+| The Hungry Valley | cup of the long fast | *Circulation of the Long Fast*, Sky technique, mends blood |
+| The Court of the Broken Mandate | voided seal of the mandate | *Classic of the Unspoken Decree*, Heaven scripture |
+| The Folded Sky | pin of the folded sky | *Folded Sky Crossing*, Heaven technique, a leap through space |
+| The Empty Seat | splinter of the empty seat | *Scripture of the Empty Seat*, Heaven scripture |
+
+The teachings are as strong as others of their grade; what is rare is the teaching itself. Coffers hold materials and, by chance, rare scriptures, body methods and artifacts of a fitting grade.
+
+## Older saves
+
+Gates appear only in places you have never visited; nothing you know is changed. The four hidden realms of the sects stay as they were.
