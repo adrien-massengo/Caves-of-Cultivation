@@ -18,7 +18,7 @@ This page names places and rewards. Stop here if you would rather find them your
 | The Folded Sky | forbidden land | Soul Refinement | level 28 | the canyons |
 | The Empty Seat | legendary inheritance | Mahayana, and three seals | level 34, and three seals | anywhere |
 
-A cultivator is measured by the higher of spirit and body. The places are chosen once for each game. If a world has no free ground left in the land a gate belongs to, it stands in another.
+A cultivator is measured by the higher of spirit and body. A Monster is let in by its level or, since 0.9.7, by its evolution stage (stage 1 for Qi Gathering up to stage 5 for Soul Refinement), whichever is enough: an evolution sets the level back to 1, but it no longer shuts the gates. The places are chosen once for each game. If a world has no free ground left in the land a gate belongs to, it stands in another.
 
 ## Finding them
 

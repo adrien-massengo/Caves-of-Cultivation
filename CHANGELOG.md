@@ -4,6 +4,20 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 0.9.7 "The Great Cultivation Overhaul" (2026-12-23)
+
+Gameplay mod 0.9.7; QEB Xuanhuan Visual Overhaul 0.8.0 and QEB Celestial Effects 0.5.4.2 are the unchanged archives.
+
+- **Monsters and cultivators meet as equals.** Each evolution stage of a Monster, yours or a wild one, counts as a realm against cultivators. Before, a Monster of any stage counted as an ordinary creature and could hardly hurt one. **This is true for human cultivators as well:** an evolved wild Monster is now a serious fight for somebody of its realm and deadly to somebody below it, in the early regions too, where a few of them live. Look before you fight: the look text names its realm, or says that you cannot gauge it.
+- **Hit points of a Monster you play** grow with Toughness again, as for every other character of the game (1 to 4 plus the modifier for each level; before, 2 for a new level and nothing for a level climbed again after an evolution). Levels you gain from now on count; nothing is taken away or added afterwards.
+- **Cultivators in the world** have fewer hit points and weaker techniques at the low realms, so a fight against an equal is open and no longer decided by the first cast. This holds for cultivators who follow you, too.
+- **Opponents for high realms:** the dangerous regions hold more evolved Monsters and more strong rogue cultivators. The early regions hold the same creatures as before.
+- **Spirit stones** are worth using in every realm. In the villages of the later regions tinkers and apothecaries now sell scriptures and technique manuals too.
+- **A new Monster is told how it evolves**, and when it is ready. The breakthrough is selected when it is possible, "Cultivate" has a picture, and the menus for techniques and the economy say what to do next.
+- **Ancient inheritances let a Monster in by its evolution stage** or its level, whichever is enough.
+
+**Saves:** saves of 0.9.6.1 and older load unchanged. People and Monsters that already exist in a save keep their hit points and what they know; the realm of a Monster and the new strength of techniques count at once.
+
 ## 0.9.6.1 maintenance release (2026-12-23)
 
 Gameplay mod 0.9.6.1; QEB Xuanhuan Visual Overhaul 0.8.0 and QEB Celestial Effects 0.5.4.2 are the unchanged archives. Pictures and their colours only: no new content, no changed balance values.

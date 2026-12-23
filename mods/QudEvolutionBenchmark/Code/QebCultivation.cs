@@ -70,16 +70,38 @@ namespace QudEvolutionBenchmark
         public static bool IsCultivator(GameObject o) { return o != null && o.HasPart<XRL.World.Parts.QebCultivation>(); }
 
         /// <summary>Offence multiplier G of any creature. A cultivator: its stage (with its scripture's specialisation); a creature that carries
-        /// the QebRealmStage property: that stage; anything else: 1 (Early Mortal = the neutral element, so ordinary creatures and evolved Monsters
-        /// are exactly as the base game and the Monster rules made them).</summary>
+        /// the QebRealmStage property: that stage; a Monster: the first step of the realm of its evolution stage (v0.9.7); anything else: 1 (Early Mortal = the
+        /// neutral element). Only the hooks of a cultivator ask, so fights without one are exactly as the base game and the Monster rules made them.</summary>
         public static double G(GameObject o, bool durability)
         {
             if (o == null) return 1.0;
             var cv = o.GetPart<XRL.World.Parts.QebCultivation>();
             if (cv != null) return durability ? cv.DefenceG() : cv.OffenceG();
-            int st = o.GetIntProperty(RealmProperty, 0);
+            int st = StageOf(o);
             return st <= 0 ? 1.0 : QebCvMath.Growth(R, st);
         }
+
+        /// <summary>v0.9.7: evolution stage 0 to 5 of a Monster, the player's or a wild one; 0 for everybody else. No limit by level: each evolution sets the level back to 1.</summary>
+        public static int MonsterStage(GameObject o)
+        {
+            if (o == null) return 0;
+            if (o.HasPart<XRL.World.Parts.QebEvolutionPart>()) return Math.Max(0, Math.Min(5, o.GetIntProperty("QebRank")));
+            var wild = o.GetPart<XRL.World.Parts.QebWildForm>(); return wild == null ? 0 : Math.Max(0, Math.Min(5, wild.Stage));
+        }
+        /// <summary>One line for the player's own Monster; null while it is ordinary.</summary>
+        public static string MonsterLine(GameObject o)
+        {
+            int s = Enabled() ? MonsterStage(o) : 0; return s <= 0 ? null : "In a fight with a cultivator you count as " + QebCvMath.RealmNames[s] + ".";
+        }
+        /// <summary>What a cultivator reads of a wild Monster, with the same limit as for other cultivators; null for every other viewer.</summary>
+        public static string MonsterLook(GameObject o)
+        {
+            if (!Enabled() || o == null) return null; int s = Math.Max(MajorOf(o), 0); var me = The.Player; var mine = me == null ? null : me.GetPart<XRL.World.Parts.QebCultivation>();
+            if (s <= 0 || mine == null || !mine.Started || IsCultivator(o)) return null;
+            return "\n{{c|Realm:}} " + (s - MajorOf(me) < QebCvNpcWorld.Model.Rules.HideRealmGap ? "it counts as " + QebCvMath.RealmNames[s] + "." : "you cannot gauge it; it is like standing at the foot of a mountain.");
+        }
+        /// <summary>Realm stage of somebody who does not cultivate: a given one goes first, then the evolution stage. 0 = ordinary.</summary>
+        static int StageOf(GameObject o) { int st = o.GetIntProperty(RealmProperty, 0); return st > 0 ? st : QebCvMath.MinorsPer * MonsterStage(o); }
 
         /// <summary>The offence of an author, kept as one whole number for harm that may outlive them: hundredths of G, plus one. 0 = not recorded (v0.9.3 and older).</summary>
         public static int Offence(GameObject o) { return 1 + (int)Math.Min(2e9, Math.Round(100 * G(o, false))); }
@@ -92,18 +114,19 @@ namespace QudEvolutionBenchmark
 
         public static void Say(string msg) { try { MessageQueue.AddPlayerMessage(msg); } catch (Exception) { } }
 
-        /// <summary>Major realm of any creature: a cultivator's own (the higher of spirit and body), the stage equivalent a creature carries, else 0 (ordinary).</summary>
+        /// <summary>Major realm of any creature: a cultivator's own (the higher of spirit and body), the stage equivalent a creature carries, the evolution stage of a Monster, else 0 (ordinary).</summary>
         public static int MajorOf(GameObject o)
         {
             if (o == null) return 0;
             var cv = o.GetPart<XRL.World.Parts.QebCultivation>(); if (cv != null) return HighMajor(cv);
-            int st = o.GetIntProperty(RealmProperty, 0); return st <= 0 ? 0 : QebCvMath.Major(st);
+            int st = StageOf(o); return st <= 0 ? 0 : QebCvMath.Major(st);
         }
 
-        /// <summary>How strong a cultivator judges another creature to be, for its decisions only (never for damage): the realm of one who has begun, else the realm its level would suit.</summary>
+        /// <summary>How strong a cultivator judges another creature to be, for its decisions only (never for damage): the realm of one who has begun, the evolution stage of a Monster, else the realm its level would suit.</summary>
         public static int LikelyMajor(GameObject o)
         {
             var cv = o.GetPart<XRL.World.Parts.QebCultivation>(); if (cv != null && cv.Started) return HighMajor(cv);
+            int stage = MonsterStage(o); if (stage > 0) return stage;
             int m = 0; for (int i = 1; i < R.LevelReq.Length; i++) if (o.Level >= R.LevelReq[i]) m = i; return m;
         }
 
@@ -266,6 +289,9 @@ namespace XRL.World.Parts
                     Ability = AddMyActivatedAbility("Cultivate", QebCv.CultivateCommand, "Cultivation",
                         "Spend turns drawing Qi into your body and refining it into Progress toward your next stage. Interrupted when a hostile comes into view or you are hurt. Open the Cultivation screen (" + QebCvUi.KeyHint() + ") to see what you have gathered and to attempt a breakthrough.",
                         "*", AffectedByWillpower: false, AIDisable: true);
+                // v0.9.7 (F21). An ability from an older save gets it when the save is loaded: once drawn, the game keeps a letter without a tile there, and copies of it for the other states.
+                var entry = MyActivatedAbility(Ability);
+                if (entry != null && (entry.UITileDefault == null || string.IsNullOrEmpty(entry.UITileDefault.Tile))) { entry.UITileDefault = QebTint.Ability("QEB/Cultivation/skill_cultivation.png"); entry.UITileToggleOn = entry.UITileCoolingDown = entry.UITileDisabled = null; }
             }
             catch (Exception x) { MetricsManager.LogError("QebCultivation.Setup: " + x); }
         }
@@ -424,9 +450,9 @@ namespace XRL.World.Parts
             Strain++; LastCultTurn = now;
             var m = Multipliers(); double cap = Capacity(), absorbed, refined;
             double eff = QebCvMath.StrainEff(R, Strain, 1.0 + Prop("fatigue") / 100.0), se = SE, pg = Progress;
-            double stone = 1.0; if (Boost > 0) { stone = R.StoneMult; Boost--; }
+            double stone = 1.0, quick = 1.0; if (Boost > 0) { stone = R.StoneMult; quick = R.StoneRefine; Boost--; }
             double settle = Settle > 0 ? R.SettleAbsorb : 1.0;
-            QebCvMath.Tick(R, Stage, m.Absorb * EnvMult() * stone * settle, m.Refine, cap, eff, ref se, ref pg, out absorbed, out refined);
+            QebCvMath.Tick(R, Stage, m.Absorb * EnvMult() * stone * settle, m.Refine, cap, eff, ref se, ref pg, out absorbed, out refined, quick);
             SE = se; Progress = pg; CultTurns++;
             if (Settle > 0) Settle--;
             // mastery grows only by practice: a turn that actually drew in or refined Qi (a saturated or blocked turn teaches nothing)

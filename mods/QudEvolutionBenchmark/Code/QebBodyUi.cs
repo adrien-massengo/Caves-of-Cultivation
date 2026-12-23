@@ -112,11 +112,14 @@ namespace QudEvolutionBenchmark
         }
 
         // ------------------------------------------------------------------ the screen
+        /// <summary>v0.9.7 (O6): the entry selected at first, as on the cultivation screen: the breakthrough when it is possible, else training.</summary>
+        public static int First(QebBody body) { return body.BreakBlock() == null ? 1 : 0; }
+
         /// <summary>True when an action began and every screen should close.</summary>
         public static bool Open(GameObject p)
         {
             string refusal = QebBodyCore.Refusal(p); if (refusal != null) { Popup.ShowFail(refusal); return false; }
-            int last = 0;
+            int last = First(View(p));
             while (true)
             {
                 var body = View(p); var known = body.KnownIds(); var manuals = Carried(p, o => o.HasPart<QebBodyManual>()); var goods = Carried(p, o => QebBodyMedicines.DoseOf(o) != null);
@@ -146,7 +149,7 @@ namespace QudEvolutionBenchmark
                             if (Popup.ShowYesNo("Attempt the breakthrough from " + body.StageName + "?\n\nChance " + body.ChancePct() + "%. It costs " + N(body.Cost()) + " Essence, paid before the attempt. A failure costs "
                                 + (int)Math.Round(R.FailTemperLoss * 100) + "% of your Temper and remaining Essence, wounds you and needs " + R.FailLockoutTurns + " turns of rest.") != DialogResult.Yes) break;
                             var real = QebBodyCore.Of(p); if (real == null) break;
-                            string text; real.TryBreakthrough(out text); Popup.Show(text); break;      // as the spiritual one: no turn passes
+                            string text; real.TryBreakthrough(out text); Popup.Show(text); last = First(real); break;      // as the spiritual one: no turn passes
                         }
                     case 'm': if (Methods(p)) return true; break;
                     case 'c': if (Manuals(p, manuals)) return true; break;

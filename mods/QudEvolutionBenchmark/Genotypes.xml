@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <genotypes>
-  <genotype Name="qeb.genotype.monster" DisplayName="Monster" MutationPoints="0" StatPoints="0" AllowedMutationCategories="" RandomWeight="0" Subtypes="QEBMonsters" Class="" Tile="QEB/Forms/slime_root_0.png" DetailColor="G" BodyObject="QEB_slime" BaseHPGain="2" BaseSPGain="25" BaseMPGain="0" Species="monster" IsMutant="false" IsTrueKin="false" CyberneticsLicensePoints="0">
+  <genotype Name="qeb.genotype.monster" DisplayName="Monster" MutationPoints="0" StatPoints="0" AllowedMutationCategories="" RandomWeight="0" Subtypes="QEBMonsters" Class="" Tile="QEB/Forms/slime_root_0.png" DetailColor="G" BodyObject="QEB_slime" BaseHPGain="1-4" BaseSPGain="25" BaseMPGain="0" Species="monster" IsMutant="false" IsTrueKin="false" CyberneticsLicensePoints="0">
     <stat Name="Strength" Minimum="10" Maximum="10" ChargenDescription="Fixed by your starting monster species." />
     <stat Name="Agility" Minimum="10" Maximum="10" ChargenDescription="Fixed by your starting monster species." />
     <stat Name="Toughness" Minimum="10" Maximum="10" ChargenDescription="Fixed by your starting monster species." />

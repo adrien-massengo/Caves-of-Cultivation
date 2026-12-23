@@ -1,4 +1,4 @@
-# Caves of Cultivation 0.9.6.1
+# Caves of Cultivation 0.9.7
 
 **Caves of Cultivation** is an unofficial, fan-made cultivation and monster-evolution overhaul for
 Caves of Qud. It is not a Freehold Games product and needs a copy of Caves of Qud. The mod's
@@ -23,6 +23,15 @@ comparison and the Quest helper; 0.5.6 added the presentation and quality-of-lif
 Cultivation" options section. It passed automated engine checks and scripted in-game checks on Windows 10, Caves of
 Qud **2.0.211.58**, Direct3D 11. Nobody has play-tested it by hand yet. Other game versions and arbitrary mod
 combinations are not tested.
+
+## 0.9.7 - The Great Cultivation Overhaul
+The systems of the mod are balanced against each other.
+- **Monsters and cultivators meet as equals:** each evolution stage of a Monster, yours or a wild one, counts as a realm against cultivators. A Monster character gains hit points by Toughness again (1 to 4 plus the modifier for each level).
+- **Cultivators in the world** have fewer hit points and weaker techniques at the low realms, so a fight against an equal is open. Dangerous regions hold more opponents for high realms; early regions are unchanged.
+- **Spirit stones** are of use in every realm. In the villages of the later regions tinkers and apothecaries also sell scriptures and technique manuals.
+- **A new Monster is told how it evolves** and when it is ready. "Cultivate" has a picture; menus say what to do next.
+- **Ancient inheritances** let a Monster in by its evolution stage or its level, whichever is enough.
+- Saves of 0.9.6.1 and older load unchanged.
 
 ## 0.9.6.1 - Pictures repaired (maintenance)
 No new content and no changed balance value. The game shows a picture in two colours only. 543 pictures of sects, cultivators, scriptures, techniques, body methods and artifacts had been drawn in many colours and

@@ -25,7 +25,7 @@ Use the **Cultivate** ability (or the Cultivation screen) to sit and absorb Qi. 
 breakthroughs) and refines some of it into **progress** (never spent except by a failed breakthrough). It is a real action: it takes turns,
 is refused when enemies are near, and is interrupted when a hostile comes into view. After 800 unbroken turns you tire and absorb less; rest
 resets this. Qi is richer deeper in the world, inside a sect's territory (twice) and where your scripture's element is strong. **Spirit
-stones** double absorption for 120 turns of cultivation. Experience points and cultivation are separate things: neither changes the other.
+stones** double absorption and refine 30% more of it for 120 turns of cultivation, so that they are worth using in every realm. Experience points and cultivation are separate things: neither changes the other.
 
 ## Breakthroughs and realms
 
@@ -41,7 +41,8 @@ attribute, a bonus from your scripture's element, and resistance to afflictions.
 Power is exponential. Each realm multiplies the damage you deal to creatures of lower realms by 12 (each minor stage by 1.3); the same factor,
 with a small durability bonus, reduces what they deal to you. Creatures of the same realm fight you exactly as the base game does. Ordinary
 creatures count as Early Mortal, so a Golden Core cultivator is overwhelming against them, and a Mahayana one more so. Only creature damage is
-scaled: falls, fire and hunger are not. Monsters and legendary creatures do not carry a realm in 0.9.0 (see the roadmap).
+scaled: falls, fire and hunger are not. **Monsters** count as the realm of their evolution stage since 0.9.7, whatever their level: 1 Qi Gathering,
+2 Foundation, 3 Golden Core, 4 Nascent Soul, 5 Soul Refinement. That holds for wild ones and for a Monster you play, and only in fights with cultivators. So walk around an evolved Monster while you are below its realm; looking at it tells you. Legendary creatures of the base game carry none.
 
 ## Scriptures
 

@@ -73,6 +73,11 @@ namespace QudEvolutionBenchmark
 
         // A cultivator NPC: carries the part, is not the player, is not controlled by the player (a dominated creature runs on the player's rules), and is not a temporary summon.
         public static bool IsNpc(GameObject o) { return o != null && !o.IsPlayer() && o.HasPart<QebCvNpc>() && !o.IsPlayerControlled() && !o.IsTemporary; }
+        /// <summary>v0.9.7: the share of a technique's damage that a cultivator creature does with it, by its major realm; 1 for the player and for everybody else.</summary>
+        public static double CastPower(GameObject o, int stage)
+        {
+            if (o == null || o.IsPlayer() || !o.HasPart<QebCvNpc>()) return 1; var m = PeekModel(); return m == null ? 1 : m.Rules.CastPower[QebMaMath.Major(stage)];
+        }
         public static QebCvNpcModel PeekModel() { try { return Model; } catch (Exception) { return null; } }
 
         public static int PendingStage = -1;      // set by the population slot for the one creature it is about to create, consumed by QebCvNpc at creation
@@ -507,7 +512,7 @@ namespace QudEvolutionBenchmark
                 var prof = Model.Profile(part.Profile); var sb = new StringBuilder();
                 if (prof != null) sb.Append("\n{{c|Cultivator:}} ").Append(prof.Title).Append(prof.RankName.Length > 0 && prof.IsSect ? " (" + prof.RankName + ")" : "").Append('.');
                 var me = The.Player; var mine = me == null ? null : me.GetPart<QebCultivation>();
-                if (mine == null || !mine.Started) sb.Append("\n{{c|Realm:}} you cannot read the depth of a cultivator.");
+                if ((mine == null || !mine.Started) && QebCv.MonsterStage(me) == 0) sb.Append("\n{{c|Realm:}} you cannot read the depth of a cultivator.");
                 else
                 {
                     int gap = QebCv.MajorOf(o) - QebCv.MajorOf(me); var flesh = QebBodyCore.Folding(o); string realm = flesh != null && flesh.Major > cv.Major ? QebBodyCore.Model.Realms[flesh.Major].Name + " of the body" : QebCvMath.RealmNames[cv.Major];

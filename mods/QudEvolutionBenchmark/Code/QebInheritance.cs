@@ -174,7 +174,10 @@ namespace QudEvolutionBenchmark
         // ------------------------------------------------------------------ entry
         /// <summary>A Human Cultivator is measured by realm, anybody else by the level at which a cultivator may enter that realm.</summary>
         public static bool ByRealm(GameObject o) { return QebCv.IsCultivator(o) && QebCv.Enabled(); }
-        public static string Asked(QebInhDef d) { return "the " + QebCvMath.RealmNames[d.Realm] + " realm, or level " + QebCv.R.LevelReq[d.Realm] + " from those who do not cultivate"; }
+        public static string Asked(QebInhDef d) { return "the " + QebCvMath.RealmNames[d.Realm] + " realm, or level " + QebCv.R.LevelReq[d.Realm] + " from those who do not cultivate" + (d.Realm <= MonsterStages ? ", or evolution stage " + d.Realm + " from a Monster" : ""); }
+        const int MonsterStages = 5;
+        /// <summary>v0.9.7: a Monster is let in by its evolution stage or by its level, whichever is enough: each evolution sets the level back to 1, so the level alone shut out the evolved ones.</summary>
+        static bool Known(GameObject who, QebInhDef d) { return ByRealm(who) ? QebCv.MajorOf(who) >= d.Realm : who.Level >= QebCv.R.LevelReq[d.Realm] || QebCv.MonsterStage(who) >= d.Realm; }
         public static int SealsOf(GameObject who)
         {
             var kinds = new HashSet<string>(); if (who?.Inventory != null) foreach (var o in who.Inventory.Objects) { var t = o.GetTag(SealTag); if (!string.IsNullOrEmpty(t)) kinds.Add(t); }
@@ -185,8 +188,8 @@ namespace QudEvolutionBenchmark
         {
             if (d == null || who == null) return "The way is shut.";
             if (!Enabled()) return "The way lies still. (Ancient inheritances are turned off in the options.)";
-            if (ByRealm(who) ? QebCv.MajorOf(who) < d.Realm : who.Level < QebCv.R.LevelReq[d.Realm])
-                return ByRealm(who) ? "The way does not know you yet. It asks for the " + QebCvMath.RealmNames[d.Realm] + " realm." : "The way does not know you yet. It asks for level " + QebCv.R.LevelReq[d.Realm] + ".";
+            if (!Known(who, d))
+                return ByRealm(who) ? "The way does not know you yet. It asks for the " + QebCvMath.RealmNames[d.Realm] + " realm." : "The way does not know you yet. It asks for level " + QebCv.R.LevelReq[d.Realm] + (who.HasPart<QebEvolutionPart>() && d.Realm <= MonsterStages ? " or evolution stage " + d.Realm : "") + ".";
             int n = d.Seals == 0 ? 0 : SealsOf(who);
             return n < d.Seals ? "The way asks for the seals of " + d.Seals + " keepers. You carry " + n + "." : null;
         }

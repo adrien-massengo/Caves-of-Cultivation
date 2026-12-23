@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **0.9.6.1** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **0.9.7** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -167,7 +167,7 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 | 0.9.5 | Spiritual Arsenal | **Released** |
 | 0.9.6 | Ancient Inheritances | **Released** |
 | 0.9.6.1 | Maintenance (pictures repaired, no new content) | **Released** |
-| 0.9.7 | The Great Cultivation Overhaul | Planned |
+| 0.9.7 | The Great Cultivation Overhaul | **Released** |
 | 1.0.0 | Caves of Cultivation | Planned |
 
 ### 0.8.2 - Latest Game Update Compatibility
@@ -287,11 +287,11 @@ Status: **Released** · Builds on: 0.9.6
 
 ### 0.9.7 - The Great Cultivation Overhaul
 
-Status: **Planned** · Builds on: 0.9.6
+Status: **Released** · Builds on: 0.9.6
 
-- [ ] Integrate human cultivation, monster evolution, body cultivation, techniques, sects, hunting, artifacts and the economy.
-- [ ] Review relative human and monster power, rarity, accessibility, advancement speed and resource consumption; improve high-realm combat and visual integration.
-- [ ] Resolve cross-system defects; improve interface readability and onboarding; carefully scoped integration verification.
+- [x] Integrate human cultivation, monster evolution, body cultivation, techniques, sects, hunting, artifacts and the economy.
+- [x] Review relative human and monster power, rarity, accessibility, advancement speed and resource consumption; improve high-realm combat and visual integration.
+- [x] Resolve cross-system defects; improve interface readability and onboarding; carefully scoped integration verification.
 
 ### 1.0.0 - Caves of Cultivation
 

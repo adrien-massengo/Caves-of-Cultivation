@@ -34,8 +34,9 @@ Tenfold Path, +30) add to this amount.
   cultivation cycle. The evolution itself grants none; your skill points and learned skills are kept.
 - Raising base Intelligence above its highest value so far in another permanent way (for example with an attribute
   point) follows the base game: it also pays 4 points for each level above 1 already gained in the current cycle.
-- Hit points (+2) and attribute points (every third level) are still awarded only once per lifetime level, and
-  Monsters still receive no ordinary mutation points.
+- Since 0.9.7 hit points follow the base game too: every level-up, also one gained again after an evolution, gives 1 to 4 plus the
+  Toughness modifier, at least 1 (before: always 2, and only once per lifetime level).
+- Attribute points (every third level) are still awarded only once per lifetime level, and Monsters still receive no ordinary mutation points.
 
 ## Evolving
 

@@ -322,6 +322,7 @@ namespace XRL.World.Parts
         // v0.6.4 Cultivation Societies (QebSocieties.cs): discovery by sighting and the ritual offer follow the option, once per turn of the creature.
         public override bool HandleEvent(GetShortDescriptionEvent E)
         {
+            try { string realm = QebCv.MonsterLook(ParentObject); if (realm != null && E.Postfix != null) E.Postfix.Append(realm); } catch (Exception) { }   // v0.9.7
             QebSocieties.Looked(ParentObject, E);   // looking at (or hovering over) a member also discovers its society, even while it sleeps
             return base.HandleEvent(E);
         }

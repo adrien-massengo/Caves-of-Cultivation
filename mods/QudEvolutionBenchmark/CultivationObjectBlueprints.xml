@@ -17,7 +17,7 @@
     <part Name="Render" DisplayName="spirit stone" Tile="QEB/Cultivation/spirit_stone.png" ColorString="&amp;C" DetailColor="Y" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="40" />
-    <part Name="Description" Short="A faceted pale-blue stone that holds a little Qi. Absorb it from the inventory and your next turns of cultivation draw Qi in at double the rate. Stones add up; the effect is spent only while you cultivate, so it cannot be wasted by waiting." />
+    <part Name="Description" Short="A faceted pale-blue stone that holds a little Qi. Absorb it from the inventory and your next turns of cultivation draw Qi in at double the rate and refine more of it. Stones add up; the effect is spent only while you cultivate, so it cannot be wasted by waiting." />
     <part Name="QebSpiritStone" />
   </object>
   <object Name="QEB_Cv_JadePendant" Inherits="QEB_Cv_Base">

@@ -390,7 +390,7 @@ namespace XRL.World.Parts
             ParentObject.SplitFromStack();
             cv.Boost = Math.Min(R.StoneCap, cv.Boost + R.StoneTurns);
             ParentObject.Obliterate();
-            QebCv.Say("{{C|The spirit stone crumbles and its Qi settles into you: " + cv.Boost + " turns of doubled absorption.}}");
+            QebCv.Say("{{C|The spirit stone crumbles and its Qi settles into you: " + cv.Boost + " turns in which you draw in and refine more Qi.}}");
             E.Actor.UseEnergy(1000, "Item");
             return false;
         }

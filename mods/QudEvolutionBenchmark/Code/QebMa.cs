@@ -82,7 +82,7 @@ namespace QudEvolutionBenchmark
         public static int MasteryOf(GameObject actor, QebMaTech t) { var m = Peek(actor); return m == null ? 0 : Model.MasteryStage(t.Grade, m.Points(t.Id)); }
         public static QebMaStats StatsFor(GameObject actor, QebMaTech t)
         {
-            var c = Context(actor); c.Mastery = MasteryOf(actor, t); return QebMaMath.Stats(Model, t, c);
+            var c = Context(actor); c.Mastery = MasteryOf(actor, t); var s = QebMaMath.Stats(Model, t, c); double x = QebCvNpcWorld.CastPower(actor, c.Stage); if (x != 1) { s.Amount *= x; s.DotTotal *= x; } return s;
         }
 
         // ------------------------------------------------------------------ eligibility (pure)

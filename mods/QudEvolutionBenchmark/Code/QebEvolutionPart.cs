@@ -269,8 +269,11 @@ namespace XRL.World.Parts {
   // 2.0.211.58: subtype BaseSPGain "25" + (base Intelligence - 10) * 4, then GetLevelUpSkillPointsEvent), so Intelligence,
   // including permanent evolution gains, sets the reward of every legitimate level-up in every cultivation cycle. Up to
   // v0.5.4 this handler overwrote it with a flat 25 (0 on levels below HighestRewardedLevel). The other rewards are
-  // unchanged: no mutation points, attribute bonus or rapid advancement; 2 HP and an attribute point every third level
-  // only on a new lifetime level (HighestRewardedLevel).
+  // unchanged: no mutation points, attribute bonus or rapid advancement; an attribute point every third level only on a
+  // new lifetime level (HighestRewardedLevel).
+  // v0.9.7: hit points are those of 2.0.211 (roll of the entry's BaseHPGain, 1-4, + Toughness modifier, at least 1), at
+  // every level-up. From 2.0.213 on the game rolls from the progression table of the genotype, and Monster has none: the
+  // number that arrives here is the modifier alone, so it is rolled here. Before, this handler overwrote them with a flat 2, and with 0 on levels climbed again after an evolution.
   // v0.6.1.5 (game 2.0.213): rewards are now Progression units collected into E.Stats/Mutations/Commands/IntProperties
   // (Leveler.LevelUp); the old fields are shims (AttributeBonus writes "All" while units use "Attributes",
   // RapidAdvancement is a no-op), and a Monster without its own progression falls back to True Kin's (SP 70,
@@ -280,19 +283,19 @@ namespace XRL.World.Parts {
    bool fresh=E.Level>HighestRewardedLevel;
 #if VERSION_1_0
    E.MutationPoints=0; E.AttributeBonus=0; E.RapidAdvancement=0;
-   E.HitPoints=fresh?2:0; E.AttributePoints=fresh&&E.Level%3==0?1:0;
+   E.AttributePoints=fresh&&E.Level%3==0?1:0;
 #else
-   int sp=E.GetStatValue("SP");
+   int sp=E.GetStatValue("SP"),hp=E.GetStatValue("Hitpoints");
    var leveler=ParentObject.GetPart<Leveler>();
-   if(leveler!=null) {leveler.GetEntryDice(out _,out string spDice,out _); sp=GetLevelUpSkillPointsEvent.GetFor(ParentObject,XRL.Rules.Stat.RollLevelupChoice(spDice)+(ParentObject.BaseStat("Intelligence")-10)*4);}
+   if(leveler!=null) {leveler.GetEntryDice(out string hpDice,out string spDice,out _); hp=Math.Max(1,XRL.Rules.Stat.RollLevelupChoice(hpDice)+ParentObject.StatMod("Toughness")); sp=GetLevelUpSkillPointsEvent.GetFor(ParentObject,XRL.Rules.Stat.RollLevelupChoice(spDice)+(ParentObject.BaseStat("Intelligence")-10)*4);}
    E.Stats.Clear(); E.Mutations.Clear(); E.Commands.Clear(); E.IntProperties.Clear();
-   E.SetStatValue("Hitpoints",fresh?2:0); E.SetStatValue("SP",sp); E.SetStatValue("AP",fresh&&E.Level%3==0?1:0); E.SetStatValue("MP",0);
+   E.SetStatValue("Hitpoints",hp); E.SetStatValue("SP",sp); E.SetStatValue("AP",fresh&&E.Level%3==0?1:0); E.SetStatValue("MP",0);
 #endif
    return base.HandleEvent(E);
   }
-  public override bool HandleEvent(AfterLevelGainedEvent E) {int level=ParentObject.Stat("Level"); if(!busy && Journal=="" && RecoveryError=="" && OrganSchema==1 && level>OrganAwardedThrough) { OrganPoints+=level-OrganAwardedThrough; OrganAwardedThrough=level; } HighestRewardedLevel=Math.Max(HighestRewardedLevel,level); ZeroMP(); return base.HandleEvent(E);}
+  public override bool HandleEvent(AfterLevelGainedEvent E) {int level=ParentObject.Stat("Level"); if(!busy && Journal=="" && RecoveryError=="" && OrganSchema==1 && level>OrganAwardedThrough) { OrganPoints+=level-OrganAwardedThrough; OrganAwardedThrough=level; } HighestRewardedLevel=Math.Max(HighestRewardedLevel,level); ZeroMP(); if(TransactionIdle)QudEvolutionBenchmark.QebMonsterGuide.Grown(ParentObject,FormId,level); return base.HandleEvent(E);}
   public override bool HandleEvent(TookDamageEvent E) {RestTurns=0; return base.HandleEvent(E);}
-  public override bool HandleEvent(EndTurnEvent E) {if(ParentObject.IsPlayer()) {QudEvolutionBenchmark.QebEvoAnim.WarmUp();Ready();RestTurns=ParentObject.AreHostilesNearby()?0:Math.Min(10,RestTurns+1);} return base.HandleEvent(E);}
+  public override bool HandleEvent(EndTurnEvent E) {if(ParentObject.IsPlayer()) {QudEvolutionBenchmark.QebEvoAnim.WarmUp();Ready();QudEvolutionBenchmark.QebMonsterGuide.Begin(ParentObject);RestTurns=ParentObject.AreHostilesNearby()?0:Math.Min(10,RestTurns+1);} return base.HandleEvent(E);}
   public override bool HandleEvent(CommandEvent E) {if(E.Command=="qeb.cmd.evolve") {Menu();return false;} return base.HandleEvent(E);}
   public override void Register(GameObject Object,IEventRegistrar Registrar) {base.Register(Object,Registrar);Registrar.Register("qeb.cmd.evolve");}
   public override bool FireEvent(Event E) {if(E.ID=="qeb.cmd.evolve") {Menu();return false;} return base.FireEvent(E);}
@@ -338,7 +341,7 @@ namespace XRL.World.Parts {
   const string Consequences="Permanent: level returns to 1, XP resets to 0 and ALL mutation ranks return to 1. Unspent OMP is forfeited. Earned HP/SP/AP rewards, skills, inventory, equipment, identity and world state are preserved by the existing transaction. Wounds are preserved proportionally; evolution is not a full heal. Retained abilities keep GUIDs/cooldowns; newly granted abilities begin on cooldown. Existing defensive effects keep their established strength and expiry. There is no ordinary menu reversal. Permanent attribute progression (v0.5.4): every evolution raises all six core attributes for good (Strength, Agility, Toughness, Intelligence, Willpower, Ego; the path's main attribute the most); these base gains are not undone by the level and mutation resets and grant no attribute or mutation points. Retained mastery (v0.5.0): each owned organ banks its trained strength at this commit, so its effective mastery never falls although the displayed rank returns to 1 (capped by stage). Innate-weapon tier and refinement are kept.";
   string CurrentText() {
    var p=ParentObject;var f=Catalog.Form(FormId);var ms=p.GetPart<Mutations>();
-   return Catalog.S(f,"Name")+" | "+Catalog.S(Catalog.Form(Starter),"Name")+" lineage\n"+QebDescriptions.Branch(f)+" | transformation "+Revision+"/5 | level "+p.Stat("Level")+" | OMP "+OrganPoints+"\n\n"+QebDescriptions.Text("form",FormId)+"\n\nBase attributes: "+string.Join(", ",f.Elements("stat").Select(s=>Catalog.S(s,"Name")+" "+p.GetStat(Catalog.S(s,"Name")).BaseValue))+"\nHP "+p.Stat("Hitpoints")+" (base "+p.GetStat("Hitpoints").BaseValue+")\n"+string.Join("; ",f.Elements("mutation").Select(x=>{var m=ms.GetMutationByName(Catalog.S(Catalog.Mutation(Catalog.S(x,"Id")),"Class"));return Catalog.S(Catalog.Mutation(Catalog.S(x,"Id")),"Name")+": "+(m==null?"missing":m.BaseLevel+" base / "+m.Level+" effective | "+QebMastery.Explain(m));}))+"\n\nAnatomy: "+QebDescriptions.Body(Catalog.S(f,"Body"))+"\n"+QebDescriptions.Text("lineage",Starter,"Capabilities")+"\n\n"+QebInnateWeapon.Summary(p);
+   return Catalog.S(f,"Name")+" | "+Catalog.S(Catalog.Form(Starter),"Name")+" lineage\n"+QebDescriptions.Branch(f)+" | transformation "+Revision+"/5 | level "+p.Stat("Level")+" | OMP "+OrganPoints+"\n\n"+QebDescriptions.Text("form",FormId)+(QudEvolutionBenchmark.QebCv.MonsterLine(p)==null?"":"\n"+QudEvolutionBenchmark.QebCv.MonsterLine(p))+"\n\nBase attributes: "+string.Join(", ",f.Elements("stat").Select(s=>Catalog.S(s,"Name")+" "+p.GetStat(Catalog.S(s,"Name")).BaseValue))+"\nHP "+p.Stat("Hitpoints")+" (base "+p.GetStat("Hitpoints").BaseValue+")\n"+string.Join("; ",f.Elements("mutation").Select(x=>{var m=ms.GetMutationByName(Catalog.S(Catalog.Mutation(Catalog.S(x,"Id")),"Class"));return Catalog.S(Catalog.Mutation(Catalog.S(x,"Id")),"Name")+": "+(m==null?"missing":m.BaseLevel+" base / "+m.Level+" effective | "+QebMastery.Explain(m));}))+"\n\nAnatomy: "+QebDescriptions.Body(Catalog.S(f,"Body"))+"\n"+QebDescriptions.Text("lineage",Starter,"Capabilities")+"\n\n"+QebInnateWeapon.Summary(p);
   }
   // v0.5.4: required level, remaining requirements and permanent attribute gains, shared by the popup preview (markup) and
   // the native Evolution page (plain). All gains come from Progression.Plan, the plan Evolve applies.

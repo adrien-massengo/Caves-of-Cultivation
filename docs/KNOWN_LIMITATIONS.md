@@ -4,6 +4,14 @@ Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on an
 separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
 human play-through has been done. Please report what you find (see the README).
 
+## Version 0.9.7
+
+- **A Monster of an older save** gets the new hit points from its next level on; levels it already has are not counted again.
+- **People and Monsters that already stand in an older save** keep their hit points and what they know. Villages whose merchants are already there sell the new goods after their next restock.
+- **The levels of evolved Monsters start again at 1**, so the message "level is enough for your next evolution" names the level only; the Evolution page shows what else is asked.
+- **A new human cultivator is weak beside an evolved wild Monster.** At the start even one of stage 1 usually wins, and one of stage 2 ends the fight in a turn or two. They are rare in the first regions, but nothing keeps them out.
+- **An evolution stage counts as a realm only beside cultivators.** Against everybody else a Monster fights as before.
+
 ## Version 0.9.6.1
 
 - **Older saves:** people and things that already exist keep their old two colours and show the new drawing; heaven-grade manuals among them stay plain white with cut-out lines. New ones have the new colours.

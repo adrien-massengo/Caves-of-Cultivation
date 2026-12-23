@@ -6,9 +6,9 @@
   <stages Tier="3" Weights="90000,7000,2200,800,0,0" />
   <stages Tier="4" Weights="89000,7500,2400,900,200,0" />
   <stages Tier="5" Weights="88000,8000,2600,1000,380,20" />
-  <stages Tier="6" Weights="87000,8400,2800,1250,500,50" />
-  <stages Tier="7" Weights="86000,8800,3000,1500,620,80" />
-  <stages Tier="8" Weights="85000,9200,3200,1700,780,120" />
+  <stages Tier="6" Weights="83000,9000,3800,2800,1200,200" />
+  <stages Tier="7" Weights="79000,9500,4500,3900,2400,700" />
+  <stages Tier="8" Weights="74000,10000,5500,5000,3800,1700" />
   <density Id="Abundant" Factor="2.0" />
   <density Id="Rare" Factor="0.5" />
   <density Id="Standard" Factor="1.0" />

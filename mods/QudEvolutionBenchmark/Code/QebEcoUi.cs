@@ -50,7 +50,7 @@ namespace QudEvolutionBenchmark
             while (true)
             {
                 int st = QebEco.Standing(actor);
-                string intro = "Cultivation standing: {{W|" + st + "}}  (level " + actor.Level + " / 6, or your Monster stage; stronger formulae need more).\nShowing: " + (craftableOnly ? "{{g|only what you can make now}}" : "all formulae") + ".";
+                string intro = "Cultivation standing: {{W|" + st + "}}  (level " + actor.Level + " / 6, or your Monster stage; stronger formulae need more).\nShowing: " + (craftableOnly ? "{{g|only what you can make now}}" : "all formulae") + ".\n{{y|Ingredients: slain creatures leave cores and essences, herbs grow in the wild, tinkers and apothecaries sell some.}}";
                 var opts = new List<string> {
                     "Alchemy: cultivation pills", "Spiritual medicine", "Treasure forging", "Equipment and artifact refinement", "Recipe information",
                     craftableOnly ? "Show all formulae" : "Show only what I can make now", "Close" };

@@ -15,7 +15,7 @@
     <part Name="QebSectNpc" Sect="azure_cloud" Role="outer" />
     <part Name="QebCvNpc" Profile="azure_cloud.outer" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="60" />
+    <stat Name="Hitpoints" Value="27" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -27,7 +27,7 @@
     <part Name="QebSectNpc" Sect="azure_cloud" Role="core" />
     <part Name="QebCvNpc" Profile="azure_cloud.core" />
     <stat Name="Level" Value="12" />
-    <stat Name="Hitpoints" Value="163" />
+    <stat Name="Hitpoints" Value="132" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -39,7 +39,7 @@
     <part Name="QebSectNpc" Sect="azure_cloud" Role="specialist" />
     <part Name="QebCvNpc" Profile="azure_cloud.specialist" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -51,7 +51,7 @@
     <part Name="QebSectNpc" Sect="azure_cloud" Role="envoy" />
     <part Name="QebCvNpc" Profile="azure_cloud.envoy" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -63,7 +63,7 @@
     <part Name="QebSectNpc" Sect="jade_spring" Role="outer" />
     <part Name="QebCvNpc" Profile="jade_spring.outer" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="60" />
+    <stat Name="Hitpoints" Value="27" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -75,7 +75,7 @@
     <part Name="QebSectNpc" Sect="jade_spring" Role="core" />
     <part Name="QebCvNpc" Profile="jade_spring.core" />
     <stat Name="Level" Value="12" />
-    <stat Name="Hitpoints" Value="163" />
+    <stat Name="Hitpoints" Value="132" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -87,7 +87,7 @@
     <part Name="QebSectNpc" Sect="jade_spring" Role="specialist" />
     <part Name="QebCvNpc" Profile="jade_spring.specialist" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -99,7 +99,7 @@
     <part Name="QebSectNpc" Sect="jade_spring" Role="envoy" />
     <part Name="QebCvNpc" Profile="jade_spring.envoy" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -111,7 +111,7 @@
     <part Name="QebSectNpc" Sect="iron_mountain" Role="outer" />
     <part Name="QebCvNpc" Profile="iron_mountain.outer" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="60" />
+    <stat Name="Hitpoints" Value="27" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -123,7 +123,7 @@
     <part Name="QebSectNpc" Sect="iron_mountain" Role="core" />
     <part Name="QebCvNpc" Profile="iron_mountain.core" />
     <stat Name="Level" Value="12" />
-    <stat Name="Hitpoints" Value="163" />
+    <stat Name="Hitpoints" Value="132" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -135,7 +135,7 @@
     <part Name="QebSectNpc" Sect="iron_mountain" Role="specialist" />
     <part Name="QebCvNpc" Profile="iron_mountain.specialist" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -147,7 +147,7 @@
     <part Name="QebSectNpc" Sect="iron_mountain" Role="envoy" />
     <part Name="QebCvNpc" Profile="iron_mountain.envoy" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -159,7 +159,7 @@
     <part Name="QebSectNpc" Sect="blood_lotus" Role="outer" />
     <part Name="QebCvNpc" Profile="blood_lotus.outer" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="60" />
+    <stat Name="Hitpoints" Value="27" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -171,7 +171,7 @@
     <part Name="QebSectNpc" Sect="blood_lotus" Role="core" />
     <part Name="QebCvNpc" Profile="blood_lotus.core" />
     <stat Name="Level" Value="12" />
-    <stat Name="Hitpoints" Value="163" />
+    <stat Name="Hitpoints" Value="132" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -183,7 +183,7 @@
     <part Name="QebSectNpc" Sect="blood_lotus" Role="specialist" />
     <part Name="QebCvNpc" Profile="blood_lotus.specialist" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -195,7 +195,7 @@
     <part Name="QebSectNpc" Sect="blood_lotus" Role="envoy" />
     <part Name="QebCvNpc" Profile="blood_lotus.envoy" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -207,7 +207,7 @@
     <part Name="QebSectNpc" Sect="nine_springs" Role="outer" />
     <part Name="QebCvNpc" Profile="nine_springs.outer" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="60" />
+    <stat Name="Hitpoints" Value="27" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -219,7 +219,7 @@
     <part Name="QebSectNpc" Sect="nine_springs" Role="core" />
     <part Name="QebCvNpc" Profile="nine_springs.core" />
     <stat Name="Level" Value="12" />
-    <stat Name="Hitpoints" Value="163" />
+    <stat Name="Hitpoints" Value="132" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -231,7 +231,7 @@
     <part Name="QebSectNpc" Sect="nine_springs" Role="specialist" />
     <part Name="QebCvNpc" Profile="nine_springs.specialist" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -243,7 +243,7 @@
     <part Name="QebSectNpc" Sect="nine_springs" Role="envoy" />
     <part Name="QebCvNpc" Profile="nine_springs.envoy" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -255,7 +255,7 @@
     <part Name="QebSectNpc" Sect="myriad_forge" Role="outer" />
     <part Name="QebCvNpc" Profile="myriad_forge.outer" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="60" />
+    <stat Name="Hitpoints" Value="27" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -267,7 +267,7 @@
     <part Name="QebSectNpc" Sect="myriad_forge" Role="core" />
     <part Name="QebCvNpc" Profile="myriad_forge.core" />
     <stat Name="Level" Value="12" />
-    <stat Name="Hitpoints" Value="163" />
+    <stat Name="Hitpoints" Value="132" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -279,7 +279,7 @@
     <part Name="QebSectNpc" Sect="myriad_forge" Role="specialist" />
     <part Name="QebCvNpc" Profile="myriad_forge.specialist" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -291,7 +291,7 @@
     <part Name="QebSectNpc" Sect="myriad_forge" Role="envoy" />
     <part Name="QebCvNpc" Profile="myriad_forge.envoy" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -303,7 +303,7 @@
     <part Name="QebSectNpc" Sect="still_water" Role="outer" />
     <part Name="QebCvNpc" Profile="still_water.outer" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="60" />
+    <stat Name="Hitpoints" Value="27" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -315,7 +315,7 @@
     <part Name="QebSectNpc" Sect="still_water" Role="core" />
     <part Name="QebCvNpc" Profile="still_water.core" />
     <stat Name="Level" Value="12" />
-    <stat Name="Hitpoints" Value="163" />
+    <stat Name="Hitpoints" Value="132" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -327,7 +327,7 @@
     <part Name="QebSectNpc" Sect="still_water" Role="specialist" />
     <part Name="QebCvNpc" Profile="still_water.specialist" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -339,7 +339,7 @@
     <part Name="QebSectNpc" Sect="still_water" Role="envoy" />
     <part Name="QebCvNpc" Profile="still_water.envoy" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="103" />
+    <stat Name="Hitpoints" Value="70" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -350,7 +350,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_wanderer" />
     <part Name="QebCvNpc" Profile="wanderer" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="67" />
+    <stat Name="Hitpoints" Value="30" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -361,7 +361,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_apprentice" />
     <part Name="QebCvNpc" Profile="apprentice" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="54" />
+    <stat Name="Hitpoints" Value="24" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -372,7 +372,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_seeker" />
     <part Name="QebCvNpc" Profile="seeker" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="60" />
+    <stat Name="Hitpoints" Value="27" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -383,7 +383,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_martialist" />
     <part Name="QebCvNpc" Profile="martialist" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="74" />
+    <stat Name="Hitpoints" Value="33" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -396,7 +396,7 @@
     <part Name="GenericInventoryRestocker" Table="QebCvStock_healer" />
     <tag Name="Merchant" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="93" />
+    <stat Name="Hitpoints" Value="63" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -409,7 +409,7 @@
     <part Name="GenericInventoryRestocker" Table="QebCvStock_alchemist" />
     <tag Name="Merchant" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="93" />
+    <stat Name="Hitpoints" Value="63" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -422,7 +422,7 @@
     <part Name="GenericInventoryRestocker" Table="QebCvStock_smith" />
     <tag Name="Merchant" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="113" />
+    <stat Name="Hitpoints" Value="77" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -433,7 +433,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_ascetic" />
     <part Name="QebCvNpc" Profile="ascetic" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="67" />
+    <stat Name="Hitpoints" Value="30" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -444,7 +444,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_talisman" />
     <part Name="QebCvNpc" Profile="talisman" />
     <stat Name="Level" Value="7" />
-    <stat Name="Hitpoints" Value="93" />
+    <stat Name="Hitpoints" Value="63" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -455,7 +455,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_swordhermit" />
     <part Name="QebCvNpc" Profile="swordhermit" />
     <stat Name="Level" Value="12" />
-    <stat Name="Hitpoints" Value="178" />
+    <stat Name="Hitpoints" Value="144" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -466,7 +466,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_rogue_blade" />
     <part Name="QebCvNpc" Profile="rogue_blade" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="74" />
+    <stat Name="Hitpoints" Value="33" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -477,7 +477,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_rogue_adept" />
     <part Name="QebCvNpc" Profile="rogue_adept" />
     <stat Name="Level" Value="3" />
-    <stat Name="Hitpoints" Value="64" />
+    <stat Name="Hitpoints" Value="28" />
     <inventoryobject Blueprint="Dagger" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -488,7 +488,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_rogue_lord" />
     <part Name="QebCvNpc" Profile="rogue_lord" />
     <stat Name="Level" Value="18" />
-    <stat Name="Hitpoints" Value="283" />
+    <stat Name="Hitpoints" Value="252" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -499,7 +499,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_hermit" />
     <part Name="QebCvNpc" Profile="hermit" />
     <stat Name="Level" Value="18" />
-    <stat Name="Hitpoints" Value="263" />
+    <stat Name="Hitpoints" Value="234" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
@@ -510,7 +510,7 @@
     <part Name="ConversationScript" ConversationID="QebCv_ancient" />
     <part Name="QebCvNpc" Profile="ancient" />
     <stat Name="Level" Value="24" />
-    <stat Name="Hitpoints" Value="384" />
+    <stat Name="Hitpoints" Value="360" />
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>

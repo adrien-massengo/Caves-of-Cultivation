@@ -94,7 +94,13 @@ namespace QudEvolutionBenchmark
         static string Status(GameObject actor, QebMartial mart)
         {
             var cv = actor.GetPart<QebCultivation>();
-            return "Spiritual energy: {{C|" + N(cv.SE) + " / " + N(cv.Capacity()) + "}}   Realm: {{W|" + cv.StageName + "}}\nTechniques known: " + mart.KnownCount + " of " + QebMa.Model.Techs.Count + ". Techniques spend the same spiritual energy as cultivation; scripture mastery and technique mastery are separate.";
+            return "Spiritual energy: {{C|" + N(cv.SE) + " / " + N(cv.Capacity()) + "}}   Realm: {{W|" + cv.StageName + "}}\nTechniques known: " + mart.KnownCount + " of " + QebMa.Model.Techs.Count + ". Techniques spend the same spiritual energy as cultivation; scripture mastery and technique mastery are separate." + Next(mart, Carried(actor).Count);
+        }
+        /// <summary>v0.9.7 (O6): what to do next, while nothing is ready to use; empty otherwise.</summary>
+        public static string Next(QebMartial mart, int manuals)
+        {
+            if (mart.KnownCount == 0) return "\n{{W|Next:}} " + (manuals > 0 ? "study the manual you carry." : "find or buy a technique manual, or let a sect teach you.");
+            return mart.SlotIds().Count == 0 ? "\n{{W|Next:}} put a technique into the loadout; only there it is ready to use." : "";
         }
 
         static void Help()

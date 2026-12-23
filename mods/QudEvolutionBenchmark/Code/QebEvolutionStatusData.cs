@@ -258,7 +258,7 @@ namespace XRL.World.Parts
                 FormId = FormId, Name = Catalog.S(current, "Name"), Lineage = Catalog.S(Catalog.Form(Starter), "Name"),
                 Rank = Revision, Branch = QebDescriptions.Branch(current), Level = level, Points = OrganPoints,
                 XP = actor.Stat("XP"), Health = hp.Value + "/" + (hp.BaseValue + hp.Bonus),
-                Description = QebDescriptions.Text("form", FormId), Anatomy = QebDescriptions.Body(expectedBody),
+                Description = QebDescriptions.Text("form", FormId) + (QebCv.MonsterLine(actor) == null ? "" : " " + QebCv.MonsterLine(actor)), Anatomy = QebDescriptions.Body(expectedBody),
                 Capabilities = QebDescriptions.Text("lineage", Starter, "Capabilities"), Choices = choices
             };
             // The tree is optional presentation: a failure leaves the historical list fully usable.

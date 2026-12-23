@@ -24,7 +24,7 @@ namespace QudEvolutionBenchmark
         public double StrainFloor = 0.25, OverCeilingAbsorb = 0.5;
         public int OverCeilingChance = 15, StatPerMajor = 1;
         public long DamageClamp = 1000000000L;
-        public double StoneMult = 2.0; public int StoneTurns = 120, StoneCap = 600;
+        public double StoneMult = 2.0, StoneRefine = 1.0; public int StoneTurns = 120, StoneCap = 600;
         public double SectZoneQi = 2.0, SectElementQi = 1.0, DepthQiStep = 0.05, DepthQiMax = 1.5, SafeZoneQi = 1.0;
         public int[] LevelReq = { 0, 5, 10, 16, 22, 28, 34 };
         // v0.9.1 scripture rules
@@ -96,7 +96,7 @@ namespace QudEvolutionBenchmark
         /// <summary>One turn of cultivation. Qi is absorbed into spiritual energy (capped by capacity; the rest is wasted) and then
         /// refined from the energy above the reserve into accumulated Progress (capped at the stage's need).</summary>
         public static void Tick(QebCvRules r, int stage, double absorbMult, double refineEff, double capacity, double strainEff,
-            ref double se, ref double progress, out double absorbed, out double refined)
+            ref double se, ref double progress, out double absorbed, out double refined, double refineRate = 1.0)
         {
             double need = Need(r, stage);
             double a = AbsorbRate(r, stage) * absorbMult * strainEff;
@@ -107,7 +107,7 @@ namespace QudEvolutionBenchmark
             if (progress < need && refineEff > 0)
             {
                 double avail = se - capacity * r.ReserveFrac; if (avail < 0) avail = 0;
-                double spend = RefineRate(r, stage) * strainEff; if (spend > avail) spend = avail;
+                double spend = RefineRate(r, stage) * refineRate * strainEff; if (spend > avail) spend = avail;
                 double wanted = (need - progress) / refineEff; if (spend > wanted) spend = wanted;
                 se -= spend; refined = spend * refineEff; progress += refined;
                 if (progress > need) progress = need;

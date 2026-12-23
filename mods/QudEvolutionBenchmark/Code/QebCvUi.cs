@@ -79,10 +79,13 @@ namespace QudEvolutionBenchmark
             return sb.ToString();
         }
 
+        /// <summary>What the screen has selected when it opens: the breakthrough if it is possible, otherwise "Cultivate" (v0.9.7, F19).</summary>
+        public static int First(QebCultivation cv) { return cv.Stage < QebCvMath.LastStage && cv.BreakBlock() == null ? 1 : 0; }
+
         public static void Open(QebCultivation cv)
         {
             if (cv == null) return;
-            int last = 0;
+            int last = First(cv);
             while (true)
             {
                 var opts = new List<string>(); var keys = new List<char>();
@@ -108,7 +111,7 @@ namespace QudEvolutionBenchmark
                 switch (keys[pick])
                 {
                     case 'c': cv.StartCultivating(); return;
-                    case 'b': Breakthrough(cv); break;
+                    case 'b': Breakthrough(cv); last = First(cv); break;
                     case 'r': Ladder(cv); break;
                     case 's': Scriptures(cv); if (XRL.World.Capabilities.AutoAct.IsActive()) return; break;
                     case 'm': QebMaUi.Open(cv.ParentObject); if (XRL.World.Capabilities.AutoAct.IsActive()) return; break;

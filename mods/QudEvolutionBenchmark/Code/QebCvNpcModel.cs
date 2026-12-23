@@ -60,6 +60,7 @@ namespace QudEvolutionBenchmark
         public int[] HeavenTechChance = { 0, 0, 0, 0, 22, 45, 70 };
         public int[] MasteryByMinor = { 0, 1, 1, 2 };
         public int TerritoryBoost = 3;
+        public double[] CastPower = { 1, 1, 1, 1, 1, 1, 1 };      // v0.9.7: damage of the techniques cast by a cultivator creature, by its major realm
     }
 
     /// <summary>What a creature of one profile is made of. Pure data; QebCvNpcInit applies it to a creature.</summary>
@@ -117,6 +118,7 @@ namespace QudEvolutionBenchmark
                         if (e.HasAttribute("TechMaxGrade")) r.TechMaxGrade = Ints(e.GetAttribute("TechMaxGrade"));
                         if (e.HasAttribute("HeavenTechChance")) r.HeavenTechChance = Ints(e.GetAttribute("HeavenTechChance"));
                         if (e.HasAttribute("MasteryByMinor")) r.MasteryByMinor = Ints(e.GetAttribute("MasteryByMinor"));
+                        if (e.HasAttribute("CastPower")) { r.CastPower = Array.ConvertAll(Strs(e.GetAttribute("CastPower")), v => double.Parse(v.Trim(), CI)); if (r.CastPower.Length != 7) throw new InvalidOperationException("CastPower"); }
                         break;
                     case "scriptureGrade": sg.Add(Ints(e.GetAttribute("W"))); break;
                     case "tier": { var t = new QebNpcTier { N = I(e, "N", 0), W = Ints(e.GetAttribute("W")), HostileMax = I(e, "HostileMax", 0) }; if (t.W.Length != 7) throw new InvalidOperationException("tier weights"); m.Tiers[t.N] = t; break; }
