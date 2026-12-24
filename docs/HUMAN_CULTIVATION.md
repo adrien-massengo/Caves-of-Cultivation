@@ -9,13 +9,13 @@ Caves of Cultivation; default on) turns the whole system off without deleting an
 
 ## Starting
 
-Pick the genotype **Human Cultivator** on the genotype screen, then one of nine origins:
+Pick the genotype **Human Cultivator** on the genotype screen, then one of sixteen origins:
 
 | origin | starts at | what you begin with |
 |---|---|---|
 | Mortal with Inheritance | Early Mortal | a family scripture of Fine quality, a jade pendant, no sect |
 | Wandering Cultivator | Early Qi Gathering | an independent scripture of your choice, modest gear, free to join any sect later |
-| Outer Disciple of one of the seven sects | Early Qi Gathering | real membership (rank 1, the sect's token, its introductory scripture, standing with the sect), placed at its compound |
+| Outer Disciple of one of the fourteen sects | Early Qi Gathering | real membership (rank 1, the sect's token, its introductory scripture, standing with the sect), placed at its compound |
 
 On your first turn the game asks for your **spiritual talent** (Mortal, Earth, Sky, Heaven, or let fate decide: 45/35/15/5 percent) and,
 for the two independent origins, your **scripture**. The talent decides how fast you absorb Qi, how much you can hold and how often a major
@@ -26,7 +26,7 @@ breakthrough succeeds. Heaven is strictly better than Sky, Sky than Earth, Earth
 Use the **Cultivate** ability (or the Cultivation screen) to sit and absorb Qi. Each turn gathers **spiritual energy** (spent by
 breakthroughs) and refines some of it into **progress** (never spent except by a failed breakthrough). It is a real action: it takes turns,
 is refused when enemies are near, and is interrupted when a hostile comes into view. After 800 unbroken turns you tire and absorb less; rest
-resets this. Qi is richer deeper in the world, inside a sect's territory (twice) and where your scripture's element is strong. **Spirit
+resets this. Qi is richer deeper in the world, in the inner half of a sect's territory (twice) and where your scripture's element is strong. **Spirit
 stones** double absorption and refine 30% more of it for 120 turns of cultivation, so that they are worth using in every realm. Experience points and cultivation are separate things: neither changes the other.
 
 ## Breakthroughs and realms
@@ -48,8 +48,8 @@ scaled: falls, fire and hunger are not. **Monsters** count as the realm of their
 
 ## Scriptures
 
-48 original scriptures in four grades (Mortal, Earth, Sky, Heaven; higher grades are strictly better), each with an element (which
-slightly raises an attribute from Golden Core onward) and a specialisation. 28 belong to the seven sects (four each, one of every grade), sixteen are independent, and four are legacies of the [Ancient Inheritances](ANCIENT_INHERITANCES.md). You start with one and learn more from
+84 original scriptures in four grades (Mortal, Earth, Sky, Heaven; higher grades are strictly better), each with an element (which
+slightly raises an attribute from Golden Core onward) and a specialisation. 56 belong to the sects (four each, one of every grade), 24 are independent, and four are legacies of the [Ancient Inheritances](ANCIENT_INHERITANCES.md). You start with one and learn more from
 **manuals**: real items you study (a turn-consuming action that stops when you are hurt or a hostile appears, and keeps your progress),
 then take up. Each scripture keeps its own five-stage mastery, earned only by practice. Sects teach their own through their elders; the
 Still Water Hermitage teaches its Sky and Heaven scriptures too, without any higher rank. Details, grades and rules are in the

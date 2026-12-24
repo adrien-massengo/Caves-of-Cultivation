@@ -250,6 +250,230 @@
     <tag Name="QebScriptureGrade" Value="3" />
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
+  <object Name="QEB_Cv_Scr_thunder_drum_0" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: First Stroke Breathing Verse" Tile="QEB/Cultivation/scr_thunder_drum_0.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="25" />
+    <part Name="Description" Short="An introductory scripture of Thunder Drum Terrace, passed to outer disciples. Its method favours the keen edge and draws on lightning. Mortal-grade, lightning, keen edge. While it is your scripture: +1 points of major breakthrough success; a failed breakthrough costs 10% less Progress, rest time and injury. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="thunder_drum_0" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="0" />
+    <tag Name="QebScriptureRarity" Value="common" />
+  </object>
+  <object Name="QEB_Cv_Scr_thunder_drum_1" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Rolling Thunder Marrow Canon" Tile="QEB/Cultivation/scr_thunder_drum_1.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="An Earth-grade scripture of Thunder Drum Terrace, passed to inner disciples. Its method favours the keen edge and draws on lightning. Earth-grade, lightning, keen edge. While it is your scripture: +2 points of major breakthrough success; a failed breakthrough costs 20% less Progress, rest time and injury; absorbs 5% more Qi on the surface (outside caves and ruins). Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="thunder_drum_1" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Cv_Scr_thunder_drum_2" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Nine Strokes Tribulation Scripture" Tile="QEB/Cultivation/scr_thunder_drum_2.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="A Sky-grade scripture of Thunder Drum Terrace, passed to core disciples. Its method favours the keen edge and draws on lightning. Sky-grade, lightning, keen edge. While it is your scripture: +3 points of major breakthrough success; a failed breakthrough costs 30% less Progress, rest time and injury; absorbs 9% more Qi on the surface (outside caves and ruins); refines Qi into Progress 4% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="thunder_drum_2" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_thunder_drum_3" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Heaven-Answering Drum Classic" Tile="QEB/Cultivation/scr_thunder_drum_3.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="A Heaven-grade scripture of Thunder Drum Terrace, passed to elders. Its method favours the keen edge and draws on lightning. Heaven-grade, lightning, keen edge. While it is your scripture: +5 points of major breakthrough success; a failed breakthrough costs 50% less Progress, rest time and injury; absorbs 14% more Qi on the surface (outside caves and ruins); refines Qi into Progress 8% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="thunder_drum_3" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_frostlamp_0" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Frostlamp Evening Breath Verse" Tile="QEB/Cultivation/scr_frostlamp_0.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="25" />
+    <part Name="Description" Short="An introductory scripture of Frostlamp Palace, passed to outer disciples. Its method favours the steady guard and draws on ice. Mortal-grade, ice, steady guard. While it is your scripture: +6% cold resistance; unbroken cultivation tires you 10% later. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="frostlamp_0" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="0" />
+    <tag Name="QebScriptureRarity" Value="common" />
+  </object>
+  <object Name="QEB_Cv_Scr_frostlamp_1" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Nine Winters Marrow Canon" Tile="QEB/Cultivation/scr_frostlamp_1.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="An Earth-grade scripture of Frostlamp Palace, passed to inner disciples. Its method favours the steady guard and draws on ice. Earth-grade, ice, steady guard. While it is your scripture: +12% cold resistance; unbroken cultivation tires you 25% later; holds 3% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="frostlamp_1" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Cv_Scr_frostlamp_2" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Lamp in the Snow Scripture" Tile="QEB/Cultivation/scr_frostlamp_2.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="A Sky-grade scripture of Frostlamp Palace, passed to core disciples. Its method favours the steady guard and draws on ice. Sky-grade, ice, steady guard. While it is your scripture: +18% cold resistance; unbroken cultivation tires you 40% later; holds 8% more spiritual energy; +1 armor value. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="frostlamp_2" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_frostlamp_3" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Unmelting Heaven Lamp Classic" Tile="QEB/Cultivation/scr_frostlamp_3.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="A Heaven-grade scripture of Frostlamp Palace, passed to elders. Its method favours the steady guard and draws on ice. Heaven-grade, ice, steady guard. While it is your scripture: +25% cold resistance; unbroken cultivation tires you 60% later; holds 16% more spiritual energy; +2 armor value; +2 points of major breakthrough success. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="frostlamp_3" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_white_crane_0" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: White Crane Homeward Verse" Tile="QEB/Cultivation/scr_white_crane_0.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="25" />
+    <part Name="Description" Short="An introductory scripture of White Crane Lantern Monastery, passed to outer disciples. Its method favours the patient refining and draws on light. Mortal-grade, light, patient refining. While it is your scripture: +1 mental armor; a failed breakthrough costs 5% less Progress, rest time and injury. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="white_crane_0" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="0" />
+    <tag Name="QebScriptureRarity" Value="common" />
+  </object>
+  <object Name="QEB_Cv_Scr_white_crane_1" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Lantern on the Last Road Canon" Tile="QEB/Cultivation/scr_white_crane_1.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="An Earth-grade scripture of White Crane Lantern Monastery, passed to inner disciples. Its method favours the patient refining and draws on light. Earth-grade, light, patient refining. While it is your scripture: +1 mental armor; mastery grows 8% faster; a failed breakthrough costs 15% less Progress, rest time and injury. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="white_crane_1" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Cv_Scr_white_crane_2" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Hundred Cranes Returning Scripture" Tile="QEB/Cultivation/scr_white_crane_2.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="A Sky-grade scripture of White Crane Lantern Monastery, passed to core disciples. Its method favours the patient refining and draws on light. Sky-grade, light, patient refining. While it is your scripture: +2 mental armor; mastery grows 15% faster; a failed breakthrough costs 25% less Progress, rest time and injury; refines Qi into Progress 4% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="white_crane_2" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_white_crane_3" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Dawn Without Shadow Classic" Tile="QEB/Cultivation/scr_white_crane_3.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="A Heaven-grade scripture of White Crane Lantern Monastery, passed to elders. Its method favours the patient refining and draws on light. Heaven-grade, light, patient refining. While it is your scripture: +3 mental armor; mastery grows 25% faster; a failed breakthrough costs 40% less Progress, rest time and injury; refines Qi into Progress 9% faster; +2 points of major breakthrough success. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="white_crane_3" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_paper_shadow_0" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Paper Shadow Curtain Verse" Tile="QEB/Cultivation/scr_paper_shadow_0.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="25" />
+    <part Name="Description" Short="An introductory scripture of Paper Shadow Troupe, passed to outer disciples. Its method favours the keen edge and draws on shadow. Mortal-grade, shadow, keen edge. While it is your scripture: +1 defensive value; +1 move speed. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="paper_shadow_0" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="0" />
+    <tag Name="QebScriptureRarity" Value="common" />
+  </object>
+  <object Name="QEB_Cv_Scr_paper_shadow_1" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Hundred Borrowed Faces Canon" Tile="QEB/Cultivation/scr_paper_shadow_1.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="An Earth-grade scripture of Paper Shadow Troupe, passed to inner disciples. Its method favours the keen edge and draws on shadow. Earth-grade, shadow, keen edge. While it is your scripture: +1 defensive value; +3 move speed; mastery grows 6% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="paper_shadow_1" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Cv_Scr_paper_shadow_2" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Lamp Behind the Screen Scripture" Tile="QEB/Cultivation/scr_paper_shadow_2.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="A Sky-grade scripture of Paper Shadow Troupe, passed to core disciples. Its method favours the keen edge and draws on shadow. Sky-grade, shadow, keen edge. While it is your scripture: +2 defensive value; +5 move speed; mastery grows 12% faster; refines Qi into Progress 4% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="paper_shadow_2" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_paper_shadow_3" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Heaven Is Also a Stage Classic" Tile="QEB/Cultivation/scr_paper_shadow_3.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="A Heaven-grade scripture of Paper Shadow Troupe, passed to elders. Its method favours the keen edge and draws on shadow. Heaven-grade, shadow, keen edge. While it is your scripture: +3 defensive value; +8 move speed; mastery grows 20% faster; refines Qi into Progress 8% faster; +2 mental armor. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="paper_shadow_3" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_starless_well_0" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Starless Well First Descent Verse" Tile="QEB/Cultivation/scr_starless_well_0.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="25" />
+    <part Name="Description" Short="An introductory scripture of Starless Well, passed to outer disciples. Its method favours the quick breath and draws on void. Mortal-grade, void, quick breath. While it is your scripture: absorbs 5% more Qi underground; holds 2% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="starless_well_0" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="0" />
+    <tag Name="QebScriptureRarity" Value="common" />
+  </object>
+  <object Name="QEB_Cv_Scr_starless_well_1" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Canon of What Was Set Down" Tile="QEB/Cultivation/scr_starless_well_1.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="An Earth-grade scripture of Starless Well, passed to inner disciples. Its method favours the quick breath and draws on void. Earth-grade, void, quick breath. While it is your scripture: absorbs 8% more Qi underground; holds 5% more spiritual energy; refines Qi into Progress 3% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="starless_well_1" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Cv_Scr_starless_well_2" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of the Eighth Forgetting" Tile="QEB/Cultivation/scr_starless_well_2.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="A Sky-grade scripture of Starless Well, passed to core disciples. Its method favours the quick breath and draws on void. Sky-grade, void, quick breath. While it is your scripture: absorbs 12% more Qi underground; holds 9% more spiritual energy; refines Qi into Progress 5% faster; +1 mental armor. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="starless_well_2" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_starless_well_3" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Bottomless Heaven Classic" Tile="QEB/Cultivation/scr_starless_well_3.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="A Heaven-grade scripture of Starless Well, passed to elders. Its method favours the quick breath and draws on void. Heaven-grade, void, quick breath. While it is your scripture: absorbs 20% more Qi underground; holds 18% more spiritual energy; refines Qi into Progress 9% faster; +2 mental armor; mastery grows 15% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="starless_well_3" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_broken_blade_0" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Half-Sword Breathing Rhyme" Tile="QEB/Cultivation/scr_broken_blade_0.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="25" />
+    <part Name="Description" Short="An introductory scripture of Broken Blade Manor, passed to outer disciples. Its method favours the keen edge and draws on metal. Mortal-grade, metal, keen edge. While it is your scripture: refines Qi into Progress 2% faster; +1 move speed. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="broken_blade_0" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="0" />
+    <tag Name="QebScriptureRarity" Value="common" />
+  </object>
+  <object Name="QEB_Cv_Scr_broken_blade_1" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Notched Edge Canon" Tile="QEB/Cultivation/scr_broken_blade_1.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="An Earth-grade scripture of Broken Blade Manor, passed to inner disciples. Its method favours the keen edge and draws on metal. Earth-grade, metal, keen edge. While it is your scripture: refines Qi into Progress 4% faster; +2 move speed; unbroken cultivation tires you 15% later. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="broken_blade_1" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Cv_Scr_broken_blade_2" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Deserters' Road Scripture" Tile="QEB/Cultivation/scr_broken_blade_2.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="A Sky-grade scripture of Broken Blade Manor, passed to core disciples. Its method favours the keen edge and draws on metal. Sky-grade, metal, keen edge. While it is your scripture: refines Qi into Progress 6% faster; +3 move speed; unbroken cultivation tires you 25% later; +1 armor value. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="broken_blade_2" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_broken_blade_3" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Reforged by No Hand Classic" Tile="QEB/Cultivation/scr_broken_blade_3.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="A Heaven-grade scripture of Broken Blade Manor, passed to elders. Its method favours the keen edge and draws on metal. Heaven-grade, metal, keen edge. While it is your scripture: refines Qi into Progress 10% faster; +5 move speed; unbroken cultivation tires you 40% later; +2 armor value; +1 defensive value. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="broken_blade_3" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_far_ford_0" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Ferryman's Counting Verse" Tile="QEB/Cultivation/scr_far_ford_0.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="25" />
+    <part Name="Description" Short="An introductory scripture of Far Ford Caravan, passed to outer disciples. Its method favours the even temper and draws on space. Mortal-grade, space, even temper. While it is your scripture: +2 move speed; absorbs 4% more Qi on the surface (outside caves and ruins). Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="far_ford_0" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="0" />
+    <tag Name="QebScriptureRarity" Value="common" />
+  </object>
+  <object Name="QEB_Cv_Scr_far_ford_1" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Short Road Canon" Tile="QEB/Cultivation/scr_far_ford_1.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="An Earth-grade scripture of Far Ford Caravan, passed to inner disciples. Its method favours the even temper and draws on space. Earth-grade, space, even temper. While it is your scripture: +4 move speed; absorbs 7% more Qi on the surface (outside caves and ruins); alchemy and refinement save 1 unit of the largest ingredient (bounded). Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="far_ford_1" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Cv_Scr_far_ford_2" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of the River That Is Not There" Tile="QEB/Cultivation/scr_far_ford_2.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="A Sky-grade scripture of Far Ford Caravan, passed to core disciples. Its method favours the even temper and draws on space. Sky-grade, space, even temper. While it is your scripture: +6 move speed; absorbs 10% more Qi on the surface (outside caves and ruins); alchemy and refinement save 1 unit of the largest ingredient (bounded); holds 5% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="far_ford_2" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_far_ford_3" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Ten Thousand Shores Classic" Tile="QEB/Cultivation/scr_far_ford_3.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="A Heaven-grade scripture of Far Ford Caravan, passed to elders. Its method favours the even temper and draws on space. Heaven-grade, space, even temper. While it is your scripture: +8 move speed; absorbs 16% more Qi on the surface (outside caves and ruins); alchemy and refinement save 1 unit of the largest ingredient (bounded); holds 12% more spiritual energy; +2 defensive value. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="far_ford_3" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
   <object Name="QEB_Cv_Scr_roadside" Inherits="QEB_Cv_Base">
     <part Name="Render" DisplayName="scripture: Roadside Breathing Rhyme" Tile="QEB/Cultivation/scr_roadside.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="25" />
@@ -375,6 +599,70 @@
     <part Name="Commerce" Value="3000" />
     <part Name="Description" Short="A classic of the open water: breath rises and falls with a tide that is not yours, and takes you with it. Heaven-grade, water, quick breath. While it is your scripture: absorbs 15% more Qi on the surface (outside caves and ruins); holds 22% more spiritual energy; unbroken cultivation tires you 45% later; +4 points of major breakthrough success; +6 move speed. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
     <part Name="QebScripture" ScriptureId="boundless_sea" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_waiting_storm" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Canon of the Waiting Storm" Tile="QEB/Cultivation/scr_waiting_storm.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="A canon that is mostly silence. Between two of its lines the reader is told to wait until the air tastes of iron, and only then to turn the page. Sky-grade, lightning, patient refining. While it is your scripture: +3 points of major breakthrough success; unbroken cultivation tires you 30% later; absorbs 8% more Qi on the surface (outside caves and ruins). Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="waiting_storm" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_first_sky" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of the Sky Before Thunder" Tile="QEB/Cultivation/scr_first_sky.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="It describes a sky that has not yet made a sound. Those who read it to the end say that they were heard first. Heaven-grade, lightning, quick breath. While it is your scripture: absorbs 20% more Qi on the surface (outside caves and ruins); refines Qi into Progress 8% faster; +5 points of major breakthrough success; +5 move speed. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="first_sky" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_patient_ice" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Canon of the Patient Ice" Tile="QEB/Cultivation/scr_patient_ice.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="Ice breaks stone by waiting in its cracks. The canon applies this to the reader, and gently. Sky-grade, ice, patient refining. While it is your scripture: +15% cold resistance; refines Qi into Progress 5% faster; +3 points of major breakthrough success. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="patient_ice" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_one_lamp_one_lake" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of One Lamp and One Lake" Tile="QEB/Cultivation/scr_one_lamp_one_lake.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="A lamp, a lake, and somebody who sits between them until there is no difference any more. The writing never says how long that takes. Heaven-grade, ice, steady guard. While it is your scripture: +25% cold resistance; unbroken cultivation tires you 50% later; holds 20% more spiritual energy; +5 points of major breakthrough success. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="one_lamp_one_lake" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_borrowed_gait" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Canon of the Borrowed Gait" Tile="QEB/Cultivation/scr_borrowed_gait.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="Walk for a month as somebody else walks. Then the meridians, too, forget who they belonged to. Sky-grade, shadow, keen edge. While it is your scripture: +2 defensive value; +5 move speed; mastery grows 12% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="borrowed_gait" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_unlit_stage" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of the Unlit Stage" Tile="QEB/Cultivation/scr_unlit_stage.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="What a player does before the lamp is lit, when there is nobody to pretend for. Very few can read it without looking away. Heaven-grade, shadow, patient refining. While it is your scripture: +3 defensive value; refines Qi into Progress 10% faster; mastery grows 25% faster; +6 move speed. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="unlit_stage" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_uncounted_steps" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Canon of the Uncounted Steps" Tile="QEB/Cultivation/scr_uncounted_steps.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="A stair that goes down. The canon asks the reader not to count, and says on every page that it has noticed. Sky-grade, void, steady guard. While it is your scripture: absorbs 10% more Qi underground; +2 mental armor; unbroken cultivation tires you 25% later. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="uncounted_steps" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_well_without_wall" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of the Well Without Walls" Tile="QEB/Cultivation/scr_well_without_wall.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="Take away the water, then the stones, then the hole. What is still there is the subject of this scripture. Heaven-grade, void, quick breath. While it is your scripture: absorbs 22% more Qi underground; refines Qi into Progress 9% faster; holds 15% more spiritual energy; +3 mental armor. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="well_without_wall" Quality="1" />
     <tag Name="QebScriptureGrade" Value="3" />
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>

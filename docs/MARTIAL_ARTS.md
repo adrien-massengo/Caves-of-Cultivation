@@ -6,7 +6,7 @@ The system belongs to Human Cultivators and has its own option, **Spiritual Mart
 
 ## What a technique is
 
-There are **96 techniques**: 56 taught by the seven sects (eight each) and 40 independent. Four of the independent ones are legacies found only with the keepers of the [Ancient Inheritances](ANCIENT_INHERITANCES.md) (0.9.6). Four of the independent ones are the orbit methods of 0.9.5, which work differently and have their own section below. Every other technique has:
+There are **160 techniques**: 112 taught by the sects (eight each) and 48 independent. Four of the independent ones are legacies found only with the keepers of the [Ancient Inheritances](ANCIENT_INHERITANCES.md) (0.9.6). Four of the independent ones are the orbit methods of 0.9.5, which work differently and have their own section below. Every other technique has:
 
 - a **category**: Offensive, Defensive, Evasive or Movement;
 - a **grade**: Mortal, Earth, Sky or Heaven (a higher grade is stronger and costs more, and asks for a realm: Earth needs Qi Gathering, Sky needs Foundation Establishment, Heaven needs Golden Core);
@@ -52,8 +52,8 @@ A body has one place for things that float around it (*Floating Nearby*): a flyi
 A technique reaches you as a **manual**: an item distinct from a scripture, an alchemy formula or a jade slip. A manual is not used up.
 
 - You begin knowing **one** technique: an Outer Disciple knows their house's first Mortal technique; the other origins choose one of four independent Mortal techniques.
-- The seven **sects** teach their own techniques through the house library when you meet their conditions (rank, merit, realm, assignments, standing, gifts, discoveries).
-- **Merchants**, **exploration** and the **four hidden realms** can supply independent manuals; the rarest are with legendary sellers and guardians.
+- The **sects** teach their own techniques through the house library when you meet their conditions (rank, merit, realm, assignments, standing, gifts, discoveries).
+- **Merchants**, **exploration** and the **hidden realms** can supply independent manuals; the rarest are with legendary sellers and guardians.
 
 ## Studying and mastery
 

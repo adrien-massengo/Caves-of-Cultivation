@@ -1,6 +1,6 @@
 # Compatibility
 
-As of 1.0.0. What was said for earlier versions is in [VERSION_NOTES.md](VERSION_NOTES.md#compatibility-by-version).
+As of 1.1.0. What was said for earlier versions is in [VERSION_NOTES.md](VERSION_NOTES.md#compatibility-by-version).
 
 ## Game versions and systems
 

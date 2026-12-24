@@ -31,7 +31,7 @@ A cultivator is measured by the higher of spirit and body. A Monster is let in b
 
 - A gate names what it asks before you step through. A refusal costs nothing.
 - The golden gate beside the place where you arrive **always leads back**, whatever your realm, also with the option turned off. The realm does not close, collapse or run on a timer.
-- No gate can be destroyed, pushed or swallowed. Newly built gates of the four hidden realms of the sects are now as safe.
+- No gate can be destroyed, pushed or swallowed. Newly built gates of the hidden realms of the sects are as safe.
 - The Empty Seat asks for the seals of three different keepers. You show them; they are not used up.
 
 ## Inside
@@ -58,4 +58,4 @@ The teachings are as strong as others of their grade; what is rare is the teachi
 
 ## Older saves
 
-Gates appear only in places you have never visited; nothing you know is changed. The four hidden realms of the sects stay as they were.
+Gates appear only in places you have never visited; nothing you know is changed. The hidden realms of the sects stay as they were.

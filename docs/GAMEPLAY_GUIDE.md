@@ -201,7 +201,7 @@ The world map has new art, and the regions and landmarks you Look at carry Xuanh
 Since 0.8.1 a patrol disciple or elder of the house that owns the land can be met on the surface (rarely, only inside its territory); a patrol elder gives assignments like the one at the compound.
 
 
-Seven houses keep walled compounds on the overland map; see the [sect guide](SECTS.md). Walk into one, talk to the warden (*status*, *apply*), and nothing is forced: you may join, refuse, or stay independent forever.
+Fourteen houses keep walled compounds on the overland map; see the [sect guide](SECTS.md). Walk into one, talk to the warden (*status*, *apply*), and nothing is forced: you may join, refuse, or stay independent forever.
 
 ### Cultivation Economy (0.7.0; professions 0.7.1)
 

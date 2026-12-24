@@ -234,6 +234,48 @@
       <extrainfo>You entered Still Water Hermitage as an outer disciple and already gather Qi by its introductory scripture. Your membership is real: rank, merit and services are the sect's own.</extrainfo>
       <extrainfo>Starts Early Qi Gathering as a real outer disciple of the sect, with its introductory scripture and token.</extrainfo>
     </subtype>
+    <subtype Name="qeb.c.outer.thunder_drum" DisplayName="Outer Disciple of Thunder Drum Terrace" BodyObject="QEB_Cv_Body" Species="human" Tile="QEB/Cultivation/cv_outer_thunder_drum.png" DetailColor="W" Gear="qeb.pop.cv.outer">
+      <stat Name="Strength" Bonus="2" />
+      <stat Name="Intelligence" Bonus="1" />
+      <extrainfo>You entered Thunder Drum Terrace as an outer disciple and already gather Qi by its introductory scripture. Your membership is real: rank, merit and services are the sect's own.</extrainfo>
+      <extrainfo>Starts Early Qi Gathering as a real outer disciple of the sect, with its introductory scripture and token.</extrainfo>
+    </subtype>
+    <subtype Name="qeb.c.outer.frostlamp" DisplayName="Outer Disciple of Frostlamp Palace" BodyObject="QEB_Cv_Body" Species="human" Tile="QEB/Cultivation/cv_outer_frostlamp.png" DetailColor="C" Gear="qeb.pop.cv.outer">
+      <stat Name="Toughness" Bonus="2" />
+      <stat Name="Intelligence" Bonus="1" />
+      <extrainfo>You entered Frostlamp Palace as an outer disciple and already gather Qi by its introductory scripture. Your membership is real: rank, merit and services are the sect's own.</extrainfo>
+      <extrainfo>Starts Early Qi Gathering as a real outer disciple of the sect, with its introductory scripture and token.</extrainfo>
+    </subtype>
+    <subtype Name="qeb.c.outer.white_crane" DisplayName="Outer Disciple of White Crane Lantern Monastery" BodyObject="QEB_Cv_Body" Species="human" Tile="QEB/Cultivation/cv_outer_white_crane.png" DetailColor="Y" Gear="qeb.pop.cv.outer">
+      <stat Name="Ego" Bonus="2" />
+      <stat Name="Intelligence" Bonus="1" />
+      <extrainfo>You entered White Crane Lantern Monastery as an outer disciple and already gather Qi by its introductory scripture. Your membership is real: rank, merit and services are the sect's own.</extrainfo>
+      <extrainfo>Starts Early Qi Gathering as a real outer disciple of the sect, with its introductory scripture and token.</extrainfo>
+    </subtype>
+    <subtype Name="qeb.c.outer.paper_shadow" DisplayName="Outer Disciple of Paper Shadow Troupe" BodyObject="QEB_Cv_Body" Species="human" Tile="QEB/Cultivation/cv_outer_paper_shadow.png" DetailColor="M" Gear="qeb.pop.cv.outer">
+      <stat Name="Agility" Bonus="2" />
+      <stat Name="Intelligence" Bonus="1" />
+      <extrainfo>You entered Paper Shadow Troupe as an outer disciple and already gather Qi by its introductory scripture. Your membership is real: rank, merit and services are the sect's own.</extrainfo>
+      <extrainfo>Starts Early Qi Gathering as a real outer disciple of the sect, with its introductory scripture and token.</extrainfo>
+    </subtype>
+    <subtype Name="qeb.c.outer.starless_well" DisplayName="Outer Disciple of Starless Well" BodyObject="QEB_Cv_Body" Species="human" Tile="QEB/Cultivation/cv_outer_starless_well.png" DetailColor="B" Gear="qeb.pop.cv.outer">
+      <stat Name="Willpower" Bonus="2" />
+      <stat Name="Intelligence" Bonus="1" />
+      <extrainfo>You entered Starless Well as an outer disciple and already gather Qi by its introductory scripture. Your membership is real: rank, merit and services are the sect's own.</extrainfo>
+      <extrainfo>Starts Early Qi Gathering as a real outer disciple of the sect, with its introductory scripture and token.</extrainfo>
+    </subtype>
+    <subtype Name="qeb.c.outer.broken_blade" DisplayName="Outer Disciple of Broken Blade Manor" BodyObject="QEB_Cv_Body" Species="human" Tile="QEB/Cultivation/cv_outer_broken_blade.png" DetailColor="R" Gear="qeb.pop.cv.outer">
+      <stat Name="Agility" Bonus="2" />
+      <stat Name="Intelligence" Bonus="1" />
+      <extrainfo>You entered Broken Blade Manor as an outer disciple and already gather Qi by its introductory scripture. Your membership is real: rank, merit and services are the sect's own.</extrainfo>
+      <extrainfo>Starts Early Qi Gathering as a real outer disciple of the sect, with its introductory scripture and token.</extrainfo>
+    </subtype>
+    <subtype Name="qeb.c.outer.far_ford" DisplayName="Outer Disciple of Far Ford Caravan" BodyObject="QEB_Cv_Body" Species="human" Tile="QEB/Cultivation/cv_outer_far_ford.png" DetailColor="G" Gear="qeb.pop.cv.outer">
+      <stat Name="Intelligence" Bonus="2" />
+      <stat Name="Intelligence" Bonus="1" />
+      <extrainfo>You entered Far Ford Caravan as an outer disciple and already gather Qi by its introductory scripture. Your membership is real: rank, merit and services are the sect's own.</extrainfo>
+      <extrainfo>Starts Early Qi Gathering as a real outer disciple of the sect, with its introductory scripture and token.</extrainfo>
+    </subtype>
   </class>
   <!-- END v0.9.0 Human Cultivator -->
 </subtypes>

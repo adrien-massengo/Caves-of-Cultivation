@@ -8,7 +8,7 @@ absorbs Qi and breaks through seven realms.
 > **Unofficial fan mod.** Caves of Cultivation is not made, endorsed or supported by Freehold Games or the game's publisher, and it is
 > not a Freehold Games product. You need your own copy of **Caves of Qud**. No file of the game is included here.
 
-**Download:** [the latest release](../../releases/latest) (version 1.0.0). **Install:** [INSTALL.md](INSTALL.md).
+**Download:** [the latest release](../../releases/latest) (version 1.1.0). **Install:** [INSTALL.md](INSTALL.md).
 Back up your saves first. It is tested by programs and scripted runs of the real game on Windows; nobody has played it from beginning to end yet.
 
 ## What it is
@@ -18,7 +18,7 @@ You play one of two kinds of character, and both grow far beyond what the base g
 - **Monster.** Begin as one of 22 weak creatures (Slime, Goblin, Kobold, Skeleton, Snake, Lesser Water Elemental, Lesser Wind Elemental, Lesser Fire Elemental, Lesser Earth Elemental, Lesser Ice Elemental, Lesser Gravity Elemental, Angel, Devil, Taotie, Unlaid Shade, Knotjewel Brood, Lesser Void Elemental, Lesser Time Elemental, Lesser Space Elemental, Lesser Soul Elemental, Kirin Hatchling, Draconic Hatchling) and evolve, five times, through 958 forms along
   72 branches and Holy or Demonic ascensions. Every evolution is a permanent choice. Monsters never buy ordinary mutations; their body is
   their power. [Your first hour as a Monster](docs/FIRST_HOUR_MONSTER.md)
-- **Human Cultivator.** Begin as a human of one of nine origins, gather Qi (the power in all things), and break through **28 stages** in seven realms, from Early Mortal to Peak Mahayana. Each realm
+- **Human Cultivator.** Begin as a human of one of sixteen origins, gather Qi (the power in all things), and break through **28 stages** in seven realms, from Early Mortal to Peak Mahayana. Each realm
   multiplies your damage by 12 against lower realms; equals fight as the base game does. [Your first hour as a Human Cultivator](docs/FIRST_HOUR_HUMAN.md)
 
 A short tour with pictures: **[Showcase](docs/SHOWCASE.md)**.
@@ -29,11 +29,11 @@ A short tour with pictures: **[Showcase](docs/SHOWCASE.md)**.
 |---|---|
 | [Monster evolution](docs/GAMEPLAY_GUIDE.md) | branching forms with their own bodies, natural weapons, organs, techniques, Dao Domains and ultimates |
 | [Cultivation](docs/HUMAN_CULTIVATION.md) | seven realms, four spiritual talents, breakthroughs that can fail |
-| [Scriptures](docs/SCRIPTURES.md) | 48 original scriptures in four grades (Mortal, Earth, Sky, Heaven), 28 of them taught by the seven sects; learned from real manuals, mastered by practice |
-| [Martial arts](docs/MARTIAL_ARTS.md) | 96 original techniques (56 taught by the seven sects, 40 independent) in fifteen elements: strikes, guards, sidesteps, leaps |
+| [Scriptures](docs/SCRIPTURES.md) | 84 original scriptures in four grades (Mortal, Earth, Sky, Heaven), 56 of them taught by the sects; learned from real manuals, mastered by practice |
+| [Martial arts](docs/MARTIAL_ARTS.md) | 160 original techniques (112 taught by the sects, 48 independent) in fifteen elements: strikes, guards, sidesteps, leaps |
 | [Body cultivation](docs/BODY_CULTIVATION.md) | a second path beside or instead of the first, with methods, medicine and body arts |
 | [Spiritual arsenal](docs/SPIRITUAL_ARSENAL.md) | 81 spiritual artifacts and talismans that a cultivator binds to themselves and whose powers they can use |
-| [Sects](docs/SECTS.md) | seven sects with compounds, ranks, assignments, territories and four hidden realms |
+| [Sects](docs/SECTS.md) | fourteen sects with compounds, ranks, assignments, territories and eight hidden realms |
 | [Ancient inheritances](docs/ANCIENT_INHERITANCES.md) | eight hidden realms that no sect keeps, each with a legacy that exists nowhere else |
 | [A living world](docs/WORLD_SPAWNING.md) | wild Monsters with [techniques of their own](docs/CULTIVATION_COMBAT.md), human cultivators of every realm, [twelve factions](docs/FACTIONS.md) of wild creatures |
 | [Hunting](docs/SPIRITUAL_HUNTING.md) and [economy](docs/CULTIVATION_ECONOMY.md) | remains, herbs, pills, medicine, forging, refinement, trade |
@@ -78,7 +78,7 @@ Mods that change genotypes, mutations or the character sheet may conflict. Detai
 
 ## Roadmap
 
-1.0.0 is the last step of the road planned since 0.5.4; each step is in the [CHANGELOG](CHANGELOG.md) and the [ROADMAP](ROADMAP.md). Nothing further is promised.
+1.1.0 is the last step of the road planned since 0.5.4; each step is in the [CHANGELOG](CHANGELOG.md) and the [ROADMAP](ROADMAP.md). Nothing further is promised.
 
 ## Documentation and links
 

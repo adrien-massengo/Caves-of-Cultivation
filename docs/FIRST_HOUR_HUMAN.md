@@ -5,11 +5,11 @@ Everything else is in the [Human Cultivator guide](HUMAN_CULTIVATION.md).
 
 ## Before you start
 
-**New Game**, a game mode (*Roleplay* keeps checkpoints in settlements, *Classic* has one life), **New character**, **Human Cultivator**, then one of nine origins. Seven of them are the Outer Disciples of the seven sects:
+**New Game**, a game mode (*Roleplay* keeps checkpoints in settlements, *Classic* has one life), **New character**, **Human Cultivator**, then one of sixteen origins. Fourteen of them are the Outer Disciples of the sects:
 
 | Origin | For whom |
 |---|---|
-| **Outer Disciple** of a sect | the easiest start, and the Azure Cloud Sword Pavilion (sword arts) the plainest of the seven. You live in a sect's compound, where Qi is twice as rich, and have three spirit stones, a scripture and a technique |
+| **Outer Disciple** of a sect | the easiest start, and the Azure Cloud Sword Pavilion (sword arts) the plainest of them all. You live in a sect's compound, where Qi is twice as rich, and have three spirit stones, a scripture and a technique |
 | **Wandering Cultivator** | free. You choose your scripture and technique and may join a sect later |
 | **Mortal with Inheritance** | the longer road: you begin four stages lower than the others, at Early Mortal instead of Early Qi Gathering, with a good family scripture and two spirit stones |
 

@@ -129,7 +129,7 @@ namespace QudEvolutionBenchmark
             }
             return false;
         }
-        static bool Around(Zone map, int px, int py) { for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) if (!QebSects.PlainCell(map.GetCell(px + dx, py + dy))) return false; return true; }
+        internal static bool Around(Zone map, int px, int py) { for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) if (!QebSects.PlainCell(map.GetCell(px + dx, py + dy))) return false; return true; }
         /// <summary>As QebSects.ZoneFree, but the game gives every zone of the canyons and hills its own canyon builders (JoppaWorldBuilder): those shape the land and put nothing there. Asked to be without any builder,
         /// no canyon and no hill of a real world was ever free (seen in the game: five realms off their land).</summary>
         static bool Wild(string zoneId)
@@ -139,13 +139,15 @@ namespace QudEvolutionBenchmark
             foreach (ZoneBuilderBlueprint z in l) if (z == null || z.Class == null || !z.Class.StartsWith("Canyon", StringComparison.Ordinal)) return false;
             return true;
         }
-        static bool Free(int px, int py)
+        /// <summary>All nine zones of the parasang on the surface.</summary>
+        internal static bool OpenGround(int px, int py)
         {
             for (int zx = 0; zx < 3; zx++) for (int zy = 0; zy < 3; zy++) if (!Wild(QebSects.World + "." + px + "." + py + "." + zx + "." + zy + ".10")) return false;
-            return QebSects.ZoneFree(Below(px, py));
+            return true;
         }
+        static bool Free(int px, int py) { return OpenGround(px, py) && QebSects.ZoneFree(Below(px, py)); }
 
-        const int AfterTerrain = 6010;      // ZoneManager.AddZonePostBuilderAfterTerrain, which takes no parameters: at 5000 the jungle is planted after us, over the clearing and the gate (seen in the game)
+        internal const int AfterTerrain = 6010;      // ZoneManager.AddZonePostBuilderAfterTerrain, which takes no parameters: at 5000 the jungle is planted after us, over the clearing and the gate (seen in the game)
         static void Register(QebInhDef d, int px, int py)
         {
             var zm = The.ZoneManager; string a = Surface(px, py), b = Below(px, py);

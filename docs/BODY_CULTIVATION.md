@@ -33,7 +33,7 @@ never kills, and 200 turns of rest. A high Toughness, a better method and its ma
 
 ## Methods and body arts
 
-21 body methods in four grades (Mortal, Earth, Sky, Heaven), each with its own manual. Study a manual over real turns; an interruption
+32 body methods in four grades (Mortal, Earth, Sky, Heaven), each with its own manual. Study a manual over real turns; an interruption
 keeps your progress. One method is active; you may take up another you know. Mastery is kept, and the new method needs 60 turns of
 training, at half pace, to settle before your next breakthrough. Without a method you can still exercise, slowly and not far.
 
@@ -46,7 +46,7 @@ training, at half pace, to settle before your next breakthrough. Without a metho
 | Furnace body | resistances | **Furnace Skin**: resists heat, cold, electricity and acid for a while |
 
 Where to find them: the **Iron Mountain Body Temple** teaches four, one for each grade; each other sect keeps one in its library;
-merchants and ruins have independent ones; the four best are also hidden in the hidden realms.
+merchants and ruins have independent ones; the best are also hidden in the hidden realms of the sects.
 
 ## Medicine
 

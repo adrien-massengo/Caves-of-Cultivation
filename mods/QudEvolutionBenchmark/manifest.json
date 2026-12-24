@@ -1,8 +1,8 @@
 {
   "ID": "qeb.mod.evolutionbenchmark",
   "Title": "Caves of Cultivation",
-  "Description": "1.0.0 (Caves of Cultivation): a cultivation overhaul for Caves of Qud. Play a Monster that evolves five times through branching forms, or a Human Cultivator who gathers Qi and breaks through seven realms, in a world of sects, hidden realms, scriptures, spiritual martial arts, body cultivation, spiritual artifacts, alchemy and forging, wild Monsters and rival cultivators. This version adds no content: new guides, a readable message after an evolution, eleven new ability pictures and a clean start. Saves of 0.9.7 and older load unchanged. Needs game version 2.0.213.26 (Steam branch diaspora); the Diaspora DLC is optional. Unofficial fan work.",
-  "Version": "1.0.0",
+  "Description": "1.1.0 (Caves of Cultivation): a cultivation overhaul for Caves of Qud. Play a Monster that evolves five times through branching forms, or a Human Cultivator who gathers Qi and breaks through seven realms, in a world of sects, hidden realms, scriptures, spiritual martial arts, body cultivation, spiritual artifacts, alchemy and forging, wild Monsters and rival cultivators. This version adds seven sects with their compounds, scriptures, arts and body methods, and four hidden realms. Saves of 1.0.0 and older load unchanged; the new sects find a place in them. Needs game version 2.0.213.26 (Steam branch diaspora); the Diaspora DLC is optional. Unofficial fan work.",
+  "Version": "1.1.0",
   "Author": "Qud Evolution Benchmark contributors",
   "Tags": [
     "Genotype",

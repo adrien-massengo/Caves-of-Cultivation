@@ -343,6 +343,342 @@
     <inventoryobject Blueprint="Long Sword" />
     <inventoryobject Blueprint="Cloth Robe" />
   </object>
+  <object Name="QEB_CvNpc_thunder_drum_outer" Inherits="QEB_SectNpcBase_thunder_drum">
+    <part Name="Brain" Wanders="false" Factions="QebSect_thunder_drum-100" />
+    <part Name="Render" DisplayName="Thunder Drum Terrace outer disciple" Tile="QEB/Npc/thunder_drum_outer.png" ColorString="&amp;y" DetailColor="W" RenderString="@" />
+    <part Name="Description" Short="Thunder Drum Terrace outer disciple. A young disciple of the Thunder Drum Terrace in plain robes, who is still being taught how to stand. This one wears the colours of Thunder Drum Terrace." />
+    <part Name="ConversationScript" ConversationID="QebCv_thunder_drum_outer" />
+    <part Name="QebSectNpc" Sect="thunder_drum" Role="outer" />
+    <part Name="QebCvNpc" Profile="thunder_drum.outer" />
+    <stat Name="Level" Value="3" />
+    <stat Name="Hitpoints" Value="27" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_thunder_drum_core" Inherits="QEB_SectNpcBase_thunder_drum">
+    <part Name="Brain" Wanders="false" Factions="QebSect_thunder_drum-100" />
+    <part Name="Render" DisplayName="Thunder Drum Terrace core disciple" Tile="QEB/Npc/thunder_drum_core.png" ColorString="&amp;y" DetailColor="W" RenderString="@" />
+    <part Name="Description" Short="Thunder Drum Terrace core disciple. A senior disciple of the Thunder Drum Terrace, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Thunder Drum Terrace." />
+    <part Name="ConversationScript" ConversationID="QebCv_thunder_drum_core" />
+    <part Name="QebSectNpc" Sect="thunder_drum" Role="core" />
+    <part Name="QebCvNpc" Profile="thunder_drum.core" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="132" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_thunder_drum_specialist" Inherits="QEB_SectNpcBase_thunder_drum">
+    <part Name="Brain" Wanders="false" Factions="QebSect_thunder_drum-100" />
+    <part Name="Render" DisplayName="Thunder Drum Terrace storm drummer" Tile="QEB/Npc/thunder_drum_specialist.png" ColorString="&amp;y" DetailColor="W" RenderString="@" />
+    <part Name="Description" Short="Thunder Drum Terrace storm drummer. A drummer of the terrace with a small war drum at the hip, who goes where the weather is worst and comes home with singed sleeves. This one wears the colours of Thunder Drum Terrace." />
+    <part Name="ConversationScript" ConversationID="QebCv_thunder_drum_specialist" />
+    <part Name="QebSectNpc" Sect="thunder_drum" Role="specialist" />
+    <part Name="QebCvNpc" Profile="thunder_drum.specialist" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_thunder_drum_envoy" Inherits="QEB_SectNpcBase_thunder_drum">
+    <part Name="Brain" Wanders="true" Factions="QebSect_thunder_drum-100" />
+    <part Name="Render" DisplayName="Thunder Drum Terrace travelling envoy" Tile="QEB/Npc/thunder_drum_envoy.png" ColorString="&amp;y" DetailColor="W" RenderString="@" />
+    <part Name="Description" Short="Thunder Drum Terrace travelling envoy. A traveller carrying the seal of the Thunder Drum Terrace: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Thunder Drum Terrace." />
+    <part Name="ConversationScript" ConversationID="QebCv_thunder_drum_envoy" />
+    <part Name="QebSectNpc" Sect="thunder_drum" Role="envoy" />
+    <part Name="QebCvNpc" Profile="thunder_drum.envoy" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_frostlamp_outer" Inherits="QEB_SectNpcBase_frostlamp">
+    <part Name="Brain" Wanders="false" Factions="QebSect_frostlamp-100" />
+    <part Name="Render" DisplayName="Frostlamp Palace outer disciple" Tile="QEB/Npc/frostlamp_outer.png" ColorString="&amp;y" DetailColor="C" RenderString="@" />
+    <part Name="Description" Short="Frostlamp Palace outer disciple. A young disciple of the Frostlamp Palace in plain robes, who is still being taught how to stand. This one wears the colours of Frostlamp Palace." />
+    <part Name="ConversationScript" ConversationID="QebCv_frostlamp_outer" />
+    <part Name="QebSectNpc" Sect="frostlamp" Role="outer" />
+    <part Name="QebCvNpc" Profile="frostlamp.outer" />
+    <stat Name="Level" Value="3" />
+    <stat Name="Hitpoints" Value="27" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_frostlamp_core" Inherits="QEB_SectNpcBase_frostlamp">
+    <part Name="Brain" Wanders="false" Factions="QebSect_frostlamp-100" />
+    <part Name="Render" DisplayName="Frostlamp Palace core disciple" Tile="QEB/Npc/frostlamp_core.png" ColorString="&amp;y" DetailColor="C" RenderString="@" />
+    <part Name="Description" Short="Frostlamp Palace core disciple. A senior disciple of the Frostlamp Palace, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Frostlamp Palace." />
+    <part Name="ConversationScript" ConversationID="QebCv_frostlamp_core" />
+    <part Name="QebSectNpc" Sect="frostlamp" Role="core" />
+    <part Name="QebCvNpc" Profile="frostlamp.core" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="132" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_frostlamp_specialist" Inherits="QEB_SectNpcBase_frostlamp">
+    <part Name="Brain" Wanders="false" Factions="QebSect_frostlamp-100" />
+    <part Name="Render" DisplayName="Frostlamp Palace lamp keeper" Tile="QEB/Npc/frostlamp_specialist.png" ColorString="&amp;y" DetailColor="C" RenderString="@" />
+    <part Name="Description" Short="Frostlamp Palace lamp keeper. A keeper of the palace who carries a covered lamp through any weather and has never been seen to run. This one wears the colours of Frostlamp Palace." />
+    <part Name="ConversationScript" ConversationID="QebCv_frostlamp_specialist" />
+    <part Name="QebSectNpc" Sect="frostlamp" Role="specialist" />
+    <part Name="QebCvNpc" Profile="frostlamp.specialist" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_frostlamp_envoy" Inherits="QEB_SectNpcBase_frostlamp">
+    <part Name="Brain" Wanders="true" Factions="QebSect_frostlamp-100" />
+    <part Name="Render" DisplayName="Frostlamp Palace travelling envoy" Tile="QEB/Npc/frostlamp_envoy.png" ColorString="&amp;y" DetailColor="C" RenderString="@" />
+    <part Name="Description" Short="Frostlamp Palace travelling envoy. A traveller carrying the seal of the Frostlamp Palace: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Frostlamp Palace." />
+    <part Name="ConversationScript" ConversationID="QebCv_frostlamp_envoy" />
+    <part Name="QebSectNpc" Sect="frostlamp" Role="envoy" />
+    <part Name="QebCvNpc" Profile="frostlamp.envoy" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_white_crane_outer" Inherits="QEB_SectNpcBase_white_crane">
+    <part Name="Brain" Wanders="false" Factions="QebSect_white_crane-100" />
+    <part Name="Render" DisplayName="White Crane Monastery outer disciple" Tile="QEB/Npc/white_crane_outer.png" ColorString="&amp;y" DetailColor="Y" RenderString="@" />
+    <part Name="Description" Short="White Crane Monastery outer disciple. A young disciple of the White Crane Monastery in plain robes, who is still being taught how to stand. This one wears the colours of White Crane Lantern Monastery." />
+    <part Name="ConversationScript" ConversationID="QebCv_white_crane_outer" />
+    <part Name="QebSectNpc" Sect="white_crane" Role="outer" />
+    <part Name="QebCvNpc" Profile="white_crane.outer" />
+    <stat Name="Level" Value="3" />
+    <stat Name="Hitpoints" Value="27" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_white_crane_core" Inherits="QEB_SectNpcBase_white_crane">
+    <part Name="Brain" Wanders="false" Factions="QebSect_white_crane-100" />
+    <part Name="Render" DisplayName="White Crane Monastery core disciple" Tile="QEB/Npc/white_crane_core.png" ColorString="&amp;y" DetailColor="Y" RenderString="@" />
+    <part Name="Description" Short="White Crane Monastery core disciple. A senior disciple of the White Crane Monastery, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of White Crane Lantern Monastery." />
+    <part Name="ConversationScript" ConversationID="QebCv_white_crane_core" />
+    <part Name="QebSectNpc" Sect="white_crane" Role="core" />
+    <part Name="QebCvNpc" Profile="white_crane.core" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="132" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_white_crane_specialist" Inherits="QEB_SectNpcBase_white_crane">
+    <part Name="Brain" Wanders="false" Factions="QebSect_white_crane-100" />
+    <part Name="Render" DisplayName="White Crane Monastery lantern monk" Tile="QEB/Npc/white_crane_specialist.png" ColorString="&amp;y" DetailColor="Y" RenderString="@" />
+    <part Name="Description" Short="White Crane Monastery lantern monk. A monk with a paper lantern on a long pole, who walks in front of the dead and does not look round to see whether they follow. This one wears the colours of White Crane Lantern Monastery." />
+    <part Name="ConversationScript" ConversationID="QebCv_white_crane_specialist" />
+    <part Name="QebSectNpc" Sect="white_crane" Role="specialist" />
+    <part Name="QebCvNpc" Profile="white_crane.specialist" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_white_crane_envoy" Inherits="QEB_SectNpcBase_white_crane">
+    <part Name="Brain" Wanders="true" Factions="QebSect_white_crane-100" />
+    <part Name="Render" DisplayName="White Crane Monastery travelling envoy" Tile="QEB/Npc/white_crane_envoy.png" ColorString="&amp;y" DetailColor="Y" RenderString="@" />
+    <part Name="Description" Short="White Crane Monastery travelling envoy. A traveller carrying the seal of the White Crane Monastery: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of White Crane Lantern Monastery." />
+    <part Name="ConversationScript" ConversationID="QebCv_white_crane_envoy" />
+    <part Name="QebSectNpc" Sect="white_crane" Role="envoy" />
+    <part Name="QebCvNpc" Profile="white_crane.envoy" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_paper_shadow_outer" Inherits="QEB_SectNpcBase_paper_shadow">
+    <part Name="Brain" Wanders="false" Factions="QebSect_paper_shadow-100" />
+    <part Name="Render" DisplayName="Paper Shadow Troupe outer disciple" Tile="QEB/Npc/paper_shadow_outer.png" ColorString="&amp;y" DetailColor="M" RenderString="@" />
+    <part Name="Description" Short="Paper Shadow Troupe outer disciple. A young disciple of the Paper Shadow Troupe in plain robes, who is still being taught how to stand. This one wears the colours of Paper Shadow Troupe." />
+    <part Name="ConversationScript" ConversationID="QebCv_paper_shadow_outer" />
+    <part Name="QebSectNpc" Sect="paper_shadow" Role="outer" />
+    <part Name="QebCvNpc" Profile="paper_shadow.outer" />
+    <stat Name="Level" Value="3" />
+    <stat Name="Hitpoints" Value="27" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_paper_shadow_core" Inherits="QEB_SectNpcBase_paper_shadow">
+    <part Name="Brain" Wanders="false" Factions="QebSect_paper_shadow-100" />
+    <part Name="Render" DisplayName="Paper Shadow Troupe core disciple" Tile="QEB/Npc/paper_shadow_core.png" ColorString="&amp;y" DetailColor="M" RenderString="@" />
+    <part Name="Description" Short="Paper Shadow Troupe core disciple. A senior disciple of the Paper Shadow Troupe, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Paper Shadow Troupe." />
+    <part Name="ConversationScript" ConversationID="QebCv_paper_shadow_core" />
+    <part Name="QebSectNpc" Sect="paper_shadow" Role="core" />
+    <part Name="QebCvNpc" Profile="paper_shadow.core" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="132" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_paper_shadow_specialist" Inherits="QEB_SectNpcBase_paper_shadow">
+    <part Name="Brain" Wanders="false" Factions="QebSect_paper_shadow-100" />
+    <part Name="Render" DisplayName="Paper Shadow Troupe masked player" Tile="QEB/Npc/paper_shadow_specialist.png" ColorString="&amp;y" DetailColor="M" RenderString="@" />
+    <part Name="Description" Short="Paper Shadow Troupe masked player. A player of the troupe in a lacquered mask, who bows before a fight and is somewhere else when the bow is answered. This one wears the colours of Paper Shadow Troupe." />
+    <part Name="ConversationScript" ConversationID="QebCv_paper_shadow_specialist" />
+    <part Name="QebSectNpc" Sect="paper_shadow" Role="specialist" />
+    <part Name="QebCvNpc" Profile="paper_shadow.specialist" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_paper_shadow_envoy" Inherits="QEB_SectNpcBase_paper_shadow">
+    <part Name="Brain" Wanders="true" Factions="QebSect_paper_shadow-100" />
+    <part Name="Render" DisplayName="Paper Shadow Troupe travelling envoy" Tile="QEB/Npc/paper_shadow_envoy.png" ColorString="&amp;y" DetailColor="M" RenderString="@" />
+    <part Name="Description" Short="Paper Shadow Troupe travelling envoy. A traveller carrying the seal of the Paper Shadow Troupe: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Paper Shadow Troupe." />
+    <part Name="ConversationScript" ConversationID="QebCv_paper_shadow_envoy" />
+    <part Name="QebSectNpc" Sect="paper_shadow" Role="envoy" />
+    <part Name="QebCvNpc" Profile="paper_shadow.envoy" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_starless_well_outer" Inherits="QEB_SectNpcBase_starless_well">
+    <part Name="Brain" Wanders="false" Factions="QebSect_starless_well-100" />
+    <part Name="Render" DisplayName="Starless Well outer disciple" Tile="QEB/Npc/starless_well_outer.png" ColorString="&amp;y" DetailColor="B" RenderString="@" />
+    <part Name="Description" Short="Starless Well outer disciple. A young disciple of the Starless Well in plain robes, who is still being taught how to stand. This one wears the colours of Starless Well." />
+    <part Name="ConversationScript" ConversationID="QebCv_starless_well_outer" />
+    <part Name="QebSectNpc" Sect="starless_well" Role="outer" />
+    <part Name="QebCvNpc" Profile="starless_well.outer" />
+    <stat Name="Level" Value="3" />
+    <stat Name="Hitpoints" Value="27" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_starless_well_core" Inherits="QEB_SectNpcBase_starless_well">
+    <part Name="Brain" Wanders="false" Factions="QebSect_starless_well-100" />
+    <part Name="Render" DisplayName="Starless Well core disciple" Tile="QEB/Npc/starless_well_core.png" ColorString="&amp;y" DetailColor="B" RenderString="@" />
+    <part Name="Description" Short="Starless Well core disciple. A senior disciple of the Starless Well, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Starless Well." />
+    <part Name="ConversationScript" ConversationID="QebCv_starless_well_core" />
+    <part Name="QebSectNpc" Sect="starless_well" Role="core" />
+    <part Name="QebCvNpc" Profile="starless_well.core" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="132" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_starless_well_specialist" Inherits="QEB_SectNpcBase_starless_well">
+    <part Name="Brain" Wanders="false" Factions="QebSect_starless_well-100" />
+    <part Name="Render" DisplayName="Starless Well rememberer" Tile="QEB/Npc/starless_well_specialist.png" ColorString="&amp;y" DetailColor="B" RenderString="@" />
+    <part Name="Description" Short="Starless Well rememberer. One of the few of the Well who still keep a book of what the others gave up. Nobody has ever asked to read it. This one wears the colours of Starless Well." />
+    <part Name="ConversationScript" ConversationID="QebCv_starless_well_specialist" />
+    <part Name="QebSectNpc" Sect="starless_well" Role="specialist" />
+    <part Name="QebCvNpc" Profile="starless_well.specialist" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_starless_well_envoy" Inherits="QEB_SectNpcBase_starless_well">
+    <part Name="Brain" Wanders="true" Factions="QebSect_starless_well-100" />
+    <part Name="Render" DisplayName="Starless Well travelling envoy" Tile="QEB/Npc/starless_well_envoy.png" ColorString="&amp;y" DetailColor="B" RenderString="@" />
+    <part Name="Description" Short="Starless Well travelling envoy. A traveller carrying the seal of the Starless Well: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Starless Well." />
+    <part Name="ConversationScript" ConversationID="QebCv_starless_well_envoy" />
+    <part Name="QebSectNpc" Sect="starless_well" Role="envoy" />
+    <part Name="QebCvNpc" Profile="starless_well.envoy" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_broken_blade_outer" Inherits="QEB_SectNpcBase_broken_blade">
+    <part Name="Brain" Wanders="false" Factions="QebSect_broken_blade-100" />
+    <part Name="Render" DisplayName="Broken Blade Manor outer disciple" Tile="QEB/Npc/broken_blade_outer.png" ColorString="&amp;y" DetailColor="R" RenderString="@" />
+    <part Name="Description" Short="Broken Blade Manor outer disciple. A young disciple of the Broken Blade Manor in plain robes, who is still being taught how to stand. This one wears the colours of Broken Blade Manor." />
+    <part Name="ConversationScript" ConversationID="QebCv_broken_blade_outer" />
+    <part Name="QebSectNpc" Sect="broken_blade" Role="outer" />
+    <part Name="QebCvNpc" Profile="broken_blade.outer" />
+    <stat Name="Level" Value="3" />
+    <stat Name="Hitpoints" Value="27" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_broken_blade_core" Inherits="QEB_SectNpcBase_broken_blade">
+    <part Name="Brain" Wanders="false" Factions="QebSect_broken_blade-100" />
+    <part Name="Render" DisplayName="Broken Blade Manor core disciple" Tile="QEB/Npc/broken_blade_core.png" ColorString="&amp;y" DetailColor="R" RenderString="@" />
+    <part Name="Description" Short="Broken Blade Manor core disciple. A senior disciple of the Broken Blade Manor, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Broken Blade Manor." />
+    <part Name="ConversationScript" ConversationID="QebCv_broken_blade_core" />
+    <part Name="QebSectNpc" Sect="broken_blade" Role="core" />
+    <part Name="QebCvNpc" Profile="broken_blade.core" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="132" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_broken_blade_specialist" Inherits="QEB_SectNpcBase_broken_blade">
+    <part Name="Brain" Wanders="false" Factions="QebSect_broken_blade-100" />
+    <part Name="Render" DisplayName="Broken Blade Manor half-sword veteran" Tile="QEB/Npc/broken_blade_specialist.png" ColorString="&amp;y" DetailColor="R" RenderString="@" />
+    <part Name="Description" Short="Broken Blade Manor half-sword veteran. An old deserter who found the manor and stayed, with a blade that ends where others are only half done, and with no patience at all for officers. This one wears the colours of Broken Blade Manor." />
+    <part Name="ConversationScript" ConversationID="QebCv_broken_blade_specialist" />
+    <part Name="QebSectNpc" Sect="broken_blade" Role="specialist" />
+    <part Name="QebCvNpc" Profile="broken_blade.specialist" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_broken_blade_envoy" Inherits="QEB_SectNpcBase_broken_blade">
+    <part Name="Brain" Wanders="true" Factions="QebSect_broken_blade-100" />
+    <part Name="Render" DisplayName="Broken Blade Manor travelling envoy" Tile="QEB/Npc/broken_blade_envoy.png" ColorString="&amp;y" DetailColor="R" RenderString="@" />
+    <part Name="Description" Short="Broken Blade Manor travelling envoy. A traveller carrying the seal of the Broken Blade Manor: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Broken Blade Manor." />
+    <part Name="ConversationScript" ConversationID="QebCv_broken_blade_envoy" />
+    <part Name="QebSectNpc" Sect="broken_blade" Role="envoy" />
+    <part Name="QebCvNpc" Profile="broken_blade.envoy" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_far_ford_outer" Inherits="QEB_SectNpcBase_far_ford">
+    <part Name="Brain" Wanders="false" Factions="QebSect_far_ford-100" />
+    <part Name="Render" DisplayName="Far Ford Caravan outer disciple" Tile="QEB/Npc/far_ford_outer.png" ColorString="&amp;y" DetailColor="G" RenderString="@" />
+    <part Name="Description" Short="Far Ford Caravan outer disciple. A young disciple of the Far Ford Caravan in plain robes, who is still being taught how to stand. This one wears the colours of Far Ford Caravan." />
+    <part Name="ConversationScript" ConversationID="QebCv_far_ford_outer" />
+    <part Name="QebSectNpc" Sect="far_ford" Role="outer" />
+    <part Name="QebCvNpc" Profile="far_ford.outer" />
+    <stat Name="Level" Value="3" />
+    <stat Name="Hitpoints" Value="27" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_far_ford_core" Inherits="QEB_SectNpcBase_far_ford">
+    <part Name="Brain" Wanders="false" Factions="QebSect_far_ford-100" />
+    <part Name="Render" DisplayName="Far Ford Caravan core disciple" Tile="QEB/Npc/far_ford_core.png" ColorString="&amp;y" DetailColor="G" RenderString="@" />
+    <part Name="Description" Short="Far Ford Caravan core disciple. A senior disciple of the Far Ford Caravan, who wears the colours of the house with an ease the younger ones are still working toward. This one wears the colours of Far Ford Caravan." />
+    <part Name="ConversationScript" ConversationID="QebCv_far_ford_core" />
+    <part Name="QebSectNpc" Sect="far_ford" Role="core" />
+    <part Name="QebCvNpc" Profile="far_ford.core" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="132" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_far_ford_specialist" Inherits="QEB_SectNpcBase_far_ford">
+    <part Name="Brain" Wanders="false" Factions="QebSect_far_ford-100" />
+    <part Name="Render" DisplayName="Far Ford Caravan ferry hand" Tile="QEB/Npc/far_ford_specialist.png" ColorString="&amp;y" DetailColor="G" RenderString="@" />
+    <part Name="Description" Short="Far Ford Caravan ferry hand. A hand of the caravan with a long pole over one shoulder, who knows the price of everything on both banks. This one wears the colours of Far Ford Caravan." />
+    <part Name="ConversationScript" ConversationID="QebCv_far_ford_specialist" />
+    <part Name="QebSectNpc" Sect="far_ford" Role="specialist" />
+    <part Name="QebCvNpc" Profile="far_ford.specialist" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Dagger" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
+  <object Name="QEB_CvNpc_far_ford_envoy" Inherits="QEB_SectNpcBase_far_ford">
+    <part Name="Brain" Wanders="true" Factions="QebSect_far_ford-100" />
+    <part Name="Render" DisplayName="Far Ford Caravan travelling envoy" Tile="QEB/Npc/far_ford_envoy.png" ColorString="&amp;y" DetailColor="G" RenderString="@" />
+    <part Name="Description" Short="Far Ford Caravan travelling envoy. A traveller carrying the seal of the Far Ford Caravan: it carries letters, it brings messages, and it makes certain the house is remembered on the road. This one wears the colours of Far Ford Caravan." />
+    <part Name="ConversationScript" ConversationID="QebCv_far_ford_envoy" />
+    <part Name="QebSectNpc" Sect="far_ford" Role="envoy" />
+    <part Name="QebCvNpc" Profile="far_ford.envoy" />
+    <stat Name="Level" Value="7" />
+    <stat Name="Hitpoints" Value="70" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Cloth Robe" />
+  </object>
   <object Name="QEB_CvNpc_wanderer" Inherits="QEB_CvNpcBase">
     <part Name="Brain" Hostile="false" Wanders="true" Factions="QebWanderers-100" />
     <part Name="Render" DisplayName="wandering cultivator" Tile="QEB/Npc/wanderer.png" ColorString="&amp;w" DetailColor="K" RenderString="@" />

@@ -65,11 +65,11 @@
     </node>
     <node ID="Donate">
       <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
-      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five PillHeal1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
-      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five JadeVeinGrass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
-      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five CinnabarPowder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
-      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five Antidote1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
-      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five QiGatheringMoss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
     </node>
   </conversation>
@@ -83,9 +83,9 @@
     </node>
     <node ID="Hall">
       <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
-      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive SlipTalisman (45 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
-      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive SlipSeals (60 merit, Core Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
-      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive TalismanWard (90 merit, Inner Disciple or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: jade slip: Talisman Craft (45 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: jade slip: Elemental Seals (60 merit, Core Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: jade ward talisman (90 merit, Inner Disciple or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
     </node>
   </conversation>
@@ -156,11 +156,11 @@
     </node>
     <node ID="Donate">
       <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
-      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five PillHeal1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
-      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five JadeVeinGrass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
-      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five CinnabarPowder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
-      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five Antidote1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
-      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five QiGatheringMoss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
     </node>
   </conversation>
@@ -175,11 +175,11 @@
     </node>
     <node ID="Hall">
       <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
-      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive SlipRestore (40 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
-      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive SlipMind (40 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
-      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive SlipRestore3 (90 merit, Elder or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
-      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive PillHeal2 (40 merit, Inner Disciple or above, limit 3).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
-      <choice ID="QebBuy4" Target="Hall" Ordinal="14" IfQebSect="hall:4"><text>Receive MendingLotus (20 merit, Outer Disciple or above, limit 4).</text><part Name="QebSectAct" Do="buy" Arg="4" /></choice>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: jade slip: Spring Medicine (40 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: jade slip: Clear Mind (40 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: jade slip: Soul Mending (90 merit, Elder or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive: mending-lotus pill (40 merit, Inner Disciple or above, limit 3).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
+      <choice ID="QebBuy4" Target="Hall" Ordinal="14" IfQebSect="hall:4"><text>Receive: mending lotus (20 merit, Outer Disciple or above, limit 4).</text><part Name="QebSectAct" Do="buy" Arg="4" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
     </node>
   </conversation>
@@ -251,11 +251,11 @@
     </node>
     <node ID="Donate">
       <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
-      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five PillHeal1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
-      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five JadeVeinGrass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
-      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five CinnabarPowder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
-      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five Antidote1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
-      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five QiGatheringMoss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
     </node>
   </conversation>
@@ -269,10 +269,10 @@
     </node>
     <node ID="Hall">
       <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
-      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive SlipBody (30 merit, Outer Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
-      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive SlipFortify (60 merit, Core Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
-      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive TalismanIron (90 merit, Inner Disciple or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
-      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive PillIron2 (70 merit, Core Disciple or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: jade slip: Body Tempering (30 merit, Outer Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: jade slip: Fortifying Pills (60 merit, Core Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: ironbark guardian talisman (90 merit, Inner Disciple or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive: tempered-bone pill (70 merit, Core Disciple or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
     </node>
   </conversation>
@@ -344,11 +344,11 @@
     </node>
     <node ID="Donate">
       <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
-      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five PillHeal1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
-      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five JadeVeinGrass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
-      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five CinnabarPowder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
-      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five Antidote1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
-      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five QiGatheringMoss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
     </node>
   </conversation>
@@ -362,9 +362,9 @@
     </node>
     <node ID="Hall">
       <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
-      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive SlipVessel (60 merit, Chosen Heir or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
-      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive PillMight2 (70 merit, Chosen Heir or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
-      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive BloodGinseng (20 merit, Blood Servant or above, limit 4).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: jade slip: Gourd and Vessel (60 merit, Chosen Heir or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: dragon-sinew pill (70 merit, Chosen Heir or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: blood ginseng (20 merit, Blood Servant or above, limit 4).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
     </node>
   </conversation>
@@ -440,11 +440,11 @@
     </node>
     <node ID="Donate">
       <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
-      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five PillHeal1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
-      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five JadeVeinGrass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
-      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five CinnabarPowder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
-      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five Antidote1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
-      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five QiGatheringMoss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
     </node>
   </conversation>
@@ -458,9 +458,9 @@
     </node>
     <node ID="Hall">
       <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
-      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive SlipWards (45 merit, Hall Acolyte or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
-      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive TalismanIron (90 merit, Hall Acolyte or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
-      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive GloomLingzhi (25 merit, Blood Servant or above, limit 4).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: jade slip: Four Wards (45 merit, Hall Acolyte or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: ironbark guardian talisman (90 merit, Hall Acolyte or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: gloom lingzhi (25 merit, Blood Servant or above, limit 4).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
     </node>
   </conversation>
@@ -531,11 +531,11 @@
     </node>
     <node ID="Donate">
       <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
-      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five PillHeal1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
-      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five JadeVeinGrass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
-      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five CinnabarPowder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
-      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five Antidote1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
-      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five QiGatheringMoss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
     </node>
   </conversation>
@@ -549,11 +549,11 @@
     </node>
     <node ID="Hall">
       <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
-      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive SlipForge (50 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
-      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive SlipRefine2 (50 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
-      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive SlipRefine3 (80 merit, Senior Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
-      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive SlipAmulet (60 merit, Senior Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
-      <choice ID="QebBuy4" Target="Hall" Ordinal="14" IfQebSect="hall:4"><text>Receive SealEmber (140 merit, Senior Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="4" /></choice>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: jade slip: Spirit Forging (50 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: jade slip: Refinement, Second Layer (50 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: jade slip: Refinement, Third Layer (80 merit, Senior Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive: jade slip: Heaven-Gazing (60 merit, Senior Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
+      <choice ID="QebBuy4" Target="Hall" Ordinal="14" IfQebSect="hall:4"><text>Receive: ember-seal relic (140 merit, Senior Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="4" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
     </node>
   </conversation>
@@ -624,11 +624,11 @@
     </node>
     <node ID="Donate">
       <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
-      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five PillHeal1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
-      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five JadeVeinGrass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
-      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five CinnabarPowder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
-      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five Antidote1 (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
-      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five QiGatheringMoss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
     </node>
   </conversation>
@@ -643,8 +643,8 @@
     </node>
     <node ID="Hall">
       <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
-      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive AmuletHeaven (80 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
-      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive MendingLotus (20 merit, Guest Artisan or above, limit 3).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: heaven-gazing amulet (80 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: mending lotus (20 merit, Guest Artisan or above, limit 3).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
       <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
     </node>
   </conversation>
@@ -655,6 +655,670 @@
       <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
       <choice ID="QebLore" Target="Start" Ordinal="20" IfQebSect="member,rank>=2,clue:frozen_star_sanctum"><text>I have listened. Where is the way you do not speak of?</text><part Name="QebSectAct" Do="lore" Arg="frozen_star_sanctum" /></choice>
       <choice ID="QebLoreOffer" Target="Start" Ordinal="21" IfQebSect="notmember,clue:frozen_star_sanctum"><text>I am not of this house. I leave an offering and ask where the way you do not speak of lies.</text><part Name="QebSectAct" Do="lore" Arg="frozen_star_sanctum|offer" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_thunder_drum_warden" Inherits="">
+    <node ID="Start">
+      <text>Drums of every size stand on the open terrace, with no roof between them and the sky. A drummer counts under their breath and lifts a hand: wait for the stroke.</text>
+      <text IfQebSect="member" Priority="1">"Walk upright." the warden says, with the ease of someone who has already seen the token you carry.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>What is this place?</text></choice>
+      <choice ID="QebApply" Target="Join" Ordinal="20" IfQebSect="canapply"><text>I wish to join the Thunder Drum Terrace.</text><part Name="QebSectAct" Do="apply" /></choice>
+      <choice ID="QebTrial" Target="Welcome" Ordinal="21" IfQebSect="applicant"><text>I have brought the entrance trial goods.</text><part Name="QebSectAct" Do="initiate" /></choice>
+      <choice ID="QebWithdraw" Target="End" Ordinal="22" IfQebSect="applicant"><text>I withdraw my application.</text><part Name="QebSectAct" Do="withdraw" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebToken" Target="Start" Ordinal="31" IfQebSect="notoken"><text>I have lost my token.</text><part Name="QebSectAct" Do="token" /></choice>
+      <choice ID="QebRealm" Target="Realm" Ordinal="40" IfQebSect="member"><text>What lies behind the shrine door?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="50" IfQebSect="enabled"><text>Are there other houses in these lands?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebLeave" Target="Left" Ordinal="900" IfQebSect="member"><text>I wish to leave the house.</text><part Name="QebSectAct" Do="leave" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>Other houses hide from the tribulation or bargain with it. We invite it. Every rank here is one stroke more on the great drum, and nobody strikes it for you. "Heaven strikes everyone who climbs. We would rather choose the hour, stand in the open, and strike the drum first."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+    <node ID="Join">
+      <text>Stand where the wind can find you. First the entrance trial: bring two thunder vines, cut while they still hum, so we know a little noise does not send you home. (Your application is noted. Bring the goods to the warden to be admitted.)</text>
+      <choice ID="QebBack" Target="End"><text>I will return with them.</text></choice>
+    </node>
+    <node ID="Welcome">
+      <text>The warden counts the goods once, nods, and steps aside. "Walk upright. Welcome to Thunder Drum Terrace. Speak to the elder for assignments, to the steward for the hall."</text>
+      <choice ID="QebBack" Target="Start"><text>Thank you.</text></choice>
+    </node>
+    <node ID="Left">
+      <text>"The gate is behind you. It is not locked against your return, though you will find it is heavier."</text>
+      <choice ID="QebEnd" Target="End"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Realm">
+      <text>"A hall under the terrace, built around one drum that no founder ever dared to strike. It has been humming all the same, a little louder every century. Those of Inner Disciple and above may pass. The way back is always open: you will find the golden gate beside where you arrive."</text>
+      <choice ID="QebBack" Target="Start"><text>I understand.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_thunder_drum_disciple" Inherits="">
+    <node ID="Start">
+      <text>The disciple pauses in the middle of a task and gives you the short bow the house teaches. "Walk upright."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>Which house is yours?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Thunder Drum Terrace. Other houses hide from the tribulation or bargain with it. We invite it. Every rank here is one stroke more on the great drum, and nobody strikes it for you. To join, speak to the gate warden at the seat of the house."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_thunder_drum_elder" Inherits="">
+    <node ID="Start">
+      <text>The elder looks you over for a long moment, as one reads a page that is not yet written. "If you are not of this house, speak to the gate warden first."</text>
+      <text IfQebSect="member" Priority="1">"You carry the house's token. Speak: what does the house owe you, and what do you owe it?"</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebAssign" Target="Start" Ordinal="20" IfQebSect="member,noassign"><text>I ask for an assignment.</text><part Name="QebSectAct" Do="assign" /></choice>
+      <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
+      <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
+      <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
+      <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Donate">
+      <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_thunder_drum_steward" Inherits="">
+    <node ID="Start">
+      <text>The steward does not look up from the ledger. "Stores, treasures, healing. Say which."</text>
+      <choice ID="Trade" Ordinal="10"><text>Let's trade.</text><part Name="Trade" /></choice>
+      <choice ID="QebHall" Target="Hall" Ordinal="20" IfQebSect="member"><text>What can the hall give a member?</text></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="40" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Hall">
+      <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: thunder-ward pill (40 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: jade slip: Elemental Seals (50 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: tribulation ash (40 merit, Outer Disciple or above, limit 3).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive: thunder-seal relic (140 merit, Core Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_thunder_drum_master" Inherits="">
+    <node ID="Start">
+      <text>The master receives you without ceremony. "Heaven strikes everyone who climbs. We would rather choose the hour, stand in the open, and strike the drum first."</text>
+      <text IfQebSect="member" Priority="1">"You wear the token. Then you know what the house asks. Ask me what you will."</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_frostlamp_warden" Inherits="">
+    <node ID="Start">
+      <text>The halls are white and very quiet. Behind a paper screen one small lamp burns, and everybody walks past it a little slower.</text>
+      <text IfQebSect="member" Priority="1">"Walk upright." the warden says, with the ease of someone who has already seen the token you carry.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>What is this place?</text></choice>
+      <choice ID="QebApply" Target="Join" Ordinal="20" IfQebSect="canapply"><text>I wish to join the Frostlamp Palace.</text><part Name="QebSectAct" Do="apply" /></choice>
+      <choice ID="QebTrial" Target="Welcome" Ordinal="21" IfQebSect="applicant"><text>I have brought the entrance trial goods.</text><part Name="QebSectAct" Do="initiate" /></choice>
+      <choice ID="QebWithdraw" Target="End" Ordinal="22" IfQebSect="applicant"><text>I withdraw my application.</text><part Name="QebSectAct" Do="withdraw" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebToken" Target="Start" Ordinal="31" IfQebSect="notoken"><text>I have lost my token.</text><part Name="QebSectAct" Do="token" /></choice>
+      <choice ID="QebRealm" Target="Realm" Ordinal="40" IfQebSect="member"><text>What lies behind the shrine door?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="50" IfQebSect="enabled"><text>Are there other houses in these lands?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebLeave" Target="Left" Ordinal="900" IfQebSect="member"><text>I wish to leave the house.</text><part Name="QebSectAct" Do="leave" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>Our founder came up here in a winter that did not end, with one lamp. The lamp is still burning. Everything we teach is about how that was done. "The cold takes everything that hurries. Sit still, breathe slowly, and keep one lamp burning."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+    <node ID="Join">
+      <text>Come in and close the door behind you. First the entrance trial: bring two rime orchids, picked with bare hands, so we know you can be patient where it hurts. (Your application is noted. Bring the goods to the warden to be admitted.)</text>
+      <choice ID="QebBack" Target="End"><text>I will return with them.</text></choice>
+    </node>
+    <node ID="Welcome">
+      <text>The warden counts the goods once, nods, and steps aside. "Walk upright. Welcome to Frostlamp Palace. Speak to the elder for assignments, to the steward for the hall."</text>
+      <choice ID="QebBack" Target="Start"><text>Thank you.</text></choice>
+    </node>
+    <node ID="Left">
+      <text>"The gate is behind you. It is not locked against your return, though you will find it is heavier."</text>
+      <choice ID="QebEnd" Target="End"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Realm">
+      <text>"A lake under the palace that has been frozen since before there was a palace. One lamp burns below the ice, a long way down, and nobody has found out who fills it. Those of Inner Disciple and above may pass. The way back is always open: you will find the golden gate beside where you arrive."</text>
+      <choice ID="QebBack" Target="Start"><text>I understand.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_frostlamp_disciple" Inherits="">
+    <node ID="Start">
+      <text>The disciple pauses in the middle of a task and gives you the short bow the house teaches. "Walk upright."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>Which house is yours?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Frostlamp Palace. Our founder came up here in a winter that did not end, with one lamp. The lamp is still burning. Everything we teach is about how that was done. To join, speak to the gate warden at the seat of the house."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_frostlamp_elder" Inherits="">
+    <node ID="Start">
+      <text>The elder looks you over for a long moment, as one reads a page that is not yet written. "If you are not of this house, speak to the gate warden first."</text>
+      <text IfQebSect="member" Priority="1">"You carry the house's token. Speak: what does the house owe you, and what do you owe it?"</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebAssign" Target="Start" Ordinal="20" IfQebSect="member,noassign"><text>I ask for an assignment.</text><part Name="QebSectAct" Do="assign" /></choice>
+      <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
+      <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
+      <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
+      <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Donate">
+      <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_frostlamp_steward" Inherits="">
+    <node ID="Start">
+      <text>The steward does not look up from the ledger. "Stores, treasures, healing. Say which."</text>
+      <choice ID="Trade" Ordinal="10"><text>Let's trade.</text><part Name="Trade" /></choice>
+      <choice ID="QebHall" Target="Hall" Ordinal="20" IfQebSect="member"><text>What can the hall give a member?</text></choice>
+      <choice ID="QebHeal" Target="Start" Ordinal="30" IfQebSect="member"><text>I need healing.</text><part Name="QebSectAct" Do="heal" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="40" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Hall">
+      <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: rime-ward pill (40 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: jade slip: Four Wards (45 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: mending-lotus pill (70 merit, Core Disciple or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive: rime-seal relic (140 merit, Core Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_frostlamp_master" Inherits="">
+    <node ID="Start">
+      <text>The master receives you without ceremony. "The cold takes everything that hurries. Sit still, breathe slowly, and keep one lamp burning."</text>
+      <text IfQebSect="member" Priority="1">"You wear the token. Then you know what the house asks. Ask me what you will."</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_white_crane_warden" Inherits="">
+    <node ID="Start">
+      <text>White paper cranes hang from every beam and turn when nobody breathes. A monk trims a lantern, looks at you, and seems glad that you came on your own feet.</text>
+      <text IfQebSect="member" Priority="1">"Walk upright." the warden says, with the ease of someone who has already seen the token you carry.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>What is this place?</text></choice>
+      <choice ID="QebApply" Target="Join" Ordinal="20" IfQebSect="canapply"><text>I wish to join the White Crane Monastery.</text><part Name="QebSectAct" Do="apply" /></choice>
+      <choice ID="QebTrial" Target="Welcome" Ordinal="21" IfQebSect="applicant"><text>I have brought the entrance trial goods.</text><part Name="QebSectAct" Do="initiate" /></choice>
+      <choice ID="QebWithdraw" Target="End" Ordinal="22" IfQebSect="applicant"><text>I withdraw my application.</text><part Name="QebSectAct" Do="withdraw" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebToken" Target="Start" Ordinal="31" IfQebSect="notoken"><text>I have lost my token.</text><part Name="QebSectAct" Do="token" /></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="50" IfQebSect="enabled"><text>Are there other houses in these lands?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebLeave" Target="Left" Ordinal="900" IfQebSect="member"><text>I wish to leave the house.</text><part Name="QebSectAct" Do="leave" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>When somebody dies far from home, we go and fetch them, with a lantern in front. What will not go home we ask twice. After that we stop asking. "Every light goes out. What matters is that somebody walked beside it as far as the door."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+    <node ID="Join">
+      <text>The road is long and most who walk it with us are silent. First the entrance trial: bring one measure of white-crane salt from the dunes, where many wait who were never fetched. (Your application is noted. Bring the goods to the warden to be admitted.)</text>
+      <choice ID="QebBack" Target="End"><text>I will return with them.</text></choice>
+    </node>
+    <node ID="Welcome">
+      <text>The warden counts the goods once, nods, and steps aside. "Walk upright. Welcome to White Crane Lantern Monastery. Speak to the elder for assignments, to the steward for the hall."</text>
+      <choice ID="QebBack" Target="Start"><text>Thank you.</text></choice>
+    </node>
+    <node ID="Left">
+      <text>"The gate is behind you. It is not locked against your return, though you will find it is heavier."</text>
+      <choice ID="QebEnd" Target="End"><text>Live and drink.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_white_crane_disciple" Inherits="">
+    <node ID="Start">
+      <text>The disciple pauses in the middle of a task and gives you the short bow the house teaches. "Walk upright."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>Which house is yours?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"White Crane Lantern Monastery. When somebody dies far from home, we go and fetch them, with a lantern in front. What will not go home we ask twice. After that we stop asking. To join, speak to the gate warden at the seat of the house."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_white_crane_elder" Inherits="">
+    <node ID="Start">
+      <text>The elder looks you over for a long moment, as one reads a page that is not yet written. "If you are not of this house, speak to the gate warden first."</text>
+      <text IfQebSect="member" Priority="1">"You carry the house's token. Speak: what does the house owe you, and what do you owe it?"</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebAssign" Target="Start" Ordinal="20" IfQebSect="member,noassign"><text>I ask for an assignment.</text><part Name="QebSectAct" Do="assign" /></choice>
+      <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
+      <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
+      <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
+      <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Donate">
+      <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_white_crane_steward" Inherits="">
+    <node ID="Start">
+      <text>The steward does not look up from the ledger. "Stores, treasures, healing. Say which."</text>
+      <choice ID="Trade" Ordinal="10"><text>Let's trade.</text><part Name="Trade" /></choice>
+      <choice ID="QebHall" Target="Hall" Ordinal="20" IfQebSect="member"><text>What can the hall give a member?</text></choice>
+      <choice ID="QebHeal" Target="Start" Ordinal="30" IfQebSect="member"><text>I need healing.</text><part Name="QebSectAct" Do="heal" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="40" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Hall">
+      <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: lucid-heart pill (60 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: jade slip: Sanctify and Defile (50 merit, Inner Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: jade ward talisman (90 merit, Inner Disciple or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive: jade slip: Spring Medicine (60 merit, Core Disciple or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_white_crane_master" Inherits="">
+    <node ID="Start">
+      <text>The master receives you without ceremony. "Every light goes out. What matters is that somebody walked beside it as far as the door."</text>
+      <text IfQebSect="member" Priority="1">"You wear the token. Then you know what the house asks. Ask me what you will."</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_paper_shadow_warden" Inherits="">
+    <node ID="Start">
+      <text>A stage of black lacquer, a white screen, one lamp behind it. The shadow on the screen bows to you. There is nobody between the lamp and the screen.</text>
+      <text IfQebSect="member" Priority="1">"Take what you can hold." the warden says, with the ease of someone who has already seen the token you carry.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>What is this place?</text></choice>
+      <choice ID="QebApply" Target="Join" Ordinal="20" IfQebSect="canapply"><text>I wish to join the Paper Shadow Troupe.</text><part Name="QebSectAct" Do="apply" /></choice>
+      <choice ID="QebTrial" Target="Welcome" Ordinal="21" IfQebSect="applicant"><text>I have brought the entrance trial goods.</text><part Name="QebSectAct" Do="initiate" /></choice>
+      <choice ID="QebWithdraw" Target="End" Ordinal="22" IfQebSect="applicant"><text>I withdraw my application.</text><part Name="QebSectAct" Do="withdraw" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebToken" Target="Start" Ordinal="31" IfQebSect="notoken"><text>I have lost my token.</text><part Name="QebSectAct" Do="token" /></choice>
+      <choice ID="QebRealm" Target="Realm" Ordinal="40" IfQebSect="member"><text>What lies behind the shrine door?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="50" IfQebSect="enabled"><text>Are there other houses in these lands?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebLeave" Target="Left" Ordinal="900" IfQebSect="member"><text>I wish to leave the house.</text><part Name="QebSectAct" Do="leave" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>We play for lords and for villages. If the purse is right we also play a certain person for an evening, in a certain house, and leave before the real one comes home. "Nobody has a face of their own. We are the only ones honest enough to change it on a stage."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+    <node ID="Join">
+      <text>Everyone here once had another name. First the entrance trial: bring two moonvault caps, picked by night. If anybody sees you, begin again. (Your application is noted. Bring the goods to the warden to be admitted.)</text>
+      <choice ID="QebBack" Target="End"><text>I will return with them.</text></choice>
+    </node>
+    <node ID="Welcome">
+      <text>The warden counts the goods once, nods, and steps aside. "Take what you can hold. Welcome to Paper Shadow Troupe. Speak to the elder for assignments, to the steward for the hall."</text>
+      <choice ID="QebBack" Target="Start"><text>Thank you.</text></choice>
+    </node>
+    <node ID="Left">
+      <text>"The gate is behind you. It is not locked against your return, though you will find it is heavier."</text>
+      <choice ID="QebEnd" Target="End"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Realm">
+      <text>"A theatre with a thousand empty seats, all of them dusted every day. The play has been running for three hundred years. It cannot end before somebody claps. Those of Hall Acolyte and above may pass. The way back is always open: you will find the golden gate beside where you arrive."</text>
+      <choice ID="QebBack" Target="Start"><text>I understand.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_paper_shadow_disciple" Inherits="">
+    <node ID="Start">
+      <text>The disciple pauses in the middle of a task and gives you the short bow the house teaches. "Take what you can hold."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>Which house is yours?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Paper Shadow Troupe. We play for lords and for villages. If the purse is right we also play a certain person for an evening, in a certain house, and leave before the real one comes home. To join, speak to the gate warden at the seat of the house."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_paper_shadow_elder" Inherits="">
+    <node ID="Start">
+      <text>The elder looks you over for a long moment, as one reads a page that is not yet written. "If you are not of this house, speak to the gate warden first."</text>
+      <text IfQebSect="member" Priority="1">"You carry the house's token. Speak: what does the house owe you, and what do you owe it?"</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebAssign" Target="Start" Ordinal="20" IfQebSect="member,noassign"><text>I ask for an assignment.</text><part Name="QebSectAct" Do="assign" /></choice>
+      <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
+      <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
+      <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
+      <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Donate">
+      <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_paper_shadow_steward" Inherits="">
+    <node ID="Start">
+      <text>The steward does not look up from the ledger. "Stores, treasures, healing. Say which."</text>
+      <choice ID="Trade" Ordinal="10"><text>Let's trade.</text><part Name="Trade" /></choice>
+      <choice ID="QebHall" Target="Hall" Ordinal="20" IfQebSect="member"><text>What can the hall give a member?</text></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="40" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Hall">
+      <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: wind-step pill (35 merit, Hall Acolyte or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: jade slip: Clear Mind (50 merit, Hall Acolyte or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: jade slip: Talisman Craft (70 merit, Chosen Heir or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_paper_shadow_master" Inherits="">
+    <node ID="Start">
+      <text>The master receives you without ceremony. "Nobody has a face of their own. We are the only ones honest enough to change it on a stage."</text>
+      <text IfQebSect="member" Priority="1">"You wear the token. Then you know what the house asks. Ask me what you will."</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_starless_well_warden" Inherits="">
+    <node ID="Start">
+      <text>A ring of black stone in the sand, and steps that go down inside it. Someone at the edge is trying to recall a song, and stops trying, and looks relieved.</text>
+      <text IfQebSect="member" Priority="1">"Take what you can hold." the warden says, with the ease of someone who has already seen the token you carry.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>What is this place?</text></choice>
+      <choice ID="QebApply" Target="Join" Ordinal="20" IfQebSect="canapply"><text>I wish to join the Starless Well.</text><part Name="QebSectAct" Do="apply" /></choice>
+      <choice ID="QebTrial" Target="Welcome" Ordinal="21" IfQebSect="applicant"><text>I have brought the entrance trial goods.</text><part Name="QebSectAct" Do="initiate" /></choice>
+      <choice ID="QebWithdraw" Target="End" Ordinal="22" IfQebSect="applicant"><text>I withdraw my application.</text><part Name="QebSectAct" Do="withdraw" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebToken" Target="Start" Ordinal="31" IfQebSect="notoken"><text>I have lost my token.</text><part Name="QebSectAct" Do="token" /></choice>
+      <choice ID="QebRealm" Target="Realm" Ordinal="40" IfQebSect="member"><text>What lies behind the shrine door?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="50" IfQebSect="enabled"><text>Are there other houses in these lands?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebLeave" Target="Left" Ordinal="900" IfQebSect="member"><text>I wish to leave the house.</text><part Name="QebSectAct" Do="leave" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>For every step upward the Well takes one memory, and it lets you choose which. The masters of this house are very strong, and it is best not to ask them about their mothers. "You are too heavy to climb. Put something down. No, something that you will miss."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+    <node ID="Join">
+      <text>Look in. You will see no water and no star. First the entrance trial: bring three gloom lingzhi from where no light comes, so we know that the dark is not new to you. (Your application is noted. Bring the goods to the warden to be admitted.)</text>
+      <choice ID="QebBack" Target="End"><text>I will return with them.</text></choice>
+    </node>
+    <node ID="Welcome">
+      <text>The warden counts the goods once, nods, and steps aside. "Take what you can hold. Welcome to Starless Well. Speak to the elder for assignments, to the steward for the hall."</text>
+      <choice ID="QebBack" Target="Start"><text>Thank you.</text></choice>
+    </node>
+    <node ID="Left">
+      <text>"The gate is behind you. It is not locked against your return, though you will find it is heavier."</text>
+      <choice ID="QebEnd" Target="End"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Realm">
+      <text>"Everything that was ever given to the Well has to lie somewhere. It lies here, in good order, and some of it has begun to remember its owners. Those of Hall Acolyte and above may pass. The way back is always open: you will find the golden gate beside where you arrive."</text>
+      <choice ID="QebBack" Target="Start"><text>I understand.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_starless_well_disciple" Inherits="">
+    <node ID="Start">
+      <text>The disciple pauses in the middle of a task and gives you the short bow the house teaches. "Take what you can hold."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>Which house is yours?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Starless Well. For every step upward the Well takes one memory, and it lets you choose which. The masters of this house are very strong, and it is best not to ask them about their mothers. To join, speak to the gate warden at the seat of the house."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_starless_well_elder" Inherits="">
+    <node ID="Start">
+      <text>The elder looks you over for a long moment, as one reads a page that is not yet written. "If you are not of this house, speak to the gate warden first."</text>
+      <text IfQebSect="member" Priority="1">"You carry the house's token. Speak: what does the house owe you, and what do you owe it?"</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebAssign" Target="Start" Ordinal="20" IfQebSect="member,noassign"><text>I ask for an assignment.</text><part Name="QebSectAct" Do="assign" /></choice>
+      <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
+      <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
+      <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
+      <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Donate">
+      <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_starless_well_steward" Inherits="">
+    <node ID="Start">
+      <text>The steward does not look up from the ledger. "Stores, treasures, healing. Say which."</text>
+      <choice ID="Trade" Ordinal="10"><text>Let's trade.</text><part Name="Trade" /></choice>
+      <choice ID="QebHall" Target="Hall" Ordinal="20" IfQebSect="member"><text>What can the hall give a member?</text></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="40" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Hall">
+      <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: jade slip: Gourd and Vessel (60 merit, Chosen Heir or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: dragon-sinew pill (70 merit, Chosen Heir or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: jade slip: Clear Mind (50 merit, Hall Acolyte or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_starless_well_master" Inherits="">
+    <node ID="Start">
+      <text>The master receives you without ceremony. "You are too heavy to climb. Put something down. No, something that you will miss."</text>
+      <text IfQebSect="member" Priority="1">"You wear the token. Then you know what the house asks. Ask me what you will."</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_broken_blade_warden" Inherits="">
+    <node ID="Start">
+      <text>Nobody here owns a whole sword. The swords hang on the wall of the yard in halves, each with a name scratched beside it, and most of the names are crossed out and written again.</text>
+      <text IfQebSect="member" Priority="1">"Mind the work." the warden says, with the ease of someone who has already seen the token you carry.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>What is this place?</text></choice>
+      <choice ID="QebApply" Target="Join" Ordinal="20" IfQebSect="canapply"><text>I wish to join the Broken Blade Manor.</text><part Name="QebSectAct" Do="apply" /></choice>
+      <choice ID="QebTrial" Target="Welcome" Ordinal="21" IfQebSect="applicant"><text>I have brought the entrance trial goods.</text><part Name="QebSectAct" Do="initiate" /></choice>
+      <choice ID="QebWithdraw" Target="End" Ordinal="22" IfQebSect="applicant"><text>I withdraw my application.</text><part Name="QebSectAct" Do="withdraw" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebToken" Target="Start" Ordinal="31" IfQebSect="notoken"><text>I have lost my token.</text><part Name="QebSectAct" Do="token" /></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="50" IfQebSect="enabled"><text>Are there other houses in these lands?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebLeave" Target="Left" Ordinal="900" IfQebSect="member"><text>I wish to leave the house.</text><part Name="QebSectAct" Do="leave" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>Smiths' children, deserters, squires who ran. We were each given a sword once, along with somebody to die for. We broke the sword instead. "A whole sword belongs to a lord, a lineage or a grave. Half a sword belongs to whoever is still holding it."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+    <node ID="Join">
+      <text>You need no name and no story, and we will not ask for either. First the entrance trial: two shards of spirit jade, the uglier the better. Whoever throws them away has come to the wrong gate. (Your application is noted. Bring the goods to the warden to be admitted.)</text>
+      <choice ID="QebBack" Target="End"><text>I will return with them.</text></choice>
+    </node>
+    <node ID="Welcome">
+      <text>The warden counts the goods once, nods, and steps aside. "Mind the work. Welcome to Broken Blade Manor. Speak to the elder for assignments, to the steward for the hall."</text>
+      <choice ID="QebBack" Target="Start"><text>Thank you.</text></choice>
+    </node>
+    <node ID="Left">
+      <text>"The gate is behind you. It is not locked against your return, though you will find it is heavier."</text>
+      <choice ID="QebEnd" Target="End"><text>Live and drink.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_broken_blade_disciple" Inherits="">
+    <node ID="Start">
+      <text>The disciple pauses in the middle of a task and gives you the short bow the house teaches. "Mind the work."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>Which house is yours?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Broken Blade Manor. Smiths' children, deserters, squires who ran. We were each given a sword once, along with somebody to die for. We broke the sword instead. To join, speak to the gate warden at the seat of the house."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_broken_blade_elder" Inherits="">
+    <node ID="Start">
+      <text>The elder looks you over for a long moment, as one reads a page that is not yet written. "If you are not of this house, speak to the gate warden first."</text>
+      <text IfQebSect="member" Priority="1">"You carry the house's token. Speak: what does the house owe you, and what do you owe it?"</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebAssign" Target="Start" Ordinal="20" IfQebSect="member,noassign"><text>I ask for an assignment.</text><part Name="QebSectAct" Do="assign" /></choice>
+      <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
+      <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
+      <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
+      <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Donate">
+      <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_broken_blade_steward" Inherits="">
+    <node ID="Start">
+      <text>The steward does not look up from the ledger. "Stores, treasures, healing. Say which."</text>
+      <choice ID="Trade" Ordinal="10"><text>Let's trade.</text><part Name="Trade" /></choice>
+      <choice ID="QebHall" Target="Hall" Ordinal="20" IfQebSect="member"><text>What can the hall give a member?</text></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="40" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Hall">
+      <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: dragon-sinew pill (60 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: jade slip: Spirit Forging (50 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: jade slip: Body Tempering (40 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive: ironbark guardian talisman (90 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_broken_blade_master" Inherits="">
+    <node ID="Start">
+      <text>The master receives you without ceremony. "A whole sword belongs to a lord, a lineage or a grave. Half a sword belongs to whoever is still holding it."</text>
+      <text IfQebSect="member" Priority="1">"You wear the token. Then you know what the house asks. Ask me what you will."</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_far_ford_warden" Inherits="">
+    <node ID="Start">
+      <text>Carts in a ring, a cooking fire, and in the middle, on dry ground, a landing stage with a ferry tied to it. The ferry rocks a little.</text>
+      <text IfQebSect="member" Priority="1">"Mind the work." the warden says, with the ease of someone who has already seen the token you carry.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>What is this place?</text></choice>
+      <choice ID="QebApply" Target="Join" Ordinal="20" IfQebSect="canapply"><text>I wish to join the Far Ford Caravan.</text><part Name="QebSectAct" Do="apply" /></choice>
+      <choice ID="QebTrial" Target="Welcome" Ordinal="21" IfQebSect="applicant"><text>I have brought the entrance trial goods.</text><part Name="QebSectAct" Do="initiate" /></choice>
+      <choice ID="QebWithdraw" Target="End" Ordinal="22" IfQebSect="applicant"><text>I withdraw my application.</text><part Name="QebSectAct" Do="withdraw" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebToken" Target="Start" Ordinal="31" IfQebSect="notoken"><text>I have lost my token.</text><part Name="QebSectAct" Do="token" /></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="50" IfQebSect="enabled"><text>Are there other houses in these lands?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebLeave" Target="Left" Ordinal="900" IfQebSect="member"><text>I wish to leave the house.</text><part Name="QebSectAct" Do="leave" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>We buy here and sell there, and the road between is our own business. People say we have no home. We say that it is a short walk from anywhere. "Far is a habit of the feet. Bring something worth carrying, and we will show you how near things are."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+    <node ID="Join">
+      <text>Climb up, there is always room for one who works. First the entrance trial: bring two ember blooms out of the desert, unspoiled, so we know that goods are safe with you. (Your application is noted. Bring the goods to the warden to be admitted.)</text>
+      <choice ID="QebBack" Target="End"><text>I will return with them.</text></choice>
+    </node>
+    <node ID="Welcome">
+      <text>The warden counts the goods once, nods, and steps aside. "Mind the work. Welcome to Far Ford Caravan. Speak to the elder for assignments, to the steward for the hall."</text>
+      <choice ID="QebBack" Target="Start"><text>Thank you.</text></choice>
+    </node>
+    <node ID="Left">
+      <text>"The gate is behind you. It is not locked against your return, though you will find it is heavier."</text>
+      <choice ID="QebEnd" Target="End"><text>Live and drink.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_far_ford_disciple" Inherits="">
+    <node ID="Start">
+      <text>The disciple pauses in the middle of a task and gives you the short bow the house teaches. "Mind the work."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="10"><text>Which house is yours?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Far Ford Caravan. We buy here and sell there, and the road between is our own business. People say we have no home. We say that it is a short walk from anywhere. To join, speak to the gate warden at the seat of the house."</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_far_ford_elder" Inherits="">
+    <node ID="Start">
+      <text>The elder looks you over for a long moment, as one reads a page that is not yet written. "If you are not of this house, speak to the gate warden first."</text>
+      <text IfQebSect="member" Priority="1">"You carry the house's token. Speak: what does the house owe you, and what do you owe it?"</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebAssign" Target="Start" Ordinal="20" IfQebSect="member,noassign"><text>I ask for an assignment.</text><part Name="QebSectAct" Do="assign" /></choice>
+      <choice ID="QebReport" Target="Start" Ordinal="21" IfQebSect="member,hasassign,assigndone"><text>I report my assignment done.</text><part Name="QebSectAct" Do="report" /></choice>
+      <choice ID="QebAbandon" Target="Start" Ordinal="22" IfQebSect="member,hasassign"><text>I give up my assignment.</text><part Name="QebSectAct" Do="abandon" /></choice>
+      <choice ID="QebTrial" Target="Start" Ordinal="25" IfQebSect="canadvance"><text>I seek the next rank.</text><part Name="QebSectAct" Do="trial" /></choice>
+      <choice ID="QebLibrary" Target="Start" Ordinal="30" IfQebSect="member"><text>I ask to consult the house library: the scriptures it teaches.</text><part Name="QebSectAct" Do="library" /></choice>
+      <choice ID="QebDonate" Target="Donate" Ordinal="40" IfQebSect="member"><text>I would give goods to the hall.</text></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Donate">
+      <text>"The hall counts gifts as service, up to a point. Do not try to buy your rank: the ledger remembers what you did, not what you spent."</text>
+      <choice ID="QebDonate0" Target="Donate" Ordinal="10" IfQebSect="member"><text>Give up to five: jade-pulse pill (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_PillHeal1" /></choice>
+      <choice ID="QebDonate1" Target="Donate" Ordinal="11" IfQebSect="member"><text>Give up to five: jade-vein grass (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_JadeVeinGrass" /></choice>
+      <choice ID="QebDonate2" Target="Donate" Ordinal="12" IfQebSect="member"><text>Give up to five: cinnabar powder (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_CinnabarPowder" /></choice>
+      <choice ID="QebDonate3" Target="Donate" Ordinal="13" IfQebSect="member"><text>Give up to five: clear-heart antidote (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_Antidote1" /></choice>
+      <choice ID="QebDonate4" Target="Donate" Ordinal="14" IfQebSect="member"><text>Give up to five: qi-gathering moss (2 merit each).</text><part Name="QebSectAct" Do="donate" Arg="QEB_Eco_QiGatheringMoss" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>That is enough.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_far_ford_steward" Inherits="">
+    <node ID="Start">
+      <text>The steward does not look up from the ledger. "Stores, treasures, healing. Say which."</text>
+      <choice ID="Trade" Ordinal="10"><text>Let's trade.</text><part Name="Trade" /></choice>
+      <choice ID="QebHall" Target="Hall" Ordinal="20" IfQebSect="member"><text>What can the hall give a member?</text></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="40" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="Hall">
+      <text>"The hall gives against merit, and only to those of rank. What it has is finite: when it is gone, it is gone."</text>
+      <choice ID="QebBuy0" Target="Hall" Ordinal="10" IfQebSect="hall:0"><text>Receive: wind-step pill (30 merit, Guest Artisan or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="0" /></choice>
+      <choice ID="QebBuy1" Target="Hall" Ordinal="11" IfQebSect="hall:1"><text>Receive: jade slip: Elemental Seals (50 merit, Resident Member or above, one only).</text><part Name="QebSectAct" Do="buy" Arg="1" /></choice>
+      <choice ID="QebBuy2" Target="Hall" Ordinal="12" IfQebSect="hall:2"><text>Receive: mending-lotus pill (60 merit, Resident Member or above, limit 2).</text><part Name="QebSectAct" Do="buy" Arg="2" /></choice>
+      <choice ID="QebBuy3" Target="Hall" Ordinal="13" IfQebSect="hall:3"><text>Receive: spirit-dew leaf (20 merit, Guest Artisan or above, limit 4).</text><part Name="QebSectAct" Do="buy" Arg="3" /></choice>
+      <choice ID="QebBack" Target="Start" Ordinal="900"><text>Never mind.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebSect_far_ford_master" Inherits="">
+    <node ID="Start">
+      <text>The master receives you without ceremony. "Far is a habit of the feet. Bring something worth carrying, and we will show you how near things are."</text>
+      <text IfQebSect="member" Priority="1">"You wear the token. Then you know what the house asks. Ask me what you will."</text>
+      <choice ID="QebStatus" Target="Start" Ordinal="10" IfQebSect="member"><text>Review my standing.</text><part Name="QebSectAct" Do="status" /></choice>
       <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
     </node>
   </conversation>

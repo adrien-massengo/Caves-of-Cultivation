@@ -106,4 +106,109 @@
   <object Name="QEB_Sect_still_water_master" Load="Merge">
     <part Name="QebCvNpc" Profile="still_water.master" />
   </object>
+  <object Name="QEB_Sect_thunder_drum_disciple" Load="Merge">
+    <part Name="QebCvNpc" Profile="thunder_drum.disciple" />
+  </object>
+  <object Name="QEB_Sect_thunder_drum_warden" Load="Merge">
+    <part Name="QebCvNpc" Profile="thunder_drum.warden" />
+  </object>
+  <object Name="QEB_Sect_thunder_drum_steward" Load="Merge">
+    <part Name="QebCvNpc" Profile="thunder_drum.steward" />
+  </object>
+  <object Name="QEB_Sect_thunder_drum_elder" Load="Merge">
+    <part Name="QebCvNpc" Profile="thunder_drum.elder" />
+  </object>
+  <object Name="QEB_Sect_thunder_drum_master" Load="Merge">
+    <part Name="QebCvNpc" Profile="thunder_drum.master" />
+  </object>
+  <object Name="QEB_Sect_frostlamp_disciple" Load="Merge">
+    <part Name="QebCvNpc" Profile="frostlamp.disciple" />
+  </object>
+  <object Name="QEB_Sect_frostlamp_warden" Load="Merge">
+    <part Name="QebCvNpc" Profile="frostlamp.warden" />
+  </object>
+  <object Name="QEB_Sect_frostlamp_steward" Load="Merge">
+    <part Name="QebCvNpc" Profile="frostlamp.steward" />
+  </object>
+  <object Name="QEB_Sect_frostlamp_elder" Load="Merge">
+    <part Name="QebCvNpc" Profile="frostlamp.elder" />
+  </object>
+  <object Name="QEB_Sect_frostlamp_master" Load="Merge">
+    <part Name="QebCvNpc" Profile="frostlamp.master" />
+  </object>
+  <object Name="QEB_Sect_white_crane_disciple" Load="Merge">
+    <part Name="QebCvNpc" Profile="white_crane.disciple" />
+  </object>
+  <object Name="QEB_Sect_white_crane_warden" Load="Merge">
+    <part Name="QebCvNpc" Profile="white_crane.warden" />
+  </object>
+  <object Name="QEB_Sect_white_crane_steward" Load="Merge">
+    <part Name="QebCvNpc" Profile="white_crane.steward" />
+  </object>
+  <object Name="QEB_Sect_white_crane_elder" Load="Merge">
+    <part Name="QebCvNpc" Profile="white_crane.elder" />
+  </object>
+  <object Name="QEB_Sect_white_crane_master" Load="Merge">
+    <part Name="QebCvNpc" Profile="white_crane.master" />
+  </object>
+  <object Name="QEB_Sect_paper_shadow_disciple" Load="Merge">
+    <part Name="QebCvNpc" Profile="paper_shadow.disciple" />
+  </object>
+  <object Name="QEB_Sect_paper_shadow_warden" Load="Merge">
+    <part Name="QebCvNpc" Profile="paper_shadow.warden" />
+  </object>
+  <object Name="QEB_Sect_paper_shadow_steward" Load="Merge">
+    <part Name="QebCvNpc" Profile="paper_shadow.steward" />
+  </object>
+  <object Name="QEB_Sect_paper_shadow_elder" Load="Merge">
+    <part Name="QebCvNpc" Profile="paper_shadow.elder" />
+  </object>
+  <object Name="QEB_Sect_paper_shadow_master" Load="Merge">
+    <part Name="QebCvNpc" Profile="paper_shadow.master" />
+  </object>
+  <object Name="QEB_Sect_starless_well_disciple" Load="Merge">
+    <part Name="QebCvNpc" Profile="starless_well.disciple" />
+  </object>
+  <object Name="QEB_Sect_starless_well_warden" Load="Merge">
+    <part Name="QebCvNpc" Profile="starless_well.warden" />
+  </object>
+  <object Name="QEB_Sect_starless_well_steward" Load="Merge">
+    <part Name="QebCvNpc" Profile="starless_well.steward" />
+  </object>
+  <object Name="QEB_Sect_starless_well_elder" Load="Merge">
+    <part Name="QebCvNpc" Profile="starless_well.elder" />
+  </object>
+  <object Name="QEB_Sect_starless_well_master" Load="Merge">
+    <part Name="QebCvNpc" Profile="starless_well.master" />
+  </object>
+  <object Name="QEB_Sect_broken_blade_disciple" Load="Merge">
+    <part Name="QebCvNpc" Profile="broken_blade.disciple" />
+  </object>
+  <object Name="QEB_Sect_broken_blade_warden" Load="Merge">
+    <part Name="QebCvNpc" Profile="broken_blade.warden" />
+  </object>
+  <object Name="QEB_Sect_broken_blade_steward" Load="Merge">
+    <part Name="QebCvNpc" Profile="broken_blade.steward" />
+  </object>
+  <object Name="QEB_Sect_broken_blade_elder" Load="Merge">
+    <part Name="QebCvNpc" Profile="broken_blade.elder" />
+  </object>
+  <object Name="QEB_Sect_broken_blade_master" Load="Merge">
+    <part Name="QebCvNpc" Profile="broken_blade.master" />
+  </object>
+  <object Name="QEB_Sect_far_ford_disciple" Load="Merge">
+    <part Name="QebCvNpc" Profile="far_ford.disciple" />
+  </object>
+  <object Name="QEB_Sect_far_ford_warden" Load="Merge">
+    <part Name="QebCvNpc" Profile="far_ford.warden" />
+  </object>
+  <object Name="QEB_Sect_far_ford_steward" Load="Merge">
+    <part Name="QebCvNpc" Profile="far_ford.steward" />
+  </object>
+  <object Name="QEB_Sect_far_ford_elder" Load="Merge">
+    <part Name="QebCvNpc" Profile="far_ford.elder" />
+  </object>
+  <object Name="QEB_Sect_far_ford_master" Load="Merge">
+    <part Name="QebCvNpc" Profile="far_ford.master" />
+  </object>
 </objects>

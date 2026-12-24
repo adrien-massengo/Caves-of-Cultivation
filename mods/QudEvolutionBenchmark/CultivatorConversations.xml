@@ -365,6 +365,370 @@
       <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
     </node>
   </conversation>
+  <conversation ID="QebCv_thunder_drum_outer" Inherits="">
+    <node ID="Start">
+      <text>The young disciple stops sweeping and gives you the short bow the house teaches.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am only an outer disciple. The elders say a year of sweeping is worth three of reading." Heaven strikes everyone who climbs. We would rather choose the hour, stand in the open, and strike the drum first.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_thunder_drum_core" Inherits="">
+    <node ID="Start">
+      <text>The senior disciple finishes what it was doing before it turns to you, which is a courtesy of its own.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am a core disciple of Thunder Drum Terrace. The younger ones watch how I stand; I try to stand well." Heaven strikes everyone who climbs. We would rather choose the hour, stand in the open, and strike the drum first.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_thunder_drum_specialist" Inherits="">
+    <node ID="Start">
+      <text>The practitioner looks up from what it was doing. It has the stillness of someone who has done one thing for a long time.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Every house has its practitioners who took one road all the way down. This is mine." Heaven strikes everyone who climbs. We would rather choose the hour, stand in the open, and strike the drum first.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_thunder_drum_envoy" Inherits="">
+    <node ID="Start">
+      <text>The envoy inclines the head, a letter case visible at the hip. "The house sends its regard."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I carry the word of Thunder Drum Terrace where it is wanted. I take no part in quarrels that are not the house's." Heaven strikes everyone who climbs. We would rather choose the hour, stand in the open, and strike the drum first.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_frostlamp_outer" Inherits="">
+    <node ID="Start">
+      <text>The young disciple stops sweeping and gives you the short bow the house teaches.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am only an outer disciple. The elders say a year of sweeping is worth three of reading." The cold takes everything that hurries. Sit still, breathe slowly, and keep one lamp burning.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_frostlamp_core" Inherits="">
+    <node ID="Start">
+      <text>The senior disciple finishes what it was doing before it turns to you, which is a courtesy of its own.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am a core disciple of Frostlamp Palace. The younger ones watch how I stand; I try to stand well." The cold takes everything that hurries. Sit still, breathe slowly, and keep one lamp burning.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_frostlamp_specialist" Inherits="">
+    <node ID="Start">
+      <text>The practitioner looks up from what it was doing. It has the stillness of someone who has done one thing for a long time.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Every house has its practitioners who took one road all the way down. This is mine." The cold takes everything that hurries. Sit still, breathe slowly, and keep one lamp burning.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_frostlamp_envoy" Inherits="">
+    <node ID="Start">
+      <text>The envoy inclines the head, a letter case visible at the hip. "The house sends its regard."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I carry the word of Frostlamp Palace where it is wanted. I take no part in quarrels that are not the house's." The cold takes everything that hurries. Sit still, breathe slowly, and keep one lamp burning.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_white_crane_outer" Inherits="">
+    <node ID="Start">
+      <text>The young disciple stops sweeping and gives you the short bow the house teaches.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am only an outer disciple. The elders say a year of sweeping is worth three of reading." Every light goes out. What matters is that somebody walked beside it as far as the door.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_white_crane_core" Inherits="">
+    <node ID="Start">
+      <text>The senior disciple finishes what it was doing before it turns to you, which is a courtesy of its own.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am a core disciple of White Crane Lantern Monastery. The younger ones watch how I stand; I try to stand well." Every light goes out. What matters is that somebody walked beside it as far as the door.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_white_crane_specialist" Inherits="">
+    <node ID="Start">
+      <text>The practitioner looks up from what it was doing. It has the stillness of someone who has done one thing for a long time.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Every house has its practitioners who took one road all the way down. This is mine." Every light goes out. What matters is that somebody walked beside it as far as the door.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_white_crane_envoy" Inherits="">
+    <node ID="Start">
+      <text>The envoy inclines the head, a letter case visible at the hip. "The house sends its regard."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I carry the word of White Crane Lantern Monastery where it is wanted. I take no part in quarrels that are not the house's." Every light goes out. What matters is that somebody walked beside it as far as the door.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_paper_shadow_outer" Inherits="">
+    <node ID="Start">
+      <text>The young disciple stops sweeping and gives you the short bow the house teaches.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am only an outer disciple. The elders say a year of sweeping is worth three of reading." Nobody has a face of their own. We are the only ones honest enough to change it on a stage.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_paper_shadow_core" Inherits="">
+    <node ID="Start">
+      <text>The senior disciple finishes what it was doing before it turns to you, which is a courtesy of its own.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am a core disciple of Paper Shadow Troupe. The younger ones watch how I stand; I try to stand well." Nobody has a face of their own. We are the only ones honest enough to change it on a stage.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_paper_shadow_specialist" Inherits="">
+    <node ID="Start">
+      <text>The practitioner looks up from what it was doing. It has the stillness of someone who has done one thing for a long time.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Every house has its practitioners who took one road all the way down. This is mine." Nobody has a face of their own. We are the only ones honest enough to change it on a stage.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_paper_shadow_envoy" Inherits="">
+    <node ID="Start">
+      <text>The envoy inclines the head, a letter case visible at the hip. "The house sends its regard."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I carry the word of Paper Shadow Troupe where it is wanted. I take no part in quarrels that are not the house's." Nobody has a face of their own. We are the only ones honest enough to change it on a stage.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_starless_well_outer" Inherits="">
+    <node ID="Start">
+      <text>The young disciple stops sweeping and gives you the short bow the house teaches.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am only an outer disciple. The elders say a year of sweeping is worth three of reading." You are too heavy to climb. Put something down. No, something that you will miss.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_starless_well_core" Inherits="">
+    <node ID="Start">
+      <text>The senior disciple finishes what it was doing before it turns to you, which is a courtesy of its own.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am a core disciple of Starless Well. The younger ones watch how I stand; I try to stand well." You are too heavy to climb. Put something down. No, something that you will miss.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_starless_well_specialist" Inherits="">
+    <node ID="Start">
+      <text>The practitioner looks up from what it was doing. It has the stillness of someone who has done one thing for a long time.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Every house has its practitioners who took one road all the way down. This is mine." You are too heavy to climb. Put something down. No, something that you will miss.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_starless_well_envoy" Inherits="">
+    <node ID="Start">
+      <text>The envoy inclines the head, a letter case visible at the hip. "The house sends its regard."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I carry the word of Starless Well where it is wanted. I take no part in quarrels that are not the house's." You are too heavy to climb. Put something down. No, something that you will miss.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_broken_blade_outer" Inherits="">
+    <node ID="Start">
+      <text>The young disciple stops sweeping and gives you the short bow the house teaches.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am only an outer disciple. The elders say a year of sweeping is worth three of reading." A whole sword belongs to a lord, a lineage or a grave. Half a sword belongs to whoever is still holding it.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_broken_blade_core" Inherits="">
+    <node ID="Start">
+      <text>The senior disciple finishes what it was doing before it turns to you, which is a courtesy of its own.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am a core disciple of Broken Blade Manor. The younger ones watch how I stand; I try to stand well." A whole sword belongs to a lord, a lineage or a grave. Half a sword belongs to whoever is still holding it.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_broken_blade_specialist" Inherits="">
+    <node ID="Start">
+      <text>The practitioner looks up from what it was doing. It has the stillness of someone who has done one thing for a long time.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Every house has its practitioners who took one road all the way down. This is mine." A whole sword belongs to a lord, a lineage or a grave. Half a sword belongs to whoever is still holding it.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_broken_blade_envoy" Inherits="">
+    <node ID="Start">
+      <text>The envoy inclines the head, a letter case visible at the hip. "The house sends its regard."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I carry the word of Broken Blade Manor where it is wanted. I take no part in quarrels that are not the house's." A whole sword belongs to a lord, a lineage or a grave. Half a sword belongs to whoever is still holding it.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_far_ford_outer" Inherits="">
+    <node ID="Start">
+      <text>The young disciple stops sweeping and gives you the short bow the house teaches.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am only an outer disciple. The elders say a year of sweeping is worth three of reading." Far is a habit of the feet. Bring something worth carrying, and we will show you how near things are.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_far_ford_core" Inherits="">
+    <node ID="Start">
+      <text>The senior disciple finishes what it was doing before it turns to you, which is a courtesy of its own.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I am a core disciple of Far Ford Caravan. The younger ones watch how I stand; I try to stand well." Far is a habit of the feet. Bring something worth carrying, and we will show you how near things are.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_far_ford_specialist" Inherits="">
+    <node ID="Start">
+      <text>The practitioner looks up from what it was doing. It has the stillness of someone who has done one thing for a long time.</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"Every house has its practitioners who took one road all the way down. This is mine." Far is a habit of the feet. Bring something worth carrying, and we will show you how near things are.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
+  <conversation ID="QebCv_far_ford_envoy" Inherits="">
+    <node ID="Start">
+      <text>The envoy inclines the head, a letter case visible at the hip. "The house sends its regard."</text>
+      <choice ID="QebAbout" Target="About" Ordinal="5"><text>Who are you?</text></choice>
+      <choice ID="QebRumor" Target="Start" Ordinal="20" IfQebSect="enabled"><text>Do you know of other houses?</text><part Name="QebSectAct" Do="rumor" /></choice>
+      <choice ID="QebStatus" Target="Start" Ordinal="30" IfQebSect="member"><text>How do I stand with the house?</text><part Name="QebSectAct" Do="status" /></choice>
+      <choice ID="QebEnd" Target="End" Ordinal="1000"><text>Live and drink.</text></choice>
+    </node>
+    <node ID="About">
+      <text>"I carry the word of Far Ford Caravan where it is wanted. I take no part in quarrels that are not the house's." Far is a habit of the feet. Bring something worth carrying, and we will show you how near things are.</text>
+      <choice ID="QebBack" Target="Start"><text>I see.</text></choice>
+    </node>
+  </conversation>
   <conversation ID="QebCv_wanderer" Inherits="">
     <node ID="Start">
       <text>A weathered traveller looks you over without hurry. "The road is long. Sit if you like."</text>

@@ -13,7 +13,7 @@ A scripture is the method you cultivate by. You have one **active** scripture; y
 
 A higher grade is always better in the fundamentals (how much Qi you absorb, how well you refine it, how much you can hold and how likely a breakthrough is) than a lower grade at the same mastery. A lower grade is never forbidden by realm: a Mortal scripture still works at any realm, it simply falls behind.
 
-There are 48 scriptures: four for each of the seven sects (one of each grade), sixteen independent ones (four of each grade), and four legacies found only with the keepers of the [Ancient Inheritances](ANCIENT_INHERITANCES.md) (one Earth, one Sky, two Heaven; 0.9.6). Each has an element and a specialisation, and up to three small properties of its own.
+There are 84 scriptures: four for each of the fourteen sects (one of each grade), 24 independent ones (four Mortal, four Earth, eight Sky, eight Heaven), and four legacies found only with the keepers of the [Ancient Inheritances](ANCIENT_INHERITANCES.md) (one Earth, one Sky, two Heaven; 0.9.6). Each has an element and a specialisation, and up to three small properties of its own.
 
 ## Getting a scripture
 

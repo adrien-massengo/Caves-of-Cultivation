@@ -8,6 +8,11 @@
     <feeling About="QebSect_blood_lotus" Value="-100" />
     <feeling About="QebSect_nine_springs" Value="-100" />
     <feeling About="QebSect_myriad_forge" Value="10" />
+    <feeling About="QebSect_thunder_drum" Value="25" />
+    <feeling About="QebSect_frostlamp" Value="25" />
+    <feeling About="QebSect_white_crane" Value="25" />
+    <feeling About="QebSect_paper_shadow" Value="-100" />
+    <feeling About="QebSect_starless_well" Value="-100" />
     <feeling About="QebCelestialHost" Value="50" />
     <feeling About="QebInfernalHost" Value="-100" />
     <feeling About="QebRestlessDead" Value="-100" />
@@ -19,6 +24,11 @@
     <feeling About="QebSect_blood_lotus" Value="-100" />
     <feeling About="QebSect_nine_springs" Value="-100" />
     <feeling About="QebSect_myriad_forge" Value="10" />
+    <feeling About="QebSect_thunder_drum" Value="25" />
+    <feeling About="QebSect_frostlamp" Value="25" />
+    <feeling About="QebSect_white_crane" Value="25" />
+    <feeling About="QebSect_paper_shadow" Value="-100" />
+    <feeling About="QebSect_starless_well" Value="-100" />
     <feeling About="QebCelestialHost" Value="50" />
     <feeling About="QebSpiritBeasts" Value="50" />
     <feeling About="QebInfernalHost" Value="-100" />
@@ -31,6 +41,11 @@
     <feeling About="QebSect_blood_lotus" Value="-100" />
     <feeling About="QebSect_nine_springs" Value="-100" />
     <feeling About="QebSect_myriad_forge" Value="10" />
+    <feeling About="QebSect_thunder_drum" Value="25" />
+    <feeling About="QebSect_frostlamp" Value="25" />
+    <feeling About="QebSect_white_crane" Value="25" />
+    <feeling About="QebSect_paper_shadow" Value="-100" />
+    <feeling About="QebSect_starless_well" Value="-100" />
     <feeling About="QebDragonkin" Value="50" />
     <feeling About="QebInfernalHost" Value="-100" />
   </faction>
@@ -41,6 +56,11 @@
     <feeling About="QebSect_iron_mountain" Value="-100" />
     <feeling About="QebSect_nine_springs" Value="-25" />
     <feeling About="QebSect_myriad_forge" Value="10" />
+    <feeling About="QebSect_thunder_drum" Value="-100" />
+    <feeling About="QebSect_frostlamp" Value="-100" />
+    <feeling About="QebSect_white_crane" Value="-100" />
+    <feeling About="QebSect_paper_shadow" Value="-25" />
+    <feeling About="QebSect_starless_well" Value="-25" />
     <feeling About="QebInfernalHost" Value="50" />
     <feeling About="QebCelestialHost" Value="-100" />
   </faction>
@@ -51,6 +71,11 @@
     <feeling About="QebSect_iron_mountain" Value="-100" />
     <feeling About="QebSect_blood_lotus" Value="-25" />
     <feeling About="QebSect_myriad_forge" Value="10" />
+    <feeling About="QebSect_thunder_drum" Value="-100" />
+    <feeling About="QebSect_frostlamp" Value="-100" />
+    <feeling About="QebSect_white_crane" Value="-100" />
+    <feeling About="QebSect_paper_shadow" Value="-25" />
+    <feeling About="QebSect_starless_well" Value="-25" />
     <feeling About="QebRestlessDead" Value="50" />
     <feeling About="QebInfernalHost" Value="50" />
     <feeling About="QebCelestialHost" Value="-100" />
@@ -63,10 +88,101 @@
     <feeling About="QebSect_blood_lotus" Value="10" />
     <feeling About="QebSect_nine_springs" Value="10" />
     <feeling About="QebSect_still_water" Value="10" />
+    <feeling About="QebSect_thunder_drum" Value="10" />
+    <feeling About="QebSect_frostlamp" Value="10" />
+    <feeling About="QebSect_white_crane" Value="10" />
+    <feeling About="QebSect_paper_shadow" Value="10" />
+    <feeling About="QebSect_starless_well" Value="10" />
+    <feeling About="QebSect_broken_blade" Value="10" />
+    <feeling About="QebSect_far_ford" Value="10" />
   </faction>
   <faction Name="QebSect_still_water" DisplayName="Still Water Hermitage" Visible="false" Old="false" ExtradimensionalVersions="false" InitialPlayerReputation="0">
     <feeling About="*" Value="0" />
     <feeling About="QebSect_myriad_forge" Value="10" />
     <feeling About="QebElementalSpirits" Value="50" />
+  </faction>
+  <faction Name="QebSect_thunder_drum" DisplayName="Thunder Drum Terrace" Visible="false" Old="false" ExtradimensionalVersions="false" InitialPlayerReputation="0">
+    <feeling About="*" Value="0" />
+    <feeling About="QebSect_azure_cloud" Value="25" />
+    <feeling About="QebSect_jade_spring" Value="25" />
+    <feeling About="QebSect_iron_mountain" Value="25" />
+    <feeling About="QebSect_blood_lotus" Value="-100" />
+    <feeling About="QebSect_nine_springs" Value="-100" />
+    <feeling About="QebSect_myriad_forge" Value="10" />
+    <feeling About="QebSect_frostlamp" Value="25" />
+    <feeling About="QebSect_white_crane" Value="25" />
+    <feeling About="QebSect_paper_shadow" Value="-100" />
+    <feeling About="QebSect_starless_well" Value="-100" />
+    <feeling About="QebCelestialHost" Value="50" />
+    <feeling About="QebInfernalHost" Value="-100" />
+  </faction>
+  <faction Name="QebSect_frostlamp" DisplayName="Frostlamp Palace" Visible="false" Old="false" ExtradimensionalVersions="false" InitialPlayerReputation="0">
+    <feeling About="*" Value="0" />
+    <feeling About="QebSect_azure_cloud" Value="25" />
+    <feeling About="QebSect_jade_spring" Value="25" />
+    <feeling About="QebSect_iron_mountain" Value="25" />
+    <feeling About="QebSect_blood_lotus" Value="-100" />
+    <feeling About="QebSect_nine_springs" Value="-100" />
+    <feeling About="QebSect_myriad_forge" Value="10" />
+    <feeling About="QebSect_thunder_drum" Value="25" />
+    <feeling About="QebSect_white_crane" Value="25" />
+    <feeling About="QebSect_paper_shadow" Value="-100" />
+    <feeling About="QebSect_starless_well" Value="-100" />
+    <feeling About="QebElementalSpirits" Value="50" />
+    <feeling About="QebInfernalHost" Value="-100" />
+  </faction>
+  <faction Name="QebSect_white_crane" DisplayName="White Crane Lantern Monastery" Visible="false" Old="false" ExtradimensionalVersions="false" InitialPlayerReputation="0">
+    <feeling About="*" Value="0" />
+    <feeling About="QebSect_azure_cloud" Value="25" />
+    <feeling About="QebSect_jade_spring" Value="25" />
+    <feeling About="QebSect_iron_mountain" Value="25" />
+    <feeling About="QebSect_blood_lotus" Value="-100" />
+    <feeling About="QebSect_nine_springs" Value="-100" />
+    <feeling About="QebSect_myriad_forge" Value="10" />
+    <feeling About="QebSect_thunder_drum" Value="25" />
+    <feeling About="QebSect_frostlamp" Value="25" />
+    <feeling About="QebSect_paper_shadow" Value="-100" />
+    <feeling About="QebSect_starless_well" Value="-100" />
+    <feeling About="QebCelestialHost" Value="50" />
+    <feeling About="QebRestlessDead" Value="-100" />
+  </faction>
+  <faction Name="QebSect_paper_shadow" DisplayName="Paper Shadow Troupe" Visible="false" Old="false" ExtradimensionalVersions="false" InitialPlayerReputation="0">
+    <feeling About="*" Value="0" />
+    <feeling About="QebSect_azure_cloud" Value="-100" />
+    <feeling About="QebSect_jade_spring" Value="-100" />
+    <feeling About="QebSect_iron_mountain" Value="-100" />
+    <feeling About="QebSect_blood_lotus" Value="-25" />
+    <feeling About="QebSect_nine_springs" Value="-25" />
+    <feeling About="QebSect_myriad_forge" Value="10" />
+    <feeling About="QebSect_thunder_drum" Value="-100" />
+    <feeling About="QebSect_frostlamp" Value="-100" />
+    <feeling About="QebSect_white_crane" Value="-100" />
+    <feeling About="QebSect_starless_well" Value="-25" />
+    <feeling About="QebInfernalHost" Value="50" />
+    <feeling About="QebCelestialHost" Value="-100" />
+  </faction>
+  <faction Name="QebSect_starless_well" DisplayName="Starless Well" Visible="false" Old="false" ExtradimensionalVersions="false" InitialPlayerReputation="0">
+    <feeling About="*" Value="0" />
+    <feeling About="QebSect_azure_cloud" Value="-100" />
+    <feeling About="QebSect_jade_spring" Value="-100" />
+    <feeling About="QebSect_iron_mountain" Value="-100" />
+    <feeling About="QebSect_blood_lotus" Value="-25" />
+    <feeling About="QebSect_nine_springs" Value="-25" />
+    <feeling About="QebSect_myriad_forge" Value="10" />
+    <feeling About="QebSect_thunder_drum" Value="-100" />
+    <feeling About="QebSect_frostlamp" Value="-100" />
+    <feeling About="QebSect_white_crane" Value="-100" />
+    <feeling About="QebSect_paper_shadow" Value="-25" />
+    <feeling About="QebInfernalHost" Value="50" />
+    <feeling About="QebCelestialHost" Value="-100" />
+    <feeling About="QebElementalSpirits" Value="-100" />
+  </faction>
+  <faction Name="QebSect_broken_blade" DisplayName="Broken Blade Manor" Visible="false" Old="false" ExtradimensionalVersions="false" InitialPlayerReputation="0">
+    <feeling About="*" Value="0" />
+    <feeling About="QebSect_myriad_forge" Value="10" />
+  </faction>
+  <faction Name="QebSect_far_ford" DisplayName="Far Ford Caravan" Visible="false" Old="false" ExtradimensionalVersions="false" InitialPlayerReputation="0">
+    <feeling About="*" Value="0" />
+    <feeling About="QebSect_myriad_forge" Value="10" />
   </faction>
 </factions>

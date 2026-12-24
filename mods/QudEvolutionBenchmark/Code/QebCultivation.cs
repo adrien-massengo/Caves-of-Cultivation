@@ -401,7 +401,7 @@ namespace XRL.World.Parts
                 int depth = z.Z > 10 ? z.Z - 10 : 0; bool sect = false, match = false; string sid = null;
                 if (QebSects.Enabled())
                 {
-                    int infl; sid = QebSects.TerritoryOfZone(z.ZoneID, out infl); if (sid != null && infl >= 50) sect = true; else sid = null;
+                    int infl; sid = QebSects.TerritoryOfZone(z.ZoneID, out infl); if (sid != null && infl >= QebSects.RichInfluence) sect = true; else sid = null;
                     var rl = QebSects.RealmOfZone(z.ZoneID); if (rl != null) { sect = true; sid = rl.Anchor; }
                 }
                 if (sect && sid != null)

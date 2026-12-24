@@ -35,6 +35,24 @@
       <object Blueprint="QEB_Ma_Man_blood_lotus_lotus_pursuit" Number="1" Chance="40" />
     </group>
   </population>
+  <population Name="QebSectStock_broken_blade">
+    <group Name="QebMa" Style="pickeach">
+      <object Blueprint="QEB_Ma_Man_broken_blade_snapped_edge" Number="1" Chance="40" />
+      <object Blueprint="QEB_Ma_Man_broken_blade_deserters_slip" Number="1" Chance="40" />
+    </group>
+  </population>
+  <population Name="QebSectStock_far_ford">
+    <group Name="QebMa" Style="pickeach">
+      <object Blueprint="QEB_Ma_Man_far_ford_packed_cart" Number="1" Chance="40" />
+      <object Blueprint="QEB_Ma_Man_far_ford_caravan_trot" Number="1" Chance="40" />
+    </group>
+  </population>
+  <population Name="QebSectStock_frostlamp">
+    <group Name="QebMa" Style="pickeach">
+      <object Blueprint="QEB_Ma_Man_frostlamp_icicle_finger" Number="1" Chance="40" />
+      <object Blueprint="QEB_Ma_Man_frostlamp_hush_of_snow" Number="1" Chance="40" />
+    </group>
+  </population>
   <population Name="QebSectStock_iron_mountain">
     <group Name="QebMa" Style="pickeach">
       <object Blueprint="QEB_Ma_Man_iron_mountain_mountain_palm" Number="1" Chance="40" />
@@ -59,10 +77,34 @@
       <object Blueprint="QEB_Ma_Man_nine_springs_shadow_step" Number="1" Chance="40" />
     </group>
   </population>
+  <population Name="QebSectStock_paper_shadow">
+    <group Name="QebMa" Style="pickeach">
+      <object Blueprint="QEB_Ma_Man_paper_shadow_needle_in_sleeve" Number="1" Chance="40" />
+      <object Blueprint="QEB_Ma_Man_paper_shadow_stage_left" Number="1" Chance="40" />
+    </group>
+  </population>
+  <population Name="QebSectStock_starless_well">
+    <group Name="QebMa" Style="pickeach">
+      <object Blueprint="QEB_Ma_Man_starless_well_nothing_to_lose" Number="1" Chance="40" />
+      <object Blueprint="QEB_Ma_Man_starless_well_falling_inward" Number="1" Chance="40" />
+    </group>
+  </population>
   <population Name="QebSectStock_still_water">
     <group Name="QebMa" Style="pickeach">
       <object Blueprint="QEB_Ma_Man_still_water_water_palm" Number="1" Chance="40" />
       <object Blueprint="QEB_Ma_Man_still_water_ripple_evasion" Number="1" Chance="40" />
+    </group>
+  </population>
+  <population Name="QebSectStock_thunder_drum">
+    <group Name="QebMa" Style="pickeach">
+      <object Blueprint="QEB_Ma_Man_thunder_drum_grounded_ward" Number="1" Chance="40" />
+      <object Blueprint="QEB_Ma_Man_thunder_drum_drumroll_dash" Number="1" Chance="40" />
+    </group>
+  </population>
+  <population Name="QebSectStock_white_crane">
+    <group Name="QebMa" Style="pickeach">
+      <object Blueprint="QEB_Ma_Man_white_crane_paper_shield" Number="1" Chance="40" />
+      <object Blueprint="QEB_Ma_Man_white_crane_monk_stride" Number="1" Chance="40" />
     </group>
   </population>
   <population Name="ScribeInventory_Legendary">
@@ -83,6 +125,14 @@
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="8" />
       <object Blueprint="QEB_Ma_Man_free_star_drop" Number="1" Chance="3" />
       <object Blueprint="QEB_Ma_Man_free_ray_dash" Number="1" Chance="3" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="8" />
+      <object Blueprint="QEB_Ma_Man_free_cloudless_bolt" Number="1" Chance="3" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="8" />
+      <object Blueprint="QEB_Ma_Man_free_winter_stayed" Number="1" Chance="3" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="8" />
+      <object Blueprint="QEB_Ma_Man_free_between_scenes" Number="1" Chance="3" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="8" />
+      <object Blueprint="QEB_Ma_Man_free_last_forgetting" Number="1" Chance="3" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="8" />
       <object Blueprint="QEB_Ma_Man_free_four_symbols_orbit" Number="1" Chance="3" />
     </group>
@@ -180,6 +230,10 @@
       <object Blueprint="QEB_Ma_Man_free_fold_slip" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_short_fold" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="1" />
     </group>
   </population>
@@ -193,6 +247,10 @@
       <object Blueprint="QEB_Ma_Man_free_fold_slip" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_short_fold" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="1" />
     </group>
   </population>
@@ -206,6 +264,10 @@
       <object Blueprint="QEB_Ma_Man_free_fold_slip" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_short_fold" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="1" />
     </group>
   </population>
@@ -219,6 +281,10 @@
       <object Blueprint="QEB_Ma_Man_free_fold_slip" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_short_fold" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="1" />
     </group>
   </population>
@@ -350,6 +416,10 @@
       <object Blueprint="QEB_Ma_Man_free_marsh_skip" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_short_fold" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_twin_moon_orbit" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="1" />
     </group>
@@ -372,6 +442,10 @@
       <object Blueprint="QEB_Ma_Man_free_marsh_skip" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_short_fold" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_twin_moon_orbit" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="1" />
     </group>
@@ -394,6 +468,10 @@
       <object Blueprint="QEB_Ma_Man_free_marsh_skip" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_short_fold" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_twin_moon_orbit" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="1" />
     </group>
@@ -481,6 +559,10 @@
       <object Blueprint="QEB_Ma_Man_free_marsh_skip" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_short_fold" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_twin_moon_orbit" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="1" />
     </group>
@@ -503,6 +585,10 @@
       <object Blueprint="QEB_Ma_Man_free_marsh_skip" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_short_fold" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_twin_moon_orbit" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="1" />
     </group>
@@ -525,6 +611,10 @@
       <object Blueprint="QEB_Ma_Man_free_marsh_skip" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_short_fold" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_lightning_charge" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_held_beat" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_avalanche_step" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_cut_from_the_wall" Number="1" Chance="1" />
+      <object Blueprint="QEB_Ma_Man_free_empty_vessel" Number="1" Chance="1" />
       <object Blueprint="QEB_Ma_Man_free_twin_moon_orbit" Number="1" Chance="4" />
       <object Blueprint="QEB_Ma_Man_free_three_lights_orbit" Number="1" Chance="1" />
     </group>

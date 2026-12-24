@@ -1,9 +1,9 @@
-# Caves of Cultivation 1.0.0
+# Caves of Cultivation 1.1.0
 
 An unofficial, fan-made cultivation overhaul for Caves of Qud. It is not a Freehold Games product and needs your own copy of the game.
 
 Play a **Monster** that evolves five times through branching forms, or a **Human Cultivator** who gathers Qi and breaks through seven realms.
-Around both: scriptures, spiritual martial arts, body cultivation, spiritual artifacts, seven sects, twelve hidden realms, hunting, alchemy and
+Around both: scriptures, spiritual martial arts, body cultivation, spiritual artifacts, fourteen sects, sixteen hidden realms, hunting, alchemy and
 forging, wild Monsters and human cultivators who follow the same rules as you.
 
 ## Installing

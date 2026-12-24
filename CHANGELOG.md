@@ -4,6 +4,20 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 1.1.0 "Fourteen Houses" (2026-12-24)
+
+Gameplay mod 1.1.0; QEB Xuanhuan Visual Overhaul 0.8.0 and QEB Celestial Effects 0.5.4.2 are the unchanged archives. The first of several steps that enlarge the mod.
+
+- **Seven new sects:** Thunder Drum Terrace, Frostlamp Palace and White Crane Lantern Monastery (orthodox), Paper Shadow Troupe and Starless Well (demonic), Broken Blade Manor and Far Ford Caravan (independent). Each has its compound, its people, four ranks, assignments, a store, a library and its own colour. You can begin a game as an Outer Disciple of any of them.
+- **Four new hidden realms** below four of them, each with guardians, coffers and a relic. Every sect now has a realm that its members may enter.
+- **36 scriptures**, 32 of them in six elements that had none: lightning, ice, light, shadow, void and space. A scripture of an element strengthens the techniques of that element, as before.
+- **64 techniques**, eight for each new sect and eight in the new hidden realms. Light, shadow and space have techniques that strike for the first time.
+- **Eleven body methods**, seven from the sects and four from the realms.
+- **A sect's compound is built after the land around it**, so that no jungle grows through its yard.
+- **The halls and elders of the sects call their goods by name.** Until now a choice read "Receive PillSwift1" where a wind-step pill was meant.
+
+**Saves:** saves of 1.0.0 and older load. The new sects settle on free ground; the places you know stay where they are. Their lands reach half as far as those of the seven older sects and take no rich land from them, apart from the fields the new sects stand on.
+
 ## 1.0.0 "Caves of Cultivation" (2026-12-24)
 
 Gameplay mod 1.0.0; QEB Xuanhuan Visual Overhaul 0.8.0 and QEB Celestial Effects 0.5.4.2 are the unchanged archives. No new content and no changed balance: this version finishes what is there.

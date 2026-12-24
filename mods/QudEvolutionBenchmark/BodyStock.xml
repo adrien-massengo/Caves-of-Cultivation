@@ -89,6 +89,10 @@
       <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="1" />
       <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="1" />
       <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier7CavePopulation">
@@ -97,6 +101,10 @@
       <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="1" />
       <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="1" />
       <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier7RuinsCreatures">
@@ -105,6 +113,10 @@
       <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="1" />
       <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="1" />
       <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier8CavePopulation">
@@ -113,6 +125,10 @@
       <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="1" />
       <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="1" />
       <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier8RuinsCreatures">
@@ -121,6 +137,10 @@
       <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="1" />
       <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="1" />
       <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Village Apothecary 1">

@@ -16,11 +16,20 @@
       <object Blueprint="QEB_Cv_Scr_cloudstep" Number="1" Chance="3" />
       <object Blueprint="QEB_Cv_Scr_lantern_veil" Number="1" Chance="3" />
       <object Blueprint="QEB_Cv_Scr_mountain_heart" Number="1" Chance="3" />
+      <object Blueprint="QEB_Cv_Scr_waiting_storm" Number="1" Chance="3" />
+      <object Blueprint="QEB_Cv_Scr_patient_ice" Number="1" Chance="3" />
+      <object Blueprint="QEB_Cv_Scr_borrowed_gait" Number="1" Chance="3" />
+      <object Blueprint="QEB_Cv_Scr_uncounted_steps" Number="1" Chance="3" />
       <object Blueprint="QEB_Cv_Scr_azure_cloud_0" Number="1" Chance="6" />
       <object Blueprint="QEB_Cv_Scr_jade_spring_0" Number="1" Chance="6" />
       <object Blueprint="QEB_Cv_Scr_iron_mountain_0" Number="1" Chance="6" />
       <object Blueprint="QEB_Cv_Scr_myriad_forge_0" Number="1" Chance="6" />
       <object Blueprint="QEB_Cv_Scr_still_water_0" Number="1" Chance="6" />
+      <object Blueprint="QEB_Cv_Scr_thunder_drum_0" Number="1" Chance="6" />
+      <object Blueprint="QEB_Cv_Scr_frostlamp_0" Number="1" Chance="6" />
+      <object Blueprint="QEB_Cv_Scr_white_crane_0" Number="1" Chance="6" />
+      <object Blueprint="QEB_Cv_Scr_broken_blade_0" Number="1" Chance="6" />
+      <object Blueprint="QEB_Cv_Scr_far_ford_0" Number="1" Chance="6" />
     </group>
   </population>
   <population Name="QebSectStock_azure_cloud">
@@ -33,6 +42,24 @@
     <group Name="QebScr" Style="pickeach">
       <object Blueprint="QEB_Cv_Scr_blood_lotus_0" Number="1" Chance="60" />
       <object Blueprint="QEB_Cv_Scr_blood_lotus_1" Number="1" Chance="8" />
+    </group>
+  </population>
+  <population Name="QebSectStock_broken_blade">
+    <group Name="QebScr" Style="pickeach">
+      <object Blueprint="QEB_Cv_Scr_broken_blade_0" Number="1" Chance="60" />
+      <object Blueprint="QEB_Cv_Scr_broken_blade_1" Number="1" Chance="8" />
+    </group>
+  </population>
+  <population Name="QebSectStock_far_ford">
+    <group Name="QebScr" Style="pickeach">
+      <object Blueprint="QEB_Cv_Scr_far_ford_0" Number="1" Chance="60" />
+      <object Blueprint="QEB_Cv_Scr_far_ford_1" Number="1" Chance="8" />
+    </group>
+  </population>
+  <population Name="QebSectStock_frostlamp">
+    <group Name="QebScr" Style="pickeach">
+      <object Blueprint="QEB_Cv_Scr_frostlamp_0" Number="1" Chance="60" />
+      <object Blueprint="QEB_Cv_Scr_frostlamp_1" Number="1" Chance="8" />
     </group>
   </population>
   <population Name="QebSectStock_iron_mountain">
@@ -59,10 +86,34 @@
       <object Blueprint="QEB_Cv_Scr_nine_springs_1" Number="1" Chance="8" />
     </group>
   </population>
+  <population Name="QebSectStock_paper_shadow">
+    <group Name="QebScr" Style="pickeach">
+      <object Blueprint="QEB_Cv_Scr_paper_shadow_0" Number="1" Chance="60" />
+      <object Blueprint="QEB_Cv_Scr_paper_shadow_1" Number="1" Chance="8" />
+    </group>
+  </population>
+  <population Name="QebSectStock_starless_well">
+    <group Name="QebScr" Style="pickeach">
+      <object Blueprint="QEB_Cv_Scr_starless_well_0" Number="1" Chance="60" />
+      <object Blueprint="QEB_Cv_Scr_starless_well_1" Number="1" Chance="8" />
+    </group>
+  </population>
   <population Name="QebSectStock_still_water">
     <group Name="QebScr" Style="pickeach">
       <object Blueprint="QEB_Cv_Scr_still_water_0" Number="1" Chance="60" />
       <object Blueprint="QEB_Cv_Scr_still_water_1" Number="1" Chance="8" />
+    </group>
+  </population>
+  <population Name="QebSectStock_thunder_drum">
+    <group Name="QebScr" Style="pickeach">
+      <object Blueprint="QEB_Cv_Scr_thunder_drum_0" Number="1" Chance="60" />
+      <object Blueprint="QEB_Cv_Scr_thunder_drum_1" Number="1" Chance="8" />
+    </group>
+  </population>
+  <population Name="QebSectStock_white_crane">
+    <group Name="QebScr" Style="pickeach">
+      <object Blueprint="QEB_Cv_Scr_white_crane_0" Number="1" Chance="60" />
+      <object Blueprint="QEB_Cv_Scr_white_crane_1" Number="1" Chance="8" />
     </group>
   </population>
   <population Name="ScribeInventory_Legendary">
@@ -75,6 +126,14 @@
       <object Blueprint="QEB_Cv_Scr_starmetal" Number="1" Chance="4" />
       <object Blueprint="QEB_Cv_Scr_green_seed" Number="1" Chance="4" />
       <object Blueprint="QEB_Cv_Scr_boundless_sea" Number="1" Chance="4" />
+      <object Blueprint="QEB_Cv_Scr_waiting_storm" Number="1" Chance="10" />
+      <object Blueprint="QEB_Cv_Scr_first_sky" Number="1" Chance="4" />
+      <object Blueprint="QEB_Cv_Scr_patient_ice" Number="1" Chance="10" />
+      <object Blueprint="QEB_Cv_Scr_one_lamp_one_lake" Number="1" Chance="4" />
+      <object Blueprint="QEB_Cv_Scr_borrowed_gait" Number="1" Chance="10" />
+      <object Blueprint="QEB_Cv_Scr_unlit_stage" Number="1" Chance="4" />
+      <object Blueprint="QEB_Cv_Scr_uncounted_steps" Number="1" Chance="10" />
+      <object Blueprint="QEB_Cv_Scr_well_without_wall" Number="1" Chance="4" />
     </group>
   </population>
   <population Name="Tier2CaveCreatures">
@@ -123,6 +182,10 @@
       <object Blueprint="QEB_Cv_Scr_cloudstep" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_lantern_veil" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_mountain_heart" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_waiting_storm" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_patient_ice" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_borrowed_gait" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_uncounted_steps" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier5CaveCreatures">
@@ -131,6 +194,10 @@
       <object Blueprint="QEB_Cv_Scr_cloudstep" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_lantern_veil" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_mountain_heart" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_waiting_storm" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_patient_ice" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_borrowed_gait" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_uncounted_steps" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier5RuinsCreatures">
@@ -139,6 +206,10 @@
       <object Blueprint="QEB_Cv_Scr_cloudstep" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_lantern_veil" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_mountain_heart" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_waiting_storm" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_patient_ice" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_borrowed_gait" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_uncounted_steps" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier6CavePopulation">
@@ -147,6 +218,10 @@
       <object Blueprint="QEB_Cv_Scr_cloudstep" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_lantern_veil" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_mountain_heart" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_waiting_storm" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_patient_ice" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_borrowed_gait" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_uncounted_steps" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier6RuinsCreatures">
@@ -155,6 +230,10 @@
       <object Blueprint="QEB_Cv_Scr_starmetal" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_green_seed" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_boundless_sea" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_first_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_one_lamp_one_lake" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_unlit_stage" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_well_without_wall" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier7CavePopulation">
@@ -163,6 +242,10 @@
       <object Blueprint="QEB_Cv_Scr_starmetal" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_green_seed" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_boundless_sea" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_first_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_one_lamp_one_lake" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_unlit_stage" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_well_without_wall" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier7RuinsCreatures">
@@ -171,6 +254,10 @@
       <object Blueprint="QEB_Cv_Scr_starmetal" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_green_seed" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_boundless_sea" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_first_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_one_lamp_one_lake" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_unlit_stage" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_well_without_wall" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier8CavePopulation">
@@ -179,6 +266,10 @@
       <object Blueprint="QEB_Cv_Scr_starmetal" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_green_seed" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_boundless_sea" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_first_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_one_lamp_one_lake" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_unlit_stage" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_well_without_wall" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier8RuinsCreatures">
@@ -187,6 +278,10 @@
       <object Blueprint="QEB_Cv_Scr_starmetal" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_green_seed" Number="1" Chance="1" />
       <object Blueprint="QEB_Cv_Scr_boundless_sea" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_first_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_one_lamp_one_lake" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_unlit_stage" Number="1" Chance="1" />
+      <object Blueprint="QEB_Cv_Scr_well_without_wall" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Village Apothecary 1">

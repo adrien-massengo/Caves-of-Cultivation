@@ -49,6 +49,57 @@
       <object Blueprint="QEB_Eco_MendingLotus" Number="1-3" Chance="70" />
     </group>
   </population>
+  <population Name="QebSectStock_thunder_drum">
+    <group Name="Items" Style="pickeach">
+      <object Blueprint="QEB_Eco_ThunderVine" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_PillWardBolt" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_PillMight1" Number="1-3" Chance="70" />
+    </group>
+  </population>
+  <population Name="QebSectStock_frostlamp">
+    <group Name="Items" Style="pickeach">
+      <object Blueprint="QEB_Eco_RimeOrchid" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_PillWardFrost" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_PillHeal1" Number="1-3" Chance="70" />
+    </group>
+  </population>
+  <population Name="QebSectStock_white_crane">
+    <group Name="Items" Style="pickeach">
+      <object Blueprint="QEB_Eco_PillSpirit1" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_TalismanWard" Number="1-3" Chance="70" />
+    </group>
+  </population>
+  <population Name="QebSectStock_paper_shadow">
+    <group Name="Items" Style="pickeach">
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_PillSwift1" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_PillSpirit1" Number="1-3" Chance="70" />
+    </group>
+  </population>
+  <population Name="QebSectStock_starless_well">
+    <group Name="Items" Style="pickeach">
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_PillSpirit1" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_PillMight1" Number="1-3" Chance="70" />
+    </group>
+  </population>
+  <population Name="QebSectStock_broken_blade">
+    <group Name="Items" Style="pickeach">
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_PillMight1" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_PillIron1" Number="1-3" Chance="70" />
+    </group>
+  </population>
+  <population Name="QebSectStock_far_ford">
+    <group Name="Items" Style="pickeach">
+      <object Blueprint="QEB_Eco_PillSwift1" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_EmberBloom" Number="1-3" Chance="70" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1-3" Chance="70" />
+    </group>
+  </population>
   <population Name="HillCreatures">
     <group Name="Creatures">
       <object Blueprint="QEB_SectSlot" Number="1" Weight="8" Chance="100" />

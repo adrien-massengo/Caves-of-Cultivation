@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **1.0.0** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **1.1.0** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -169,6 +169,7 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 | 0.9.6.1 | Maintenance (pictures repaired, no new content) | **Released** |
 | 0.9.7 | The Great Cultivation Overhaul | **Released** |
 | 1.0.0 | Caves of Cultivation | **Released** |
+| 1.1.0 | Fourteen Houses | **Released** |
 
 ### 0.8.2 - Latest Game Update Compatibility
 
@@ -301,5 +302,12 @@ Status: **Released** · Builds on: 0.9.7
 - [x] Complete public player guides and installation documentation.
 - [x] Professional showcase and feature presentation.
 - [x] Publish a reproducible release with accurate compatibility and testing claims.
+
+### 1.1.0 - Fourteen Houses
+
+Status: **Released** · Builds on: 1.0.0
+
+- [x] Seven new sects with their people, libraries, body methods and origins, in new games and in older saves.
+- [x] Four new hidden realms, and six elements that scriptures did not have.
 
 <!-- END CYCLE-HC -->

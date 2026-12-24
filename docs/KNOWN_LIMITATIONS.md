@@ -1,6 +1,6 @@
 # Known limitations
 
-What does not work, is not finished or has not been tried, as of 1.0.0. Notes on earlier versions are kept in [VERSION_NOTES.md](VERSION_NOTES.md).
+What does not work, is not finished or has not been tried, as of 1.1.0. Notes on earlier versions are kept in [VERSION_NOTES.md](VERSION_NOTES.md).
 
 ## How it was tested
 

@@ -583,6 +583,552 @@
   <object Name="QEB_SectPatrolElder_still_water" Inherits="QEB_Sect_still_water_elder">
     <part Name="Brain" Wanders="true" Factions="QebSect_still_water-100" />
   </object>
+  <object Name="QEB_SectBanner_thunder_drum" Inherits="QEB_SectDecor">
+    <part Name="Render" DisplayName="Thunder Drum Terrace banner" Tile="QEB/Sect/thunder_drum_banner.png" ColorString="&amp;y" DetailColor="W" />
+    <part Name="Description" Short="The banner of Thunder Drum Terrace: tribulation and the counted stroke." />
+    <part Name="QebSectBanner" Sect="thunder_drum" />
+  </object>
+  <object Name="QEB_SectToken_thunder_drum" Inherits="Item">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <removetag Name="DynamicObjectsTable:Items" />
+    <part Name="Render" DisplayName="Thunder Drum Terrace token" Tile="QEB/Sect/thunder_drum_token.png" ColorString="&amp;y" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1" />
+    <part Name="Description" Short="A plaque marking you as one of Thunder Drum Terrace. It does nothing by itself; read its description to see your standing." />
+    <part Name="QebSectToken" Sect="thunder_drum" />
+    <tag Name="NeverStack" Value="1" />
+  </object>
+  <object Name="QEB_SectNpcBase_thunder_drum" Inherits="NPC">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+    <tag Name="QebSect" />
+    <part Name="Brain" Wanders="false" Factions="QebSect_thunder_drum-100" />
+  </object>
+  <object Name="QEB_Sect_thunder_drum_warden" Inherits="QEB_SectNpcBase_thunder_drum">
+    <part Name="Render" DisplayName="Thunder Drum Terrace gate warden" Tile="QEB/Sect/thunder_drum_warden.png" ColorString="&amp;y" DetailColor="W" RenderString="@" />
+    <part Name="Description" Short="Thunder Drum Terrace gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Thunder Drum Terrace." />
+    <part Name="ConversationScript" ConversationID="QebSect_thunder_drum_warden" />
+    <part Name="QebSectNpc" Sect="thunder_drum" Role="warden" />
+    <stat Name="Level" Value="22" />
+    <stat Name="Hitpoints" Value="220" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_thunder_drum_disciple" Inherits="QEB_SectNpcBase_thunder_drum">
+    <part Name="Render" DisplayName="Thunder Drum Terrace disciple" Tile="QEB/Sect/thunder_drum_disciple.png" ColorString="&amp;y" DetailColor="W" RenderString="@" />
+    <part Name="Description" Short="Thunder Drum Terrace disciple. A student of the house, going about the house's business. This one wears the colours of Thunder Drum Terrace." />
+    <part Name="ConversationScript" ConversationID="QebSect_thunder_drum_disciple" />
+    <part Name="QebSectNpc" Sect="thunder_drum" Role="disciple" />
+    <stat Name="Level" Value="14" />
+    <stat Name="Hitpoints" Value="120" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_thunder_drum_steward" Inherits="QEB_SectNpcBase_thunder_drum">
+    <part Name="Render" DisplayName="Thunder Drum Terrace steward" Tile="QEB/Sect/thunder_drum_steward.png" ColorString="&amp;y" DetailColor="W" RenderString="@" />
+    <part Name="Description" Short="Thunder Drum Terrace steward. Keeps the house's stores and ledgers. This one wears the colours of Thunder Drum Terrace." />
+    <part Name="ConversationScript" ConversationID="QebSect_thunder_drum_steward" />
+    <part Name="QebSectNpc" Sect="thunder_drum" Role="steward" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="100" />
+    <inventoryobject Blueprint="Cloth Robe" />
+    <part Name="GenericInventoryRestocker" Table="QebSectStock_thunder_drum" />
+    <tag Name="Merchant" />
+  </object>
+  <object Name="QEB_Sect_thunder_drum_elder" Inherits="QEB_SectNpcBase_thunder_drum">
+    <part Name="Render" DisplayName="Thunder Drum Terrace elder" Tile="QEB/Sect/thunder_drum_elder.png" ColorString="&amp;y" DetailColor="W" RenderString="@" />
+    <part Name="Description" Short="Thunder Drum Terrace elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Thunder Drum Terrace." />
+    <part Name="ConversationScript" ConversationID="QebSect_thunder_drum_elder" />
+    <part Name="QebSectNpc" Sect="thunder_drum" Role="elder" />
+    <stat Name="Level" Value="30" />
+    <stat Name="Hitpoints" Value="320" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_Sect_thunder_drum_master" Inherits="QEB_SectNpcBase_thunder_drum">
+    <part Name="Render" DisplayName="Thunder Drum Terrace sect master" Tile="QEB/Sect/thunder_drum_master.png" ColorString="&amp;y" DetailColor="W" RenderString="@" />
+    <part Name="Description" Short="Thunder Drum Terrace sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Thunder Drum Terrace." />
+    <part Name="ConversationScript" ConversationID="QebSect_thunder_drum_master" />
+    <part Name="QebSectNpc" Sect="thunder_drum" Role="master" />
+    <stat Name="Level" Value="40" />
+    <stat Name="Hitpoints" Value="480" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_SectPatrol_thunder_drum" Inherits="QEB_Sect_thunder_drum_disciple">
+    <part Name="Brain" Wanders="true" Factions="QebSect_thunder_drum-100" />
+  </object>
+  <object Name="QEB_SectPatrolElder_thunder_drum" Inherits="QEB_Sect_thunder_drum_elder">
+    <part Name="Brain" Wanders="true" Factions="QebSect_thunder_drum-100" />
+  </object>
+  <object Name="QEB_SectBanner_frostlamp" Inherits="QEB_SectDecor">
+    <part Name="Render" DisplayName="Frostlamp Palace banner" Tile="QEB/Sect/frostlamp_banner.png" ColorString="&amp;y" DetailColor="C" />
+    <part Name="Description" Short="The banner of Frostlamp Palace: one lamp and a long breath." />
+    <part Name="QebSectBanner" Sect="frostlamp" />
+  </object>
+  <object Name="QEB_SectToken_frostlamp" Inherits="Item">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <removetag Name="DynamicObjectsTable:Items" />
+    <part Name="Render" DisplayName="Frostlamp Palace token" Tile="QEB/Sect/frostlamp_token.png" ColorString="&amp;y" DetailColor="C" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1" />
+    <part Name="Description" Short="A plaque marking you as one of Frostlamp Palace. It does nothing by itself; read its description to see your standing." />
+    <part Name="QebSectToken" Sect="frostlamp" />
+    <tag Name="NeverStack" Value="1" />
+  </object>
+  <object Name="QEB_SectNpcBase_frostlamp" Inherits="NPC">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+    <tag Name="QebSect" />
+    <part Name="Brain" Wanders="false" Factions="QebSect_frostlamp-100" />
+  </object>
+  <object Name="QEB_Sect_frostlamp_warden" Inherits="QEB_SectNpcBase_frostlamp">
+    <part Name="Render" DisplayName="Frostlamp Palace gate warden" Tile="QEB/Sect/frostlamp_warden.png" ColorString="&amp;y" DetailColor="C" RenderString="@" />
+    <part Name="Description" Short="Frostlamp Palace gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Frostlamp Palace." />
+    <part Name="ConversationScript" ConversationID="QebSect_frostlamp_warden" />
+    <part Name="QebSectNpc" Sect="frostlamp" Role="warden" />
+    <stat Name="Level" Value="22" />
+    <stat Name="Hitpoints" Value="220" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_frostlamp_disciple" Inherits="QEB_SectNpcBase_frostlamp">
+    <part Name="Render" DisplayName="Frostlamp Palace disciple" Tile="QEB/Sect/frostlamp_disciple.png" ColorString="&amp;y" DetailColor="C" RenderString="@" />
+    <part Name="Description" Short="Frostlamp Palace disciple. A student of the house, going about the house's business. This one wears the colours of Frostlamp Palace." />
+    <part Name="ConversationScript" ConversationID="QebSect_frostlamp_disciple" />
+    <part Name="QebSectNpc" Sect="frostlamp" Role="disciple" />
+    <stat Name="Level" Value="14" />
+    <stat Name="Hitpoints" Value="120" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_frostlamp_steward" Inherits="QEB_SectNpcBase_frostlamp">
+    <part Name="Render" DisplayName="Frostlamp Palace steward" Tile="QEB/Sect/frostlamp_steward.png" ColorString="&amp;y" DetailColor="C" RenderString="@" />
+    <part Name="Description" Short="Frostlamp Palace steward. Keeps the house's stores and ledgers. This one wears the colours of Frostlamp Palace." />
+    <part Name="ConversationScript" ConversationID="QebSect_frostlamp_steward" />
+    <part Name="QebSectNpc" Sect="frostlamp" Role="steward" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="100" />
+    <inventoryobject Blueprint="Cloth Robe" />
+    <part Name="GenericInventoryRestocker" Table="QebSectStock_frostlamp" />
+    <tag Name="Merchant" />
+  </object>
+  <object Name="QEB_Sect_frostlamp_elder" Inherits="QEB_SectNpcBase_frostlamp">
+    <part Name="Render" DisplayName="Frostlamp Palace elder" Tile="QEB/Sect/frostlamp_elder.png" ColorString="&amp;y" DetailColor="C" RenderString="@" />
+    <part Name="Description" Short="Frostlamp Palace elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Frostlamp Palace." />
+    <part Name="ConversationScript" ConversationID="QebSect_frostlamp_elder" />
+    <part Name="QebSectNpc" Sect="frostlamp" Role="elder" />
+    <stat Name="Level" Value="30" />
+    <stat Name="Hitpoints" Value="320" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_Sect_frostlamp_master" Inherits="QEB_SectNpcBase_frostlamp">
+    <part Name="Render" DisplayName="Frostlamp Palace sect master" Tile="QEB/Sect/frostlamp_master.png" ColorString="&amp;y" DetailColor="C" RenderString="@" />
+    <part Name="Description" Short="Frostlamp Palace sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Frostlamp Palace." />
+    <part Name="ConversationScript" ConversationID="QebSect_frostlamp_master" />
+    <part Name="QebSectNpc" Sect="frostlamp" Role="master" />
+    <stat Name="Level" Value="40" />
+    <stat Name="Hitpoints" Value="480" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_SectPatrol_frostlamp" Inherits="QEB_Sect_frostlamp_disciple">
+    <part Name="Brain" Wanders="true" Factions="QebSect_frostlamp-100" />
+  </object>
+  <object Name="QEB_SectPatrolElder_frostlamp" Inherits="QEB_Sect_frostlamp_elder">
+    <part Name="Brain" Wanders="true" Factions="QebSect_frostlamp-100" />
+  </object>
+  <object Name="QEB_SectBanner_white_crane" Inherits="QEB_SectDecor">
+    <part Name="Render" DisplayName="White Crane Monastery banner" Tile="QEB/Sect/white_crane_banner.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Description" Short="The banner of White Crane Lantern Monastery: lights for the last road." />
+    <part Name="QebSectBanner" Sect="white_crane" />
+  </object>
+  <object Name="QEB_SectToken_white_crane" Inherits="Item">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <removetag Name="DynamicObjectsTable:Items" />
+    <part Name="Render" DisplayName="White Crane Monastery token" Tile="QEB/Sect/white_crane_token.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1" />
+    <part Name="Description" Short="A plaque marking you as one of White Crane Lantern Monastery. It does nothing by itself; read its description to see your standing." />
+    <part Name="QebSectToken" Sect="white_crane" />
+    <tag Name="NeverStack" Value="1" />
+  </object>
+  <object Name="QEB_SectNpcBase_white_crane" Inherits="NPC">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+    <tag Name="QebSect" />
+    <part Name="Brain" Wanders="false" Factions="QebSect_white_crane-100" />
+  </object>
+  <object Name="QEB_Sect_white_crane_warden" Inherits="QEB_SectNpcBase_white_crane">
+    <part Name="Render" DisplayName="White Crane Monastery gate warden" Tile="QEB/Sect/white_crane_warden.png" ColorString="&amp;y" DetailColor="Y" RenderString="@" />
+    <part Name="Description" Short="White Crane Monastery gate warden. Keeps the gate and decides who is let past it. This one wears the colours of White Crane Lantern Monastery." />
+    <part Name="ConversationScript" ConversationID="QebSect_white_crane_warden" />
+    <part Name="QebSectNpc" Sect="white_crane" Role="warden" />
+    <stat Name="Level" Value="22" />
+    <stat Name="Hitpoints" Value="220" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_white_crane_disciple" Inherits="QEB_SectNpcBase_white_crane">
+    <part Name="Render" DisplayName="White Crane Monastery disciple" Tile="QEB/Sect/white_crane_disciple.png" ColorString="&amp;y" DetailColor="Y" RenderString="@" />
+    <part Name="Description" Short="White Crane Monastery disciple. A student of the house, going about the house's business. This one wears the colours of White Crane Lantern Monastery." />
+    <part Name="ConversationScript" ConversationID="QebSect_white_crane_disciple" />
+    <part Name="QebSectNpc" Sect="white_crane" Role="disciple" />
+    <stat Name="Level" Value="14" />
+    <stat Name="Hitpoints" Value="120" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_white_crane_steward" Inherits="QEB_SectNpcBase_white_crane">
+    <part Name="Render" DisplayName="White Crane Monastery steward" Tile="QEB/Sect/white_crane_steward.png" ColorString="&amp;y" DetailColor="Y" RenderString="@" />
+    <part Name="Description" Short="White Crane Monastery steward. Keeps the house's stores and ledgers. This one wears the colours of White Crane Lantern Monastery." />
+    <part Name="ConversationScript" ConversationID="QebSect_white_crane_steward" />
+    <part Name="QebSectNpc" Sect="white_crane" Role="steward" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="100" />
+    <inventoryobject Blueprint="Cloth Robe" />
+    <part Name="GenericInventoryRestocker" Table="QebSectStock_white_crane" />
+    <tag Name="Merchant" />
+  </object>
+  <object Name="QEB_Sect_white_crane_elder" Inherits="QEB_SectNpcBase_white_crane">
+    <part Name="Render" DisplayName="White Crane Monastery elder" Tile="QEB/Sect/white_crane_elder.png" ColorString="&amp;y" DetailColor="Y" RenderString="@" />
+    <part Name="Description" Short="White Crane Monastery elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of White Crane Lantern Monastery." />
+    <part Name="ConversationScript" ConversationID="QebSect_white_crane_elder" />
+    <part Name="QebSectNpc" Sect="white_crane" Role="elder" />
+    <stat Name="Level" Value="30" />
+    <stat Name="Hitpoints" Value="320" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_Sect_white_crane_master" Inherits="QEB_SectNpcBase_white_crane">
+    <part Name="Render" DisplayName="White Crane Monastery sect master" Tile="QEB/Sect/white_crane_master.png" ColorString="&amp;y" DetailColor="Y" RenderString="@" />
+    <part Name="Description" Short="White Crane Monastery sect master. The head of the house. Few outsiders are ever received. This one wears the colours of White Crane Lantern Monastery." />
+    <part Name="ConversationScript" ConversationID="QebSect_white_crane_master" />
+    <part Name="QebSectNpc" Sect="white_crane" Role="master" />
+    <stat Name="Level" Value="40" />
+    <stat Name="Hitpoints" Value="480" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_SectPatrol_white_crane" Inherits="QEB_Sect_white_crane_disciple">
+    <part Name="Brain" Wanders="true" Factions="QebSect_white_crane-100" />
+  </object>
+  <object Name="QEB_SectPatrolElder_white_crane" Inherits="QEB_Sect_white_crane_elder">
+    <part Name="Brain" Wanders="true" Factions="QebSect_white_crane-100" />
+  </object>
+  <object Name="QEB_SectBanner_paper_shadow" Inherits="QEB_SectDecor">
+    <part Name="Render" DisplayName="Paper Shadow Troupe banner" Tile="QEB/Sect/paper_shadow_banner.png" ColorString="&amp;y" DetailColor="M" />
+    <part Name="Description" Short="The banner of Paper Shadow Troupe: masks and borrowed faces." />
+    <part Name="QebSectBanner" Sect="paper_shadow" />
+  </object>
+  <object Name="QEB_SectToken_paper_shadow" Inherits="Item">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <removetag Name="DynamicObjectsTable:Items" />
+    <part Name="Render" DisplayName="Paper Shadow Troupe token" Tile="QEB/Sect/paper_shadow_token.png" ColorString="&amp;y" DetailColor="M" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1" />
+    <part Name="Description" Short="A plaque marking you as one of Paper Shadow Troupe. It does nothing by itself; read its description to see your standing." />
+    <part Name="QebSectToken" Sect="paper_shadow" />
+    <tag Name="NeverStack" Value="1" />
+  </object>
+  <object Name="QEB_SectNpcBase_paper_shadow" Inherits="NPC">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+    <tag Name="QebSect" />
+    <part Name="Brain" Wanders="false" Factions="QebSect_paper_shadow-100" />
+  </object>
+  <object Name="QEB_Sect_paper_shadow_warden" Inherits="QEB_SectNpcBase_paper_shadow">
+    <part Name="Render" DisplayName="Paper Shadow Troupe gate warden" Tile="QEB/Sect/paper_shadow_warden.png" ColorString="&amp;y" DetailColor="M" RenderString="@" />
+    <part Name="Description" Short="Paper Shadow Troupe gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Paper Shadow Troupe." />
+    <part Name="ConversationScript" ConversationID="QebSect_paper_shadow_warden" />
+    <part Name="QebSectNpc" Sect="paper_shadow" Role="warden" />
+    <stat Name="Level" Value="22" />
+    <stat Name="Hitpoints" Value="220" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_paper_shadow_disciple" Inherits="QEB_SectNpcBase_paper_shadow">
+    <part Name="Render" DisplayName="Paper Shadow Troupe disciple" Tile="QEB/Sect/paper_shadow_disciple.png" ColorString="&amp;y" DetailColor="M" RenderString="@" />
+    <part Name="Description" Short="Paper Shadow Troupe disciple. A student of the house, going about the house's business. This one wears the colours of Paper Shadow Troupe." />
+    <part Name="ConversationScript" ConversationID="QebSect_paper_shadow_disciple" />
+    <part Name="QebSectNpc" Sect="paper_shadow" Role="disciple" />
+    <stat Name="Level" Value="14" />
+    <stat Name="Hitpoints" Value="120" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_paper_shadow_steward" Inherits="QEB_SectNpcBase_paper_shadow">
+    <part Name="Render" DisplayName="Paper Shadow Troupe steward" Tile="QEB/Sect/paper_shadow_steward.png" ColorString="&amp;y" DetailColor="M" RenderString="@" />
+    <part Name="Description" Short="Paper Shadow Troupe steward. Keeps the house's stores and ledgers. This one wears the colours of Paper Shadow Troupe." />
+    <part Name="ConversationScript" ConversationID="QebSect_paper_shadow_steward" />
+    <part Name="QebSectNpc" Sect="paper_shadow" Role="steward" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="100" />
+    <inventoryobject Blueprint="Cloth Robe" />
+    <part Name="GenericInventoryRestocker" Table="QebSectStock_paper_shadow" />
+    <tag Name="Merchant" />
+  </object>
+  <object Name="QEB_Sect_paper_shadow_elder" Inherits="QEB_SectNpcBase_paper_shadow">
+    <part Name="Render" DisplayName="Paper Shadow Troupe elder" Tile="QEB/Sect/paper_shadow_elder.png" ColorString="&amp;y" DetailColor="M" RenderString="@" />
+    <part Name="Description" Short="Paper Shadow Troupe elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Paper Shadow Troupe." />
+    <part Name="ConversationScript" ConversationID="QebSect_paper_shadow_elder" />
+    <part Name="QebSectNpc" Sect="paper_shadow" Role="elder" />
+    <stat Name="Level" Value="30" />
+    <stat Name="Hitpoints" Value="320" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_Sect_paper_shadow_master" Inherits="QEB_SectNpcBase_paper_shadow">
+    <part Name="Render" DisplayName="Paper Shadow Troupe sect master" Tile="QEB/Sect/paper_shadow_master.png" ColorString="&amp;y" DetailColor="M" RenderString="@" />
+    <part Name="Description" Short="Paper Shadow Troupe sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Paper Shadow Troupe." />
+    <part Name="ConversationScript" ConversationID="QebSect_paper_shadow_master" />
+    <part Name="QebSectNpc" Sect="paper_shadow" Role="master" />
+    <stat Name="Level" Value="40" />
+    <stat Name="Hitpoints" Value="480" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_SectPatrol_paper_shadow" Inherits="QEB_Sect_paper_shadow_disciple">
+    <part Name="Brain" Wanders="true" Factions="QebSect_paper_shadow-100" />
+  </object>
+  <object Name="QEB_SectPatrolElder_paper_shadow" Inherits="QEB_Sect_paper_shadow_elder">
+    <part Name="Brain" Wanders="true" Factions="QebSect_paper_shadow-100" />
+  </object>
+  <object Name="QEB_SectBanner_starless_well" Inherits="QEB_SectDecor">
+    <part Name="Render" DisplayName="Starless Well banner" Tile="QEB/Sect/starless_well_banner.png" ColorString="&amp;y" DetailColor="B" />
+    <part Name="Description" Short="The banner of Starless Well: what is given up for the next step." />
+    <part Name="QebSectBanner" Sect="starless_well" />
+  </object>
+  <object Name="QEB_SectToken_starless_well" Inherits="Item">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <removetag Name="DynamicObjectsTable:Items" />
+    <part Name="Render" DisplayName="Starless Well token" Tile="QEB/Sect/starless_well_token.png" ColorString="&amp;y" DetailColor="B" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1" />
+    <part Name="Description" Short="A plaque marking you as one of Starless Well. It does nothing by itself; read its description to see your standing." />
+    <part Name="QebSectToken" Sect="starless_well" />
+    <tag Name="NeverStack" Value="1" />
+  </object>
+  <object Name="QEB_SectNpcBase_starless_well" Inherits="NPC">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+    <tag Name="QebSect" />
+    <part Name="Brain" Wanders="false" Factions="QebSect_starless_well-100" />
+  </object>
+  <object Name="QEB_Sect_starless_well_warden" Inherits="QEB_SectNpcBase_starless_well">
+    <part Name="Render" DisplayName="Starless Well gate warden" Tile="QEB/Sect/starless_well_warden.png" ColorString="&amp;y" DetailColor="B" RenderString="@" />
+    <part Name="Description" Short="Starless Well gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Starless Well." />
+    <part Name="ConversationScript" ConversationID="QebSect_starless_well_warden" />
+    <part Name="QebSectNpc" Sect="starless_well" Role="warden" />
+    <stat Name="Level" Value="22" />
+    <stat Name="Hitpoints" Value="220" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_starless_well_disciple" Inherits="QEB_SectNpcBase_starless_well">
+    <part Name="Render" DisplayName="Starless Well disciple" Tile="QEB/Sect/starless_well_disciple.png" ColorString="&amp;y" DetailColor="B" RenderString="@" />
+    <part Name="Description" Short="Starless Well disciple. A student of the house, going about the house's business. This one wears the colours of Starless Well." />
+    <part Name="ConversationScript" ConversationID="QebSect_starless_well_disciple" />
+    <part Name="QebSectNpc" Sect="starless_well" Role="disciple" />
+    <stat Name="Level" Value="14" />
+    <stat Name="Hitpoints" Value="120" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_starless_well_steward" Inherits="QEB_SectNpcBase_starless_well">
+    <part Name="Render" DisplayName="Starless Well steward" Tile="QEB/Sect/starless_well_steward.png" ColorString="&amp;y" DetailColor="B" RenderString="@" />
+    <part Name="Description" Short="Starless Well steward. Keeps the house's stores and ledgers. This one wears the colours of Starless Well." />
+    <part Name="ConversationScript" ConversationID="QebSect_starless_well_steward" />
+    <part Name="QebSectNpc" Sect="starless_well" Role="steward" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="100" />
+    <inventoryobject Blueprint="Cloth Robe" />
+    <part Name="GenericInventoryRestocker" Table="QebSectStock_starless_well" />
+    <tag Name="Merchant" />
+  </object>
+  <object Name="QEB_Sect_starless_well_elder" Inherits="QEB_SectNpcBase_starless_well">
+    <part Name="Render" DisplayName="Starless Well elder" Tile="QEB/Sect/starless_well_elder.png" ColorString="&amp;y" DetailColor="B" RenderString="@" />
+    <part Name="Description" Short="Starless Well elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Starless Well." />
+    <part Name="ConversationScript" ConversationID="QebSect_starless_well_elder" />
+    <part Name="QebSectNpc" Sect="starless_well" Role="elder" />
+    <stat Name="Level" Value="30" />
+    <stat Name="Hitpoints" Value="320" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_Sect_starless_well_master" Inherits="QEB_SectNpcBase_starless_well">
+    <part Name="Render" DisplayName="Starless Well sect master" Tile="QEB/Sect/starless_well_master.png" ColorString="&amp;y" DetailColor="B" RenderString="@" />
+    <part Name="Description" Short="Starless Well sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Starless Well." />
+    <part Name="ConversationScript" ConversationID="QebSect_starless_well_master" />
+    <part Name="QebSectNpc" Sect="starless_well" Role="master" />
+    <stat Name="Level" Value="40" />
+    <stat Name="Hitpoints" Value="480" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_SectPatrol_starless_well" Inherits="QEB_Sect_starless_well_disciple">
+    <part Name="Brain" Wanders="true" Factions="QebSect_starless_well-100" />
+  </object>
+  <object Name="QEB_SectPatrolElder_starless_well" Inherits="QEB_Sect_starless_well_elder">
+    <part Name="Brain" Wanders="true" Factions="QebSect_starless_well-100" />
+  </object>
+  <object Name="QEB_SectBanner_broken_blade" Inherits="QEB_SectDecor">
+    <part Name="Render" DisplayName="Broken Blade Manor banner" Tile="QEB/Sect/broken_blade_banner.png" ColorString="&amp;y" DetailColor="R" />
+    <part Name="Description" Short="The banner of Broken Blade Manor: half a sword and no master." />
+    <part Name="QebSectBanner" Sect="broken_blade" />
+  </object>
+  <object Name="QEB_SectToken_broken_blade" Inherits="Item">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <removetag Name="DynamicObjectsTable:Items" />
+    <part Name="Render" DisplayName="Broken Blade Manor token" Tile="QEB/Sect/broken_blade_token.png" ColorString="&amp;y" DetailColor="R" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1" />
+    <part Name="Description" Short="A plaque marking you as one of Broken Blade Manor. It does nothing by itself; read its description to see your standing." />
+    <part Name="QebSectToken" Sect="broken_blade" />
+    <tag Name="NeverStack" Value="1" />
+  </object>
+  <object Name="QEB_SectNpcBase_broken_blade" Inherits="NPC">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+    <tag Name="QebSect" />
+    <part Name="Brain" Wanders="false" Factions="QebSect_broken_blade-100" />
+  </object>
+  <object Name="QEB_Sect_broken_blade_warden" Inherits="QEB_SectNpcBase_broken_blade">
+    <part Name="Render" DisplayName="Broken Blade Manor gate warden" Tile="QEB/Sect/broken_blade_warden.png" ColorString="&amp;y" DetailColor="R" RenderString="@" />
+    <part Name="Description" Short="Broken Blade Manor gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Broken Blade Manor." />
+    <part Name="ConversationScript" ConversationID="QebSect_broken_blade_warden" />
+    <part Name="QebSectNpc" Sect="broken_blade" Role="warden" />
+    <stat Name="Level" Value="22" />
+    <stat Name="Hitpoints" Value="220" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_broken_blade_disciple" Inherits="QEB_SectNpcBase_broken_blade">
+    <part Name="Render" DisplayName="Broken Blade Manor disciple" Tile="QEB/Sect/broken_blade_disciple.png" ColorString="&amp;y" DetailColor="R" RenderString="@" />
+    <part Name="Description" Short="Broken Blade Manor disciple. A student of the house, going about the house's business. This one wears the colours of Broken Blade Manor." />
+    <part Name="ConversationScript" ConversationID="QebSect_broken_blade_disciple" />
+    <part Name="QebSectNpc" Sect="broken_blade" Role="disciple" />
+    <stat Name="Level" Value="14" />
+    <stat Name="Hitpoints" Value="120" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_broken_blade_steward" Inherits="QEB_SectNpcBase_broken_blade">
+    <part Name="Render" DisplayName="Broken Blade Manor steward" Tile="QEB/Sect/broken_blade_steward.png" ColorString="&amp;y" DetailColor="R" RenderString="@" />
+    <part Name="Description" Short="Broken Blade Manor steward. Keeps the house's stores and ledgers. This one wears the colours of Broken Blade Manor." />
+    <part Name="ConversationScript" ConversationID="QebSect_broken_blade_steward" />
+    <part Name="QebSectNpc" Sect="broken_blade" Role="steward" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="100" />
+    <inventoryobject Blueprint="Cloth Robe" />
+    <part Name="GenericInventoryRestocker" Table="QebSectStock_broken_blade" />
+    <tag Name="Merchant" />
+  </object>
+  <object Name="QEB_Sect_broken_blade_elder" Inherits="QEB_SectNpcBase_broken_blade">
+    <part Name="Render" DisplayName="Broken Blade Manor elder" Tile="QEB/Sect/broken_blade_elder.png" ColorString="&amp;y" DetailColor="R" RenderString="@" />
+    <part Name="Description" Short="Broken Blade Manor elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Broken Blade Manor." />
+    <part Name="ConversationScript" ConversationID="QebSect_broken_blade_elder" />
+    <part Name="QebSectNpc" Sect="broken_blade" Role="elder" />
+    <stat Name="Level" Value="30" />
+    <stat Name="Hitpoints" Value="320" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_Sect_broken_blade_master" Inherits="QEB_SectNpcBase_broken_blade">
+    <part Name="Render" DisplayName="Broken Blade Manor sect master" Tile="QEB/Sect/broken_blade_master.png" ColorString="&amp;y" DetailColor="R" RenderString="@" />
+    <part Name="Description" Short="Broken Blade Manor sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Broken Blade Manor." />
+    <part Name="ConversationScript" ConversationID="QebSect_broken_blade_master" />
+    <part Name="QebSectNpc" Sect="broken_blade" Role="master" />
+    <stat Name="Level" Value="40" />
+    <stat Name="Hitpoints" Value="480" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_SectPatrol_broken_blade" Inherits="QEB_Sect_broken_blade_disciple">
+    <part Name="Brain" Wanders="true" Factions="QebSect_broken_blade-100" />
+  </object>
+  <object Name="QEB_SectPatrolElder_broken_blade" Inherits="QEB_Sect_broken_blade_elder">
+    <part Name="Brain" Wanders="true" Factions="QebSect_broken_blade-100" />
+  </object>
+  <object Name="QEB_SectBanner_far_ford" Inherits="QEB_SectDecor">
+    <part Name="Render" DisplayName="Far Ford Caravan banner" Tile="QEB/Sect/far_ford_banner.png" ColorString="&amp;y" DetailColor="G" />
+    <part Name="Description" Short="The banner of Far Ford Caravan: a ferry where no river is." />
+    <part Name="QebSectBanner" Sect="far_ford" />
+  </object>
+  <object Name="QEB_SectToken_far_ford" Inherits="Item">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <removetag Name="DynamicObjectsTable:Items" />
+    <part Name="Render" DisplayName="Far Ford Caravan token" Tile="QEB/Sect/far_ford_token.png" ColorString="&amp;y" DetailColor="G" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1" />
+    <part Name="Description" Short="A plaque marking you as one of Far Ford Caravan. It does nothing by itself; read its description to see your standing." />
+    <part Name="QebSectToken" Sect="far_ford" />
+    <tag Name="NeverStack" Value="1" />
+  </object>
+  <object Name="QEB_SectNpcBase_far_ford" Inherits="NPC">
+    <tag Name="BaseObject" Value="*noinherit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+    <tag Name="QebSect" />
+    <part Name="Brain" Wanders="false" Factions="QebSect_far_ford-100" />
+  </object>
+  <object Name="QEB_Sect_far_ford_warden" Inherits="QEB_SectNpcBase_far_ford">
+    <part Name="Render" DisplayName="Far Ford Caravan gate warden" Tile="QEB/Sect/far_ford_warden.png" ColorString="&amp;y" DetailColor="G" RenderString="@" />
+    <part Name="Description" Short="Far Ford Caravan gate warden. Keeps the gate and decides who is let past it. This one wears the colours of Far Ford Caravan." />
+    <part Name="ConversationScript" ConversationID="QebSect_far_ford_warden" />
+    <part Name="QebSectNpc" Sect="far_ford" Role="warden" />
+    <stat Name="Level" Value="22" />
+    <stat Name="Hitpoints" Value="220" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_far_ford_disciple" Inherits="QEB_SectNpcBase_far_ford">
+    <part Name="Render" DisplayName="Far Ford Caravan disciple" Tile="QEB/Sect/far_ford_disciple.png" ColorString="&amp;y" DetailColor="G" RenderString="@" />
+    <part Name="Description" Short="Far Ford Caravan disciple. A student of the house, going about the house's business. This one wears the colours of Far Ford Caravan." />
+    <part Name="ConversationScript" ConversationID="QebSect_far_ford_disciple" />
+    <part Name="QebSectNpc" Sect="far_ford" Role="disciple" />
+    <stat Name="Level" Value="14" />
+    <stat Name="Hitpoints" Value="120" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Leather Armor" />
+  </object>
+  <object Name="QEB_Sect_far_ford_steward" Inherits="QEB_SectNpcBase_far_ford">
+    <part Name="Render" DisplayName="Far Ford Caravan steward" Tile="QEB/Sect/far_ford_steward.png" ColorString="&amp;y" DetailColor="G" RenderString="@" />
+    <part Name="Description" Short="Far Ford Caravan steward. Keeps the house's stores and ledgers. This one wears the colours of Far Ford Caravan." />
+    <part Name="ConversationScript" ConversationID="QebSect_far_ford_steward" />
+    <part Name="QebSectNpc" Sect="far_ford" Role="steward" />
+    <stat Name="Level" Value="12" />
+    <stat Name="Hitpoints" Value="100" />
+    <inventoryobject Blueprint="Cloth Robe" />
+    <part Name="GenericInventoryRestocker" Table="QebSectStock_far_ford" />
+    <tag Name="Merchant" />
+  </object>
+  <object Name="QEB_Sect_far_ford_elder" Inherits="QEB_SectNpcBase_far_ford">
+    <part Name="Render" DisplayName="Far Ford Caravan elder" Tile="QEB/Sect/far_ford_elder.png" ColorString="&amp;y" DetailColor="G" RenderString="@" />
+    <part Name="Description" Short="Far Ford Caravan elder. A senior teacher of the house, who sets assignments and judges advancement. This one wears the colours of Far Ford Caravan." />
+    <part Name="ConversationScript" ConversationID="QebSect_far_ford_elder" />
+    <part Name="QebSectNpc" Sect="far_ford" Role="elder" />
+    <stat Name="Level" Value="30" />
+    <stat Name="Hitpoints" Value="320" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_Sect_far_ford_master" Inherits="QEB_SectNpcBase_far_ford">
+    <part Name="Render" DisplayName="Far Ford Caravan sect master" Tile="QEB/Sect/far_ford_master.png" ColorString="&amp;y" DetailColor="G" RenderString="@" />
+    <part Name="Description" Short="Far Ford Caravan sect master. The head of the house. Few outsiders are ever received. This one wears the colours of Far Ford Caravan." />
+    <part Name="ConversationScript" ConversationID="QebSect_far_ford_master" />
+    <part Name="QebSectNpc" Sect="far_ford" Role="master" />
+    <stat Name="Level" Value="40" />
+    <stat Name="Hitpoints" Value="480" />
+    <inventoryobject Blueprint="Long Sword" />
+    <inventoryobject Blueprint="Chain Mail" />
+  </object>
+  <object Name="QEB_SectPatrol_far_ford" Inherits="QEB_Sect_far_ford_disciple">
+    <part Name="Brain" Wanders="true" Factions="QebSect_far_ford-100" />
+  </object>
+  <object Name="QEB_SectPatrolElder_far_ford" Inherits="QEB_Sect_far_ford_elder">
+    <part Name="Brain" Wanders="true" Factions="QebSect_far_ford-100" />
+  </object>
   <object Name="QEB_RealmCacheBase" Inherits="Chest">
     <tag Name="BaseObject" Value="*noinherit" />
   </object>
@@ -654,6 +1200,74 @@
     <inventoryobject Blueprint="QEB_Eco_AmuletHeaven" Number="1-2" />
     <inventoryobject Blueprint="QEB_Eco_MendingLotus" Number="1-2" />
   </object>
+  <object Name="QEB_RealmGate_drum_nobody_struck" Inherits="QEB_SectPassage">
+    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;B" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="A shimmering oval of cold light, hung in the air. It leads to the Drum Nobody Struck. A hall under the terrace, built around one drum that no founder ever dared to strike. It has been humming all the same, a little louder every century." />
+    <part Name="QebRealmGate" Realm="drum_nobody_struck" Mode="enter" />
+  </object>
+  <object Name="QEB_RealmReturn_drum_nobody_struck" Inherits="QEB_SectPassage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="QebRealmGate" Realm="drum_nobody_struck" Mode="exit" />
+  </object>
+  <object Name="QEB_RealmCache_drum_nobody_struck" Inherits="QEB_RealmCacheBase">
+    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;b" DetailColor="O" />
+    <part Name="Description" Short="A small coffer of dark wood with a gold lock that has long since stopped holding anything shut." />
+    <inventoryobject Blueprint="QEB_Eco_ThunderVine" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_TribulationAsh" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_QiGatheringMoss" Number="1-2" />
+  </object>
+  <object Name="QEB_RealmGate_lake_under_lamp" Inherits="QEB_SectPassage">
+    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;B" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="A shimmering oval of cold light, hung in the air. It leads to the Lake Under the Lamp. A lake under the palace that has been frozen since before there was a palace. One lamp burns below the ice, a long way down, and nobody has found out who fills it." />
+    <part Name="QebRealmGate" Realm="lake_under_lamp" Mode="enter" />
+  </object>
+  <object Name="QEB_RealmReturn_lake_under_lamp" Inherits="QEB_SectPassage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="QebRealmGate" Realm="lake_under_lamp" Mode="exit" />
+  </object>
+  <object Name="QEB_RealmCache_lake_under_lamp" Inherits="QEB_RealmCacheBase">
+    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;b" DetailColor="O" />
+    <part Name="Description" Short="A small coffer of dark wood with a gold lock that has long since stopped holding anything shut." />
+    <inventoryobject Blueprint="QEB_Eco_RimeOrchid" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_MendingLotus" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_ClearHeartReed" Number="1-2" />
+  </object>
+  <object Name="QEB_RealmGate_theatre_without_audience" Inherits="QEB_SectPassage">
+    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;B" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="A shimmering oval of cold light, hung in the air. It leads to the Theatre Without an Audience. A theatre with a thousand empty seats, all of them dusted every day. The play has been running for three hundred years. It cannot end before somebody claps." />
+    <part Name="QebRealmGate" Realm="theatre_without_audience" Mode="enter" />
+  </object>
+  <object Name="QEB_RealmReturn_theatre_without_audience" Inherits="QEB_SectPassage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="QebRealmGate" Realm="theatre_without_audience" Mode="exit" />
+  </object>
+  <object Name="QEB_RealmCache_theatre_without_audience" Inherits="QEB_RealmCacheBase">
+    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;b" DetailColor="O" />
+    <part Name="Description" Short="A small coffer of dark wood with a gold lock that has long since stopped holding anything shut." />
+    <inventoryobject Blueprint="QEB_Eco_MoonvaultCap" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_GraveBloomCap" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_CinnabarPowder" Number="1-2" />
+  </object>
+  <object Name="QEB_RealmGate_bottom_of_the_well" Inherits="QEB_SectPassage">
+    <part Name="Render" DisplayName="realm gate" Tile="QEB/Sect/realm_gate.png" ColorString="&amp;B" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="A shimmering oval of cold light, hung in the air. It leads to the Bottom of the Well. Everything that was ever given to the Well has to lie somewhere. It lies here, in good order, and some of it has begun to remember its owners." />
+    <part Name="QebRealmGate" Realm="bottom_of_the_well" Mode="enter" />
+  </object>
+  <object Name="QEB_RealmReturn_bottom_of_the_well" Inherits="QEB_SectPassage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="QebRealmGate" Realm="bottom_of_the_well" Mode="exit" />
+  </object>
+  <object Name="QEB_RealmCache_bottom_of_the_well" Inherits="QEB_RealmCacheBase">
+    <part Name="Render" DisplayName="spirit coffer" Tile="QEB/Sect/cache.png" ColorString="&amp;b" DetailColor="O" />
+    <part Name="Description" Short="A small coffer of dark wood with a gold lock that has long since stopped holding anything shut." />
+    <inventoryobject Blueprint="QEB_Eco_GloomLingzhi" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_TribulationAsh" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" />
+  </object>
   <object Name="QEB_Relic_AzureSwordIntent" Inherits="QEB_EcoBase">
     <part Name="Render" DisplayName="azure sword-intent jade" Tile="QEB/Sect/RelicAzure.png" ColorString="&amp;b" DetailColor="Y" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
@@ -690,6 +1304,46 @@
     <part Name="Commerce" Value="1600" />
     <part Name="Description" Short="A rare spiritual treasure (grade 4), a relic of a hidden realm. A shard of star-fire that has gone cold and stays cold. Holding it, the cold of lesser things seems rude. Activate: for 25 turns, +60 cold resistance. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
     <part Name="QebTreasure" Boon="ward_frost" Magnitude="60" Duration="25" Cooldown="400" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+  </object>
+  <object Name="QEB_Relic_UnstruckDrumhead" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="unstruck drumhead" Tile="QEB/Sect/RelicDrum.png" ColorString="&amp;Y" DetailColor="r" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1600" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4), a relic of a hidden realm. The skin of a drum that has waited since before the terrace had a name. Lightning goes round it, as one goes round a sleeper. Activate: for 25 turns, +60 electric resistance. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="ward_bolt" Magnitude="60" Duration="25" Cooldown="400" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+  </object>
+  <object Name="QEB_Relic_LampUnderIce" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="lamp under the ice" Tile="QEB/Sect/RelicLamp.png" ColorString="&amp;Y" DetailColor="K" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1400" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4), a relic of a hidden realm. A block of clear ice with a small flame in the middle of it. The flame does not melt the ice, and the ice does not trouble the flame. Activate: for 25 turns, +3 AV. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="ironbone" Magnitude="3" Duration="25" Cooldown="400" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+  </object>
+  <object Name="QEB_Relic_UnwornMask" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="mask nobody has worn" Tile="QEB/Sect/RelicMask.png" ColorString="&amp;Y" DetailColor="m" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1400" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4), a relic of a hidden realm. A white mask without any expression, still smelling of fresh lacquer. It looks at you as if it were waiting to be told who it is. Activate: for 25 turns, +20 Speed. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="swift" Magnitude="20" Duration="25" Cooldown="400" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+  </object>
+  <object Name="QEB_Relic_HeldName" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="name in a black pebble" Tile="QEB/Sect/RelicPebble.png" ColorString="&amp;b" DetailColor="w" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1400" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4), a relic of a hidden realm. A black pebble, very smooth. If you hold it to your ear, someone says a name, kindly, and it is not yours. Activate: for 25 turns, +10 MA. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="spiritward" Magnitude="10" Duration="25" Cooldown="400" Charges="0" MaxCharges="0" Grade="4" />
     <tag Name="QebEcoKind" Value="treasure" />
     <tag Name="NeverStack" Value="1" />
     <tag Name="QebEcoGrade" Value="4" />

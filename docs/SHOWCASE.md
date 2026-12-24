@@ -1,7 +1,7 @@
 # Showcase
 
 Caves of Qud, with a second world folded into it: beasts that become something else, people who refine themselves for centuries, and the houses, tombs and treasures they leave behind. All pictures are from the running
-game with version 1.0.0; some scenes were set up for them.
+game with version 1.1.0; some scenes were set up for them.
 
 ## Become something else
 
@@ -25,7 +25,7 @@ fight, and body cultivation how much you can bear.
 
 ![A sect's compound](screenshots/showcase-sect.png)
 
-Seven sects teach, test, reward and quarrel. Serve one, rise in it, and its hidden realm opens. Or walk alone; nobody has to join.
+Fourteen sects teach, test, reward and quarrel. Serve one, rise in it, and its hidden realm opens. Or walk alone; nobody has to join.
 
 ## The same rules for everybody
 
@@ -37,7 +37,7 @@ Wandering cultivators and evolved Monsters live in the same world and follow the
 
 ![The gate of an ancient inheritance](screenshots/showcase-gate.png)
 
-Eight ancient inheritances and four realms of the sects lie hidden in the wilderness. Each has guardians, a keeper, and something that exists nowhere else.
+Eight ancient inheritances and eight realms of the sects lie hidden in the wilderness. Each has guardians, a keeper, and something that exists nowhere else.
 
 ## Try it
 
