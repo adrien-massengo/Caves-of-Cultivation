@@ -112,18 +112,22 @@ namespace XRL.World.Parts
                 return;
             }
             bool on = Contained; string name = hot ? "Contain Heat" : "Still the Cold";
+            string text = (hot ? "Draw your heat inward" : "Hold your cold within") + ": while active your passive thermal aura stops and your body settles at its old " + Equilibrium + " degree equilibrium (safe in settlements). Techniques keep full power. Free toggle; the choice is saved.";
             if (entry == null)
             {
                 AddMyActivatedAbility(name, QebThermal.Command, "Monster Evolution",
-                    Description: (hot ? "Draw your heat inward" : "Hold your cold within") + ": while active your passive thermal aura stops and your body settles at its old " + (hot ? "100" : "-100") + " degree equilibrium (safe in settlements). Techniques keep full power. Free toggle; the choice is saved.",
-                    Icon: "*", Toggleable: true, DefaultToggleState: on, Silent: true, AffectedByWillpower: false, AIDisable: true);
+                    Description: text,
+                    Icon: "*", Toggleable: true, DefaultToggleState: on, Silent: true, AffectedByWillpower: false, AIDisable: true, UITileDefault: QebTint.Ability(QebTint.Bare(QebThermal.Command, name)));
                 // M8: announced in the message log like the abilities an evolution grants. The engine's own announcement
                 // is a modal pop-up (ActivatedAbilities.AddAbility, VERIFIED_LOCAL), which appeared one turn after the
                 // evolution, in the middle of play (NATIVE, run m8-fire2).
                 if (o.IsPlayer()) XRL.Messages.MessageQueue.AddPlayerMessage("You have gained the activated ability {{Y|" + name + "}}.");
                 return;
             }
-            if (entry.DisplayName != name) SetMyActivatedAbilityDisplayName(entry.ID, name);
+            if (entry.DisplayName != name)
+            {   // v1.0.0: a branch can lead from fire to ice; picture and text follow the name
+                SetMyActivatedAbilityDisplayName(entry.ID, name); entry.Description = text; QebTint.Give(entry, QebTint.Bare(QebThermal.Command, name));
+            }
             if (entry.ToggleState != on) ToggleMyActivatedAbility(entry.ID, null, Silent: true, SetState: on);
         }
         // M8: called by the evolution transaction right after a commit, so that the ladder, the owner's thresholds and

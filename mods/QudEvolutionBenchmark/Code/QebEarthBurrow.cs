@@ -19,7 +19,7 @@ namespace XRL.World.Parts
         {
             if (Ability == Guid.Empty)
                 Ability = AddMyActivatedAbility("Earth Burrow", "qeb.cmd.earth.burrow", "Monster",
-                    "Work an adjacent visible natural rock wall with your existing stone core. Native melee, penetration, damage vetoes and normal action cost apply; four penetrating hits normally excavate it. No doors, owned/important walls, zone edges or vertical passages.", "*");
+                    "Work an adjacent visible natural rock wall with your existing stone core. Native melee, penetration, damage vetoes and normal action cost apply; four penetrating hits normally excavate it. No doors, owned/important walls, zone edges or vertical passages.", "*", UITileDefault: QebTint.Ability(QebTint.Bare("qeb.cmd.earth.burrow", null)));
         }
         public override void Initialize() { base.Initialize(); Setup(); }
         public override void AddedAfterCreation() { base.AddedAfterCreation(); Setup(); }

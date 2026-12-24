@@ -61,7 +61,7 @@ namespace QudEvolutionBenchmark
             if (sc != null) { sb.Append("\n  " + M.Grades[sc.Grade].Name + ", " + M.Qualities[Math.Max(0, Math.Min(cv.Quality, M.Qualities.Count - 1))].Name + " quality, element " + sc.Element + ", " + M.Specs[sc.Spec].Label); MasteryLine(cv, sb); }
             sb.Append("\n\nProgress          " + Bar(cv.Progress, need) + "  " + N(cv.Progress) + " / " + N(need));
             sb.Append("\nSpiritual energy  " + Bar(cv.SE, cap) + "  " + N(cv.SE) + " / " + N(cap));
-            if (cv.Boost > 0) sb.Append("\n{{C|Spirit stone: " + cv.Boost + " turns of doubled absorption left.}}");
+            if (cv.Boost > 0) sb.Append("\n{{C|Spirit stone: " + cv.Boost + " turns left in which you draw in x" + X(R.StoneMult) + " and refine x" + X(R.StoneRefine) + " as much Qi.}}");
             sb.Append("\n\nAbsorbing " + X(abs) + " Qi per turn here (place x" + X(env) + "); refining up to " + X(refine) + " per turn at " + X(m.Refine / Math.Max(0.0001, m.Spec.Refine)) + " efficiency.");
             if (QebCvMath.StrainEff(R, cv.Strain, 1.0 + cv.Prop("fatigue") / 100.0) < 1.0) sb.Append("\n{{r|You are fatigued from long cultivation (x" + X(QebCvMath.StrainEff(R, cv.Strain, 1.0 + cv.Prop("fatigue") / 100.0)) + "). Rest and it passes.}}");
             double go = cv.OffenceG(true), gd = cv.DefenceG(), other = cv.OffenceG();

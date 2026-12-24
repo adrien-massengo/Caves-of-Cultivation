@@ -100,6 +100,8 @@ Screenshots show Caves of Qud (c) Freehold Games running with this mod.
 
 - `docs/screenshots/title-screen.png`: the main menu with the mod's title art. The background painting, menu frame,
   buttons and version text are the game's; the "Caves of Cultivation" title is the mod's own artwork.
+- `docs/screenshots/showcase-*.png` (1.0.0): a Monster evolving, the Evolution page, the Cultivation screen, a sect, a gate and a fight in the running game;
+  the world, its creatures, fonts and frames are the game's, the tiles and texts of cultivation are the mod's.
 - `docs/screenshots/evolution-page.png`: the mod's Evolution page over the game's character sheet frame and font.
 - `docs/screenshots/cultivation-screen.png`, `cultivation-talent.png`, `cultivation-origins.png`, `cultivation-breakthrough.png` (0.9.0): the Human
   Cultivator's Cultivation screen, talent pop-up, origin page and a breakthrough, drawn with the game's own pop-up frames, fonts and

@@ -1,6 +1,6 @@
 # Gameplay guide
 
-This guide describes the gameplay mod as a player meets it. Numbers marked "design value" are the mod's settings,
+New here? Read [your first hour as a Monster](FIRST_HOUR_MONSTER.md) first. This guide describes the gameplay mod as a player meets it. Numbers marked "design value" are the mod's settings,
 not the result of long play-testing. The in-game Evolution page always shows the real requirements of your build.
 
 ## Starting as a monster
@@ -166,7 +166,7 @@ A Human Cultivator also learns techniques: strikes, guards, sidesteps and leaps 
 
 ## Options
 
-See [OPTIONS.md](OPTIONS.md) and [INSTALL.md](../INSTALL.md#6-options).
+See [OPTIONS.md](OPTIONS.md).
 
 ## Optional visual mods
 

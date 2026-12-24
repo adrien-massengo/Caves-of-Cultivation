@@ -43,14 +43,13 @@ Each cultivation monster is chosen in four steps:
 | 2 | 93 | 6 | 1 | – | – | – |
 | 3 | 90 | 7 | 2.2 | 0.8 | – | – |
 | 4 | 89 | 7.5 | 2.4 | 0.9 | 0.2 | – |
-| 5 | 88 | 8 | 2.6 | 1.0 | 0.38 | 0.02 |
-| 6 | 87 | 8.4 | 2.8 | 1.25 | 0.5 | 0.05 |
-| 7 | 86 | 8.8 | 3.0 | 1.5 | 0.62 | 0.08 |
-| 8 | 85 | 9.2 | 3.2 | 1.7 | 0.78 | 0.12 |
+| 5 | 88 | 8 | 2.6 | 1 | 0.38 | 0.02 |
+| 6 | 83 | 9 | 3.8 | 2.8 | 1.2 | 0.2 |
+| 7 | 79 | 9.5 | 4.5 | 3.9 | 2.4 | 0.7 |
+| 8 | 74 | 10 | 5.5 | 5 | 3.8 | 1.7 |
 
 Stage 3 needs tier 3, stage 4 tier 4 and stage 5 tier 5 or deeper (for example the strata from depth 31 or the
-late-game regions). Over a typical journey this comes to roughly 91 % unevolved, 6.5 % stage 1, 1.7 % stage 2,
-0.6 % stage 3, 0.2 % stage 4 and 0.02 % stage 5.
+late-game regions). Since 0.9.7 the hard regions (tiers 6 to 8) hold clearly more evolved ones than before.
 
 ## How many
 
@@ -66,8 +65,8 @@ late-game regions). Over a typical journey this comes to roughly 91 % unevolved,
 - Ordinary creatures of the world, scaled by stage: level 3 (unevolved) up to 33 (stage 5), with matching hit points,
   armour, a natural weapon of their lineage (claws, fangs, slime, elemental core, …) and a few native mutations that
   the game's AI can use (for example pyrokinesis for fire spirits).
-- They **do not evolve** and use none of the player's cultivation systems (evolution screen, organs, techniques, Dao
-  Domains, laws, ultimates). They drop no random loot and leave no corpse.
+- They **do not evolve**. They fight with techniques of their lineage, from stage 3 with Dao Domains and at stage 5 with an
+  ultimate ([CULTIVATION_COMBAT.md](CULTIVATION_COMBAT.md)), and leave spiritual remains and materials ([SPIRITUAL_HUNTING.md](SPIRITUAL_HUNTING.md)).
 - Killing one gives the game's normal experience for its level; tier scaling and the optional Always Award XP rule
   apply as to any creature.
 - Each belongs to a lineage faction: see [FACTIONS.md](FACTIONS.md).

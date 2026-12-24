@@ -5,13 +5,14 @@ Open the menu with **Alt+A** (the key at the A position of a QWERTY keyboard; on
 ## What is new
 
 Everything you hunt (beast cores, lineage signatures and remnants, elemental essences, alignment residues; see [SPIRITUAL_HUNTING.md](SPIRITUAL_HUNTING.md)) has a use. So have 26 new herbs, minerals and fungi, found in the wild and sold by apothecaries and tinkers.
-The menu has five sections:
+The menu has these sections:
 
 1. **Alchemy**: cultivation pills (temporary boons, or instant recovery).
 2. **Spiritual medicine**: cures and slow regeneration.
 3. **Treasure forging**: talismans, seals, a spirit gourd, an amulet and rare equipment.
 4. **Equipment and artifact refinement**: improve a piece of armour, a weapon or a reusable treasure you carry, in place.
-5. **Recipe information**: every formula you know, what it needs, and why it is unavailable.
+5. **Artifact forging** and **Talisman writing**: the pieces of the [Spiritual Arsenal](SPIRITUAL_ARSENAL.md) (while that option is on).
+6. **Recipe information**: every formula you know, what it needs, and why it is unavailable.
 
 Each operation lists the exact items it will use, and nothing happens until you confirm. If anything fails, the whole operation is undone.
 
@@ -112,8 +113,23 @@ Where an ingredient is listed for a ruins tier, the game's own tables also pass 
 | frost-and-flame tonic | medicine | 1 | SlipRestore | Tonic2 x2 | `1x[kind=purifier;grade>=1]; 1x[kind=elemental-plant;affinity=flame; frost]; 1x[kind=essence;affinity=flame; frost]` |
 | vein-stanching powder | medicine | 0 | basic | Powder1 x3 | `1x[kind=herb-vitality;grade>=1]; 1x[kind=herb-restorative;grade>=1]; 1x[kind=remnant]` |
 | steadfast-heart draught | medicine | 1 | SlipMind | Calm2 x2 | `1x[kind=herb-spirit;grade>=1]; 1x[kind=purifier;grade>=2]; 1x[kind=signature;theme=pure; spirit;grade>=0]` |
-| jade ward talisman | treasure | 1 | SlipTalisman | TalismanWard x1 | `2x[kind=herb-spirit;grade>=2]; 1x[kind=mineral;grade>=2]; 1x[kind=core;group=spirit;grade>=2]; 1x[kind=essence;grade>=1]` |
-| ironbark guardian talisman | treasure | 1 | SlipTalisman | TalismanIron x1 | `1x[kind=herb-vitality;grade>=2]; 1x[kind=mineral;grade>=2]; 1x[kind=core;group=body;grade>=2]; 1x[kind=signature;theme=draconic; vital;grade>=1]` |
+| mortal-grade refined beast blood | medicine | 0 | basic | Blood1 x2 | `1x[kind=core;group=body;grade>=0]; 2x[kind=remains; remnant]` |
+| mortal-grade medicinal bath | medicine | 0 | basic | Bath1 x2 | `2x[kind=herb-vitality;grade>=1]; 1x[kind=mineral;grade>=1]; 1x[kind=core;group=body;grade>=0]; 1x[kind=remains; remnant]` |
+| mortal-grade tendon-tempering pill | pill | 0 | basic | Pill1 x3 | `1x[kind=herb-vitality;grade>=1]; 1x[kind=core;group=body;grade>=0]` |
+| earth-grade refined beast blood | medicine | 1 | basic | Blood2 x1 | `1x[kind=core;group=body;grade>=2]; 2x[kind=remains;grade>=1]` |
+| earth-grade medicinal bath | medicine | 1 | basic | Bath2 x1 | `2x[kind=herb-vitality;grade>=2]; 1x[kind=mineral;grade>=2]; 1x[kind=core;group=body;grade>=2]; 2x[kind=remains;grade>=1]` |
+| earth-grade tendon-tempering pill | pill | 1 | basic | Pill2 x3 | `2x[kind=herb-vitality;grade>=2]; 1x[kind=core;group=body;grade>=1]` |
+| sky-grade refined beast blood | medicine | 2 | basic | Blood3 x1 | `1x[kind=core;group=body;grade>=3]; 2x[kind=remains;grade>=2]` |
+| sky-grade medicinal bath | medicine | 2 | basic | Bath3 x1 | `2x[kind=herb-vitality;grade>=3]; 1x[kind=mineral;grade>=3]; 1x[kind=core;group=body;grade>=3]; 2x[kind=remains;grade>=2]` |
+| sky-grade tendon-tempering pill | pill | 2 | basic | Pill3 x3 | `2x[kind=herb-vitality;grade>=3]; 1x[kind=core;group=body;grade>=3]` |
+| heaven-grade refined beast blood | medicine | 3 | basic | Blood4 x1 | `1x[kind=core;group=body;grade>=4]; 3x[kind=remains;grade>=2]` |
+| heaven-grade medicinal bath | medicine | 3 | basic | Bath4 x1 | `3x[kind=herb-vitality;grade>=3]; 2x[kind=mineral;grade>=3]; 1x[kind=core;group=body;grade>=4]; 2x[kind=remains;grade>=2]` |
+| heaven-grade tendon-tempering pill | pill | 3 | basic | Pill4 x3 | `3x[kind=herb-vitality;grade>=3]; 1x[kind=core;group=body;grade>=4]` |
+| Vein Opening 1 | refinement | 0 | basic | refines spiritual artifact | `1x[kind=core;group=wonder;grade>=1]; 1x[kind=essence;grade>=1]; 1x[kind=herb-spirit;grade>=2]` |
+| Vein Opening 2 | refinement | 1 | SlipArsWorn | refines spiritual artifact | `1x[kind=core;group=wonder;grade>=2]; 1x[kind=essence;grade>=2]; 1x[kind=herb-spirit;grade>=3]` |
+| Vein Opening 3 | refinement | 2 | SlipArsHeaven | refines spiritual artifact | `1x[kind=core;group=wonder;grade>=3]; 1x[kind=essence;grade>=2]; 1x[kind=signature;grade>=2]` |
+| jade ward talisman | treasure | 1 | SlipTalisman | TalismanWard x1 | `2x[kind=herb-spirit;grade>=1]; 1x[kind=mineral;grade>=1]; 1x[kind=core;group=spirit;grade>=1]; 1x[kind=essence;grade>=0]` |
+| ironbark guardian talisman | treasure | 1 | SlipTalisman | TalismanIron x1 | `1x[kind=herb-vitality;grade>=1]; 1x[kind=mineral;grade>=1]; 1x[kind=core;group=body;grade>=1]; 1x[kind=signature;theme=draconic; vital;grade>=0]` |
 | ember-seal relic | treasure | 2 | SlipSeals | SealEmber x1 | `2x[kind=elemental-plant;affinity=flame]; 1x[kind=essence;affinity=flame;grade>=2]; 1x[kind=core;group=wonder;grade>=3]; 1x[kind=signature;theme=infernal;grade>=1]` |
 | rime-seal relic | treasure | 2 | SlipSeals | SealRime x1 | `2x[kind=elemental-plant;affinity=frost]; 1x[kind=essence;affinity=frost;grade>=2]; 1x[kind=core;group=wonder;grade>=3]; 1x[kind=signature;theme=spirit;grade>=1]` |
 | thunder-seal relic | treasure | 2 | SlipSeals | SealThunder x1 | `2x[kind=elemental-plant;affinity=bolt]; 1x[kind=essence;affinity=bolt;grade>=2]; 1x[kind=core;group=wonder;grade>=3]; 1x[kind=signature;theme=wonder;grade>=1]` |
@@ -133,16 +149,16 @@ Where an ingredient is listed for a ruins tier, the game's own tables also pass 
 | Elemental Attunement 1 | refinement | 0 | basic | refines armour | `1x[kind=core;group=wonder;grade>=1]; 1x[kind=essence;affinity=flame; frost; bolt; acid;grade>=0]; 1x[kind=mineral;grade>=1]` |
 | Elemental Attunement 2 | refinement | 1 | SlipRefine2 | refines armour | `1x[kind=core;group=wonder;grade>=2]; 1x[kind=essence;affinity=flame; frost; bolt; acid;grade>=1]; 1x[kind=mineral;grade>=2]` |
 | Elemental Attunement 3 | refinement | 2 | SlipRefine3 | refines armour | `1x[kind=core;group=wonder;grade>=3]; 1x[kind=essence;affinity=flame; frost; bolt; acid;grade>=2]; 2x[kind=mineral;grade>=2]` |
-| Sanctified Ward 1 | refinement | - | SlipSanctify | refines armour | `1x[kind=alignment;align=Holy;grade>=1]; 1x[kind=core;group=spirit;grade>=2]; 1x[kind=signature;theme=pure;grade>=1]` |
-| Sanctified Ward 2 | refinement | - | SlipSanctify | refines armour | `1x[kind=alignment;align=Holy;grade>=2]; 1x[kind=core;group=spirit;grade>=3]; 1x[kind=signature;theme=pure;grade>=2]` |
+| Sanctified Ward 1 | refinement | 0 | SlipSanctify | refines armour | `1x[kind=alignment;align=Holy;grade>=1]; 1x[kind=core;group=spirit;grade>=2]; 1x[kind=signature;theme=pure;grade>=1]` |
+| Sanctified Ward 2 | refinement | 1 | SlipSanctify | refines armour | `1x[kind=alignment;align=Holy;grade>=2]; 1x[kind=core;group=spirit;grade>=3]; 1x[kind=signature;theme=pure;grade>=2]` |
 | Keen Edge 1 | refinement | 0 | basic | refines weapon | `1x[kind=core;group=body;grade>=1]; 1x[kind=signature;theme=might; infernal;grade>=0]; 1x[kind=mineral;grade>=1]` |
 | Keen Edge 2 | refinement | 1 | SlipRefine2 | refines weapon | `1x[kind=core;group=body;grade>=2]; 1x[kind=signature;theme=might; infernal;grade>=1]; 2x[kind=mineral;grade>=2]` |
 | Keen Edge 3 | refinement | 2 | SlipRefine3 | refines weapon | `1x[kind=core;group=body;grade>=3]; 1x[kind=signature;theme=might; infernal;grade>=2]; 2x[kind=mineral;grade>=3]` |
 | Piercing Focus 1 | refinement | 0 | basic | refines weapon | `1x[kind=core;group=wonder;grade>=1]; 1x[kind=signature;theme=wonder; venom;grade>=0]; 1x[kind=herb-spirit;grade>=1]` |
 | Piercing Focus 2 | refinement | 1 | SlipRefine2 | refines weapon | `1x[kind=core;group=wonder;grade>=2]; 1x[kind=signature;theme=wonder; venom;grade>=1]; 2x[kind=herb-spirit;grade>=2]` |
 | Piercing Focus 3 | refinement | 2 | SlipRefine3 | refines weapon | `1x[kind=core;group=wonder;grade>=3]; 1x[kind=signature;theme=wonder; venom;grade>=2]; 1x[kind=herb-spirit;grade>=3]` |
-| Baneful Edge 1 | refinement | - | SlipSanctify | refines weapon | `1x[kind=alignment;align=Demonic;grade>=1]; 1x[kind=core;group=spirit;grade>=2]; 1x[kind=signature;theme=infernal;grade>=1]` |
-| Baneful Edge 2 | refinement | - | SlipSanctify | refines weapon | `1x[kind=alignment;align=Demonic;grade>=2]; 1x[kind=core;group=spirit;grade>=3]; 1x[kind=signature;theme=infernal;grade>=2]` |
+| Baneful Edge 1 | refinement | 0 | SlipSanctify | refines weapon | `1x[kind=alignment;align=Demonic;grade>=1]; 1x[kind=core;group=spirit;grade>=2]; 1x[kind=signature;theme=infernal;grade>=1]` |
+| Baneful Edge 2 | refinement | 1 | SlipSanctify | refines weapon | `1x[kind=alignment;align=Demonic;grade>=2]; 1x[kind=core;group=spirit;grade>=3]; 1x[kind=signature;theme=infernal;grade>=2]` |
 | Cooldown Tempering 1 | refinement | 0 | basic | refines artifact | `1x[kind=core;grade>=2]; 1x[kind=signature;grade>=1]; 2x[kind=herb-spirit;grade>=2]` |
 | Cooldown Tempering 2 | refinement | 1 | SlipRefine2 | refines artifact | `1x[kind=core;grade>=3]; 1x[kind=signature;grade>=2]; 1x[kind=advanced;grade>=4]` |
 

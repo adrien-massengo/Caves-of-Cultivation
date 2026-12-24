@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<subtypes>
+<subtypes Encoding="utf-8">
   <class ID="QEBMonsters" ChargenTitle="choose monster species" SingularTitle="species" StatBoxDisplay="true">
     <subtype Name="qeb.f.slime.root" DisplayName="Slime" BodyObject="QEB_slime" Species="slime" Tile="QEB/Forms/slime_root_0.png" DetailColor="G" BaseMPGain="0" BaseHPGain="1-4" BaseSPGain="25" Gear="qeb.pop.starting">
       <stat Name="Strength" Bonus="2" />

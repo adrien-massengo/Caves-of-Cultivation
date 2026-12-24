@@ -4,6 +4,19 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 1.0.0 "Caves of Cultivation" (2026-12-24)
+
+Gameplay mod 1.0.0; QEB Xuanhuan Visual Overhaul 0.8.0 and QEB Celestial Effects 0.5.4.2 are the unchanged archives. No new content and no changed balance: this version finishes what is there.
+
+- **New guides:** a first hour for each way to play, a showcase, a short installation page. Every number in the guides that the mod's data hold was compared with the data, and more than thirty were corrected, among them the share of evolved wild Monsters in the hard regions and fifteen missing recipes of body medicine.
+- **The message after an evolution** is a sentence now instead of a line of keywords.
+- **Fifteen abilities have their own picture.** The second ability of the eleven original species used the picture of the first; Contain Heat, Still the Cold, Earth Burrow and Reach Cut had only a letter. A Monster of an older save gets the new pictures when you load it.
+- **A spirit stone's line** in the Cultivation screen says both things it does.
+- **A clean start:** the game's log no longer gets some 2,500 remarks about our data files at every start.
+- **Known limitations and compatibility** are written for the present version; what was said for earlier ones is kept in [VERSION_NOTES.md](docs/VERSION_NOTES.md).
+
+**Saves:** saves of 0.9.7 and older load unchanged.
+
 ## 0.9.7 "The Great Cultivation Overhaul" (2026-12-23)
 
 Gameplay mod 0.9.7; QEB Xuanhuan Visual Overhaul 0.8.0 and QEB Celestial Effects 0.5.4.2 are the unchanged archives.

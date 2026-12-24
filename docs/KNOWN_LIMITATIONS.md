@@ -1,361 +1,84 @@
 # Known limitations
 
-Tested setup: Caves of Qud **2.0.213.26** (`diaspora` branch, Diaspora DLC on and off), Windows 10, the game's Direct3D 11 renderer, mods installed in a
-separate test profile. Testing was mostly automated (scripted game runs, still-frame captures, log checks); no long
-human play-through has been done. Please report what you find (see the README).
+What does not work, is not finished or has not been tried, as of 1.0.0. Notes on earlier versions are kept in [VERSION_NOTES.md](VERSION_NOTES.md).
 
-## Version 0.9.7
+## How it was tested
 
-- **A Monster of an older save** gets the new hit points from its next level on; levels it already has are not counted again.
-- **People and Monsters that already stand in an older save** keep their hit points and what they know. Villages whose merchants are already there sell the new goods after their next restock.
-- **The levels of evolved Monsters start again at 1**, so the message "level is enough for your next evolution" names the level only; the Evolution page shows what else is asked.
-- **A new human cultivator is weak beside an evolved wild Monster.** At the start even one of stage 1 usually wins, and one of stage 2 ends the fight in a turn or two. They are rare in the first regions, but nothing keeps them out.
-- **An evolution stage counts as a realm only beside cultivators.** Against everybody else a Monster fights as before.
+- **By programs, not by players.** The mod is checked by scripted runs of the real game and by many thousand checks of its rules outside the game.
+  Nobody has played it from beginning to end. Balance is calculated: study times, chances, prices and damage are consistent, not tuned by play.
+  Tell us what feels wrong ([issues](../../../issues)).
+- **One setup:** Caves of Qud 2.0.213.26, `diaspora` branch, DLC on, Windows 10, Direct3D 11, keyboard, in a window of 1600x900 (earlier versions also 1920x1080).
+- **Not tried:** macOS and Linux, gamepad control of the mod's screens, long play-throughs, the DLC switched off since 0.8.2 (it compiles
+  without the DLC), and most other mods.
 
-## Version 0.9.6.1
+## Playing a Monster
 
-- **Older saves:** people and things that already exist keep their old two colours and show the new drawing; heaven-grade manuals among them stay plain white with cut-out lines. New ones have the new colours.
-- **A flask of beast blood** from an older save does not stack with a new one.
-- **Two colours for each picture** is a rule of the game. A picture on the map cannot show more.
+- **Evolved Monsters start again at level 1.** The message "level is enough for your next evolution" speaks of the level only; the Evolution page
+  shows what else is asked.
+- **An evolution stage counts as a realm only in fights with cultivators.** Against everybody else a Monster fights as the base game has it.
+- **Summons of the hive-mind** need free ground beside you.
+- **Your Monster keeps its colours at full health** instead of the game's white; the health colours return when you are hurt.
 
-## Version 0.9.6
+## Playing a Human Cultivator
 
-- **No human play-test.** How hard guardians and keepers are is calculated and checked by scripted runs, not played by people over a long game.
-- **A gate can miss its land.** If a world has no free ground left there (the marsh is small), the gate stands in another land.
-- **Zones you have not visited yet** may hold other finds than they would have held with 0.9.5, because the tables of ruins and caves have one more entry.
-- **Gates of the sects already built in an older save** cannot be pushed or swallowed any more, but heavy damage can still destroy them. Newly built ones are safe.
-- **Guardians in the hidden realms of the sects** keep the loyalties of their lineage, as before; those of the inheritances have none.
-- **Going back to 0.9.5** with a save of 0.9.6 is not supported.
+- **A new human is weak beside an evolved wild Monster.** At the start one of stage 1 usually wins, and one of stage 2 ends the fight in a turn or
+  two. They are rare in the first regions, but nothing keeps them out. Look at a creature before you fight it.
+- **A breakthrough roll is fixed** by the character. Reloading gives the same result; coming back with a better chance (a better scripture, pills)
+  can turn it.
+- **Talent and scripture are chosen in windows on the first turn,** not on a page of the character creation. The screens of the mod are built of the
+  game's own windows.
+- **Outer disciples need the option *Cultivation sects*.** Without it they have the scripture but no membership.
+- **Some numbers in ability texts are typical values.** Dice, armour, resistances and realms change each blow.
+- **A technique you take out of the loadout has no cooldown** while it is out; put back, it has what was left.
+- **An art or talisman that needs a target** refuses a foe you cannot see. A two-handed weapon takes the torch out of your hand.
+- **A sold or lost sect book is not given again.** What you have learned stays.
+- **Some Heaven techniques and scriptures are very rare.** You may play long without meeting them.
 
-## Version 0.9.5
+## The world
 
-- **No human play-test.** Balance of the arsenal is calculated and checked by scripted runs, not played by people over a long game.
-- **People of the world do not use arts of artifacts,** and the visual companion does not dress sect members and wandering cultivators.
-- **One floating thing is drawn.** With an orbit method up to five things float around you and all of them work, but the figure shows only one.
-- **Darkness counts:** an art or talisman that needs a target refuses a foe you cannot see. A two-handed weapon takes the torch out of your hand.
-- **Going back to 0.9.4** with a save of 0.9.5 is not supported.
+- **Only new areas change.** Areas you have already visited are never rebuilt: no wild Monsters, wandering cultivators, gates or herbs appear there.
+- **Wild Monsters are few:** two or three of a hundred creatures in a new area. High realms among people are very rare.
+- **A gate of an inheritance can miss its land** if a world has no free ground there. It then stands in another.
+- **Gates of the sects built before 0.9.6** can still be destroyed by heavy damage. Newer ones cannot.
+- **A sect's place visited while the option was off** stays empty in that game.
+- **Hidden realms of the sects lie under their compounds.** If you dig down there you arrive in the realm outside its gate. The golden way out is always there.
+- **Eleven starting species have no techniques as wild creatures of stage 0** (angel, devil, taotie, ghost, hive-mind, void, time, space, soul, kirin,
+  draconic). They fight with their bodies. For a player their techniques work.
+- **Creatures keep the abilities of the base game,** which can hurt bystanders. Only the mod's own techniques spare them.
+- **People do not use the arts of artifacts.** Cultivators recover spiritual energy by themselves, not by the action you use.
 
-## Version 0.9.4
+## Economy and items
 
-- **No human play-test.** Balance of Body Cultivation is calculated and checked by scripted runs, not played by people over a long game.
-- **Cultivators you have already met keep their old bodies.** Only Temple cultivators met for the first time temper their bodies.
-- **Some numbers in ability texts are typical values.** Dice, armour, resistances and realm differences still change each blow.
-- **Going back to 0.9.3.2** with a save of 0.9.4 is not supported.
+- **Buying ingredients and selling the product** pays only from a fair trade performance on; with low Ego gather and hunt instead. With very high
+  Ego it pays a lot. Supply is the limit.
+- **A sale is cut short** at the drams your containers can hold. This is the game's rule.
+- **Durations are game turns,** not your actions.
+- **Natural weapons, quest items and unidentified items** cannot be refined. An item keeps one path of refinement.
+- **The key Alt+A** is the key at that place of a QWERTY keyboard; the game shows your own letter and lets you change it.
 
-## Version 0.9.3.2
+## Names and pictures
 
-- **Going back to 0.9.3.1** with a save of 0.9.3.2 is not tested.
-
-## Version 0.9.3.1
-
-- **Wounds already open in an older save** did not record how strong their author was. If the author is gone, they go on with the strength of an ordinary creature.
-- **Shared damage follows the realms**, as before: a weak creature that shares its wounds with a far stronger one is spared, but the stronger one feels little or nothing.
-- **A rogue cultivator who is at peace with you does no harm** through techniques that strike only enemies. This is intended.
-- **Going back to 0.9.3** with a save of 0.9.3.1 is not tested.
-- **The default 2.0.211 branch is not supported** (see [COMPATIBILITY.md](COMPATIBILITY.md)).
-
-## Version 0.9.3
-
-- **Only new areas get wandering cultivators.** Areas you have already visited are never rebuilt; existing sect members take up cultivation on their next turn.
-- **Saves written by 0.9.3 are not meant to be opened by 0.9.2.** Going back is not supported; back up your saves before updating. Saves from 0.9.2 load unchanged.
-- **Cultivators recover spiritual energy passively**, not by the same Cultivate action you use.
-- **A cultivator will not use an area technique when a non-enemy would be caught in it**, so crowded fights are fought more with ordinary attacks.
-- **High realms are very rare by design**; you may play a long time without meeting one.
-- **The frozen-liquid fix is applied when the game starts or loads.** Developer tools that reload the game's data in the middle of a session drop it until the next load.
-
-## Version 0.9.2
-
-- **No human play-test.** Everything was checked with scripted runs of the real game (seven launches: new characters, every technique cast natively, libraries, study, tables, real 0.9.1 saves and a complete restart) and with deterministic checks (unit assertions, static checks, a combat simulation over every grade and realm). Balance has not been judged by a person; the numbers are consistent, not tuned by play.
-- **Saves written by 0.9.2 are not meant to be opened by 0.9.1.** Going back is not supported and was not tested; unknown parts are dropped by the game. Back up your saves before updating. Saves from 0.9.1 and earlier load in 0.9.2.
-- **Hidden realms were not entered in the scripted runs.** The game's own stocking hooks for the guardian and coffer manuals were called directly and verified; the walk through each realm is not part of this release's evidence.
-- **Technique abilities target by the game's usual picker for the player.** Non-player cultivators do not use techniques yet (0.9.3 plans that); the engine takes any actor but has only been run for the player.
-- **Harmful side effects are ordinary negative effects**, so the realm resistance of 0.9.1 applies to them: a creature of a higher realm shrugs them off more often. The strike itself always lands as damage.
-- **An existing character without a technique** (a 0.9.1 save) is offered the starting technique on its first turn; dismissing that pop-up asks again on the next turn.
-- **An injury stops a study silently.** A hurt stops the study and keeps its progress (checked in game), but the game printed no "you stop studying" line in the scripted run; an approaching enemy does print its message.
-- **Blink may cross a see-through obstacle.** A blink needs a visible destination or a clear line; a visible cell behind a see-through solid object (glass, for example) is accepted. The destination itself is always validated (no gate, door, stairs, hazard or zone edge). Not exercised in game.
-- **A technique that is not on the loadout has no cooldown** (the cooldown lives on the ability bar entry); taking it off and putting it back keeps the cooldown that was left.
-- **Four independent Heaven techniques are very rare.** They are offered only by the legendary stock of a hero scribe (3% each when that stock is rolled); they are reachable but you may play a long time without meeting them.
-- **Not verified in game:** the default 2.0.211 branch, a long play-through, techniques combined with other mods that change damage, movement or ability bars.
-
-## Version 0.9.1
-
-- **No human play-test.** Everything was checked with scripted runs of the real game (five launches: new characters, real 0.9.0 saves, and a complete restart with a new save) and with deterministic checks (864 unit assertions, 54 static checks). Balance is *calibrated*, not play-tested: study times, mastery thresholds, grade multipliers and the chances in the scripture ledger may change.
-- **Saves written by 0.9.1 are not meant to be opened by 0.9.0.** Going back is not supported and was not tested; back up your saves before updating. Saves from 0.9.0 and earlier load in 0.9.1.
-- **For developers: the saved layout of a part must never change.** The game stores each part's public fields in a length-prefixed block read back by name and type; adding a field makes every older save fail to load (this happened in a development build of 0.9.1 and was caught by loading real 0.9.0 saves). New scripture state therefore lives in a separate companion part (`QebCvKeep`) that the cultivation part reaches through properties, and a static check compares every saved class with the previous release.
-- **Reloading can change which attempt succeeds.** A breakthrough roll is fixed by the character's seed; switching to a scripture with a higher chance and trying again can use that fixed roll (the roll is shown when an attempt fails). This was already so in 0.9.0.
-- **A negative effect without an owner counts as environmental** and is resisted at a quarter strength; some effects the player inflicts on themselves may be shrugged off.
-- **A sold or lost sect book is not issued again** (to prevent selling and re-acquiring); learned knowledge is never lost.
-- **Several chests in a realm may each hold a copy** of a scripture; you may find duplicates.
-- **Requirement texts are not validated** by the game; a hand-edited catalogue with a malformed requirement is not diagnosed.
-- **The element's attribute bonus depends on your current Intelligence** for the study time.
-- **The Frozen Star Sanctum** is entered through the hermitage's realm service once the hermit has told you the way (a member of rank 2 or more is told; an outsider who leaves an offering of three of the house's trial goods is told). The 0.9.1 test runs set that clue directly and then entered through the real service; the hermit's dialogue itself was verified in 0.8.x.
-- **Not verified in game:** the default 2.0.211 branch, a long play-through with many scriptures, and combinations with other mods that change the player's damage, experience or negative effects.
-
-## Version 0.9.0
-
-- **No human play-test.** Everything described in the changelog was checked with scripted runs of the real game (four launches: the gameplay mod alone, a full restart and load, and both optional companions enabled) and with deterministic simulations. Balance is therefore *calibrated*, not play-tested: the realm multipliers, absorption speed, breakthrough chances and costs may change.
-- **Independent scriptures were Mortal-grade only in 0.9.0** (fixed in 0.9.1: every grade can now be found).
-- **Talent and scripture are chosen in pop-ups on the first turn**, not on a character-creation page. The talent pop-up cannot be dismissed without a choice; *Let fate decide* is its last entry.
-- **The Cultivation screen is built of the game's own pop-ups**, not a custom window. Keyboard and mouse both work; there is no separate window to drag.
-- **Outer disciples need the sect option.** With *Cultivation sects* off, an outer disciple still starts at Early Qi Gathering with the sect's introductory scripture but has no membership (a note in the character's state records this).
-- **Option off means an ordinary human.** All saved values are kept; nothing is converted or lost either way. Existing characters are never converted into Human Cultivators.
-- **Art size.** The new tiles are 16x24 like the game's own; no larger art exists.
-- **Not verified in game:** the default 2.0.211 branch; a human cultivator in a hidden realm; extreme high stages in long fights beyond the scripted damage tests; the higher realms' chance to shrug off negative effects (verified in the real game in 0.9.1); combinations with other mods that change the player's damage or experience.
-- **A scripted-check mistake worth knowing:** two checks of the launch that restarted the game first failed because the test left a hostile snapjaw beside the character; the game was right to refuse to cultivate. They were repeated after removing it (see the evidence index of the release).
-
-## Version 0.8.2
-
-- **Compatibility only.** 0.8.2 was checked against Caves of Qud 2.0.213.26 with scripted runs (two launches: DLC on with a Monster and a spider character, DLC off). Spider characters are the game's own and are not part of Monster evolution; the mod does not add anything to them. The default 2.0.211 branch is not verified. Disabling the Diaspora DLC makes the game itself log some blueprint binding errors at start-up (identical with and without this mod).
-
-## Version 0.8.1
-
-- **Still no human play-test.** All checks are scripted runs of the packaged mod on the real game (2.0.213, four launches, one of them the final package with the DLC off and one a restart). The default 2.0.211 branch, pre-Diaspora game builds and mod combinations other than those tested are not verified. The final 0.8.1 package was not itself run with the DLC on (the DLC-on runs used the published 0.8.0 and a build that differs only in the two files above).
-- **Patrols are rare.** About 1 percent of surface creature picks (0.2 percent in flower fields) become a patrol candidate, times the influence and 60 percent; underground tables are richer. Balance is provisional.
-- **Legendary encounter:** only some stage-5 forms have a telegraphed technique (the Mother of Nine Springs does; the Azure and Frozen Star guardians fight with ordinary techniques). When surrounded by guardians, stepping out of a marked area may be impossible; the area is announced in a message and drawn on the map.
-- **Closing the game:** use the pause menu's "Save and Quit". Nothing in this mod changes it.
-
-## Version 0.8.0
-
-- **No human play-test.** Everything below was checked with scripted runs on the real game (2.0.213, Diaspora on, packaged archives; a v0.7.0 save and its descendants) plus compile checks with the DLC on and off. Six native launches were used.
-- **Seen in the real game:** the old save loading with the sects registered; all seven seats placed on seven different world-map cells; discovery, application, the entrance trial, assignments, rank trials, hall purchases, the infirmary cooldown, leaving and re-joining; refusals by path (orthodox houses refuse Demonic cultivators, demonic houses refuse Holy ones, independents accept all); the realm gates, guardians, caches, a relic dropped by a realm guardian, the golden return gate; saving inside a hidden realm and loading the save back inside it after a complete restart; the realm not duplicating its rewards when re-entered; the option reported off.
-- **Compiled and reviewed but not yet seen in play:** sect patrols in a territory (the invisible slot in five creature tables was never picked in the runs; its chance was raised afterwards without a new run); influence at distances other than the seat; the *Cultivation sects* option turned back on and the entry gate being inert while it is off; leaving the sanctuary through the golden gate after reloading a save made inside it (the gate was seen working in earlier runs, and after a restart from outside); the telegraphed windup of the Star-Frost Sovereign (the creature was seen using its cold mutations); a profitable sect transaction (the margins are computed in the design notes, not played); starting a new character with the mod.
-- **Hidden realms replace a generic cave level.** Each realm is the first underground level of the cell that holds its seat. A seat is never placed where that zone already exists, but a player who digs down from a seat arrives in the realm outside its gate; the golden return gate is there either way.
-- **The Nine Springs Hollow was repaired after the last real-game run.** A review found its arrival cell blocked by a decor stele, so the gate could not have worked; the map row was corrected and a static check added, but neither the Nine Springs Hollow nor the Azure Sword Tomb was ever entered in a real-game run. Treat both as untested.
-- **A house visited first while the option is off stays without a compound.** The compound is built when its zone is first generated; if *Cultivation sects* is off at that moment the zone is left empty for the rest of that save (for Still Water this also means no gate to the Frozen Star Sanctum).
-- **Assignments can be abandoned and asked for again at once**, which allows rerolling a cheap delivery or an easy hunt; the 400-turn pause after each completed assignment still limits merit.
-- **Sects are modest.** Seven houses, four realms, four relics: a framework to extend, not a full campaign. Patrols are rare by design (influence times 60 percent of an eligible creature-table pick).
-- **The opposed houses.** Joining an orthodox house shifts the two demonic houses down once, and the reverse; independents shift nobody. Leaving costs 150 standing with the house.
-- **Test-machine note.** In three of the six runs the game thread stopped answering the test controller. A stack dump taken in the last of them showed the game waiting for its window to regain focus (a test-controller issue, not a loop in the mod); the other two had no dump, so that explanation is inferred for them. The test controller now holds the focus flag.
-
-## Version 0.7.1
-
-- **What was run in game.** On the real game (2.0.213, Diaspora enabled, packaged archives, a disposable copy of a 0.7.0 save): real purchases from native merchants, crafting, and sales through the game's own trade code (three repeated cycles, a talisman, refined equipment), duplication and rollback safeguards, repricing of old items, an unidentified-item refusal, the option switched off with an owned pill, expiry of the 15-turn residue, and a full restart. **Not run:** the 2.0.211 branch, the Diaspora-off configuration (compile check only), gamepad, other keyboard layouts, other mods that merge the same tables, long human play.
-- **Low trade performance cannot profit by merchants alone.** A species with Ego 12 or less (P 0.21 or lower) sees no profit from buying ingredients and selling products; gathering, hunting, higher Ego, reputation or Persuasion are the ways up.
-- **High trade performance earns a lot.** At P 0.56 a basic cycle returns several times what it cost and at P 0.95 (Ego 30 with Persuasion) about thirteen times (computed, not simulated); supply is the only limit (a few dozen units per merchant restock, a few cores). Whether this is too generous has not been tested by play; expect adjustments.
-- **Selling needs somewhere to put the water.** The game completes only the drams your containers can hold; a 216-dram sale with a nearly full waterskin is cut short or refused.
-- **Old prices.** Economy items from 0.7.0 that are on the ground, in a container or in a shop keep their old price until you carry them when a game is loaded; the ones in your pack are repriced on load. Stale cheap 0.7.0 goods on merchant shelves can be bought in an upgraded save (a few units, a few drams each).
-- **Effect turns.** One "wait" action of our scripted runs advanced effect durations by about a twelfth of a turn, so durations in this mod are game turns, not player actions.
-
-## Version 0.7.0
-
-- **What was and was not run in game.** On the real game (2.0.213, Diaspora enabled): the Alt+A menu (list, detail, cancel, confirm, result), crafting that consumes exactly the listed items, a forced failure that restores everything, studying jade slips, pills and boon limits, armour and weapon refinement, a treasure with its cooldown, apothecary and tinker stock, herb placement in 17 native tables, the option off and on, a kill that drops materials, evolution with refined gear, a save, a full restart, and loading a save made by 0.6.5. **Not run:** the 2.0.211 branch, the Diaspora-off configuration (compile check only), items that are not yet identified, gamepad control of the menu, and any long human play.
-- **Balance is provisional.** Drop chances, merchant stock, ingredient scarcity and the strength of pills and refinement come from a simulation and short scripted runs, not from play. Expect to want changes.
-- **Boons are small and temporary on purpose.** At most two stat boons at a time and a 15-turn pause between restorative items; this is a design limit, not a bug.
-- **Cooldown and boon durations use the game's effect turns.** In our scripted runs one "wait" action advanced them by about a fifth of a turn, so do not read "150 turns" as 150 player actions.
-- **Refinement edits only your item.** It never changes the game's item definitions, so items from the Diaspora DLC can be refined, and a refined item stays refined if you turn the option off.
-- **Natural weapons, quest items and unidentified items cannot be refined**; refinement paths do not combine.
-- **Ruins tiers overlap.** The game's Tier 5 ruins table includes its Tier 4 table, so goods listed for ruins can also appear one tier deeper.
-- **Key layout.** Alt+A is the key at the A position of a QWERTY keyboard; the game labels it with your layout's letter (Alt+Q on AZERTY). Rebind it in the key settings if it clashes.
-- **Removing the mod** leaves economy items you made as unknown objects in an old save, like any item mod.
-
-## Version 0.6.5
-
-- **What was and was not run in game.** On the real game (2.0.213, Diaspora enabled): the world map with the new art at 1920x1080 and 1280x720, Look on the themed regions, the three options and their combinations, a save and a restart, and unchanged zone titles and journal text. **Not run:** the 2.0.211 branch, the native reputation screen, long human play, and any judgement of the art by a person. The art is original but its quality has only been checked by the author.
-- **Only the Look text is themed.** Zone titles, the journal, the quest log, travel prompts and the names of generated settlements and historic sites keep the game's own text. The message log line "You pass by ..." does show the themed name.
-- **Dense tiles.** Salt dunes, jungle and ruins are busy at 1280x720; the options *Xuanhuan world-map art* or *Xuanhuan tile art* restore the earlier look.
-- **No local maps.** Only the world map is redrawn; local zone tiles keep earlier art.
-- **No performance figure beyond the name scan.** The world-map name scan takes 2 to 4 ms and runs on turns; frame rate was not measured.
-
-## Version 0.6.4
-
-- **What was and was not run in game.** Discovery (sighting, looking, killing), the option, reputation amounts against the data, the exactly-once and gain-cap rules, conversations of all twelve societies,
-  water rituals with kin, aspect and opposed stances, settlement stability (a wild goblin next to a Joppa villager), save and reload, and loading a save made by 0.6.3.1 were exercised on the real game. **Not run:** the 2.0.211
-  branch, long human play, and every water-ritual reward path other than the society conversations.
-- **Societies are mostly hostile at the start.** Initial reputations are unchanged; the quickest way to peace is a common enemy (the devourers). Killing a society's members costs standing with it.
-- **Creatures from older saves** (created before 0.6.4) have no society conversation or ritual; creatures generated after installing have them.
-- **Option off:** a creature that already has a society conversation keeps its text; its ritual offer goes within a turn.
-- **The ritual is the game's own.** It needs water, an adjacent non-hostile member and gives the native reward and messages; there is no mutation, skill or recipe sale by design.
-- **Kill reputation differs a little** between sentient members (the game's own legendary-kill rule, not capped) and the others (this mod's rule, gains capped at 250 per society).
-
-## Version 0.6.3.1
-
-- **What was and was not run in game.** The corrective fixes were exercised in the real game on the packaged build (committed casts with injected presentation
-  failures; hostile, neutral, friendly and companion casters; bystanders; relationship changes during a Domain and a prepared ultimate; death, zone change and hunting
-  rewards). **Not run in game:** a creature being dominated (code path only), whether a cooldown survives save and load (the reload test had no running cooldown to compare), and
-  the 2.0.211 branch.
-- **Hivemind signature.** The Hivemind signature technique needs Brood and a bare cell, so a wild Hivemind creature normally cannot start it; it is refused harmlessly
-  and the creature uses other techniques.
-- **A hostile Hivemind or Void Domain can hurt a lot.** Damage repeats on every beat for every hostile creature in range; it is intentional and the numbers are provisional.
-- **A harmful effect already on you stays until it expires** if its caster died; it no longer deals damage.
-
-## Version 0.6.3
-
-- **Balance is provisional.** Technique frequency, cooldown stretch and stage gates are tuned from scripted fights; no
-  human play test yet. Expect to find fights that are too easy or too hard; please report them.
-- **Native abilities are native.** A creature's own vanilla mutations (Stunning Force, Pyrokinesis and so on) still act as
-  in the base game and can stun, burn or hurt bystanders; only the mod's own techniques are bounded to hostile targets.
-- **Eleven stage-0 starter forms have no techniques** (angel, devil, taotie, ghost, hivemind, void, time, space, soul,
-  kirin and draconic roots): their starter techniques are not implemented yet.
-- **Tested natively on a handful of arenas** (water, fire, skeleton, goblin, angel, devil, void, hivemind lineages; stage 2-5),
-  not on all 958 forms; all 958 profiles pass static validation.
-- **Not verified in game:** domination or zone change of a creature in mid-technique (code paths only), the default
-  2.0.211 branch (the feature is compiled out there), crowds of dozens of casters.
-
-## Version 0.6.2
-
-- **Balance is provisional.** Drop chances, stack sizes and values come from a deterministic table and seeded
-  simulations; nobody has play tested them. They may change.
-- **Collect only (superseded in 0.7.0).** In 0.6.2 the 287 items had no use beyond carrying, looking and trading; since 0.7.0
-  they are the materials of the cultivation economy. They are still not food or power cells, and grant no mutation.
-- **Butchery needs the game's Butchery skill.** The in-game test skipped that check; the skill's own rules apply to
-  you.
-- **Old wild creatures reward nothing.** Creatures generated before 0.6.2 carry no provenance mark; only creatures
-  created with 0.6.2 do. Dominated or otherwise player-controlled creatures are excluded by a rule that was reviewed in
-  code but not exercised in game.
-- **Not verified in game:** the container (chest) view of the new items, the equipment-comparison panel with them, and
-  whether the inventory *Monster Evolution* command opens its screen from a scripted key press (the command is
-  registered; the scripted press showed no change).
-- **Default branch.** 2.0.211.58 is not compiled or run (see [COMPATIBILITY.md](COMPATIBILITY.md)).
-- Some low-level cores (about 6 px at the native size) and the wind and ice essences look similar at 16x24; the
-  descriptions and names tell them apart.
-
-## Version 0.6.1.6
-
-- **Default branch not run in game.** The fix for the 1.0 compile error was checked against that build's code only.
-
-## Version 0.6.1.5
-
-- **Pre-Diaspora saves.** Loading a save from 2.0.211 on 2.0.213 shows the game's own upgrade prompt and then its
-  "There were N errors while loading this save" message: the game's upgrade misreads every saved mutation (native and
-  modded alike). A Monster's organs lose their data, their names are empty and evolution stops with an error before
-  changing anything. Keep such saves on the default branch or start a new character. Such characters also lack
-  the genotype entry that 2.0.213 adds at character creation.
-- **Art that moved in 2.0.213.** 32 base items and natural weapons now use new tile names, so they show the game's art
-  instead of the Xuanhuan art; shrunken figures (new in 2.0.213) keep the Xuanhuan art even with the art options off;
-  48 base-game tiles and icons that DLC content reuses (terrain, creature bodies, projectiles, item icons) keep the
-  Xuanhuan art.
-- **Celestial Effects** remains an unverified public preview: its shader path was observed working on 2.0.213, with
-  less coverage than the gameplay mod.
-
-## Version 0.6.1
-
-- **Same-turn gap.** An object created during a turn (a split stack, a laid mine, a deployed turret, a butchered part)
-  shows its original name until the next turn begins.
-- **Screens that build names themselves** keep the original word: deployed turrets (named from their weapon), the
-  cybernetics terminal's 'already installed' line, cooking recipes and the tinkering screen and data slips. Items named
-  there carry a *Formerly known as* line in their description.
-- **Kept names.** Proper names, names generated when an object is created (figurines, books, cookbooks,
-  jewel-encrusted items), furniture, signs and chests, the peoples and village and sect roles keep their names.
-- **Item art.** Five item tiles that the game also uses for world objects keep their 0.5.0 art, and items drawn with
-  creature, terrain or furniture tiles keep that art; the item art switch covers the `Items/` tiles only.
-- **Equipment overlays** are drawn on the map only (not on conversation portraits), in visible, lit cells; they fit
-  seated, robotic and many-legged figures less well, and non-humanoid Monster forms show only a floating relic.
-
-## Version 0.6.0
-
-- **Only new areas.** Areas generated before installing 0.6.0 (or while the option was off) never get cultivation
-  monsters; turning the option off does not remove those already in the world. This is intended.
-- **Frequency is low overall.** About 2–3 % of all creatures in a generated area are cultivation monsters at Standard
-  (5–8 % of the creatures of the lists they are added to). Many areas have none; Abundant doubles it.
-- **Wild Monsters are simple creatures.** They do not evolve and use no cultivation technique, Domain or ultimate;
-  the game's AI uses only their native mutations. Evolved forms are rare by design and stage 5 appears only in tier 5
-  regions and deeper.
-- **Hidden factions** do not appear on the reputation screen and are not offered in water rituals; reputation still
-  changes by the game's rules.
-- **A save holding wild cultivation monsters needs the gameplay mod.** Rolling back to 0.5.7 means restoring the save
-  backup made before updating.
-- **Art.** The art is procedural pixel art at 16x24 (and 32x48 twins); some small or thin forms read mainly by colour
-  and silhouette. Visible NPC equipment fits seated, robotic and many-legged figures less well. When a 32x48 twin is
-  drawn smaller than its size (small windows), it is still filtered smoothly.
-- **Creature art switch** affects the Xuanhuan companion's creature and NPC tiles only; Monster forms always keep
-  their art, and the companion's terrain, items and walls follow the general Xuanhuan tiles option.
-- **Your Monster stays in its colours at full health** instead of the game's white full-health colour; the game's HP
-  colour returns as soon as you are hurt.
-
-## Version 0.5.7
-
-- **Equipment comparison compares listed statistics only.** Effects described only in an item's text (special
-  attacks, charges, mods that trigger on hit) are not compared. Missile damage is not compared (accuracy, projectiles
-  and ammunition per shot are). The comparison uses the slot the game itself compares with; when an item fits
-  other slots too (for example two pairs of feet), Look lists them and the averaged "On you" value.
-- **Unidentified items are not compared**, on purpose. Items you are not able to understand show no tag.
-- **The quest helper never gives locations, directions or map markers**, and shows only what the quest log shows. It
-  tracks up to 3 quests. A change made on the Quests page is kept with the game at the next turn.
-- **Gamepad binding overlap.** The quest tracker list uses LT + left stick press, the same button combination as Bright
-  Qud's quest list. While Bright Qud's quest banner is on, the quest helper steps aside and does nothing.
-
-## Version 0.5.6
-
-- **One screen setup.** The overlays and the theme were checked at 1920x1080, UI scale 1 only.
-- **With Bright Qud enabled**, the animated tiles do not show: Bright Qud redraws the cells itself. The Xuanhuan tiles
-  can also be hidden under its art.
-- **Bright Qud is not fully reproduced.** Its replacement sprite sets and its other interface tweaks are not part of
-  Caves of Cultivation. Disabling Bright Qud removes them.
-- **Key stats "With scanning"** was checked without a scanner (companions shown, others not). With actual bio, tech
-  or structure scanning it has not been checked in game.
-- **Amber theme.** It recolours the game's teal interface chrome. Interface parts of other mods drawn with their own
-  shaders, and tile icons, keep their colours. Some rarely opened screens were not inspected.
-- **Animated tiles and NPC equipment** need QEB Xuanhuan Visual Overhaul. NPC equipment is drawn on human NPCs only.
-- **Options headings.** The `=== … ===` rows in the options list are headings; they can be selected but do nothing.
-
-## Version 0.5.5
-
-- **Prospective change.** Characters keep the skill points they have; nothing is awarded or removed for levels gained
-  before 0.5.5. Upgrading a real 0.5.4 save of a person was not tested (the tests used disposable characters and saved
-  test objects).
-- **More skill points than 0.5.4.** Most species gain more than the old flat 25 per level (up to 57 at start, more
-  after evolutions), and levels climbed again after an evolution now pay skill points too. The total is still bounded
-  by the five evolutions of a lineage. This is the game's own rule; it has not been balance-tested in long play.
-- **Very low Intelligence.** As in the base game there is no minimum: a base Intelligence below 4 would give a
-  negative amount. No Monster starts below 10 and evolutions only raise attributes.
-- **Companion file names.** `QebCelestialFx-0.5.4.zip` and `QebXuanhuanVisual-0.5.0.zip` are byte-identical copies of the
-  archives published with 0.5.4; their READMEs inside still carry the older status wording (see 0.5.4 below).
-
-## Version 0.5.4 (first public release, preview)
-
-- **UNVERIFIED preview.** The 0.5.4 changes passed static checks, automated engine checks over all 936 evolutions and
-  scripted in-game runs (five routes from level 4 to level 5 with save and reload; the title screen at four
-  resolutions, several interface scales, the Classic background and with the Xuanhuan companion). No person has
-  reviewed them in ordinary play. It stays a preview until the maintainer's review.
-- **First evolution moved to level 5.** A character that has not evolved yet and is level 4 on one of the 22
-  historical branches of the eleven original species (they used to open at level 4) needs one more level. Characters
-  on the other 50 branches become eligible at level 5 instead of 9. Later evolution levels are unchanged.
-- **Attribute progression is prospective.** Existing characters keep their attributes; nothing is awarded for
-  evolutions made before 0.5.4. The rule applies from the next evolution. The +2 / +1 table is a design value, not the
-  result of long play-testing.
-- **Title screen.** The title's position is measured for the main-menu logo of Caves of Qud 2.0.211.58. If a game
-  update changes that logo, the title may sit higher or lower (it stays inside the logo's box) and the option still
-  brings back the original. The small subtitle line is barely readable at 800x600. Not tested: fullscreen mode,
-  aspect ratios other than 16:9 and 4:3, controllers and Steam Deck, returning to the main menu after a real game
-  session, and switching the option through the Options screen itself (the tests set the same stored option).
-- **Evolution page check.** The new requirement and attribute lines were checked on page screenshots of four of the
-  five scripted routes and in the review popup of all five.
-- **Companion versions.** QEB Celestial Effects is 0.5.4 only by number (identical shader bundle and effects to
-  0.5.3). QEB Xuanhuan Visual Overhaul is the unchanged 0.5.0: its README and manifest still use the project's
-  development name and status wording and mention build 2.0.211.57; on 2.0.211.58 it was loaded in the title-screen
-  tests only.
-
-## General
-
-- **Windows only for the shader animations.** Qud Shader Library ships Windows shaders only; on macOS and Linux the
-  effects mod stays idle and the gameplay mod draws its own tile effects. The gameplay mod itself has not been tested
-  on macOS or Linux.
-- **Other game versions are untested.** The mods use the game's public types and data formats of the tested build; a
-  game update can break them.
-- **C# scripting mods must be allowed.** Without them only the plain 16x24 tiles of the Xuanhuan Visual Overhaul
-  apply, and the gameplay mod does nothing.
-- **Gamepad** operation of the Evolution page, the area previews and the Domain toggle has not been verified.
-- **Balance**: damage curves, Domain sizes and gate values are design targets.
-- Mod compatibility: mods that change genotypes, mutations, the character sheet, the main menu or tile art may
-  conflict. The Xuanhuan Visual Overhaul replaces tiles by texture key, so the last loaded tile mod wins.
+- **Two colours for each picture** is a rule of the game. Things from saves before 0.9.6.1 keep their older colours.
+- **Names are shown, not stored.** Something made during a turn shows its original name until the next turn. Screens that build names themselves
+  (cooking, tinkering, cybernetics) keep the original word. Zone titles, the journal and quests keep the game's own names.
+- **Visible equipment** is drawn on the map only, fits people best, and shows one of several floating things. The visual companion does not dress sect members and
+  wandering cultivators.
+- **Overhauled walls** act on the map only. Some small pictures of the interface, the letters of the map and the body text keep the game's own look.
+- **Icons in the interface** depend on one private field of the game. If an update renames it they fall back to the small version, and the log says so once.
+- **Without scripting mods allowed** only the small plain pictures of the visual companion work, and the gameplay mod does nothing.
+- **With Bright Qud enabled** the animated tiles do not show, and matching features of this mod step aside.
 
 ## Shader animations (QEB Celestial Effects)
 
-- **One-time stall after installing.** The first time some effects play after the mod is installed (and possibly
-  after a graphics-driver update), the game can stall for up to about a second while the driver compiles shaders.
-  Later launches are smooth; first uses on warm launches still cost a few tens of milliseconds.
-- On quick repeated casts the technique layer of a cast can be dropped by the effect budget.
-- After switching the mode from Off back to Full, a passive aura's rim reappears a few turns later, not at once.
-- Some elements read less distinctly than others at normal zoom (force can look like earth dust, space like
-  kinetic force, void like shadow; acid and gravity are weaker); a few ultimates are hard to read at 1x (for example
-  the Devil "sepulchre" ultimate: dark red on dark red).
-- The "targeting decoration" option is reserved; this version draws nothing while aiming.
-- The effects mod has not been tested without the gameplay mod (the game should skip it by its manifest dependency).
+- **Windows only,** because Qud Shader Library is. Elsewhere the mod draws its own simpler effects.
+- **The first time an effect plays** after installing, the game can stall for up to about a second.
+- On quick repeated casts one layer of an effect can be missing. After switching from Off to Full an aura's rim returns a few turns later.
+- Some elements look alike at normal zoom (force and earth, space and kinetic force, void and shadow).
+- The option for targeting decoration draws nothing yet. A few ultimates are hard to read at normal zoom.
+- The effects mod without the gameplay mod has not been tried; the game should skip it.
 
-## Xuanhuan Visual Overhaul
+## Saves
 
-- The wall composer acts on the map view only; some interface sprites kept in packed atlases, the title logo and the
-  edition badge are not replaced. Body text keeps the game's typeface.
-- Interface tile icons rely on reading one private field of the game; if a game update renames it, the icons fall
-  back to 16x24 and one warning is logged.
-- The map glyph sheet has no high-resolution version.
+- **Going back is not supported.** A save of this version is not meant for an older one. Keep the backup.
+- **Removing the mod** leaves its creatures and items as unknown objects in an old save. A Monster or Human Cultivator cannot be played without it.
+- **Monsters made on game version 2.0.211** lose their organs when the game upgrades the save; see [Compatibility](COMPATIBILITY.md#saves).

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<options>
+<options Encoding="utf-8">
   <option ID="OptionQebReducedMotion" DisplayText="Caves of Cultivation: reduced motion for evolution sequences and map animations" Category="Accessibility" Type="Checkbox" Default="No">
     <helptext>Replaces the animated evolution sequence with a single still frame and the message-log summary, and keeps the Caves of Cultivation map presentation still (no animated tiles, flickering flames or pulsing markers). The game's own options "Disable most tile-based flashing effects" and "Disable all idle tile-based animations" have the same effect.</helptext>
   </option>

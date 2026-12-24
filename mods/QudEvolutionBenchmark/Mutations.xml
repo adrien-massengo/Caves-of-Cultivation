@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mutations>
+<mutations Encoding="utf-8">
   <category Name="QEBMonsters" DisplayName="Monster Organs" ExcludeFromPool="true">
     <mutation Name="Ascendant Frame" Class="QebAscendant" Cost="0" MaxSelected="1" Tile="QEB/Mutations/ascendant_icon.png" />
-    <mutation Name="Flow Gland" Class="QebSlimeSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_core_icon.png" />
-    <mutation Name="Reinforced Ribs" Class="QebSkeletonSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/skeleton_core_icon.png" />
-    <mutation Name="Current Membrane" Class="QebWaterSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/water_core_icon.png" />
+    <mutation Name="Flow Gland" Class="QebSlimeSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_secondary_icon.png" />
+    <mutation Name="Reinforced Ribs" Class="QebSkeletonSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/skeleton_secondary_icon.png" />
+    <mutation Name="Current Membrane" Class="QebWaterSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/water_secondary_icon.png" />
     <mutation Name="Slick Core" Class="QebSlimeCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_core_icon.png" />
     <mutation Name="Corrode Organ" Class="QebSlimeDigestor" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_digestor_icon.png" />
     <mutation Name="Harden Organ" Class="QebSlimeBastion" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_bastion_icon.png" />
@@ -38,14 +38,14 @@
     <mutation Name="Mass Essence" Class="QebGravityCore" Cost="0" MaxSelected="1" Tile="QEB/Abilities/gravity_core_icon.png" />
     <mutation Name="Collapse Organ" Class="QebGravitySingularity" Cost="0" MaxSelected="1" Tile="QEB/Abilities/gravity_singularity_icon.png" />
     <mutation Name="Orbit Step Organ" Class="QebGravityOrbit" Cost="0" MaxSelected="1" Tile="QEB/Abilities/gravity_orbit_icon.png" />
-    <mutation Name="Scavenger Fingers" Class="QebGoblinSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/goblin_core_icon.png" />
-    <mutation Name="Coiling Muscles" Class="QebSnakeSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/snake_core_icon.png" />
-    <mutation Name="Air Cushion" Class="QebWindSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/wind_core_icon.png" />
-    <mutation Name="Digging Claws" Class="QebKoboldSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/kobold_core_icon.png" />
-    <mutation Name="Stone Hide" Class="QebEarthSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/earth_core_icon.png" />
-    <mutation Name="Living Furnace" Class="QebFireSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/fire_core_icon.png" />
-    <mutation Name="Frost Skin" Class="QebIceSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/ice_core_icon.png" />
-    <mutation Name="Orbit Shield" Class="QebGravitySecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/gravity_core_icon.png" />
+    <mutation Name="Scavenger Fingers" Class="QebGoblinSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/goblin_secondary_icon.png" />
+    <mutation Name="Coiling Muscles" Class="QebSnakeSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/snake_secondary_icon.png" />
+    <mutation Name="Air Cushion" Class="QebWindSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/wind_secondary_icon.png" />
+    <mutation Name="Digging Claws" Class="QebKoboldSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/kobold_secondary_icon.png" />
+    <mutation Name="Stone Hide" Class="QebEarthSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/earth_secondary_icon.png" />
+    <mutation Name="Living Furnace" Class="QebFireSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/fire_secondary_icon.png" />
+    <mutation Name="Frost Skin" Class="QebIceSecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/ice_secondary_icon.png" />
+    <mutation Name="Orbit Shield" Class="QebGravitySecondary" Cost="0" MaxSelected="1" Tile="QEB/Abilities/gravity_secondary_icon.png" />
     <mutation Name="Confluence Core" Class="QebApexSlime" Cost="0" MaxSelected="1" Tile="QEB/Abilities/slime_apex_s_icon.png" />
     <mutation Name="Edict Heart" Class="QebApexGoblin" Cost="0" MaxSelected="1" Tile="QEB/Abilities/goblin_apex_s_icon.png" />
     <mutation Name="Crucible Meridian" Class="QebApexKobold" Cost="0" MaxSelected="1" Tile="QEB/Abilities/kobold_apex_s_icon.png" />

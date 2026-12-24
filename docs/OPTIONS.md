@@ -2,7 +2,8 @@
 
 All options of the gameplay mod are under **Options → Caves of Cultivation**, grouped under `=== … ===` headings,
 except reduced motion, which is under Accessibility. Every option can be changed during play. Option IDs are given for
-reference (they are what the game stores); none of them changed in 0.6.1.
+reference (they are what the game stores). The button *Integrated Xuanhuan Experience* at the top switches everything of the cultivation world on at
+once; *Show compatibility status* tells what the mod found of Bright Qud, Always Award XP and the two companions.
 
 ## Progression
 
@@ -20,7 +21,10 @@ reference (they are what the game stores); none of them changed in 0.6.1.
 | **Xuanhuan item artwork** (new in 0.6.1; needs QEB Xuanhuan Visual and its tiles option) | `OptionQebXuanhuanItemArt` | Yes |
 | Visible NPC equipment (needs QEB Xuanhuan Visual) | `OptionQebNpcEquipment` | No |
 | **Player equipment** (new in 0.6.1; needs QEB Xuanhuan Visual) | `OptionQebPlayerEquipment` | No |
-| Coloured ground, clearer remembered areas, animated tiles, drawn flames on burning things | see the options screen | No |
+| Coloured ground instead of black | `OptionQebColouredGround` | No |
+| Clearer remembered areas | `OptionQebClearMemory` | No |
+| Animated tiles (needs QEB Xuanhuan Visual) | `OptionQebAnimatedTiles` | No |
+| Draw flames on burning things | `OptionQebBurningFlames` | No |
 
 *Xuanhuan creature and NPC artwork* switches only the companion's art for the people and creatures of the base game:
 with it off they show the game's own art, while the companion's terrain, plants, items and walls stay. The Monster
@@ -96,7 +100,7 @@ Turning it off stops sect compounds from being built in zones you have not visit
 |---|---|---|
 | Xuanhuan place names | `OptionQebXuanhuanGeoNames` | Yes |
 | Xuanhuan place descriptions | `OptionQebXuanhuanGeoDescriptions` | Yes |
-| Xuanhuan world-map art | `OptionQebXuanhuanWorldMapArt` | Yes (needs *Xuanhuan tile art*, companion) |
+| Xuanhuan world-map art (needs QEB Xuanhuan Visual and its tiles option) | `OptionQebXuanhuanWorldMapArt` | Yes |
 
 Names and descriptions are shown when you Look at a place on the world map; they are never stored in a save, and each option can be switched independently. The world-map art is drawn only on the world map; switched off, the base game's own world-map tiles are shown. See [GLOSSARY_PLACES.md](GLOSSARY_PLACES.md).
 
@@ -145,10 +149,25 @@ See [WORLD_SPAWNING.md](WORLD_SPAWNING.md).
 
 ## Creature Indicators, Interface and Information, Existing Visual Settings
 
-Unchanged in 0.6.0: speech bubbles, health bars, red and green rings; interface theme (Game default / Amber),
-explanations, key stats on Look, equipment comparison, quest helper; title screen art and the Xuanhuan Visual
-Overhaul's five checkboxes. The *Integrated Xuanhuan Experience* preset button now also turns on the creature and NPC
-artwork. See [INSTALL.md](../INSTALL.md#6-options).
+| Option | ID | Default |
+|---|---|---|
+| Speech bubbles on merchants and named characters | `OptionQebTalkMarkers` | No |
+| Health bars over hurt creatures | `OptionQebHealthBars` | No |
+| Red and green rings under enemies and allies | `OptionQebThreatRings` | No |
+| Interface theme (Game default / Amber) | `OptionQebInterfaceTheme` | Game default |
+| Explain abilities when pointed at or selected | `OptionQebAbilityHelp` | Yes |
+| Explain mutations and skills when looking | `OptionQebExplainPowers` | Yes |
+| Key stats on look / hover (With scanning / Always / Off) | `OptionQebLookStats` | With scanning |
+| Equipment comparison | `OptionQebEquipmentComparison` | Yes |
+| Quest helper | `OptionQebQuestHelper` | Yes |
+| Title screen art | `OptionQebTitleScreen` | Yes |
+
+Quest helper keys: Ctrl+O opens the tracker list (gamepad: LT + left stick press), Ctrl+I switches between the next objective and all of them, and on
+the Quests page Ctrl+O (gamepad: right stick press) tracks the highlighted quest. The visual companion adds five checkboxes of its own (high-resolution tiles,
+smooth tiles, overhauled walls, themed frames, brush titles), and *QEB Celestial Effects* has its own page (master switch, Full / Reduced motion / Off, intensity,
+quality, flash limiter, one switch for each group of effects).
+
+If Bright Qud or Always Award XP is enabled, the matching feature here steps aside, so that nothing is drawn or awarded twice.
 
 ## Accessibility
 

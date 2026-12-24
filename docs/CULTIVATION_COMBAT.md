@@ -43,6 +43,5 @@ preset). **No** returns wild creatures to the 0.6.2 behaviour at once and ends a
 * Creatures also keep their **own native abilities** (for example Stunning Force or Pyrokinesis); these work as in the
   base game and can still affect bystanders.
 * Hunting rewards are unchanged: a creature that dies leaves its spiritual remains exactly once.
-* On the default 2.0.211 Steam branch this feature is compiled out and wild creatures behave as in 0.6.2.
-* Eleven stage-0 starter forms have no techniques yet (their starter techniques are not implemented for the player
-  either); they fight natively.
+* Eleven of the 22 starting forms have no techniques as wild creatures (angel, devil, taotie, ghost, hive-mind, void, time, space,
+  soul, kirin, draconic); they fight natively. For a player their techniques work.

@@ -108,6 +108,24 @@ namespace QudEvolutionBenchmark
 
         public static Renderable Ability(string tile) { string p = Pair(tile); return Renderable.UITile(tile, p[0], p[1]); }
 
+        /// <summary>v1.0.0: the second ability of the eleven original species has its own picture; a save from before keeps the picture of the first. The new tile, or null = nothing to change.</summary>
+        internal static string Second(string command, string tile)
+        {
+            const string a = "qeb.cmd.", b = ".secondary", dir = "QEB/Abilities/"; if (command == null || !command.StartsWith(a) || !command.EndsWith(b) || command.Length <= a.Length + b.Length) return null;
+            string s = command.Substring(a.Length, command.Length - a.Length - b.Length); return tile == dir + s + "_core_icon.png" ? dir + s + "_secondary_icon.png" : null;
+        }
+
+        /// <summary>v1.0.0: four abilities that had a letter instead of a picture. Null = not one of them.</summary>
+        internal static string Bare(string command, string name)
+        {
+            const string dir = "QEB/Abilities/";
+            if (command == QebThermal.Command) return dir + (name != null && name.StartsWith("Still") ? "still_cold_icon.png" : "contain_heat_icon.png");
+            return command == "qeb.cmd.earth.burrow" ? dir + "earth_burrow_icon.png" : command == "QebReachCut" ? dir + "reach_cut_icon.png" : null;
+        }
+
+        /// <summary>A new picture. Once drawn, the game keeps copies of the old one for the other states.</summary>
+        internal static void Give(XRL.World.Parts.ActivatedAbilityEntry e, string tile) { e.UITileDefault = Ability(tile); e.UITileToggleOn = e.UITileCoolingDown = e.UITileDisabled = null; }
+
         /// <summary>The ability bar of an older save: a saved icon of ours in the old grey and gold takes its two colours. Nothing else of the ability is touched.</summary>
         [CallAfterGameLoaded]
         public static void AfterLoad()
@@ -115,7 +133,9 @@ namespace QudEvolutionBenchmark
             var all = The.Player == null || The.Player.ActivatedAbilities == null ? null : The.Player.ActivatedAbilities.AbilityByGuid; if (all == null) return;
             foreach (var e in all.Values)
             {
-                var t = e == null ? null : e.UITileDefault; if (t == null || t.Tile == null || t.DetailColor != 'W' || t.TileColor != "&y" || Pair(t.Tile) == "yW") continue;
+                var t = e == null ? null : e.UITileDefault; string own = e == null ? null : t == null || string.IsNullOrEmpty(t.Tile) ? Bare(e.Command, e.DisplayName) : Second(e.Command, t.Tile);
+                if (own != null) { Give(e, own); continue; }
+                if (t == null || t.Tile == null || t.DetailColor != 'W' || t.TileColor != "&y" || Pair(t.Tile) == "yW") continue;
                 e.UITileDefault = Ability(t.Tile);
             }
         }

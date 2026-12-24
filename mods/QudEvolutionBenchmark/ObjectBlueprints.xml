@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<objects>
+<objects Encoding="utf-8">
   <object Name="QEB_MonsterBase" Inherits="Creature">
     <tag Name="BaseObject" Value="*noinherit" />
     <!-- v0.6.0: player bodies and summons never enter the native dynamic encounter tables (EncountersAPI.IsEligibleForDynamicEncounters). -->
@@ -27,8 +27,8 @@
     <stat Name="Ego" Value="14" />
     <stat Name="Hitpoints" Value="24" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebSlimeCore" Level="1" />
-    <mutation Name="QebSlimeSecondary" Level="1" />
+    <mutation Entry="Slick Core" Level="1" />
+    <mutation Entry="Flow Gland" Level="1" />
     <tag Name="Species" Value="slime" />
     <tag Name="PrimaryLimbType" Value="QEB Surface" />
   </object>
@@ -44,8 +44,8 @@
     <stat Name="Ego" Value="12" />
     <stat Name="Hitpoints" Value="20" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebGoblinCore" Level="1" />
-    <mutation Name="QebGoblinSecondary" Level="1" />
+    <mutation Entry="Scavenger Nerves" Level="1" />
+    <mutation Entry="Scavenger Fingers" Level="1" />
     <tag Name="Species" Value="goblin" />
     <tag Name="PrimaryLimbType" Value="Hand" />
   </object>
@@ -61,8 +61,8 @@
     <stat Name="Ego" Value="14" />
     <stat Name="Hitpoints" Value="22" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebKoboldCore" Level="1" />
-    <mutation Name="QebKoboldSecondary" Level="1" />
+    <mutation Entry="Drake Spark" Level="1" />
+    <mutation Entry="Digging Claws" Level="1" />
     <tag Name="Species" Value="kobold" />
     <tag Name="PrimaryLimbType" Value="Hand" />
   </object>
@@ -78,8 +78,8 @@
     <stat Name="Ego" Value="12" />
     <stat Name="Hitpoints" Value="20" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebSkeletonCore" Level="1" />
-    <mutation Name="QebSkeletonSecondary" Level="1" />
+    <mutation Entry="Bone Lattice" Level="1" />
+    <mutation Entry="Reinforced Ribs" Level="1" />
     <tag Name="Species" Value="skeleton" />
     <tag Name="PrimaryLimbType" Value="Hand" />
   </object>
@@ -95,8 +95,8 @@
     <stat Name="Ego" Value="12" />
     <stat Name="Hitpoints" Value="22" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebSnakeCore" Level="1" />
-    <mutation Name="QebSnakeSecondary" Level="1" />
+    <mutation Entry="Venom Glands" Level="1" />
+    <mutation Entry="Coiling Muscles" Level="1" />
     <tag Name="Species" Value="snake" />
     <tag Name="PrimaryLimbType" Value="Face" />
   </object>
@@ -112,8 +112,8 @@
     <stat Name="Ego" Value="16" />
     <stat Name="Hitpoints" Value="24" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebWaterCore" Level="1" />
-    <mutation Name="QebWaterSecondary" Level="1" />
+    <mutation Entry="Flow Essence" Level="1" />
+    <mutation Entry="Current Membrane" Level="1" />
     <tag Name="Species" Value="water" />
     <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
   </object>
@@ -130,8 +130,8 @@
     <stat Name="Ego" Value="16" />
     <stat Name="Hitpoints" Value="18" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebWindCore" Level="1" />
-    <mutation Name="QebWindSecondary" Level="1" />
+    <mutation Entry="Gale Essence" Level="1" />
+    <mutation Entry="Air Cushion" Level="1" />
     <tag Name="Species" Value="wind" />
     <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
   </object>
@@ -150,8 +150,8 @@
     <stat Name="Ego" Value="20" />
     <stat Name="Hitpoints" Value="20" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebFireCore" Level="1" />
-    <mutation Name="QebFireSecondary" Level="1" />
+    <mutation Entry="Flame Essence" Level="1" />
+    <mutation Entry="Living Furnace" Level="1" />
     <tag Name="Species" Value="fire" />
     <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
   </object>
@@ -168,8 +168,8 @@
     <stat Name="Ego" Value="10" />
     <stat Name="Hitpoints" Value="28" />
     <stat Name="Speed" Value="90" />
-    <mutation Name="QebEarthCore" Level="1" />
-    <mutation Name="QebEarthSecondary" Level="1" />
+    <mutation Entry="Stone Essence" Level="1" />
+    <mutation Entry="Stone Hide" Level="1" />
     <tag Name="Species" Value="earth" />
     <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
   </object>
@@ -187,8 +187,8 @@
     <stat Name="Ego" Value="14" />
     <stat Name="Hitpoints" Value="24" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebIceCore" Level="1" />
-    <mutation Name="QebIceSecondary" Level="1" />
+    <mutation Entry="Rime Essence" Level="1" />
+    <mutation Entry="Frost Skin" Level="1" />
     <tag Name="Species" Value="ice" />
     <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
   </object>
@@ -205,8 +205,8 @@
     <stat Name="Ego" Value="14" />
     <stat Name="Hitpoints" Value="22" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebGravityCore" Level="1" />
-    <mutation Name="QebGravitySecondary" Level="1" />
+    <mutation Entry="Mass Essence" Level="1" />
+    <mutation Entry="Orbit Shield" Level="1" />
     <tag Name="Species" Value="gravity" />
     <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
   </object>
@@ -237,8 +237,8 @@
     <stat Name="Ego" Value="15" />
     <stat Name="Hitpoints" Value="24" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_angel_core" Level="1" />
-    <mutation Name="QebStarter_angel_secondary" Level="1" />
+    <mutation Entry="Embryonic Halo" Level="1" />
+    <mutation Entry="Pinion Cartilage" Level="1" />
     <tag Name="Species" Value="angel" />
     <tag Name="PrimaryLimbType" Value="Hand" />
   </object>
@@ -254,8 +254,8 @@
     <stat Name="Ego" Value="14" />
     <stat Name="Hitpoints" Value="27" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_devil_core" Level="1" />
-    <mutation Name="QebStarter_devil_secondary" Level="1" />
+    <mutation Entry="Cinder Ventricle" Level="1" />
+    <mutation Entry="Contract Tendon" Level="1" />
     <tag Name="Species" Value="devil" />
     <tag Name="PrimaryLimbType" Value="Hand" />
   </object>
@@ -271,8 +271,8 @@
     <stat Name="Ego" Value="13" />
     <stat Name="Hitpoints" Value="31" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_taotie_core" Level="1" />
-    <mutation Name="QebStarter_taotie_secondary" Level="1" />
+    <mutation Entry="First Stomach" Level="1" />
+    <mutation Entry="Digestive Plate" Level="1" />
     <tag Name="Species" Value="taotie" />
     <tag Name="PrimaryLimbType" Value="Face" />
   </object>
@@ -292,9 +292,9 @@
     <stat Name="Ego" Value="18" />
     <stat Name="Hitpoints" Value="20" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_ghost_core" Level="1" />
-    <mutation Name="QebStarter_ghost_unlaid" Level="1" />
-    <mutation Name="QebStarter_ghost_murmur" Level="1" />
+    <mutation Entry="Grave-Chill Core" Level="1" />
+    <mutation Entry="Unlaid Veil" Level="1" />
+    <mutation Entry="Murmur Behind the Wall" Level="1" />
     <tag Name="Species" Value="ghost" />
     <tag Name="PrimaryLimbType" Value="QEB Spirit Core" />
   </object>
@@ -310,9 +310,9 @@
     <stat Name="Ego" Value="16" />
     <stat Name="Hitpoints" Value="20" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_hivemind_core" Level="1" />
-    <mutation Name="QebStarter_hivemind_click" Level="1" />
-    <mutation Name="QebStarter_hivemind_maw" Level="1" />
+    <mutation Entry="Knot of Many Bodies" Level="1" />
+    <mutation Entry="Clicking Thread" Level="1" />
+    <mutation Entry="Unopened Maw" Level="1" />
     <tag Name="Species" Value="hivemind" />
     <tag Name="PrimaryLimbType" Value="QEB Swarm Mass" />
   </object>
@@ -329,9 +329,9 @@
     <stat Name="Ego" Value="15" />
     <stat Name="Hitpoints" Value="20" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_void_core" Level="1" />
-    <mutation Name="QebStarter_void_secondary" Level="1" />
-    <mutation Name="QebStarter_void_tertiary" Level="1" />
+    <mutation Entry="Lacuna Core" Level="1" />
+    <mutation Entry="Quieting Rim" Level="1" />
+    <mutation Entry="Hollow Ventricle" Level="1" />
     <tag Name="Species" Value="void" />
     <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
   </object>
@@ -348,9 +348,9 @@
     <stat Name="Ego" Value="14" />
     <stat Name="Hitpoints" Value="20" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_time_core" Level="1" />
-    <mutation Name="QebStarter_time_gnomon" Level="1" />
-    <mutation Name="QebStarter_time_reservoir" Level="1" />
+    <mutation Entry="Clepsydra Heart" Level="1" />
+    <mutation Entry="Gnomon Root" Level="1" />
+    <mutation Entry="Drip Reservoir" Level="1" />
     <tag Name="Species" Value="time" />
     <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
   </object>
@@ -367,9 +367,9 @@
     <stat Name="Ego" Value="14" />
     <stat Name="Hitpoints" Value="20" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_space_core" Level="1" />
-    <mutation Name="QebStarter_space_secondary" Level="1" />
-    <mutation Name="QebStarter_space_whetted" Level="1" />
+    <mutation Entry="Crease Heart" Level="1" />
+    <mutation Entry="Seam Membrane" Level="1" />
+    <mutation Entry="Whetted Crease" Level="1" />
     <tag Name="Species" Value="space" />
     <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
   </object>
@@ -386,9 +386,9 @@
     <stat Name="Ego" Value="17" />
     <stat Name="Hitpoints" Value="22" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_soul_core" Level="1" />
-    <mutation Name="QebStarter_soul_secondary" Level="1" />
-    <mutation Name="QebStarter_soul_tertiary" Level="1" />
+    <mutation Entry="Hun-Lantern Kernel" Level="1" />
+    <mutation Entry="Po-Anchor" Level="1" />
+    <mutation Entry="Name-Knot" Level="1" />
     <tag Name="Species" Value="soul" />
     <tag Name="PrimaryLimbType" Value="QEB Elemental Core" />
   </object>
@@ -404,9 +404,9 @@
     <stat Name="Ego" Value="14" />
     <stat Name="Hitpoints" Value="22" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_kirin_core" Level="1" />
-    <mutation Name="QebStarter_kirin_pelt" Level="1" />
-    <mutation Name="QebStarter_kirin_hooves" Level="1" />
+    <mutation Entry="Omen-Horn" Level="1" />
+    <mutation Entry="Fivefold Pelt" Level="1" />
+    <mutation Entry="Graze-Not Hooves" Level="1" />
     <tag Name="Species" Value="kirin" />
     <tag Name="PrimaryLimbType" Value="Face" />
   </object>
@@ -422,9 +422,9 @@
     <stat Name="Ego" Value="14" />
     <stat Name="Hitpoints" Value="22" />
     <stat Name="Speed" Value="100" />
-    <mutation Name="QebStarter_draconic_core" Level="1" />
-    <mutation Name="QebStarter_draconic_spine" Level="1" />
-    <mutation Name="QebStarter_draconic_scales" Level="1" />
+    <mutation Entry="Pearl Gullet" Level="1" />
+    <mutation Entry="Weir-Leaping Spine" Level="1" />
+    <mutation Entry="Hatch-Shell Scales" Level="1" />
     <tag Name="Species" Value="draconic" />
     <tag Name="PrimaryLimbType" Value="Face" />
   </object>

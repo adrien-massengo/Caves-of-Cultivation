@@ -873,7 +873,7 @@ namespace XRL.World.Effects
         public override void Applied(GameObject obj)
         {
             if (obj != null && (obj.ActivatedAbilities == null || obj.ActivatedAbilities.GetAbilityByCommand(Command) == null))
-                obj.AddActivatedAbility("Reach Cut", Command, "Mutations", "Cut a creature within reach with your natural edge.", "\u0010", AIDisable: true);
+                obj.AddActivatedAbility("Reach Cut", Command, "Mutations", "Cut a creature within reach with your natural edge.", "\u0010", AIDisable: true, UITileDefault: QebTint.Ability(QebTint.Bare(Command, null)));
             base.Applied(obj);
         }
         public override void Remove(GameObject obj)

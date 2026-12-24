@@ -137,7 +137,7 @@ namespace QudEvolutionBenchmark
                 if (edge == null || Catalog.S(edge, "From") != fromForm) return;
                 Seq s = null;
                 bool have = Load() && sequences.TryGetValue(Catalog.S(edge, "Id"), out s);
-                XRL.Messages.MessageQueue.AddPlayerMessage(Text(edge, have ? s : null), 'W');
+                XRL.Messages.MessageQueue.AddPlayerMessage(Text(edge), 'W');
                 // v0.5.2 (H10): without a pixel sequence for the edge a renderer is still told, under the same conditions as below.
                 if (!have && QebFxBus.Active && Options.UseTiles && p.CurrentCell != null && p.CurrentZone != null && !p.CurrentZone.IsWorldMap() && !(ReducedMotion && Options.DisableAllIdleTileAnimations))
                     QebFxEmit.EvolutionUncatalogued(p, fromForm, toForm, edge, ReducedMotion);
@@ -151,21 +151,18 @@ namespace QudEvolutionBenchmark
             catch (Exception e) { MetricsManager.LogInfo("QEB evolution animation skipped: " + e.Message); Stop(false); }
         }
 
-        // Origin, destination, stage, affinity and alignment (CREATIVE 10.3 "the message log names all five facts").
+        // For the message log: origin, destination, stage and path. v1.0.0: a sentence for the player; the "affinity" and the motifs of the catalogue name shapes of the drawing (drop, coin, chain), not a property of the Monster, and are no longer told.
         public static string Summary(XElement edge)
         {
             if (edge == null) return "";
-            Seq s = null; if (Load()) sequences.TryGetValue(Catalog.S(edge, "Id"), out s);
-            return Text(edge, s);
+            return Text(edge);
         }
-        static string Text(XElement edge, Seq s)
+        static string Text(XElement edge)
         {
             var from = Catalog.Form(Catalog.S(edge, "From")); var to = Catalog.Form(Catalog.S(edge, "To"));
             string align = Catalog.Alignment(to);
-            return "Evolution: " + Catalog.S(from, "Name") + " -> " + Catalog.S(to, "Name") + " | stage " + Catalog.S(to, "Rank")
-                + " | " + (s != null && !string.IsNullOrEmpty(s.Affinity) ? s.Affinity : "qi") + " affinity | "
-                + (align == "Primary" ? "primary path" : align + " ascension")
-                + (s != null && !string.IsNullOrEmpty(s.Motifs) ? " | " + s.Motifs.Replace(">", " > ") : "");
+            return "Your evolution is complete: " + Catalog.S(from, "Name") + " has become " + Catalog.S(to, "Name") + ". You stand at stage " + Catalog.S(to, "Rank")
+                + (align == "Primary" ? " of the primary path." : " of the " + align + " ascension.");
         }
 
         static void Start(Seq s, GameObject p, bool reducedMotion)
@@ -323,13 +320,13 @@ namespace QudEvolutionBenchmark
             int i = 0; while (i + 1 < s.Beats.Length && t >= s.Beats[i + 1].Start) i++;
             return s.Beats[i];
         }
-        /// <summary>The five-fact text (origin, destination, stage, affinity, alignment) for an edge id.</summary>
+        /// <summary>The same sentence for an edge id.</summary>
         public static string Describe(string edgeId)
         {
             Seq s;
             if (edgeId == null || !Load() || !sequences.TryGetValue(edgeId, out s)) return "";
             var e = Catalog.Edge(s.To);
-            return e == null ? "" : Text(e, s);
+            return e == null ? "" : Text(e);
         }
     }
 }

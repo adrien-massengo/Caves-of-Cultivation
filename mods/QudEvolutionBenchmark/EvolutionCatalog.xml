@@ -18860,17 +18860,17 @@
     <ability Id="qeb.a.gravity.core" Name="Mass Bolt" Owner="qeb.m.gravity.core" Type="physical" Cooldown="12" />
     <ability Id="qeb.a.gravity.singularity" Name="Collapse" Owner="qeb.m.gravity.singularity" Type="physical" Cooldown="12" />
     <ability Id="qeb.a.gravity.orbit" Name="Orbit Step" Owner="qeb.m.gravity.orbit" Type="move" Cooldown="16" />
-    <ability Id="qeb.a.slime.secondary" Name="Slurry Slip" Owner="qeb.m.slime.secondary" Type="move" Cooldown="12" Range="2" Icon="QEB/Abilities/slime_core_icon.png" />
-    <ability Id="qeb.a.skeleton.secondary" Name="Rib Brace" Owner="qeb.m.skeleton.secondary" Type="guard" Cooldown="14" Icon="QEB/Abilities/skeleton_core_icon.png" />
-    <ability Id="qeb.a.water.secondary" Name="Current Shove" Owner="qeb.m.water.secondary" Type="push" Cooldown="12" Icon="QEB/Abilities/water_core_icon.png" />
-    <ability Id="qeb.a.goblin.secondary" Name="Pocket Feint" Owner="qeb.m.goblin.secondary" Type="trick" Cooldown="10" Icon="QEB/Abilities/goblin_core_icon.png" />
-    <ability Id="qeb.a.snake.secondary" Name="Coil Grip" Owner="qeb.m.snake.secondary" Type="coil" Cooldown="12" Icon="QEB/Abilities/snake_core_icon.png" />
-    <ability Id="qeb.a.wind.secondary" Name="Crosswind Veil" Owner="qeb.m.wind.secondary" Type="evade" Cooldown="12" Icon="QEB/Abilities/wind_core_icon.png" />
-    <ability Id="qeb.a.kobold.secondary" Name="Claw Scuttle" Owner="qeb.m.kobold.secondary" Type="scuttle" Cooldown="10" Icon="QEB/Abilities/kobold_core_icon.png" />
-    <ability Id="qeb.a.earth.secondary" Name="Stone Anchor" Owner="qeb.m.earth.secondary" Type="anchor" Cooldown="14" Icon="QEB/Abilities/earth_core_icon.png" />
-    <ability Id="qeb.a.fire.secondary" Name="Furnace Pulse" Owner="qeb.m.fire.secondary" Type="furnace" Cooldown="12" Icon="QEB/Abilities/fire_core_icon.png" />
-    <ability Id="qeb.a.ice.secondary" Name="Rime Field" Owner="qeb.m.ice.secondary" Type="rime" Cooldown="12" Icon="QEB/Abilities/ice_core_icon.png" />
-    <ability Id="qeb.a.gravity.secondary" Name="Orbit Shield" Owner="qeb.m.gravity.secondary" Type="orbitshield" Cooldown="14" Icon="QEB/Abilities/gravity_core_icon.png" />
+    <ability Id="qeb.a.slime.secondary" Name="Slurry Slip" Owner="qeb.m.slime.secondary" Type="move" Cooldown="12" Range="2" Icon="QEB/Abilities/slime_secondary_icon.png" />
+    <ability Id="qeb.a.skeleton.secondary" Name="Rib Brace" Owner="qeb.m.skeleton.secondary" Type="guard" Cooldown="14" Icon="QEB/Abilities/skeleton_secondary_icon.png" />
+    <ability Id="qeb.a.water.secondary" Name="Current Shove" Owner="qeb.m.water.secondary" Type="push" Cooldown="12" Icon="QEB/Abilities/water_secondary_icon.png" />
+    <ability Id="qeb.a.goblin.secondary" Name="Pocket Feint" Owner="qeb.m.goblin.secondary" Type="trick" Cooldown="10" Icon="QEB/Abilities/goblin_secondary_icon.png" />
+    <ability Id="qeb.a.snake.secondary" Name="Coil Grip" Owner="qeb.m.snake.secondary" Type="coil" Cooldown="12" Icon="QEB/Abilities/snake_secondary_icon.png" />
+    <ability Id="qeb.a.wind.secondary" Name="Crosswind Veil" Owner="qeb.m.wind.secondary" Type="evade" Cooldown="12" Icon="QEB/Abilities/wind_secondary_icon.png" />
+    <ability Id="qeb.a.kobold.secondary" Name="Claw Scuttle" Owner="qeb.m.kobold.secondary" Type="scuttle" Cooldown="10" Icon="QEB/Abilities/kobold_secondary_icon.png" />
+    <ability Id="qeb.a.earth.secondary" Name="Stone Anchor" Owner="qeb.m.earth.secondary" Type="anchor" Cooldown="14" Icon="QEB/Abilities/earth_secondary_icon.png" />
+    <ability Id="qeb.a.fire.secondary" Name="Furnace Pulse" Owner="qeb.m.fire.secondary" Type="furnace" Cooldown="12" Icon="QEB/Abilities/fire_secondary_icon.png" />
+    <ability Id="qeb.a.ice.secondary" Name="Rime Field" Owner="qeb.m.ice.secondary" Type="rime" Cooldown="12" Icon="QEB/Abilities/ice_secondary_icon.png" />
+    <ability Id="qeb.a.gravity.secondary" Name="Orbit Shield" Owner="qeb.m.gravity.secondary" Type="orbitshield" Cooldown="14" Icon="QEB/Abilities/gravity_secondary_icon.png" />
     <ability Id="qeb.a.slime.apex.s" Name="Gullet of Essence" Owner="qeb.m.slime.apex" Type="apex.signature" Slot="s" Unlock="1" Cooldown="9" Energy="1000" Damage="Acid" Low="14,17,20,22,25" High="20,24,28,32,36" Caps="4,6,8,8,10" Icon="QEB/Abilities/slime_apex_s_icon.png" />
     <ability Id="qeb.a.slime.apex.p" Name="Essence Mantle" Owner="qeb.m.slime.apex" Type="apex.support" Slot="p" Unlock="2" Cooldown="22" Energy="1000" Pool="18,20,23,25,28" Icon="QEB/Abilities/slime_apex_p_icon.png" />
     <ability Id="qeb.a.slime.apex.d" Name="Reagent Sea" Owner="qeb.m.slime.apex" Type="apex.domain" Slot="d" Unlock="3" Cooldown="40,46,52" Energy="1200" Beats="4,6,8" CellCap="26,56,92" Caps="6,10,14" Damage="Acid" Low="8,10,12" High="12,15,18" Icon="QEB/Abilities/slime_apex_d_icon.png" />

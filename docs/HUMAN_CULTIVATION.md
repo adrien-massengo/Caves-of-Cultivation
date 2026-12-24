@@ -1,4 +1,6 @@
-# Human Cultivator guide (0.9.0)
+# Human Cultivator guide
+
+New here? Read [your first hour as a Human Cultivator](FIRST_HOUR_HUMAN.md) first.
 
 The **Human Cultivator** is the second playable kind of character in Caves of Cultivation, beside the Monster. It is an ordinary human
 (normal body, equipment, skills, experience and skill points) who cultivates: it absorbs Qi, refines it and breaks through 28 stages from
@@ -47,7 +49,7 @@ scaled: falls, fire and hunger are not. **Monsters** count as the realm of their
 ## Scriptures
 
 48 original scriptures in four grades (Mortal, Earth, Sky, Heaven; higher grades are strictly better), each with an element (which
-slightly raises an attribute from Golden Core onward) and a specialisation. Seven are the sects' (four each, one of every grade), sixteen are independent, and four are legacies of the [Ancient Inheritances](ANCIENT_INHERITANCES.md). You start with one and learn more from
+slightly raises an attribute from Golden Core onward) and a specialisation. 28 belong to the seven sects (four each, one of every grade), sixteen are independent, and four are legacies of the [Ancient Inheritances](ANCIENT_INHERITANCES.md). You start with one and learn more from
 **manuals**: real items you study (a turn-consuming action that stops when you are hurt or a hostile appears, and keeps your progress),
 then take up. Each scripture keeps its own five-stage mastery, earned only by practice. Sects teach their own through their elders; the
 Still Water Hermitage teaches its Sky and Heaven scriptures too, without any higher rank. Details, grades and rules are in the

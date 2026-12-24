@@ -34,7 +34,7 @@ Taking it up takes one turn. Your breakthrough progress, strain and your spiritu
 
 ## Mastery
 
-Five stages: **Initiated, Comprehended, Proficient, Accomplished, Perfected**. Mastery is earned by cultivating with the scripture, one point per productive turn, and nothing else grants it. Spiritual cores and affinity essences can add a bounded amount of insight to the active scripture (never more than a third of what Perfected needs), and are used up.
+Five stages: **Initiated, Comprehended, Proficient, Accomplished, Perfected**. Mastery is earned by cultivating with the scripture, one point per productive turn, and nothing else grants it. Spiritual cores and affinity essences can add a bounded amount of insight to the active scripture (never more than 30 % of what Perfected needs), and are used up.
 
 ## Realms turn aside harm
 
