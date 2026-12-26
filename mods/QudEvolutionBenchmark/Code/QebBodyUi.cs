@@ -39,7 +39,7 @@ namespace QudEvolutionBenchmark
 
         public static string Describe(GameObject p, QebBodyMethod m)
         {
-            var g = M.Grades[m.Grade]; var s = M.Specs[m.Spec]; var a = M.Arts[s.Art]; var body = View(p); var sb = new StringBuilder();
+            var g = M.Grades[m.Grade]; var s = M.Specs[m.Spec]; var a = M.ArtOf(m); var body = View(p); var sb = new StringBuilder();
             sb.Append("{{W|").Append(m.Name).Append("}}   {{y|").Append(g.Name).Append(", ").Append(s.Label).Append(", ").Append(m.Element).Append("}}\n\n").Append(m.Text).Append("\n\n");
             sb.Append("Training pace x").Append(X(g.Temper)).Append(", major breakthroughs +").Append(g.Chance).Append(", carries you to the ").Append(M.Realms[Math.Min(g.Ceiling, M.Realms.Count - 1)].Name).Append(" realm.\n");
             sb.Append("Each body realm: ").Append(s.Stat).Append(" +").Append((m.Grade + 1).ToString()).Append("/3.\n");
@@ -48,7 +48,7 @@ namespace QudEvolutionBenchmark
             if (s.Offense != 1) sb.Append("Your bodily blows land x").Append(X(s.Offense)).Append(" harder.\n");
             if (s.Regen != 1) sb.Append("Your flesh knits x").Append(X(s.Regen)).Append(" as fast.\n");
             int realm = Math.Max(1, body.Major);
-            sb.Append("Body art {{W|").Append(a.Name).Append("}} (from ").Append(M.Realms[1].Name).Append("): ").Append(QebBodyArts.Describe(QebBodyMath.Art(m.Spec, m.Grade, realm, a.Turns)))
+            sb.Append("Body art {{W|").Append(a.Name).Append("}} (from ").Append(M.Realms[1].Name).Append("): ").Append(QebBodyArts.Describe(QebBodyMath.Art(M.KindOf(m), m.Grade, realm, a.Turns)))
               .Append(" at ").Append(M.Realms[realm].Name).Append("; ").Append(a.Vigor).Append(" Vigor, recovers in ").Append(a.Cooldown).Append(" turns.\n");
             if (body.Knows(m.Id))
             {

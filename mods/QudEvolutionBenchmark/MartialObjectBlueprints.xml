@@ -1217,6 +1217,230 @@
     <tag Name="QebTechniqueGrade" Value="3" />
     <tag Name="QebTechniqueRarity" Value="legendary" />
   </object>
+  <object Name="QEB_Ma_Man_free_pot_lid_burst" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Boil-Over Burst" Tile="QEB/Martial/man_free_pot_lid_burst.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="30" />
+    <part Name="Description" Short="Every cook knows what happens when the lid is held down too long. An independent technique: Mortal-grade offensive burst of fire. An explosion of force at a chosen cell; every foe inside is struck once. Heat damage; its afflictions sear the foe, lowering its armour for a few turns; its ward turns heat aside. Needs the Mortal realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.pot_lid_burst" />
+    <tag Name="QebTechniqueGrade" Value="0" />
+    <tag Name="QebTechniqueRarity" Value="common" />
+  </object>
+  <object Name="QEB_Ma_Man_free_hedge_lash" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Hedge-Briar Lash" Tile="QEB/Martial/man_free_hedge_lash.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="30" />
+    <part Name="Description" Short="A briar grows the length of a field in the time that it takes to point. An independent technique: Mortal-grade offensive lash of wood. A blow that also shoves the creature away from you. Poison damage; its afflictions root the foe; its recovery is richer and its ward turns poison aside. Needs the Mortal realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.hedge_lash" />
+    <tag Name="QebTechniqueGrade" Value="0" />
+    <tag Name="QebTechniqueRarity" Value="common" />
+  </object>
+  <object Name="QEB_Ma_Man_free_widows_needle" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Widow's Needle" Tile="QEB/Martial/man_free_widows_needle.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="A needle with no thread in it. Where it went through, the ache stays. An independent technique: Earth-grade offensive pierce of soul. A line that passes through creatures, striking each foe along it once. Soul damage that contests the mind; its afflictions daze; its ward guards the mind. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.widows_needle" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Ma_Man_free_salt_rain" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Rain on the Salt" Tile="QEB/Martial/man_free_salt_rain.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="It has not rained here in forty years. Now it does, and all of it on one person. An independent technique: Earth-grade offensive descent of water. A telegraphed devastation: the area is marked now and struck after a delay. Foes who leave the marked cells are spared. Flowing blows that carry the foe a cell; its recovery is the strongest; its ward turns cold aside. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.salt_rain" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Ma_Man_free_butchers_crescent" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Butcher's Crescent" Tile="QEB/Martial/man_free_butchers_crescent.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="There is no anger in it. It has been done every morning since the shop first opened. An independent technique: Sky-grade offensive arc of blood. A sweeping blow at a foe within reach that carries on to other foes close to it; the others take half damage. Cutting blows; its afflictions wear down the foe's armour; rending techniques make the foe bleed over time; a bounded share of the damage is drawn back as vitality. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.butchers_crescent" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Ma_Man_free_moth_light" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Scourge of Moth-Light" Tile="QEB/Martial/man_free_moth_light.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="A long thin light with something fluttering in it. It stings like a wet rope. An independent technique: Sky-grade offensive lash of light. A blow that also shoves the creature away from you. Radiant damage that dazzles; its barriers also answer spiritual and mental harm. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.moth_light" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Ma_Man_free_mountain_remembers" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: The Mountain Remembers" Tile="QEB/Martial/man_free_mountain_remembers.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3500" />
+    <part Name="Description" Short="Once there was a mountain here. For a moment it is here again. An independent technique: Heaven-grade offensive descent of earth. A telegraphed devastation: the area is marked now and struck after a delay. Foes who leave the marked cells are spared. Heavy blows; its afflictions slow the foe a little; its stances cannot be shoved and add armour. Needs the Golden Core realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.mountain_remembers" />
+    <tag Name="QebTechniqueGrade" Value="3" />
+    <tag Name="QebTechniqueRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Ma_Man_free_burnt_strip" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Burnt Strip Ward" Tile="QEB/Martial/man_free_burnt_strip.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="30" />
+    <part Name="Description" Short="Fire does not cross the same grass twice. So shepherds burn a strip around themselves first. An independent technique: Mortal-grade defensive ward of fire. A ward against one kind of harm (heat, cold, electricity, poison, spirit or the physical) for a long while. Heat damage; its afflictions sear the foe, lowering its armour for a few turns; its ward turns heat aside. Needs the Mortal realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.burnt_strip" />
+    <tag Name="QebTechniqueGrade" Value="0" />
+    <tag Name="QebTechniqueRarity" Value="common" />
+  </object>
+  <object Name="QEB_Ma_Man_free_doorpost" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Doorpost Stance" Tile="QEB/Martial/man_free_doorpost.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="30" />
+    <part Name="Description" Short="The door may give way. The post has other ideas. An independent technique: Mortal-grade defensive stance of wood. A protective stance: every blow you suffer is reduced by a percentage; armour rises a little. Poison damage; its afflictions root the foe; its recovery is richer and its ward turns poison aside. Needs the Mortal realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.doorpost" />
+    <tag Name="QebTechniqueGrade" Value="0" />
+    <tag Name="QebTechniqueRarity" Value="common" />
+  </object>
+  <object Name="QEB_Ma_Man_free_ditch_closing" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Ditch-Closing Breath" Tile="QEB/Martial/man_free_ditch_closing.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="The ground closes over a ditch in a single season. The body can be talked into hurrying. An independent technique: Earth-grade defensive mend of earth. Spiritual circulation that restores a bounded share of your hit points over several turns. Useless at full health. Heavy blows; its afflictions slow the foe a little; its stances cannot be shoved and add armour. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.ditch_closing" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Ma_Man_free_grindstone_turn" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Grindstone Turn" Tile="QEB/Martial/man_free_grindstone_turn.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="Whoever leans on a turning stone loses some skin. An independent technique: Earth-grade defensive riposte of earth. A guard that answers the next creature to strike you with one counter-blow. Heavy blows; its afflictions slow the foe a little; its stances cannot be shoved and add armour. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.grindstone_turn" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Ma_Man_free_heron_screen" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Heron Screen" Tile="QEB/Martial/man_free_heron_screen.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="A folding screen of moonlight with a heron on it. Nobody has hit the heron yet. An independent technique: Sky-grade defensive barrier of soul. A barrier of spiritual force that absorbs a pool of damage (a share of your hit points) until it is spent or expires. Soul damage that contests the mind; its afflictions daze; its ward guards the mind. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.heron_screen" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Ma_Man_free_sleeping_anvil" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Sleeping Anvil Stance" Tile="QEB/Martial/man_free_sleeping_anvil.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="An anvil never wins. In the evening it is simply still there. An independent technique: Sky-grade defensive stance of metal. A protective stance: every blow you suffer is reduced by a percentage; armour rises a little. Precise blows (+5 penetration); its barriers and wards harden armour. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.sleeping_anvil" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Ma_Man_free_chair_in_the_storm" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Chair in the Storm" Tile="QEB/Martial/man_free_chair_in_the_storm.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3500" />
+    <part Name="Description" Short="All around is the storm. In the middle there is a chair, and you are sitting on it. An independent technique: Heaven-grade defensive ward of wind. A ward against one kind of harm (heat, cold, electricity, poison, spirit or the physical) for a long while. Cutting blows that slip past armour (+3 penetration); its steps and bounds reach one cell further and its evasions are lighter. Needs the Golden Core realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.chair_in_the_storm" />
+    <tag Name="QebTechniqueGrade" Value="3" />
+    <tag Name="QebTechniqueRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Ma_Man_free_startled_quail" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Startled Quail" Tile="QEB/Martial/man_free_startled_quail.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="30" />
+    <part Name="Description" Short="First a great noise of wings, and then there is nobody there. An independent technique: Mortal-grade evasive evade of wood. A light, elusive posture that raises your Defence value for a time. Poison damage; its afflictions root the foe; its recovery is richer and its ward turns poison aside. Needs the Mortal realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.startled_quail" />
+    <tag Name="QebTechniqueGrade" Value="0" />
+    <tag Name="QebTechniqueRarity" Value="common" />
+  </object>
+  <object Name="QEB_Ma_Man_free_wet_stone" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Wet Stone Slip" Tile="QEB/Martial/man_free_wet_stone.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="30" />
+    <part Name="Description" Short="Everybody has done this once without meaning to. The art is to mean it. An independent technique: Mortal-grade evasive slip of water. A swift step away from the nearest foe, leaving a brief evasion behind. A step, not a teleport. Flowing blows that carry the foe a cell; its recovery is the strongest; its ward turns cold aside. Needs the Mortal realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.wet_stone" />
+    <tag Name="QebTechniqueGrade" Value="0" />
+    <tag Name="QebTechniqueRarity" Value="common" />
+  </object>
+  <object Name="QEB_Ma_Man_free_heat_haze" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Heat-Haze Double" Tile="QEB/Martial/man_free_heat_haze.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="On the salt, at noon, everybody stands a little beside themselves. An independent technique: Earth-grade evasive afterimage of fire. Afterimages that draw attacks: each charge may turn one incoming blow aside entirely. A foe of a higher realm than yours sees through them more often. Heat damage; its afflictions sear the foe, lowering its armour for a few turns; its ward turns heat aside. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.heat_haze" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Ma_Man_free_turning_umbrella" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Turning Umbrella" Tile="QEB/Martial/man_free_turning_umbrella.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="Rain, arrows, bad opinions: it all runs off at the edge. An independent technique: Earth-grade evasive deflect of water. Turns missiles and blows from afar aside: each charge has a chance to stop one such attack entirely. Flowing blows that carry the foe a cell; its recovery is the strongest; its ward turns cold aside. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.turning_umbrella" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Ma_Man_free_second_shadow" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: The Second Shadow" Tile="QEB/Martial/man_free_second_shadow.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="With two lamps you have two shadows, and nobody can tell which of them is yours. An independent technique: Sky-grade evasive afterimage of light. Afterimages that draw attacks: each charge may turn one incoming blow aside entirely. A foe of a higher realm than yours sees through them more often. Radiant damage that dazzles; its barriers also answer spiritual and mental harm. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.second_shadow" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Ma_Man_free_magpie_exchange" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: A Twig for the Ring" Tile="QEB/Martial/man_free_magpie_exchange.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="The magpie flies off with the ring and leaves a twig. Your enemies strike at the twig. An independent technique: Sky-grade evasive deflect of wood. Turns missiles and blows from afar aside: each charge has a chance to stop one such attack entirely. Poison damage; its afflictions root the foe; its recovery is richer and its ward turns poison aside. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.magpie_exchange" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Ma_Man_free_unremarkable_person" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Perfectly Unremarkable Person" Tile="QEB/Martial/man_free_unremarkable_person.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3500" />
+    <part Name="Description" Short="They were looking straight at you. They will remember the hat. An independent technique: Heaven-grade evasive evade of soul. A light, elusive posture that raises your Defence value for a time. Soul damage that contests the mind; its afflictions daze; its ward guards the mind. Needs the Golden Core realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.unremarkable_person" />
+    <tag Name="QebTechniqueGrade" Value="3" />
+    <tag Name="QebTechniqueRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Ma_Man_free_cart_downhill" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Cart Downhill" Tile="QEB/Martial/man_free_cart_downhill.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="30" />
+    <part Name="Description" Short="Setting off is the whole of the effort. Stopping was never part of the lesson. An independent technique: Mortal-grade movement charge of earth. A rush at a foe that ends in a blow; stops short if the way is blocked. Heavy blows; its afflictions slow the foe a little; its stances cannot be shoved and add armour. Needs the Mortal realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.cart_downhill" />
+    <tag Name="QebTechniqueGrade" Value="0" />
+    <tag Name="QebTechniqueRarity" Value="common" />
+  </object>
+  <object Name="QEB_Ma_Man_free_ditch_vault" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Courier's Ditch Vault" Tile="QEB/Martial/man_free_ditch_vault.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="30" />
+    <part Name="Description" Short="The letters first, then the water bag, then yourself. An independent technique: Mortal-grade movement leap of wind. A bound over creatures, water and low ground to an empty cell you can see. Cutting blows that slip past armour (+3 penetration); its steps and bounds reach one cell further and its evasions are lighter. Needs the Mortal realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.ditch_vault" />
+    <tag Name="QebTechniqueGrade" Value="0" />
+    <tag Name="QebTechniqueRarity" Value="common" />
+  </object>
+  <object Name="QEB_Ma_Man_free_skipping_spark" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Skipping Spark" Tile="QEB/Martial/man_free_skipping_spark.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="A spark does not cross a room. It is here, and then it is there, and something is singed. An independent technique: Earth-grade movement dash of fire. A short rush in a straight line; stops before anything that blocks the way. Heat damage; its afflictions sear the foe, lowering its armour for a few turns; its ward turns heat aside. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.skipping_spark" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Ma_Man_free_iron_filings" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Way of the Iron Filings" Tile="QEB/Martial/man_free_iron_filings.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="Filings do not decide to go to the lodestone either. An independent technique: Earth-grade movement dash of metal. A short rush in a straight line; stops before anything that blocks the way. Precise blows (+5 penetration); its barriers and wards harden armour. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.iron_filings" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Ma_Man_free_sunbeam_stair" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Sunbeam Stair" Tile="QEB/Martial/man_free_sunbeam_stair.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="There are steps in a sunbeam. The dust uses them all day. An independent technique: Sky-grade movement leap of light. A bound over creatures, water and low ground to an empty cell you can see. Radiant damage that dazzles; its barriers also answer spiritual and mental harm. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.sunbeam_stair" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Ma_Man_free_bull_in_the_mist" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Bull in the Mist" Tile="QEB/Martial/man_free_bull_in_the_mist.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="First there is only mist. Then the mist has horns. An independent technique: Sky-grade movement charge of water. A rush at a foe that ends in a blow; stops short if the way is blocked. Flowing blows that carry the foe a cell; its recovery is the strongest; its ward turns cold aside. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.bull_in_the_mist" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Ma_Man_free_road_comes_to_you" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: The Road Comes to You" Tile="QEB/Martial/man_free_road_comes_to_you.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3500" />
+    <part Name="Description" Short="You stand quite still, and the land is drawn past you like the cloth from a laid table. The plates do not notice. An independent technique: Heaven-grade movement dash of earth. A short rush in a straight line; stops before anything that blocks the way. Heavy blows; its afflictions slow the foe a little; its stances cannot be shoved and add armour. Needs the Golden Core realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.road_comes_to_you" />
+    <tag Name="QebTechniqueGrade" Value="3" />
+    <tag Name="QebTechniqueRarity" Value="legendary" />
+  </object>
   <object Name="QEB_Ma_Man_free_lone_star_orbit" Inherits="QEB_Cv_Base">
     <part Name="Render" DisplayName="technique manual: Lone Star Orbit Method" Tile="QEB/Martial/man_free_lone_star_orbit.png" ColorString="&amp;w" DetailColor="Y" />
     <part Name="Commerce" Value="30" />
@@ -1281,6 +1505,42 @@
     <part Name="Commerce" Value="3500" />
     <part Name="Description" Short="Two corners of the sky are laid upon each other. You step over the edge of the paper. A legacy of The Folded Sky: Heaven-grade movement leap of space. A bound over creatures, water and low ground to an empty cell you can see. Shear damage that ignores armour (at reduced power); its steps reach one cell further. Needs the Golden Core realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
     <part Name="QebTechnique" TechId="free.folded_crossing" />
+    <tag Name="QebTechniqueGrade" Value="3" />
+    <tag Name="QebTechniqueRarity" Value="legendary" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ma_Man_free_two_wedges" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Hand of the Two Wedges" Tile="QEB/Martial/man_free_two_wedges.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="One hand sets the wedge and the other strikes it. The stone opens later, when both hands are already somewhere else. A legacy of The Quarry of Two Masters: Sky-grade offensive rend of earth. A strike that leaves the creature wounded: damage over time, one wound per foe, never refreshed. Heavy blows; its afflictions slow the foe a little; its stances cannot be shoved and add armour. Needs the Foundation Establishment realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.two_wedges" />
+    <tag Name="QebTechniqueGrade" Value="2" />
+    <tag Name="QebTechniqueRarity" Value="rare" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ma_Man_free_kings_tiptoe" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Tiptoe of the Small Kings" Tile="QEB/Martial/man_free_kings_tiptoe.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="Nobody has ever heard a king go to the kitchen at night. This is how it is done. A legacy of The Granary of the Small Kings: Earth-grade evasive slip of wood. A swift step away from the nearest foe, leaving a brief evasion behind. A step, not a teleport. Poison damage; its afflictions root the foe; its recovery is richer and its ward turns poison aside. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.kings_tiptoe" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ma_Man_free_twice_fired" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Twice-Fired Body" Tile="QEB/Martial/man_free_twice_fired.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="Clay that has been through the fire twice does not mind a blow. It gives the heat back. A legacy of The Kiln That Fired Itself: Earth-grade defensive riposte of fire. A guard that answers the next creature to strike you with one counter-blow. Heat damage; its afflictions sear the foe, lowering its armour for a few turns; its ward turns heat aside. Needs the Qi Gathering realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.twice_fired" />
+    <tag Name="QebTechniqueGrade" Value="1" />
+    <tag Name="QebTechniqueRarity" Value="uncommon" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ma_Man_free_unwritten_step" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="technique manual: Step Through the Unwritten Door" Tile="QEB/Martial/man_free_unwritten_step.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3500" />
+    <part Name="Description" Short="There was no door there. You close it behind you. A legacy of The Door Nobody Wrote Down: Heaven-grade movement blink of void. A short step through space to a visible, empty, ordinary cell on the same level. Void damage; its afflictions lower armour; its ward turns void aside. Needs the Golden Core realm to use. A spiritual technique, not a cultivation scripture and not an alchemy formula. Study it from the inventory (it takes turns); the manual is not used up and may be sold once you know the technique." />
+    <part Name="QebTechnique" TechId="free.unwritten_step" />
     <tag Name="QebTechniqueGrade" Value="3" />
     <tag Name="QebTechniqueRarity" Value="legendary" />
     <tag Name="ExcludeFromDynamicEncounters" />

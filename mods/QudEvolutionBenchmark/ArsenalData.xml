@@ -102,6 +102,87 @@
   <item Id="TalIronGuard" Name="iron-general talisman" Class="talisman" Grade="2" Element="metal" Family="stance" Art="Iron General" Gifts="" Blueprint="QEB_Ars_TalIronGuard" Tile="QEB/Arsenal/TalIronGuard.png" />
   <item Id="TalHeavenFall" Name="heaven-falls talisman" Class="talisman" Grade="3" Element="gravity" Family="descent" Art="Heaven Falls" Gifts="" Blueprint="QEB_Ars_TalHeavenFall" Tile="QEB/Arsenal/TalHeavenFall.png" />
   <item Id="TalSoulSever" Name="soul-severing talisman" Class="talisman" Grade="3" Element="yin" Family="pierce" Art="Soul Severing" Gifts="" Blueprint="QEB_Ars_TalSoulSever" Tile="QEB/Arsenal/TalSoulSever.png" />
+  <item Id="SchoolJian" Name="schoolroom jian" Class="sword" Grade="0" Element="light" Family="arc" Art="First Stroke of the Character" Gifts="hit::1" Blueprint="QEB_Ars_SchoolJian" Tile="QEB/Arsenal/SchoolJian.png" />
+  <item Id="MagpieJian" Name="magpie jian" Class="sword" Grade="0" Element="shadow" Family="rend" Art="Magpie Takes the Button" Gifts="pen::1" Blueprint="QEB_Ars_MagpieJian" Tile="QEB/Arsenal/MagpieJian.png" />
+  <item Id="RainlineJian" Name="rainline jian" Class="sword" Grade="1" Element="water" Family="dash" Art="Between Two Drops" Gifts="hit::2" Blueprint="QEB_Ars_RainlineJian" Tile="QEB/Arsenal/RainlineJian.png" />
+  <item Id="WidowerJian" Name="widower's jian" Class="sword" Grade="1" Element="blood" Family="riposte" Art="One Answers for Two" Gifts="hit::2" Blueprint="QEB_Ars_WidowerJian" Tile="QEB/Arsenal/WidowerJian.png" />
+  <item Id="FirstFrostJian" Name="first-frost jian" Class="sword" Grade="2" Element="ice" Family="arc" Art="The Field Turns White" Gifts="pen::2;cold::20" Blueprint="QEB_Ars_FirstFrostJian" Tile="QEB/Arsenal/FirstFrostJian.png" />
+  <item Id="WrongStarJian" Name="jian of the wrong star" Class="sword" Grade="2" Element="space" Family="blink" Art="Follow It Anyway" Gifts="hit::2;dv::2" Blueprint="QEB_Ars_WrongStarJian" Tile="QEB/Arsenal/WrongStarJian.png" />
+  <item Id="HeldThunderJian" Name="jian of the held thunder" Class="sword" Grade="3" Element="lightning" Family="descent" Art="The Thunder Is Let Go" Gifts="pen::3;electric::30" Blueprint="QEB_Ars_HeldThunderJian" Tile="QEB/Arsenal/HeldThunderJian.png" />
+  <item Id="LastWordJian" Name="jian of the last word" Class="sword" Grade="3" Element="void" Family="rend" Art="And Nothing After It" Gifts="pen::3;hit::3" Blueprint="QEB_Ars_LastWordJian" Tile="QEB/Arsenal/LastWordJian.png" />
+  <item Id="ButcherDao" Name="village butcher's dao" Class="sabre" Grade="0" Element="blood" Family="arc" Art="Along the Joint" Gifts="pen::1" Blueprint="QEB_Ars_ButcherDao" Tile="QEB/Arsenal/ButcherDao.png" />
+  <item Id="IceCutterDao" Name="ice-cutter's dao" Class="sabre" Grade="0" Element="ice" Family="lash" Art="Crack Across the Pond" Gifts="hit::1" Blueprint="QEB_Ars_IceCutterDao" Tile="QEB/Arsenal/IceCutterDao.png" />
+  <item Id="CrowhillDao" Name="crow-hill dao" Class="sabre" Grade="1" Element="shadow" Family="charge" Art="The Whole Hill Takes Off" Gifts="hit::2" Blueprint="QEB_Ars_CrowhillDao" Tile="QEB/Arsenal/CrowhillDao.png" />
+  <item Id="ScreeDao" Name="loose-scree dao" Class="sabre" Grade="1" Element="gravity" Family="arc" Art="The Slope Decides" Gifts="pen::1" Blueprint="QEB_Ars_ScreeDao" Tile="QEB/Arsenal/ScreeDao.png" />
+  <item Id="ThinMoonDao" Name="thin-moon dao" Class="sabre" Grade="2" Element="yin" Family="rend" Art="The Moon Is Cut Thinner" Gifts="pen::2;ma::2" Blueprint="QEB_Ars_ThinMoonDao" Tile="QEB/Arsenal/ThinMoonDao.png" />
+  <item Id="UnpaidDebtDao" Name="dao of the unpaid debt" Class="sabre" Grade="3" Element="metal" Family="charge" Art="Payment Is Due" Gifts="pen::3;hit::3" Blueprint="QEB_Ars_UnpaidDebtDao" Tile="QEB/Arsenal/UnpaidDebtDao.png" />
+  <item Id="FerrySpear" Name="ferryman's spear" Class="spear" Grade="0" Element="water" Family="leap" Art="Over the Wide Place" Gifts="hit::1" Blueprint="QEB_Ars_FerrySpear" Tile="QEB/Arsenal/FerrySpear.png" />
+  <item Id="ScarecrowSpear" Name="scarecrow's spear" Class="spear" Grade="0" Element="shadow" Family="afflict" Art="It Moved, I Saw It" Gifts="pen::1" Blueprint="QEB_Ars_ScarecrowSpear" Tile="QEB/Arsenal/ScarecrowSpear.png" />
+  <item Id="LanternSpear" Name="lantern-hook spear" Class="spear" Grade="1" Element="light" Family="lash" Art="The Hook Brings You Home" Gifts="hit::2" Blueprint="QEB_Ars_LanternSpear" Tile="QEB/Arsenal/LanternSpear.png" />
+  <item Id="HeronSpear" Name="heron spear" Class="spear" Grade="1" Element="ice" Family="pierce" Art="Wait, Wait, Now" Gifts="pen::1" Blueprint="QEB_Ars_HeronSpear" Tile="QEB/Arsenal/HeronSpear.png" />
+  <item Id="CrossroadSpear" Name="crossroads spear" Class="spear" Grade="2" Element="earth" Family="descent" Art="Here the Roads Meet" Gifts="pen::2;av::2" Blueprint="QEB_Ars_CrossroadSpear" Tile="QEB/Arsenal/CrossroadSpear.png" />
+  <item Id="StandingRiverSpear" Name="spear of the standing river" Class="spear" Grade="3" Element="water" Family="descent" Art="The River Stands Up" Gifts="pen::3;hit::3" Blueprint="QEB_Ars_StandingRiverSpear" Tile="QEB/Arsenal/StandingRiverSpear.png" />
+  <item Id="PaperCraneFlyer" Name="folded paper crane" Class="flying" Grade="0" Element="space" Family="slip" Art="Fold, Fold, Gone" Gifts="dv::1" Blueprint="QEB_Ars_PaperCraneFlyer" Tile="QEB/Arsenal/PaperCraneFlyer.png" />
+  <item Id="IcicleFlyer" Name="temple icicle" Class="flying" Grade="1" Element="ice" Family="bolt" Art="Drop From the Eaves" Gifts="cold::14" Blueprint="QEB_Ars_IcicleFlyer" Tile="QEB/Arsenal/IcicleFlyer.png" />
+  <item Id="GraveMoths" Name="grave-moth blades" Class="flying" Grade="1" Element="yin" Family="afflict" Art="Moths Find the Lamp" Gifts="ma::1" Blueprint="QEB_Ars_GraveMoths" Tile="QEB/Arsenal/GraveMoths.png" />
+  <item Id="StormShuttle" Name="storm-weaver's shuttle" Class="flying" Grade="2" Element="lightning" Family="lash" Art="Thread Through the Cloud" Gifts="electric::20;hit::2" Blueprint="QEB_Ars_StormShuttle" Tile="QEB/Arsenal/StormShuttle.png" />
+  <item Id="RedSwallow" Name="blood-fed swallow" Class="flying" Grade="2" Element="blood" Family="rend" Art="It Comes Home Heavy" Gifts="hit::2;pen::2" Blueprint="QEB_Ars_RedSwallow" Tile="QEB/Arsenal/RedSwallow.png" />
+  <item Id="EclipseWheel" Name="eclipse wheel" Class="flying" Grade="3" Element="shadow" Family="arc" Art="Noon Goes Out" Gifts="dv::3;pen::3" Blueprint="QEB_Ars_EclipseWheel" Tile="QEB/Arsenal/EclipseWheel.png" />
+  <item Id="PotLidShield" Name="pot-lid shield" Class="shield" Grade="0" Element="metal" Family="deflect" Art="Put the Lid On" Gifts="av::1" Blueprint="QEB_Ars_PotLidShield" Tile="QEB/Arsenal/PotLidShield.png" />
+  <item Id="TombDoorShield" Name="tomb-door shield" Class="shield" Grade="1" Element="earth" Family="barrier" Art="The Door Stays Shut" Gifts="av::1" Blueprint="QEB_Ars_TombDoorShield" Tile="QEB/Arsenal/TombDoorShield.png" />
+  <item Id="OpenEyeShield" Name="shield of the open eye" Class="shield" Grade="2" Element="light" Family="deflect" Art="It Saw You First" Gifts="av::2;ma::2" Blueprint="QEB_Ars_OpenEyeShield" Tile="QEB/Arsenal/OpenEyeShield.png" />
+  <item Id="BacklessShield" Name="shield without a back" Class="shield" Grade="3" Element="void" Family="ward" Art="Nothing Comes Through" Gifts="av::2;dv::3" Blueprint="QEB_Ars_BacklessShield" Tile="QEB/Arsenal/BacklessShield.png" />
+  <item Id="RopeArmour" Name="knotted-rope armour" Class="armour" Grade="0" Element="water" Family="evade" Art="The Knot Gives" Gifts="av::1" Blueprint="QEB_Ars_RopeArmour" Tile="QEB/Arsenal/RopeArmour.png" />
+  <item Id="CicadaArmour" Name="cicada-shell armour" Class="armour" Grade="1" Element="wind" Family="leap" Art="Out of the Shell" Gifts="dv::2" Blueprint="QEB_Ars_CicadaArmour" Tile="QEB/Arsenal/CicadaArmour.png" />
+  <item Id="WarDrumArmour" Name="war-drum armour" Class="armour" Grade="2" Element="gravity" Family="charge" Art="The Drum Leads the March" Gifts="av::2;carry::70" Blueprint="QEB_Ars_WarDrumArmour" Tile="QEB/Arsenal/WarDrumArmour.png" />
+  <item Id="ClayGeneralArmour" Name="armour of the clay general" Class="armour" Grade="3" Element="earth" Family="stance" Art="The Ranks Behind You" Gifts="av::2;ma::3" Blueprint="QEB_Ars_ClayGeneralArmour" Tile="QEB/Arsenal/ClayGeneralArmour.png" />
+  <item Id="PatchRobe" Name="robe of a hundred patches" Class="robe" Grade="0" Element="earth" Family="mend" Art="One More Patch" Gifts="av::1" Blueprint="QEB_Ars_PatchRobe" Tile="QEB/Arsenal/PatchRobe.png" />
+  <item Id="FreshSnowRobe" Name="fresh-snow robe" Class="robe" Grade="1" Element="ice" Family="ward" Art="No Footprints Yet" Gifts="cold::14" Blueprint="QEB_Ars_FreshSnowRobe" Tile="QEB/Arsenal/FreshSnowRobe.png" />
+  <item Id="ActorRobe" Name="leading actor's robe" Class="robe" Grade="2" Element="shadow" Family="afterimage" Art="Exit on Both Sides" Gifts="dv::2;ma::2" Blueprint="QEB_Ars_ActorRobe" Tile="QEB/Arsenal/ActorRobe.png" />
+  <item Id="StarRiverRobe" Name="robe of the river between the stars" Class="robe" Grade="3" Element="water" Family="evade" Art="The River Goes Around" Gifts="dv::3;ma::3" Blueprint="QEB_Ars_StarRiverRobe" Tile="QEB/Arsenal/StarRiverRobe.png" />
+  <item Id="BoneChime" Name="bone wind chime" Class="relic" Grade="0" Element="wind" Family="evade" Art="It Rings Over There" Gifts="dv::1" Blueprint="QEB_Ars_BoneChime" Tile="QEB/Arsenal/BoneChime.png" />
+  <item Id="IncenseBurner" Name="three-breath incense burner" Class="relic" Grade="1" Element="void" Family="ward" Art="Three Breaths Long" Gifts="ma::1" Blueprint="QEB_Ars_IncenseBurner" Tile="QEB/Arsenal/IncenseBurner.png" />
+  <item Id="HeartLantern" Name="red heart lantern" Class="relic" Grade="2" Element="blood" Family="mend" Art="The Lantern Beats" Gifts="heat::20;ma::2" Blueprint="QEB_Ars_HeartLantern" Tile="QEB/Arsenal/HeartLantern.png" />
+  <item Id="EmptyKingdomSeal" Name="seal of an empty kingdom" Class="relic" Grade="3" Element="earth" Family="descent" Art="By Order of Nobody" Gifts="av::2;ma::3" Blueprint="QEB_Ars_EmptyKingdomSeal" Tile="QEB/Arsenal/EmptyKingdomSeal.png" />
+  <item Id="LastWinterPearl" Name="pearl of the last winter" Class="relic" Grade="3" Element="ice" Family="burst" Art="The Last Winter Opens" Gifts="cold::30;ma::3" Blueprint="QEB_Ars_LastWinterPearl" Tile="QEB/Arsenal/LastWinterPearl.png" />
+  <item Id="KiteStringBracer" Name="kite-string bracer" Class="bracer" Grade="1" Element="lightning" Family="lash" Art="Let Out the Line" Gifts="electric::14" Blueprint="QEB_Ars_KiteStringBracer" Tile="QEB/Arsenal/KiteStringBracer.png" />
+  <item Id="SecondHandCuff" Name="cuff of the other hand" Class="bracer" Grade="2" Element="shadow" Family="riposte" Art="The Other Hand" Gifts="hit::2;dv::2" Blueprint="QEB_Ars_SecondHandCuff" Tile="QEB/Arsenal/SecondHandCuff.png" />
+  <item Id="RedThreadBracer" Name="bracer of the red thread" Class="bracer" Grade="3" Element="blood" Family="rend" Art="The Thread Is Pulled" Gifts="hit::3;pen::3" Blueprint="QEB_Ars_RedThreadBracer" Tile="QEB/Arsenal/RedThreadBracer.png" />
+  <item Id="FarmerHat" Name="farmer's straw hat" Class="crown" Grade="0" Element="water" Family="ward" Art="Under One Hat" Gifts="cold::8" Blueprint="QEB_Ars_FarmerHat" Tile="QEB/Arsenal/FarmerHat.png" />
+  <item Id="AntlerCrown" Name="antler crown" Class="crown" Grade="2" Element="wood" Family="barrier" Art="The Forest Lowers Its Head" Gifts="av::2;acid::20" Blueprint="QEB_Ars_AntlerCrown" Tile="QEB/Arsenal/AntlerCrown.png" />
+  <item Id="SevenBoltCrown" Name="crown of the seven bolts" Class="crown" Grade="3" Element="lightning" Family="burst" Art="All Seven at Once" Gifts="electric::30;ma::3" Blueprint="QEB_Ars_SevenBoltCrown" Tile="QEB/Arsenal/SevenBoltCrown.png" />
+  <item Id="LaughingMask" Name="laughing clay mask" Class="mask" Grade="0" Element="earth" Family="afterimage" Art="Who Laughed?" Gifts="dv::1" Blueprint="QEB_Ars_LaughingMask" Tile="QEB/Arsenal/LaughingMask.png" />
+  <item Id="MinisterMask" Name="white-faced minister's mask" Class="mask" Grade="2" Element="yin" Family="slip" Art="A Very Low Bow" Gifts="ma::2;dv::2" Blueprint="QEB_Ars_MinisterMask" Tile="QEB/Arsenal/MinisterMask.png" />
+  <item Id="NobodyMask" Name="mask of nobody" Class="mask" Grade="3" Element="void" Family="evade" Art="Who Was That?" Gifts="dv::3;ma::3" Blueprint="QEB_Ars_NobodyMask" Tile="QEB/Arsenal/NobodyMask.png" />
+  <item Id="StrawCloak" Name="straw rain cloak" Class="cloak" Grade="0" Element="wood" Family="dash" Art="Across the Wet Field" Gifts="move::4" Blueprint="QEB_Ars_StrawCloak" Tile="QEB/Arsenal/StrawCloak.png" />
+  <item Id="MessengerCloak" Name="scarlet messenger's cloak" Class="cloak" Grade="2" Element="fire" Family="dash" Art="The News Is Already There" Gifts="move::12;heat::20" Blueprint="QEB_Ars_MessengerCloak" Tile="QEB/Arsenal/MessengerCloak.png" />
+  <item Id="GapCloak" Name="cloak cut from a gap" Class="cloak" Grade="3" Element="void" Family="blink" Art="Out Through the Gap" Gifts="dv::3;move::16" Blueprint="QEB_Ars_GapCloak" Tile="QEB/Arsenal/GapCloak.png" />
+  <item Id="MasonGloves" Name="mason's gloves" Class="gloves" Grade="0" Element="gravity" Family="burst" Art="Set It Down Hard" Gifts="hit::1" Blueprint="QEB_Ars_MasonGloves" Tile="QEB/Arsenal/MasonGloves.png" />
+  <item Id="PickpocketGloves" Name="nine-finger gloves" Class="gloves" Grade="1" Element="space" Family="blink" Art="Already in the Pocket" Gifts="dv::2" Blueprint="QEB_Ars_PickpocketGloves" Tile="QEB/Arsenal/PickpocketGloves.png" />
+  <item Id="WhitePalmGloves" Name="gloves of the great white palm" Class="gloves" Grade="3" Element="light" Family="burst" Art="The Palm From the Cloud" Gifts="hit::3;ma::3" Blueprint="QEB_Ars_WhitePalmGloves" Tile="QEB/Arsenal/WhitePalmGloves.png" />
+  <item Id="BoneSkates" Name="bone skates" Class="boots" Grade="0" Element="ice" Family="slip" Art="One Long Line" Gifts="move::4" Blueprint="QEB_Ars_BoneSkates" Tile="QEB/Arsenal/BoneSkates.png" />
+  <item Id="StiltClogs" Name="marsh-stilt clogs" Class="boots" Grade="1" Element="wood" Family="leap" Art="Above the Reeds" Gifts="move::8" Blueprint="QEB_Ars_StiltClogs" Tile="QEB/Arsenal/StiltClogs.png" />
+  <item Id="RunningStormBoots" Name="boots of the running storm" Class="boots" Grade="2" Element="lightning" Family="dash" Art="Count to Three" Gifts="move::12;electric::20" Blueprint="QEB_Ars_RunningStormBoots" Tile="QEB/Arsenal/RunningStormBoots.png" />
+  <item Id="BeggarSash" Name="beggar's seven-knot bag" Class="sash" Grade="0" Element="gravity" Family="stance" Art="Sit Down and Stay" Gifts="carry::20" Blueprint="QEB_Ars_BeggarSash" Tile="QEB/Arsenal/BeggarSash.png" />
+  <item Id="GourdSash" Name="gourd sash" Class="sash" Grade="2" Element="void" Family="slip" Art="Into the Gourd" Gifts="carry::70;ma::2" Blueprint="QEB_Ars_GourdSash" Tile="QEB/Arsenal/GourdSash.png" />
+  <item Id="PotMenderHammer" Name="pot-mender's hammer" Class="hammer" Grade="0" Element="metal" Family="stance" Art="Tap, Listen, Tap" Gifts="craft:arsenal:1;hit::1" Blueprint="QEB_Ars_PotMenderHammer" Tile="QEB/Arsenal/PotMenderHammer.png" />
+  <item Id="ThunderMallet" Name="thunder-wedge mallet" Class="hammer" Grade="2" Element="lightning" Family="descent" Art="Drive the Wedge" Gifts="craft:arsenal:1;electric::20" Blueprint="QEB_Ars_ThunderMallet" Tile="QEB/Arsenal/ThunderMallet.png" />
+  <item Id="SkyDentHammer" Name="hammer that straightened the sky" Class="hammer" Grade="3" Element="gravity" Family="afflict" Art="A Dent in the Evening" Gifts="craft:arsenal:1;pen::3" Blueprint="QEB_Ars_SkyDentHammer" Tile="QEB/Arsenal/SkyDentHammer.png" />
+  <item Id="HerbBasket" Name="herb-gatherer's basket" Class="tool" Grade="0" Element="wood" Family="mend" Art="A Leaf for Everything" Gifts="craft:medicine:1;acid::8" Blueprint="QEB_Ars_HerbBasket" Tile="QEB/Arsenal/HerbBasket.png" />
+  <item Id="DewLens" Name="dew-drop lens" Class="tool" Grade="2" Element="water" Family="pierce" Art="See Where It Is Weak" Gifts="craft:treasure:1;hit::2" Blueprint="QEB_Ars_DewLens" Tile="QEB/Arsenal/DewLens.png" />
+  <item Id="YesterdayMirror" Name="mirror of yesterday" Class="tool" Grade="3" Element="yin" Family="riposte" Art="You, a Day Ago" Gifts="craft:refine:1;ma::3" Blueprint="QEB_Ars_YesterdayMirror" Tile="QEB/Arsenal/YesterdayMirror.png" />
+  <item Id="SmallSunFurnace" Name="furnace of the small sun" Class="tool" Grade="3" Element="fire" Family="barrier" Art="Do Not Open at Noon" Gifts="craft:pill:1;heat::30" Blueprint="QEB_Ars_SmallSunFurnace" Tile="QEB/Arsenal/SmallSunFurnace.png" />
+  <item Id="TalLightRain" Name="light-rain talisman" Class="talisman" Grade="0" Element="water" Family="mend" Art="Light Rain" Gifts="" Blueprint="QEB_Ars_TalLightRain" Tile="QEB/Arsenal/TalLightRain.png" />
+  <item Id="TalStoneFist" Name="stone-fist talisman" Class="talisman" Grade="0" Element="earth" Family="charge" Art="Stone Fist" Gifts="" Blueprint="QEB_Ars_TalStoneFist" Tile="QEB/Arsenal/TalStoneFist.png" />
+  <item Id="TalRedHound" Name="red-hound talisman" Class="talisman" Grade="1" Element="blood" Family="rend" Art="Red Hound" Gifts="" Blueprint="QEB_Ars_TalRedHound" Tile="QEB/Arsenal/TalRedHound.png" />
+  <item Id="TalShadowNail" Name="shadow-nail talisman" Class="talisman" Grade="1" Element="shadow" Family="bolt" Art="Shadow Nail" Gifts="" Blueprint="QEB_Ars_TalShadowNail" Tile="QEB/Arsenal/TalShadowNail.png" />
+  <item Id="TalCrosswind" Name="crosswind talisman" Class="talisman" Grade="1" Element="wind" Family="deflect" Art="Crosswind" Gifts="" Blueprint="QEB_Ars_TalCrosswind" Tile="QEB/Arsenal/TalCrosswind.png" />
+  <item Id="TalMoonGate" Name="moon-gate talisman" Class="talisman" Grade="2" Element="yin" Family="leap" Art="Moon Gate" Gifts="" Blueprint="QEB_Ars_TalMoonGate" Tile="QEB/Arsenal/TalMoonGate.png" />
+  <item Id="TalFrostBirds" Name="frost-bird talisman" Class="talisman" Grade="2" Element="ice" Family="arc" Art="Frost Birds" Gifts="" Blueprint="QEB_Ars_TalFrostBirds" Tile="QEB/Arsenal/TalFrostBirds.png" />
+  <item Id="TalGoldBell" Name="golden-bell talisman" Class="talisman" Grade="2" Element="metal" Family="barrier" Art="Under the Golden Bell" Gifts="" Blueprint="QEB_Ars_TalGoldBell" Tile="QEB/Arsenal/TalGoldBell.png" />
+  <item Id="TalSpareSuns" Name="spare-suns talisman" Class="talisman" Grade="3" Element="fire" Family="descent" Art="The Spare Suns" Gifts="" Blueprint="QEB_Ars_TalSpareSuns" Tile="QEB/Arsenal/TalSpareSuns.png" />
+  <item Id="TalStepOutside" Name="step-outside talisman" Class="talisman" Grade="3" Element="space" Family="afterimage" Art="Step Outside" Gifts="" Blueprint="QEB_Ars_TalStepOutside" Tile="QEB/Arsenal/TalStepOutside.png" />
+  <item Id="TalWhitePage" Name="white-page talisman" Class="talisman" Grade="3" Element="void" Family="ward" Art="White Page" Gifts="" Blueprint="QEB_Ars_TalWhitePage" Tile="QEB/Arsenal/TalWhitePage.png" />
   <acq Item="StarfallJian" Type="realm_boss" Realm="azure_sword_tomb" Chance="100" />
   <acq Item="SeveredSkyFlyer" Type="realm_cache" Realm="azure_sword_tomb" Chance="35" />
   <acq Item="CloudsplitJian" Type="realm_cache" Realm="azure_sword_tomb" Chance="50" />
@@ -114,4 +195,16 @@
   <acq Item="XuanwuArmour" Type="realm_boss" Realm="frozen_star_sanctum" Chance="100" />
   <acq Item="ConstellationRobe" Type="realm_cache" Realm="frozen_star_sanctum" Chance="35" />
   <acq Item="GlacierSpear" Type="realm_cache" Realm="frozen_star_sanctum" Chance="50" />
+  <acq Item="HeldThunderJian" Type="realm_boss" Realm="drum_nobody_struck" Chance="100" />
+  <acq Item="SevenBoltCrown" Type="realm_cache" Realm="drum_nobody_struck" Chance="35" />
+  <acq Item="ThunderMallet" Type="realm_cache" Realm="drum_nobody_struck" Chance="50" />
+  <acq Item="LastWinterPearl" Type="realm_boss" Realm="lake_under_lamp" Chance="100" />
+  <acq Item="StarRiverRobe" Type="realm_cache" Realm="lake_under_lamp" Chance="35" />
+  <acq Item="FirstFrostJian" Type="realm_cache" Realm="lake_under_lamp" Chance="50" />
+  <acq Item="NobodyMask" Type="realm_boss" Realm="theatre_without_audience" Chance="100" />
+  <acq Item="EclipseWheel" Type="realm_cache" Realm="theatre_without_audience" Chance="35" />
+  <acq Item="ActorRobe" Type="realm_cache" Realm="theatre_without_audience" Chance="50" />
+  <acq Item="LastWordJian" Type="realm_boss" Realm="bottom_of_the_well" Chance="100" />
+  <acq Item="BacklessShield" Type="realm_cache" Realm="bottom_of_the_well" Chance="35" />
+  <acq Item="GourdSash" Type="realm_cache" Realm="bottom_of_the_well" Chance="50" />
 </qebArsenal>

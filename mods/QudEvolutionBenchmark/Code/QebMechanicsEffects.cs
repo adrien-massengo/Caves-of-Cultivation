@@ -770,7 +770,7 @@ namespace XRL.World.Effects
                     {
                         var hp = o.GetStat("Hitpoints"); if (hp == null) break;
                         int current = StatShifter.GetStatShift("Hitpoints", true);   // base-value shift: max HP (a non-base one would be healable Penalty)
-                        int baseMax = hp.BaseValue - current; if (baseMax <= 0) break;
+                        int baseMax = QebVital.BareMax(hp); if (baseMax <= 0) break;
                         int want = -(baseMax * 2 * s + 99) / 100;
                         want = Math.Max(want, -baseMax / 2);                    // G-HP: max HP floor 50% of base
                         want = Math.Max(want, -(hp.Value - current - 1));        // G-HP: current HP stays >= 1

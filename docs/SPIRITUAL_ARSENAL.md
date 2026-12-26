@@ -1,6 +1,6 @@
 # The Spiritual Arsenal (0.9.5)
 
-81 spiritual artifacts and talismans in four grades. Anyone can carry and use them as ordinary equipment, Monsters too. For a **Human
+162 spiritual artifacts and talismans in four grades. Anyone can carry and use them as ordinary equipment, Monsters too. For a **Human
 Cultivator** they wake: an artifact gives its gifts and lends you its art. The option *Spiritual arsenal* turns the whole system off without
 deleting anything.
 
@@ -40,15 +40,15 @@ turns before the next. A talisman asks for a realm like an artifact, but takes n
 ## Making and finding them
 
 - **Alt+A** (Cultivation Economy) has *Artifact forging* and *Talisman writing*. Every piece has a recipe from hunted remains, herbs and minerals.
-- Seven **jade slips** teach the recipes: Spirit Blades, Spirit Spears, Swords That Fly, Guardian Treasures, Worn Pieces and Tools, Red Ink
-  Yellow Paper, and What Heaven Forged.
+- Fourteen **jade slips** teach the recipes: Spirit Blades, Spirit Spears, Swords That Fly, Guardian Treasures, Worn Pieces and Tools, Red Ink
+  Yellow Paper, and What Heaven Forged, and since 1.2.0 a second volume of each for the 81 new pieces.
 - **Vein Opening** is a new refinement in three layers: the art of a piece costs less and recovers sooner (10, 18 and 25 %). One path of refinement for each piece, as before.
 - Forging pays those who hunt and gather. Buying everything and selling the piece again always loses. No older price changed.
 - Tinkers, sect stewards, ruins and hidden realms hold some.
 
 ## Seeing them
 
-Every piece has its own icon. With the optional **QEB Xuanhuan Visual Overhaul 0.8.0** and its option *Visible player equipment* (off by default) your character
+Every piece has its own icon. With the optional **QEB Xuanhuan Visual Overhaul 0.8.1** and its option *Visible player equipment* (off by default) your character
 wears them on the map where its figure allows it. Of several floating things it draws one. Human Cultivators are dressed as well now.
 
 ## All pieces
@@ -138,3 +138,84 @@ Gifts are those at full strength.
 | Heaven | storage sash | sash of the carried mountain | The Mountain Is Set Down | gravity | carried weight +120, AV +2 |
 | Heaven | spirit talisman | heaven-falls talisman | Heaven Falls | gravity | used once |
 | Heaven | spirit talisman | soul-severing talisman | Soul Severing | yin | used once |
+| Mortal | spirit sword | schoolroom jian | First Stroke of the Character | light | to hit +1 |
+| Mortal | spirit sword | magpie jian | Magpie Takes the Button | shadow | penetration +1 |
+| Earth | spirit sword | rainline jian | Between Two Drops | water | to hit +2 |
+| Earth | spirit sword | widower's jian | One Answers for Two | blood | to hit +2 |
+| Sky | spirit sword | first-frost jian | The Field Turns White | ice | penetration +2, cold +20 |
+| Sky | spirit sword | jian of the wrong star | Follow It Anyway | space | to hit +2, DV +2 |
+| Heaven | spirit sword | jian of the held thunder | The Thunder Is Let Go | lightning | penetration +3, electric +30 |
+| Heaven | spirit sword | jian of the last word | And Nothing After It | void | penetration +3, to hit +3 |
+| Mortal | spirit sabre | village butcher's dao | Along the Joint | blood | penetration +1 |
+| Mortal | spirit sabre | ice-cutter's dao | Crack Across the Pond | ice | to hit +1 |
+| Earth | spirit sabre | crow-hill dao | The Whole Hill Takes Off | shadow | to hit +2 |
+| Earth | spirit sabre | loose-scree dao | The Slope Decides | gravity | penetration +1 |
+| Sky | spirit sabre | thin-moon dao | The Moon Is Cut Thinner | yin | penetration +2, MA +2 |
+| Heaven | spirit sabre | dao of the unpaid debt | Payment Is Due | metal | penetration +3, to hit +3 |
+| Mortal | spirit spear | ferryman's spear | Over the Wide Place | water | to hit +1 |
+| Mortal | spirit spear | scarecrow's spear | It Moved, I Saw It | shadow | penetration +1 |
+| Earth | spirit spear | lantern-hook spear | The Hook Brings You Home | light | to hit +2 |
+| Earth | spirit spear | heron spear | Wait, Wait, Now | ice | penetration +1 |
+| Sky | spirit spear | crossroads spear | Here the Roads Meet | earth | penetration +2, AV +2 |
+| Heaven | spirit spear | spear of the standing river | The River Stands Up | water | penetration +3, to hit +3 |
+| Mortal | flying sword | folded paper crane | Fold, Fold, Gone | space | DV +1 |
+| Earth | flying sword | temple icicle | Drop From the Eaves | ice | cold +14 |
+| Earth | flying sword | grave-moth blades | Moths Find the Lamp | yin | MA +1 |
+| Sky | flying sword | storm-weaver's shuttle | Thread Through the Cloud | lightning | electric +20, to hit +2 |
+| Sky | flying sword | blood-fed swallow | It Comes Home Heavy | blood | to hit +2, penetration +2 |
+| Heaven | flying sword | eclipse wheel | Noon Goes Out | shadow | DV +3, penetration +3 |
+| Mortal | spirit shield | pot-lid shield | Put the Lid On | metal | AV +1 |
+| Earth | spirit shield | tomb-door shield | The Door Stays Shut | earth | AV +1 |
+| Sky | spirit shield | shield of the open eye | It Saw You First | light | AV +2, MA +2 |
+| Heaven | spirit shield | shield without a back | Nothing Comes Through | void | AV +2, DV +3 |
+| Mortal | spirit armour | knotted-rope armour | The Knot Gives | water | AV +1 |
+| Earth | spirit armour | cicada-shell armour | Out of the Shell | wind | DV +2 |
+| Sky | spirit armour | war-drum armour | The Drum Leads the March | gravity | AV +2, carried weight +70 |
+| Heaven | spirit armour | armour of the clay general | The Ranks Behind You | earth | AV +2, MA +3 |
+| Mortal | spirit robe | robe of a hundred patches | One More Patch | earth | AV +1 |
+| Earth | spirit robe | fresh-snow robe | No Footprints Yet | ice | cold +14 |
+| Sky | spirit robe | leading actor's robe | Exit on Both Sides | shadow | DV +2, MA +2 |
+| Heaven | spirit robe | robe of the river between the stars | The River Goes Around | water | DV +3, MA +3 |
+| Mortal | guardian relic | bone wind chime | It Rings Over There | wind | DV +1 |
+| Earth | guardian relic | three-breath incense burner | Three Breaths Long | void | MA +1 |
+| Sky | guardian relic | red heart lantern | The Lantern Beats | blood | heat +20, MA +2 |
+| Heaven | guardian relic | seal of an empty kingdom | By Order of Nobody | earth | AV +2, MA +3 |
+| Heaven | guardian relic | pearl of the last winter | The Last Winter Opens | ice | cold +30, MA +3 |
+| Earth | spirit bracer | kite-string bracer | Let Out the Line | lightning | electric +14 |
+| Sky | spirit bracer | cuff of the other hand | The Other Hand | shadow | to hit +2, DV +2 |
+| Heaven | spirit bracer | bracer of the red thread | The Thread Is Pulled | blood | to hit +3, penetration +3 |
+| Mortal | spirit crown | farmer's straw hat | Under One Hat | water | cold +8 |
+| Sky | spirit crown | antler crown | The Forest Lowers Its Head | wood | AV +2, acid +20 |
+| Heaven | spirit crown | crown of the seven bolts | All Seven at Once | lightning | electric +30, MA +3 |
+| Mortal | spirit mask | laughing clay mask | Who Laughed? | earth | DV +1 |
+| Sky | spirit mask | white-faced minister's mask | A Very Low Bow | yin | MA +2, DV +2 |
+| Heaven | spirit mask | mask of nobody | Who Was That? | void | DV +3, MA +3 |
+| Mortal | spirit cloak | straw rain cloak | Across the Wet Field | wood | move speed +4 |
+| Sky | spirit cloak | scarlet messenger's cloak | The News Is Already There | fire | move speed +12, heat +20 |
+| Heaven | spirit cloak | cloak cut from a gap | Out Through the Gap | void | DV +3, move speed +16 |
+| Mortal | spirit gloves | mason's gloves | Set It Down Hard | gravity | to hit +1 |
+| Earth | spirit gloves | nine-finger gloves | Already in the Pocket | space | DV +2 |
+| Heaven | spirit gloves | gloves of the great white palm | The Palm From the Cloud | light | to hit +3, MA +3 |
+| Mortal | spirit boots | bone skates | One Long Line | ice | move speed +4 |
+| Earth | spirit boots | marsh-stilt clogs | Above the Reeds | wood | move speed +8 |
+| Sky | spirit boots | boots of the running storm | Count to Three | lightning | move speed +12, electric +20 |
+| Mortal | storage sash | beggar's seven-knot bag | Sit Down and Stay | gravity | carried weight +20 |
+| Sky | storage sash | gourd sash | Into the Gourd | void | carried weight +70, MA +2 |
+| Mortal | forging hammer | pot-mender's hammer | Tap, Listen, Tap | metal | craft (arsenal) +1, to hit +1 |
+| Sky | forging hammer | thunder-wedge mallet | Drive the Wedge | lightning | craft (arsenal) +1, electric +20 |
+| Heaven | forging hammer | hammer that straightened the sky | A Dent in the Evening | gravity | craft (arsenal) +1, penetration +3 |
+| Mortal | cultivator's tool | herb-gatherer's basket | A Leaf for Everything | wood | craft (medicine) +1, acid +8 |
+| Sky | cultivator's tool | dew-drop lens | See Where It Is Weak | water | craft (treasure) +1, to hit +2 |
+| Heaven | cultivator's tool | mirror of yesterday | You, a Day Ago | yin | craft (refine) +1, MA +3 |
+| Heaven | cultivator's tool | furnace of the small sun | Do Not Open at Noon | fire | craft (pill) +1, heat +30 |
+| Mortal | spirit talisman | light-rain talisman | Light Rain | water | used once |
+| Mortal | spirit talisman | stone-fist talisman | Stone Fist | earth | used once |
+| Earth | spirit talisman | red-hound talisman | Red Hound | blood | used once |
+| Earth | spirit talisman | shadow-nail talisman | Shadow Nail | shadow | used once |
+| Earth | spirit talisman | crosswind talisman | Crosswind | wind | used once |
+| Sky | spirit talisman | moon-gate talisman | Moon Gate | yin | used once |
+| Sky | spirit talisman | frost-bird talisman | Frost Birds | ice | used once |
+| Sky | spirit talisman | golden-bell talisman | Under the Golden Bell | metal | used once |
+| Heaven | spirit talisman | spare-suns talisman | The Spare Suns | fire | used once |
+| Heaven | spirit talisman | step-outside talisman | Step Outside | space | used once |
+| Heaven | spirit talisman | white-page talisman | White Page | void | used once |

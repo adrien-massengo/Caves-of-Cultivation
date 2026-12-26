@@ -27,15 +27,16 @@ namespace QudEvolutionBenchmark
     public sealed class QebBodyRealm { public int Index; public string Id, Name, Glyph, Color; }
     public sealed class QebBodyGrade { public int Index; public string Id, Name; public double Temper = 1; public int Chance, Ceiling = 6; }
     public sealed class QebBodySpec { public string Id, Label, Stat, Art, ArtText; public double Durability = 1, Offense = 1, Regen = 1, Temper = 1; public Dictionary<string, double> Props = new Dictionary<string, double>(); }
-    public sealed class QebBodyArtDef { public string Id, Name, Text; public int Vigor, Cooldown, Turns; }
+    /// <summary>Kind: how the art works; empty = as the specialisation of the method that teaches it.</summary>
+    public sealed class QebBodyArtDef { public string Id, Name, Text, Kind = ""; public int Vigor, Cooldown, Turns; }
     public sealed class QebBodyMethod
     {
-        public string Id, Name, Spec, Element, Sect = "", Req = "", Blueprint, Tile, Text = ""; public int Grade;
+        public string Id, Name, Spec, Element, Sect = "", Req = "", Blueprint, Tile, Text = "", Art = ""; public int Grade;
         public Dictionary<string, double> Props = new Dictionary<string, double>();
     }
     public sealed class QebBodyAcqDef { public string Method, Type, Realm; public double Chance; }
     /// <summary>Essence: absolute amount of one dose. Vigor: percent of the Vigor cap. Turns: length of a soak. Scald: percent of the current hit points.</summary>
-    public sealed class QebBodyDose { public string Blueprint = "", Kind; public int Grade, Turns; public double Essence, Vigor, Scald; }
+    public sealed class QebBodyDose { public string Blueprint = "", Kind; public int Grade, Turns; public double Essence, Vigor, Scald, Mend, Tire; }      // v1.2.0: Mend = percent of the greatest health, Tire = percent of the Vigor cap that it takes
     public sealed class QebBodyNpc { public string Sect, Role; public int Offset; }
 
     public sealed class QebBodyModel
@@ -105,15 +106,15 @@ namespace QudEvolutionBenchmark
                         m.Specs.Add(Need(e, "Id"), new QebBodySpec { Id = A(e, "Id"), Label = Need(e, "Label"), Durability = D(e, "Durability", 1), Offense = D(e, "Offense", 1), Regen = D(e, "Regen", 1),
                             Temper = D(e, "Temper", 1), Stat = Need(e, "Stat"), Art = Need(e, "Art"), ArtText = A(e, "ArtText"), Props = Props(e) });
                         break;
-                    case "art": m.Arts.Add(Need(e, "Id"), new QebBodyArtDef { Id = A(e, "Id"), Name = Need(e, "Name"), Vigor = I(e, "Vigor", 0), Cooldown = I(e, "Cooldown", 0), Turns = I(e, "Turns", 0), Text = A(e, "Text") }); break;
+                    case "art": m.Arts.Add(Need(e, "Id"), new QebBodyArtDef { Id = A(e, "Id"), Name = Need(e, "Name"), Vigor = I(e, "Vigor", 0), Cooldown = I(e, "Cooldown", 0), Turns = I(e, "Turns", 0), Text = A(e, "Text"), Kind = A(e, "Kind") }); break;
                     case "method":
                         var x = new QebBodyMethod { Id = Need(e, "Id"), Name = Need(e, "Name"), Grade = I(e, "Grade", 0), Spec = Need(e, "Spec"), Element = A(e, "Element"), Sect = A(e, "Sect"), Req = A(e, "Req"),
-                            Blueprint = Need(e, "Blueprint"), Tile = A(e, "Tile"), Text = A(e, "Text"), Props = Props(e) };
+                            Blueprint = Need(e, "Blueprint"), Tile = A(e, "Tile"), Text = A(e, "Text"), Props = Props(e), Art = A(e, "Art") };
                         m.byId.Add(x.Id, x); m.Methods.Add(x); break;
                     case "acq": m.Acq.Add(new QebBodyAcqDef { Method = Need(e, "Method"), Type = Need(e, "Type"), Realm = Need(e, "Realm"), Chance = D(e, "Chance", 100) }); break;
                     case "medicine":
                         var q = new QebBodyDose { Blueprint = Need(e, "Blueprint"), Kind = Need(e, "Kind"), Grade = I(e, "Grade", 0), Essence = D(e, "Essence", 0), Vigor = D(e, "Vigor", 0), Turns = I(e, "Turns", 0) };
-                        q.Scald = D(e, "Scald", q.Kind == "blood" ? m.Rules.ScaldFrac * 100 : 0);
+                        q.Scald = D(e, "Scald", q.Kind == "blood" ? m.Rules.ScaldFrac * 100 : 0); q.Mend = D(e, "Mend", 0); q.Tire = D(e, "Tire", 0);
                         m.byBlueprint.Add(q.Blueprint, q); m.Doses.Add(q); break;
                     case "npc": m.Npcs.Add(new QebBodyNpc { Sect = Need(e, "Sect"), Role = Need(e, "Role"), Offset = I(e, "Offset", 0) }); break;
                     default: throw new InvalidOperationException("Unknown element <" + e.Name + "> in qebBody.");
@@ -122,6 +123,12 @@ namespace QudEvolutionBenchmark
             m.Validate();
             return m;
         }
+
+        public static readonly string[] DoseKinds = { "blood", "bath", "pill", "salve", "broth", "wine" };
+        public static readonly string[] ArtKinds = { "bulwark", "titan", "undying", "fleet", "furnace", "tortoise", "stamp", "seal", "eel", "bellows" };
+        /// <summary>v1.2.0: the art that a method teaches: its own, else that of its specialisation.</summary>
+        public QebBodyArtDef ArtOf(QebBodyMethod m) { return m == null ? null : Arts[m.Art.Length > 0 ? m.Art : Specs[m.Spec].Art]; }
+        public string KindOf(QebBodyMethod m) { var a = ArtOf(m); return a == null ? "" : a.Kind.Length > 0 ? a.Kind : m.Spec; }
 
         public void Validate()
         {
@@ -132,11 +139,13 @@ namespace QudEvolutionBenchmark
             {
                 if (x.Grade < 0 || x.Grade >= Grades.Count) throw new InvalidOperationException("Method " + x.Id + " has an unknown grade.");
                 if (!Specs.ContainsKey(x.Spec)) throw new InvalidOperationException("Method " + x.Id + " has an unknown specialisation " + x.Spec + ".");
+                if (x.Art.Length > 0 && !Arts.ContainsKey(x.Art)) throw new InvalidOperationException("Method " + x.Id + " names an unknown art " + x.Art + ".");
             }
+            foreach (var a in Arts.Values) if (a.Kind.Length > 0 && Array.IndexOf(ArtKinds, a.Kind) < 0) throw new InvalidOperationException("The art " + a.Id + " works in an unknown way, " + a.Kind + ".");
             foreach (var a in Acq) if (Method(a.Method) == null) throw new InvalidOperationException("An acquisition names an unknown method " + a.Method + ".");
             foreach (var d in Doses)
             {
-                if (d.Kind != "blood" && d.Kind != "bath" && d.Kind != "pill") throw new InvalidOperationException("Medicine " + d.Blueprint + " has an unknown kind " + d.Kind + ".");
+                if (Array.IndexOf(DoseKinds, d.Kind) < 0) throw new InvalidOperationException("Medicine " + d.Blueprint + " has an unknown kind " + d.Kind + ".");
                 if (d.Grade < 1 || d.Grade > 4 || !(d.Essence > 0) || d.Kind == "bath" && d.Turns <= 0) throw new InvalidOperationException("Medicine " + d.Blueprint + " is incomplete.");
             }
         }

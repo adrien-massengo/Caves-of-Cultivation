@@ -115,6 +115,81 @@
       <path Id="weapon.baneful" Tier="1" />
       <path Id="weapon.baneful" Tier="2" />
     </manual>
+    <manual Id="SlipWillow">
+      <recipe Id="pill.willow.1" />
+      <recipe Id="pill.willow.2" />
+      <recipe Id="pill.monkey.1" />
+      <recipe Id="pill.monkey.2" />
+    </manual>
+    <manual Id="SlipHeart">
+      <recipe Id="pill.iron.3" />
+      <recipe Id="pill.ox.1" />
+      <recipe Id="pill.heart.2" />
+    </manual>
+    <manual Id="SlipLamp">
+      <recipe Id="pill.spirit.3" />
+      <recipe Id="pill.lamp.2" />
+      <recipe Id="pill.tongue.2" />
+    </manual>
+    <manual Id="SlipRoad">
+      <recipe Id="pill.cloud.1" />
+      <recipe Id="pill.porter.1" />
+      <recipe Id="tre.charm.cloud" />
+    </manual>
+    <manual Id="SlipGale">
+      <recipe Id="pill.swift.2" />
+      <recipe Id="pill.candle.3" />
+      <recipe Id="tre.drum.gale" />
+    </manual>
+    <manual Id="SlipHeal4">
+      <recipe Id="pill.heal.4" />
+      <recipe Id="med.regen.4" />
+    </manual>
+    <manual Id="SlipWalls">
+      <recipe Id="pill.walls.3" />
+      <recipe Id="tre.mirror.walls" />
+    </manual>
+    <manual Id="SlipEyes">
+      <recipe Id="med.eyes.1" />
+      <recipe Id="med.limbs.2" />
+    </manual>
+    <manual Id="SlipBitter">
+      <recipe Id="med.decoction.3" />
+      <recipe Id="med.stomach.1" />
+    </manual>
+    <manual Id="SlipCalm">
+      <recipe Id="med.coldtea.2" />
+      <recipe Id="med.steady.1" />
+      <recipe Id="tre.bell.still" />
+    </manual>
+    <manual Id="SlipCharms">
+      <recipe Id="tre.talisman.willow" />
+      <recipe Id="tre.seal.vitriol" />
+    </manual>
+    <manual Id="SlipEwer">
+      <recipe Id="tre.ewer.springs" />
+      <recipe Id="tre.ewer.refill" />
+    </manual>
+    <manual Id="SlipForge2">
+      <recipe Id="tre.weapon.dagger" />
+      <recipe Id="tre.weapon.axe" />
+      <recipe Id="tre.armor.sandals" />
+      <recipe Id="tre.armor.hat" />
+    </manual>
+    <manual Id="SlipMarrow">
+      <recipe Id="body.salve.1" />
+      <recipe Id="body.broth.1" />
+      <recipe Id="body.wine.1" />
+      <recipe Id="body.salve.2" />
+      <recipe Id="body.broth.2" />
+      <recipe Id="body.wine.2" />
+      <recipe Id="body.salve.3" />
+      <recipe Id="body.broth.3" />
+      <recipe Id="body.wine.3" />
+      <recipe Id="body.salve.4" />
+      <recipe Id="body.broth.4" />
+      <recipe Id="body.wine.4" />
+    </manual>
     <manual Id="SlipArsBlades">
       <recipe Id="ars.sword.FrostfernJian" />
       <recipe Id="ars.sword.EmberveinJian" />
@@ -192,6 +267,80 @@
       <recipe Id="ars.talisman.TalHeavenFall" />
       <recipe Id="ars.talisman.TalSoulSever" />
       <path Id="spirit.vein" Tier="3" />
+    </manual>
+    <manual Id="SlipArsBlades2">
+      <recipe Id="ars.sword.RainlineJian" />
+      <recipe Id="ars.sword.WidowerJian" />
+      <recipe Id="ars.sword.FirstFrostJian" />
+      <recipe Id="ars.sword.WrongStarJian" />
+      <recipe Id="ars.sabre.CrowhillDao" />
+      <recipe Id="ars.sabre.ScreeDao" />
+      <recipe Id="ars.sabre.ThinMoonDao" />
+    </manual>
+    <manual Id="SlipArsSpears2">
+      <recipe Id="ars.spear.LanternSpear" />
+      <recipe Id="ars.spear.HeronSpear" />
+      <recipe Id="ars.spear.CrossroadSpear" />
+    </manual>
+    <manual Id="SlipArsFlying2">
+      <recipe Id="ars.flying.IcicleFlyer" />
+      <recipe Id="ars.flying.GraveMoths" />
+      <recipe Id="ars.flying.StormShuttle" />
+      <recipe Id="ars.flying.RedSwallow" />
+    </manual>
+    <manual Id="SlipArsGuards2">
+      <recipe Id="ars.shield.TombDoorShield" />
+      <recipe Id="ars.shield.OpenEyeShield" />
+      <recipe Id="ars.armour.CicadaArmour" />
+      <recipe Id="ars.armour.WarDrumArmour" />
+      <recipe Id="ars.robe.FreshSnowRobe" />
+      <recipe Id="ars.robe.ActorRobe" />
+      <recipe Id="ars.relic.IncenseBurner" />
+      <recipe Id="ars.relic.HeartLantern" />
+    </manual>
+    <manual Id="SlipArsWorn2">
+      <recipe Id="ars.bracer.KiteStringBracer" />
+      <recipe Id="ars.bracer.SecondHandCuff" />
+      <recipe Id="ars.crown.AntlerCrown" />
+      <recipe Id="ars.mask.MinisterMask" />
+      <recipe Id="ars.cloak.MessengerCloak" />
+      <recipe Id="ars.gloves.PickpocketGloves" />
+      <recipe Id="ars.boots.StiltClogs" />
+      <recipe Id="ars.boots.RunningStormBoots" />
+      <recipe Id="ars.sash.GourdSash" />
+      <recipe Id="ars.hammer.ThunderMallet" />
+      <recipe Id="ars.tool.DewLens" />
+    </manual>
+    <manual Id="SlipArsTalismans2">
+      <recipe Id="ars.talisman.TalRedHound" />
+      <recipe Id="ars.talisman.TalShadowNail" />
+      <recipe Id="ars.talisman.TalCrosswind" />
+      <recipe Id="ars.talisman.TalMoonGate" />
+      <recipe Id="ars.talisman.TalFrostBirds" />
+      <recipe Id="ars.talisman.TalGoldBell" />
+    </manual>
+    <manual Id="SlipArsHeaven2">
+      <recipe Id="ars.sword.HeldThunderJian" />
+      <recipe Id="ars.sword.LastWordJian" />
+      <recipe Id="ars.sabre.UnpaidDebtDao" />
+      <recipe Id="ars.spear.StandingRiverSpear" />
+      <recipe Id="ars.flying.EclipseWheel" />
+      <recipe Id="ars.shield.BacklessShield" />
+      <recipe Id="ars.armour.ClayGeneralArmour" />
+      <recipe Id="ars.robe.StarRiverRobe" />
+      <recipe Id="ars.relic.EmptyKingdomSeal" />
+      <recipe Id="ars.relic.LastWinterPearl" />
+      <recipe Id="ars.bracer.RedThreadBracer" />
+      <recipe Id="ars.crown.SevenBoltCrown" />
+      <recipe Id="ars.mask.NobodyMask" />
+      <recipe Id="ars.cloak.GapCloak" />
+      <recipe Id="ars.gloves.WhitePalmGloves" />
+      <recipe Id="ars.hammer.SkyDentHammer" />
+      <recipe Id="ars.tool.YesterdayMirror" />
+      <recipe Id="ars.tool.SmallSunFurnace" />
+      <recipe Id="ars.talisman.TalSpareSuns" />
+      <recipe Id="ars.talisman.TalStepOutside" />
+      <recipe Id="ars.talisman.TalWhitePage" />
     </manual>
   </manuals>
   <recipes>
@@ -437,6 +586,270 @@
     <recipe Id="body.pill.4" Cat="pill" Name="heaven-grade tendon-tempering pill" Tier="4" Standing="3" Unlock="basic" Out="QEB_Body_Pill4" OutQty="3" Target="">
       <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="3" />
       <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="pill.heal.4" Cat="pill" Name="heaven-mending pill" Tier="4" Standing="3" Unlock="SlipHeal4" Out="QEB_Eco_PillHeal4" OutQty="1" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=3" Qty="2" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+      <in Slot="core" Match="kind=core;group=spirit|body;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=leaf|grain|wisp|feather;grade&gt;=2" Qty="1" />
+    </recipe>
+    <recipe Id="pill.iron.3" Cat="pill" Name="mountain-bone pill" Tier="3" Standing="2" Unlock="SlipHeart" Out="QEB_Eco_PillIron3" OutQty="2" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=draconic|vital;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="pill.spirit.3" Cat="pill" Name="still-lake pill" Tier="3" Standing="2" Unlock="SlipLamp" Out="QEB_Eco_PillSpirit3" OutQty="2" Target="">
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=3" Qty="1" />
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=3" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=spirit|pure;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="pill.swift.2" Cat="pill" Name="gale-step pill" Tier="3" Standing="2" Unlock="SlipGale" Out="QEB_Eco_PillSwift2" OutQty="2" Target="">
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=feather" Qty="2" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=feather|wisp;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="pill.willow.1" Cat="pill" Name="willow-body pill" Tier="1" Standing="0" Unlock="SlipWillow" Out="QEB_Eco_PillWillow1" OutQty="3" Target="">
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=1" Qty="1" />
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=1" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=leaf|grain|feather;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="pill.willow.2" Cat="pill" Name="reed-in-the-storm pill" Tier="2" Standing="1" Unlock="SlipWillow" Out="QEB_Eco_PillWillow2" OutQty="2" Target="">
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=2" Qty="1" />
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=feather" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=leaf|feather;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="pill.monkey.1" Cat="pill" Name="monkey-limb pill" Tier="1" Standing="0" Unlock="SlipWillow" Out="QEB_Eco_PillMonkey1" OutQty="3" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=1" Qty="1" />
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="pill.monkey.2" Cat="pill" Name="gibbon-limb pill" Tier="2" Standing="1" Unlock="SlipWillow" Out="QEB_Eco_PillMonkey2" OutQty="2" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=2" Qty="1" />
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=2" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=wonder|venom;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="pill.ox.1" Cat="pill" Name="ox-marrow pill" Tier="1" Standing="0" Unlock="SlipHeart" Out="QEB_Eco_PillOx1" OutQty="3" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=1" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="1" />
+      <in Slot="remnant" Match="kind=remnant" Qty="1" />
+    </recipe>
+    <recipe Id="pill.heart.2" Cat="pill" Name="mountain-heart pill" Tier="2" Standing="1" Unlock="SlipHeart" Out="QEB_Eco_PillHeart2" OutQty="2" Target="">
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=2" Qty="1" />
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="pill.lamp.2" Cat="pill" Name="lamp-oil pill" Tier="2" Standing="1" Unlock="SlipLamp" Out="QEB_Eco_PillLamp2" OutQty="2" Target="">
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=2" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=flame|ray;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="pill.tongue.2" Cat="pill" Name="silver-tongue pill" Tier="2" Standing="1" Unlock="SlipLamp" Out="QEB_Eco_PillTongue2" OutQty="2" Target="">
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=2" Qty="1" />
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=2" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=pure|wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="pill.cloud.1" Cat="pill" Name="cloud-sandal pill" Tier="1" Standing="0" Unlock="SlipRoad" Out="QEB_Eco_PillCloud1" OutQty="3" Target="">
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=1" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=1" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=feather|wisp;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="pill.porter.1" Cat="pill" Name="porter's pill" Tier="1" Standing="0" Unlock="SlipRoad" Out="QEB_Eco_PillPorter1" OutQty="3" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=1" Qty="2" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|chain;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="pill.walls.3" Cat="pill" Name="four-walls pill" Tier="3" Standing="2" Unlock="SlipWalls" Out="QEB_Eco_PillWalls3" OutQty="2" Target="">
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=flame" Qty="1" />
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=frost" Qty="1" />
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=bolt" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=flame|frost|bolt|acid;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=2" Qty="1" />
+    </recipe>
+    <recipe Id="pill.candle.3" Cat="pill" Name="two-ended candle pill" Tier="3" Standing="2" Unlock="SlipGale" Out="QEB_Eco_PillCandle3" OutQty="2" Target="">
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=flame" Qty="1" />
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=3" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=infernal;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="med.regen.4" Cat="medicine" Name="spring-without-end elixir" Tier="4" Standing="3" Unlock="SlipHeal4" Out="QEB_Eco_ElixirRegen4" OutQty="1" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=3" Qty="2" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="med.eyes.1" Cat="medicine" Name="morning-eye wash" Tier="1" Standing="0" Unlock="SlipEyes" Out="QEB_Eco_Eyewash1" OutQty="3" Target="">
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=1" Qty="1" />
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=1" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=drop|ray|wisp;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="med.limbs.2" Cat="medicine" Name="long-road liniment" Tier="2" Standing="1" Unlock="SlipEyes" Out="QEB_Eco_Liniment2" OutQty="2" Target="">
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=2" Qty="1" />
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=1" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bone|scale|rock|chain|shard" Qty="1" />
+    </recipe>
+    <recipe Id="med.decoction.3" Cat="medicine" Name="nine-boilings decoction" Tier="3" Standing="2" Unlock="SlipBitter" Out="QEB_Eco_Decoction3" OutQty="2" Target="">
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=3" Qty="1" />
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=3" Qty="1" />
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=2" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=vital|venom;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="med.coldtea.2" Cat="medicine" Name="cold tea for lovers" Tier="2" Standing="1" Unlock="SlipCalm" Out="QEB_Eco_ColdTea2" OutQty="2" Target="">
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=1" Qty="1" />
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=frost" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=spirit|wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="med.stomach.1" Cat="medicine" Name="settled-stomach powder" Tier="1" Standing="0" Unlock="SlipBitter" Out="QEB_Eco_Stomach1" OutQty="3" Target="">
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=1" Qty="1" />
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=1" Qty="1" />
+      <in Slot="remnant" Match="kind=remnant" Qty="1" />
+    </recipe>
+    <recipe Id="med.steady.1" Cat="medicine" Name="steady-hand drops" Tier="1" Standing="0" Unlock="SlipCalm" Out="QEB_Eco_Steady1" OutQty="3" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=1" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=1" Qty="1" />
+      <in Slot="remnant" Match="kind=remnant" Qty="1" />
+    </recipe>
+    <recipe Id="tre.talisman.willow" Cat="treasure" Name="willow-leaf charm" Tier="2" Standing="1" Unlock="SlipCharms" Out="QEB_Eco_TalismanWillow" OutQty="1" Target="">
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=1" Qty="1" />
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=1" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=leaf|feather;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="tre.charm.cloud" Cat="treasure" Name="cloud-sandal charm" Tier="2" Standing="1" Unlock="SlipRoad" Out="QEB_Eco_CharmCloud" OutQty="1" Target="">
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=feather" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=1" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="tre.seal.vitriol" Cat="treasure" Name="vitriol-seal relic" Tier="3" Standing="2" Unlock="SlipCharms" Out="QEB_Eco_SealVitriol" OutQty="1" Target="">
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=2" Qty="2" />
+      <in Slot="essence" Match="kind=essence;affinity=acid;grade&gt;=2" Qty="1" />
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=3" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=venom;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="tre.bell.still" Cat="treasure" Name="bell of the still pond" Tier="3" Standing="2" Unlock="SlipCalm" Out="QEB_Eco_BellStill" OutQty="1" Target="">
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=2" Qty="2" />
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=3" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=pure;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="tre.drum.gale" Cat="treasure" Name="gale drum" Tier="3" Standing="2" Unlock="SlipGale" Out="QEB_Eco_DrumGale" OutQty="1" Target="">
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=feather" Qty="2" />
+      <in Slot="essence" Match="kind=essence;affinity=feather|bolt;grade&gt;=2" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=wonder;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="tre.ewer.springs" Cat="treasure" Name="nine-springs ewer" Tier="4" Standing="3" Unlock="SlipEwer" Out="QEB_Eco_EwerSprings" OutQty="1" Target="">
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=3" Qty="2" />
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=4" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=pure|vital;grade&gt;=2" Qty="1" />
+    </recipe>
+    <recipe Id="tre.ewer.refill" Cat="refill" Name="refill a nine-springs ewer (+1 charge)" Tier="3" Standing="2" Unlock="SlipEwer" Out="" OutQty="0" Target="QEB_Eco_EwerSprings">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=2" Qty="1" />
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=2" Qty="2" />
+    </recipe>
+    <recipe Id="tre.mirror.walls" Cat="treasure" Name="mirror of the four walls" Tier="4" Standing="3" Unlock="SlipWalls" Out="QEB_Eco_MirrorWalls" OutQty="1" Target="">
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=5" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=wonder;grade&gt;=2" Qty="1" />
+    </recipe>
+    <recipe Id="tre.weapon.dagger" Cat="treasure" Name="needle-grass dagger" Tier="3" Standing="2" Unlock="SlipForge2" Out="QEB_Eco_DaggerNeedle" OutQty="1" Target="">
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="1" />
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=bolt" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=venom|might;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="tre.weapon.axe" Cat="treasure" Name="moonwood axe" Tier="4" Standing="3" Unlock="SlipForge2" Out="QEB_Eco_AxeMoonwood" OutQty="1" Target="">
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=3" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=vital|spirit;grade&gt;=2" Qty="1" />
+    </recipe>
+    <recipe Id="tre.armor.sandals" Cat="treasure" Name="mist-straw sandals" Tier="2" Standing="1" Unlock="SlipForge2" Out="QEB_Eco_SandalsCloud" OutQty="1" Target="">
+      <in Slot="elemental-plant" Match="kind=elemental-plant;affinity=feather" Qty="1" />
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=2" Qty="1" />
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=1" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=wonder|vital;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="tre.armor.hat" Cat="treasure" Name="ferryman's bamboo hat" Tier="2" Standing="1" Unlock="SlipForge2" Out="QEB_Eco_HatBamboo" OutQty="1" Target="">
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=2" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=1" Qty="1" />
+      <in Slot="signature" Match="kind=signature;theme=venom|spirit;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="body.salve.1" Cat="medicine" Name="mortal-grade bone-setter's salve" Tier="1" Standing="0" Unlock="SlipMarrow" Out="QEB_Body_Salve1" OutQty="3" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=1" Qty="1" />
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="body.broth.1" Cat="medicine" Name="mortal-grade marrow broth" Tier="1" Standing="0" Unlock="SlipMarrow" Out="QEB_Body_Broth1" OutQty="2" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=1" Qty="1" />
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="remains" Match="kind=remains|remnant" Qty="1" />
+    </recipe>
+    <recipe Id="body.wine.1" Cat="medicine" Name="mortal-grade tiger-bone wine" Tier="1" Standing="0" Unlock="SlipMarrow" Out="QEB_Body_Wine1" OutQty="1" Target="">
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=1" Qty="1" />
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=1" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="remains" Match="kind=remains|remnant" Qty="2" />
+    </recipe>
+    <recipe Id="body.salve.2" Cat="medicine" Name="earth-grade bone-setter's salve" Tier="2" Standing="1" Unlock="SlipMarrow" Out="QEB_Body_Salve2" OutQty="3" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=2" Qty="1" />
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=2" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="body.broth.2" Cat="medicine" Name="earth-grade marrow broth" Tier="2" Standing="1" Unlock="SlipMarrow" Out="QEB_Body_Broth2" OutQty="2" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=2" Qty="1" />
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=2" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="body.wine.2" Cat="medicine" Name="earth-grade tiger-bone wine" Tier="2" Standing="1" Unlock="SlipMarrow" Out="QEB_Body_Wine2" OutQty="1" Target="">
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=2" Qty="1" />
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=2" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=1" Qty="2" />
+    </recipe>
+    <recipe Id="body.salve.3" Cat="medicine" Name="sky-grade bone-setter's salve" Tier="3" Standing="2" Unlock="SlipMarrow" Out="QEB_Body_Salve3" OutQty="3" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=3" Qty="1" />
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+    </recipe>
+    <recipe Id="body.broth.3" Cat="medicine" Name="sky-grade marrow broth" Tier="3" Standing="2" Unlock="SlipMarrow" Out="QEB_Body_Broth3" OutQty="2" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=3" Qty="1" />
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=2" Qty="1" />
+    </recipe>
+    <recipe Id="body.wine.3" Cat="medicine" Name="sky-grade tiger-bone wine" Tier="3" Standing="2" Unlock="SlipMarrow" Out="QEB_Body_Wine3" OutQty="1" Target="">
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=3" Qty="1" />
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=2" Qty="2" />
+    </recipe>
+    <recipe Id="body.salve.4" Cat="medicine" Name="heaven-grade bone-setter's salve" Tier="4" Standing="3" Unlock="SlipMarrow" Out="QEB_Body_Salve4" OutQty="3" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=3" Qty="1" />
+      <in Slot="fungus" Match="kind=fungus;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="body.broth.4" Cat="medicine" Name="heaven-grade marrow broth" Tier="4" Standing="3" Unlock="SlipMarrow" Out="QEB_Body_Broth4" OutQty="2" Target="">
+      <in Slot="herb-restorative" Match="kind=herb-restorative;grade&gt;=3" Qty="1" />
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=2" Qty="1" />
+    </recipe>
+    <recipe Id="body.wine.4" Cat="medicine" Name="heaven-grade tiger-bone wine" Tier="4" Standing="3" Unlock="SlipMarrow" Out="QEB_Body_Wine4" OutQty="1" Target="">
+      <in Slot="purifier" Match="kind=purifier;grade&gt;=3" Qty="1" />
+      <in Slot="herb-vitality" Match="kind=herb-vitality;grade&gt;=3" Qty="1" />
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="remains" Match="kind=remains;grade&gt;=2" Qty="2" />
     </recipe>
     <recipe Id="ars.sword.WillowJian" Cat="arsenal" Name="willow-leaf jian" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_WillowJian" OutQty="1" Target="">
       <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
@@ -936,6 +1349,510 @@
     <recipe Id="ars.talisman.TalSoulSever" Cat="talisman" Name="soul-severing talisman" Tier="4" Standing="3" Unlock="SlipArsHeaven" Out="QEB_Ars_TalSoulSever" OutQty="3" Target="">
       <in Slot="core" Match="kind=core;group=spirit;grade&gt;=4" Qty="1" />
       <in Slot="essence" Match="kind=essence;affinity=wisp|void;grade&gt;=2" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=3" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sword.SchoolJian" Cat="arsenal" Name="schoolroom jian" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_SchoolJian" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=ray;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=pure;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sword.MagpieJian" Cat="arsenal" Name="magpie jian" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_MagpieJian" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|wisp;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit|infernal;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sword.RainlineJian" Cat="arsenal" Name="rainline jian" Tier="2" Standing="1" Unlock="SlipArsBlades2" Out="QEB_Ars_RainlineJian" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=drop;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=venom;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sword.WidowerJian" Cat="arsenal" Name="widower's jian" Tier="2" Standing="1" Unlock="SlipArsBlades2" Out="QEB_Ars_WidowerJian" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bone|venom;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=might|infernal;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sword.FirstFrostJian" Cat="arsenal" Name="first-frost jian" Tier="3" Standing="2" Unlock="SlipArsBlades2" Out="QEB_Ars_FirstFrostJian" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=frost;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sword.WrongStarJian" Cat="arsenal" Name="jian of the wrong star" Tier="3" Standing="2" Unlock="SlipArsBlades2" Out="QEB_Ars_WrongStarJian" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|ray;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=wonder;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sword.HeldThunderJian" Cat="arsenal" Name="jian of the held thunder" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_HeldThunderJian" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bolt;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=draconic|wonder;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sword.LastWordJian" Cat="arsenal" Name="jian of the last word" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_LastWordJian" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=wonder|spirit;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sabre.ButcherDao" Cat="arsenal" Name="village butcher's dao" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_ButcherDao" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bone|venom;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=might|infernal;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sabre.IceCutterDao" Cat="arsenal" Name="ice-cutter's dao" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_IceCutterDao" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=frost;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sabre.CrowhillDao" Cat="arsenal" Name="crow-hill dao" Tier="2" Standing="1" Unlock="SlipArsBlades2" Out="QEB_Ars_CrowhillDao" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|wisp;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit|infernal;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sabre.ScreeDao" Cat="arsenal" Name="loose-scree dao" Tier="2" Standing="1" Unlock="SlipArsBlades2" Out="QEB_Ars_ScreeDao" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|chain;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=might|wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sabre.ThinMoonDao" Cat="arsenal" Name="thin-moon dao" Tier="3" Standing="2" Unlock="SlipArsBlades2" Out="QEB_Ars_ThinMoonDao" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=wisp|void;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sabre.UnpaidDebtDao" Cat="arsenal" Name="dao of the unpaid debt" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_UnpaidDebtDao" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=shard|chain|coin;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=might;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.spear.FerrySpear" Cat="arsenal" Name="ferryman's spear" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_FerrySpear" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=drop;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=venom;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.spear.ScarecrowSpear" Cat="arsenal" Name="scarecrow's spear" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_ScarecrowSpear" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|wisp;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=spirit|infernal;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.spear.LanternSpear" Cat="arsenal" Name="lantern-hook spear" Tier="2" Standing="1" Unlock="SlipArsSpears2" Out="QEB_Ars_LanternSpear" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=ray;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=pure;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.spear.HeronSpear" Cat="arsenal" Name="heron spear" Tier="2" Standing="1" Unlock="SlipArsSpears2" Out="QEB_Ars_HeronSpear" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=frost;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.spear.CrossroadSpear" Cat="arsenal" Name="crossroads spear" Tier="3" Standing="2" Unlock="SlipArsSpears2" Out="QEB_Ars_CrossroadSpear" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|bone;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=draconic;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.spear.StandingRiverSpear" Cat="arsenal" Name="spear of the standing river" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_StandingRiverSpear" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=drop;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="4" />
+      <in Slot="signature" Match="kind=signature;theme=venom;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.flying.PaperCraneFlyer" Cat="arsenal" Name="folded paper crane" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_PaperCraneFlyer" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|ray;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.flying.IcicleFlyer" Cat="arsenal" Name="temple icicle" Tier="2" Standing="1" Unlock="SlipArsFlying2" Out="QEB_Ars_IcicleFlyer" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=frost;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.flying.GraveMoths" Cat="arsenal" Name="grave-moth blades" Tier="2" Standing="1" Unlock="SlipArsFlying2" Out="QEB_Ars_GraveMoths" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=wisp|void;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.flying.StormShuttle" Cat="arsenal" Name="storm-weaver's shuttle" Tier="3" Standing="2" Unlock="SlipArsFlying2" Out="QEB_Ars_StormShuttle" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bolt;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=draconic|wonder;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.flying.RedSwallow" Cat="arsenal" Name="blood-fed swallow" Tier="3" Standing="2" Unlock="SlipArsFlying2" Out="QEB_Ars_RedSwallow" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bone|venom;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=might|infernal;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.flying.EclipseWheel" Cat="arsenal" Name="eclipse wheel" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_EclipseWheel" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|wisp;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=spirit|infernal;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.shield.PotLidShield" Cat="arsenal" Name="pot-lid shield" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_PotLidShield" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=shard|chain|coin;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=might;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.shield.TombDoorShield" Cat="arsenal" Name="tomb-door shield" Tier="2" Standing="1" Unlock="SlipArsGuards2" Out="QEB_Ars_TombDoorShield" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|bone;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=draconic;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.shield.OpenEyeShield" Cat="arsenal" Name="shield of the open eye" Tier="3" Standing="2" Unlock="SlipArsGuards2" Out="QEB_Ars_OpenEyeShield" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=ray;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=pure;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.shield.BacklessShield" Cat="arsenal" Name="shield without a back" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_BacklessShield" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=wonder|spirit;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.armour.RopeArmour" Cat="arsenal" Name="knotted-rope armour" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_RopeArmour" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=drop;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=venom;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.armour.CicadaArmour" Cat="arsenal" Name="cicada-shell armour" Tier="2" Standing="1" Unlock="SlipArsGuards2" Out="QEB_Ars_CicadaArmour" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=feather|wisp;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.armour.WarDrumArmour" Cat="arsenal" Name="war-drum armour" Tier="3" Standing="2" Unlock="SlipArsGuards2" Out="QEB_Ars_WarDrumArmour" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|chain;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=might|wonder;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.armour.ClayGeneralArmour" Cat="arsenal" Name="armour of the clay general" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_ClayGeneralArmour" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|bone;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="4" />
+      <in Slot="signature" Match="kind=signature;theme=draconic;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.robe.PatchRobe" Cat="arsenal" Name="robe of a hundred patches" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_PatchRobe" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|bone;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=draconic;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.robe.FreshSnowRobe" Cat="arsenal" Name="fresh-snow robe" Tier="2" Standing="1" Unlock="SlipArsGuards2" Out="QEB_Ars_FreshSnowRobe" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=frost;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.robe.ActorRobe" Cat="arsenal" Name="leading actor's robe" Tier="3" Standing="2" Unlock="SlipArsGuards2" Out="QEB_Ars_ActorRobe" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|wisp;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit|infernal;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.robe.StarRiverRobe" Cat="arsenal" Name="robe of the river between the stars" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_StarRiverRobe" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=drop;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=venom;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.relic.BoneChime" Cat="arsenal" Name="bone wind chime" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_BoneChime" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=feather|wisp;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.relic.IncenseBurner" Cat="arsenal" Name="three-breath incense burner" Tier="2" Standing="1" Unlock="SlipArsGuards2" Out="QEB_Ars_IncenseBurner" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=wonder|spirit;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.relic.HeartLantern" Cat="arsenal" Name="red heart lantern" Tier="3" Standing="2" Unlock="SlipArsGuards2" Out="QEB_Ars_HeartLantern" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bone|venom;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=might|infernal;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.relic.EmptyKingdomSeal" Cat="arsenal" Name="seal of an empty kingdom" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_EmptyKingdomSeal" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|bone;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=draconic;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.relic.LastWinterPearl" Cat="arsenal" Name="pearl of the last winter" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_LastWinterPearl" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=frost;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.bracer.KiteStringBracer" Cat="arsenal" Name="kite-string bracer" Tier="2" Standing="1" Unlock="SlipArsWorn2" Out="QEB_Ars_KiteStringBracer" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bolt;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=draconic|wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.bracer.SecondHandCuff" Cat="arsenal" Name="cuff of the other hand" Tier="3" Standing="2" Unlock="SlipArsWorn2" Out="QEB_Ars_SecondHandCuff" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|wisp;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit|infernal;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.bracer.RedThreadBracer" Cat="arsenal" Name="bracer of the red thread" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_RedThreadBracer" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bone|venom;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=might|infernal;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.crown.FarmerHat" Cat="arsenal" Name="farmer's straw hat" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_FarmerHat" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=drop;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=venom;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.crown.AntlerCrown" Cat="arsenal" Name="antler crown" Tier="3" Standing="2" Unlock="SlipArsWorn2" Out="QEB_Ars_AntlerCrown" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=leaf|grain|venom;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=vital;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.crown.SevenBoltCrown" Cat="arsenal" Name="crown of the seven bolts" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_SevenBoltCrown" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bolt;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=draconic|wonder;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.mask.LaughingMask" Cat="arsenal" Name="laughing clay mask" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_LaughingMask" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|bone;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=draconic;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.mask.MinisterMask" Cat="arsenal" Name="white-faced minister's mask" Tier="3" Standing="2" Unlock="SlipArsWorn2" Out="QEB_Ars_MinisterMask" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=wisp|void;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.mask.NobodyMask" Cat="arsenal" Name="mask of nobody" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_NobodyMask" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=wonder|spirit;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.cloak.StrawCloak" Cat="arsenal" Name="straw rain cloak" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_StrawCloak" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=leaf|grain|venom;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=vital;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.cloak.MessengerCloak" Cat="arsenal" Name="scarlet messenger's cloak" Tier="3" Standing="2" Unlock="SlipArsWorn2" Out="QEB_Ars_MessengerCloak" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=flame;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=infernal;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.cloak.GapCloak" Cat="arsenal" Name="cloak cut from a gap" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_GapCloak" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=wonder|spirit;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.gloves.MasonGloves" Cat="arsenal" Name="mason's gloves" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_MasonGloves" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|chain;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=might|wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.gloves.PickpocketGloves" Cat="arsenal" Name="nine-finger gloves" Tier="2" Standing="1" Unlock="SlipArsWorn2" Out="QEB_Ars_PickpocketGloves" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|ray;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.gloves.WhitePalmGloves" Cat="arsenal" Name="gloves of the great white palm" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_WhitePalmGloves" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=ray;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=pure;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.boots.BoneSkates" Cat="arsenal" Name="bone skates" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_BoneSkates" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=frost;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.boots.StiltClogs" Cat="arsenal" Name="marsh-stilt clogs" Tier="2" Standing="1" Unlock="SlipArsWorn2" Out="QEB_Ars_StiltClogs" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=leaf|grain|venom;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=vital;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.boots.RunningStormBoots" Cat="arsenal" Name="boots of the running storm" Tier="3" Standing="2" Unlock="SlipArsWorn2" Out="QEB_Ars_RunningStormBoots" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bolt;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=draconic|wonder;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sash.BeggarSash" Cat="arsenal" Name="beggar's seven-knot bag" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_BeggarSash" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|chain;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=might|wonder;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.sash.GourdSash" Cat="arsenal" Name="gourd sash" Tier="3" Standing="2" Unlock="SlipArsWorn2" Out="QEB_Ars_GourdSash" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=wonder|spirit;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.hammer.PotMenderHammer" Cat="arsenal" Name="pot-mender's hammer" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_PotMenderHammer" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=shard|chain|coin;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=might;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.hammer.ThunderMallet" Cat="arsenal" Name="thunder-wedge mallet" Tier="3" Standing="2" Unlock="SlipArsWorn2" Out="QEB_Ars_ThunderMallet" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bolt;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=draconic|wonder;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.hammer.SkyDentHammer" Cat="arsenal" Name="hammer that straightened the sky" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_SkyDentHammer" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=body;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|chain;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=might|wonder;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.tool.HerbBasket" Cat="arsenal" Name="herb-gatherer's basket" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_HerbBasket" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=leaf|grain|venom;grade&gt;=0" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=vital;grade&gt;=0" Qty="1" />
+    </recipe>
+    <recipe Id="ars.tool.DewLens" Cat="arsenal" Name="dew-drop lens" Tier="3" Standing="2" Unlock="SlipArsWorn2" Out="QEB_Ars_DewLens" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=drop;grade&gt;=1" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="2" />
+      <in Slot="signature" Match="kind=signature;theme=venom;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.tool.YesterdayMirror" Cat="arsenal" Name="mirror of yesterday" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_YesterdayMirror" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=wisp|void;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=spirit;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.tool.SmallSunFurnace" Cat="arsenal" Name="furnace of the small sun" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_SmallSunFurnace" OutQty="1" Target="">
+      <in Slot="core" Match="kind=core;group=wonder;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=flame;grade&gt;=2" Qty="1" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="3" />
+      <in Slot="signature" Match="kind=signature;theme=infernal;grade&gt;=2" Qty="1" />
+      <in Slot="advanced" Match="kind=advanced;grade&gt;=4" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalLightRain" Cat="talisman" Name="light-rain talisman" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_TalLightRain" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=drop;grade&gt;=0" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=1" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalStoneFist" Cat="talisman" Name="stone-fist talisman" Tier="1" Standing="0" Unlock="basic" Out="QEB_Ars_TalStoneFist" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=0" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=rock|bone;grade&gt;=0" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=1" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=1" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalRedHound" Cat="talisman" Name="red-hound talisman" Tier="2" Standing="1" Unlock="SlipArsTalismans2" Out="QEB_Ars_TalRedHound" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=bone|venom;grade&gt;=1" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=2" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalShadowNail" Cat="talisman" Name="shadow-nail talisman" Tier="2" Standing="1" Unlock="SlipArsTalismans2" Out="QEB_Ars_TalShadowNail" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|wisp;grade&gt;=1" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=2" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalCrosswind" Cat="talisman" Name="crosswind talisman" Tier="2" Standing="1" Unlock="SlipArsTalismans2" Out="QEB_Ars_TalCrosswind" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=2" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=feather|wisp;grade&gt;=1" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=2" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=2" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalMoonGate" Cat="talisman" Name="moon-gate talisman" Tier="3" Standing="2" Unlock="SlipArsTalismans2" Out="QEB_Ars_TalMoonGate" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=wisp|void;grade&gt;=1" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=3" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalFrostBirds" Cat="talisman" Name="frost-bird talisman" Tier="3" Standing="2" Unlock="SlipArsTalismans2" Out="QEB_Ars_TalFrostBirds" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=frost;grade&gt;=1" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=3" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalGoldBell" Cat="talisman" Name="golden-bell talisman" Tier="3" Standing="2" Unlock="SlipArsTalismans2" Out="QEB_Ars_TalGoldBell" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=3" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=shard|chain|coin;grade&gt;=1" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=3" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalSpareSuns" Cat="talisman" Name="spare-suns talisman" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_TalSpareSuns" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=flame;grade&gt;=2" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=3" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalStepOutside" Cat="talisman" Name="step-outside talisman" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_TalStepOutside" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void|ray;grade&gt;=2" Qty="1" />
+      <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=3" Qty="2" />
+      <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
+    </recipe>
+    <recipe Id="ars.talisman.TalWhitePage" Cat="talisman" Name="white-page talisman" Tier="4" Standing="3" Unlock="SlipArsHeaven2" Out="QEB_Ars_TalWhitePage" OutQty="3" Target="">
+      <in Slot="core" Match="kind=core;group=spirit;grade&gt;=4" Qty="1" />
+      <in Slot="essence" Match="kind=essence;affinity=void;grade&gt;=2" Qty="1" />
       <in Slot="herb-spirit" Match="kind=herb-spirit;grade&gt;=3" Qty="2" />
       <in Slot="mineral" Match="kind=mineral;grade&gt;=3" Qty="1" />
     </recipe>

@@ -186,11 +186,21 @@ namespace QudEvolutionBenchmark
             {
                 int major = QebCvMath.Major(spec.Stage);
                 var sc = Model.Rules.StoneChance; int pct = sc[Math.Min(major, sc.Length - 1)];
-                if (rng.Chance(pct)) o.ReceiveObject("QEB_Cv_SpiritStone", 1 + rng.Next(1 + major * 2));
+                if (rng.Chance(pct)) Stones(o, 1 + rng.Next(1 + major * 2), spec.Level);
             }
             catch (Exception ex) { MetricsManager.LogWarning("QebCvNpcWorld.stones: " + ex.Message); }
             try { Inheritance(o, spec, prof, ref rng); } catch (Exception ex) { MetricsManager.LogWarning("QebCvNpcWorld.inheritance: " + ex.Message); }
         }
+
+        /// <summary>v1.2.0: the same Qi in other coin. Three stones may be one clear stone, and one stone may be three chips; no other random number is drawn for it.</summary>
+        static void Stones(GameObject o, int count, int level)
+        {
+            int one = QebCv.R.StoneTurns, clear = Worth("QEB_Cv_ClearStone"), chip = Worth("QEB_Cv_StoneChip");
+            if (clear > one && clear % one == 0 && count >= clear / one) { o.ReceiveObject("QEB_Cv_ClearStone", count / (clear / one)); count %= clear / one; }
+            else if (chip > 0 && chip < one && one % chip == 0 && level % 2 == 1) { o.ReceiveObject("QEB_Cv_StoneChip", one / chip); count--; }
+            if (count > 0) o.ReceiveObject("QEB_Cv_SpiritStone", count);
+        }
+        static int Worth(string blueprint) { var b = GameObjectFactory.Factory.GetBlueprintIfExists(blueprint); int n; return b != null && int.TryParse(b.GetTag("QebStoneTurns", ""), out n) ? n : 0; }
 
         // v0.9.3 (A5): a rare, legitimate extra route to the four independent Heaven techniques that otherwise depend on the 3 percent legendary scribe stock. Only a hermit, an ancient or a rogue lord
         // of Nascent Soul or higher (stage 12+, hundreds of times rarer than a stage-0 wanderer) may carry ONE such manual, and only with 20 percent. No sect role and no merchant carries one; nothing is carried when the

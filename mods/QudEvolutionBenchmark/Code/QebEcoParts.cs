@@ -31,7 +31,10 @@ namespace QudEvolutionBenchmark
             {
                 case "ironbone": return "iron-bone"; case "spiritward": return "spirit ward"; case "might": return "tiger-sinew"; case "swift": return "wind-step";
                 case "ward_flame": return "ember ward"; case "ward_frost": return "rime ward"; case "ward_bolt": return "thunder ward"; case "ward_acid": return "vitriol ward";
-                case "fortify": return "fortified"; case "regen": return "spring regeneration"; default: return boon;
+                case "fortify": return "fortified"; case "regen": return "spring regeneration";
+                case "agile": return "monkey-limb"; case "tough": return "ox-marrow"; case "will": return "mountain-heart"; case "mind": return "lamp-oil"; case "tongue": return "silver-tongue";
+                case "willow": return "willow-body"; case "stride": return "cloud-sandal"; case "porter": return "porter's back"; case "walls": return "four-walls"; case "candle": return "two-ended candle";
+                default: return boon;
             }
         }
 
@@ -50,7 +53,7 @@ namespace QudEvolutionBenchmark
             if (g == "cleanse")
             {
                 foreach (string name in (cleanse ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) if (Has(actor, name)) return null;
-                return "You have nothing this medicine can cure.";
+                return "You have nothing that this can cure.";
             }
             QebPillBoon same = null; int others = 0;
             foreach (var e in actor.Effects) { var b = e as QebPillBoon; if (b == null) continue; if (b.Kind == boon) same = b; else others++; }
@@ -93,7 +96,7 @@ namespace QudEvolutionBenchmark
                 var drop = new List<Effect>();
                 foreach (var e in actor.Effects) if (names.Contains(e.GetType().Name)) drop.Add(e);
                 foreach (var e in drop) actor.RemoveEffect(e);
-                return drop.Count == 1 ? "The medicine clears the " + drop[0].DisplayNameStripped.ToLowerInvariant() + "." : "The medicine clears " + drop.Count + " afflictions.";
+                return drop.Count == 1 ? "It clears the " + drop[0].DisplayNameStripped.ToLowerInvariant() + "." : "It clears " + drop.Count + " afflictions.";
             }
             QebPillBoon old = null; foreach (var e in actor.Effects) { var b = e as QebPillBoon; if (b != null && b.Kind == boon) old = b; }
             // v0.7.1: apply the new boon BEFORE removing the weaker one, so a failed application can never lose the boon the player already had
@@ -132,10 +135,19 @@ namespace XRL.World.Effects
                 case "spiritward": return "+" + Magnitude + " MA for " + Duration + " turns.";
                 case "might": return "+" + Magnitude + " Strength for " + Duration + " turns.";
                 case "swift": return "+" + Magnitude + " Speed for " + Duration + " turns.";
+                case "agile": return "+" + Magnitude + " Agility for " + Duration + " turns."; case "tough": return "+" + Magnitude + " Toughness for " + Duration + " turns.";
+                case "will": return "+" + Magnitude + " Willpower for " + Duration + " turns."; case "mind": return "+" + Magnitude + " Intelligence for " + Duration + " turns.";
+                case "tongue": return "+" + Magnitude + " Ego for " + Duration + " turns."; case "willow": return "+" + Magnitude + " DV for " + Duration + " turns.";
+                case "stride": return "You walk " + Magnitude + "% faster for " + Duration + " turns."; case "porter": return "You can carry " + Magnitude + " pounds more for " + Duration + " turns.";
+                case "walls": return "+" + Magnitude + " heat, cold, electrical and acid resistance for " + Duration + " turns."; case "candle": return "+" + Magnitude + " Speed and " + CandlePrice + " DV less for " + Duration + " turns.";
                 case "fortify": return "+" + Magnitude + " AV, +" + (Magnitude == 3 ? 6 : 9) + " MA, +" + (Magnitude == 3 ? 2 : 3) + " DV for " + Duration + " turns.";
                 default: return "+" + Magnitude + " " + QebEcoBoon.Label(Kind).Replace(" ward", "") + " resistance for " + Duration + " turns.";
             }
         }
+        public const int CandlePrice = 6;      // of DV, not of AV: AV cannot fall below 0, so whoever wears no armour would pay nothing
+        // the load of the porter is a question of the game, not a stat
+        public override bool WantEvent(int ID, int cascade) { return ID == GetMaxCarriedWeightEvent.ID && Kind == "porter" || base.WantEvent(ID, cascade); }
+        public override bool HandleEvent(GetMaxCarriedWeightEvent E) { if (Kind == "porter" && Duration > 0) E.Weight += Magnitude; return base.HandleEvent(E); }
         public override bool Apply(GameObject Object)
         {
             foreach (var e in Object.Effects) { var b = e as QebPillBoon; if (b != null && b != this && b.Kind == Kind && b.Magnitude >= Magnitude) return false; }
@@ -150,6 +162,16 @@ namespace XRL.World.Effects
                 case "ward_bolt": StatShifter.SetStatShift("ElectricResistance", Magnitude); break;
                 case "ward_acid": StatShifter.SetStatShift("AcidResistance", Magnitude); break;
                 case "fortify": StatShifter.SetStatShift("AV", Magnitude); StatShifter.SetStatShift("MA", Magnitude == 3 ? 6 : 9); StatShifter.SetStatShift("DV", Magnitude == 3 ? 2 : 3); break;
+                case "agile": StatShifter.SetStatShift("Agility", Magnitude); break;
+                case "tough": StatShifter.SetStatShift("Toughness", Magnitude); break;
+                case "will": StatShifter.SetStatShift("Willpower", Magnitude); break;
+                case "mind": StatShifter.SetStatShift("Intelligence", Magnitude); break;
+                case "tongue": StatShifter.SetStatShift("Ego", Magnitude); break;
+                case "willow": StatShifter.SetStatShift("DV", Magnitude); break;
+                case "stride": StatShifter.SetStatShift("MoveSpeed", -Magnitude); break;      // a lower move speed is faster
+                case "porter": break;
+                case "walls": StatShifter.SetStatShift("HeatResistance", Magnitude); StatShifter.SetStatShift("ColdResistance", Magnitude); StatShifter.SetStatShift("ElectricResistance", Magnitude); StatShifter.SetStatShift("AcidResistance", Magnitude); break;
+                case "candle": StatShifter.SetStatShift("Speed", Magnitude); StatShifter.SetStatShift("DV", -CandlePrice); break;
                 default: return false;
             }
             return true;
@@ -264,6 +286,7 @@ namespace XRL.World.Parts
             Activate(E.Actor);
             return false;
         }
+        string Cures { get { return ParentObject.GetTag("QebEcoCleanse", ""); } }      // v1.2.0: a tag of the blueprint, because a saved part keeps its fields
         public static int Activations, Refused;
         public bool Activate(GameObject actor)
         {
@@ -271,10 +294,10 @@ namespace XRL.World.Parts
             string name = ParentObject.GetDisplayName(Stripped: true, Single: true);
             string why = null;
             if (TurnsLeft > 0) why = "The " + name + " is still cooling down (" + TurnsLeft + " turns).";
-            else if (MaxCharges > 0 && Charges <= 0) why = "The " + name + " has no charge left. Mending herbs can refill it.";
-            else why = QebEcoBoon.Check(actor, Boon, Magnitude, "");
+            else if (MaxCharges > 0 && Charges <= 0) why = "The " + name + " has no charge left. Its formula in the Cultivation Economy menu refills it.";
+            else why = QebEcoBoon.Check(actor, Boon, Magnitude, Cures);
             if (why != null) { Refused++; if (actor.IsPlayer()) Popup.ShowFail(why); return false; }
-            string line = QebEcoBoon.Apply(actor, Boon, Magnitude, Duration, "", name);   // throws before any state below changes
+            string line = QebEcoBoon.Apply(actor, Boon, Magnitude, Duration, Cures, name);   // throws before any state below changes
             if (MaxCharges > 0) Charges--;
             ReadyAt = XRLCore.CurrentTurn + EffectiveCooldown;
             Activations++;

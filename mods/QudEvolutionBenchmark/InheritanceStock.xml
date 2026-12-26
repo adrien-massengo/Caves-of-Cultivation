@@ -5,12 +5,14 @@
     <group Name="QebInheritance" Style="pickeach">
       <object Blueprint="QEB_Inh_Rubbing_drowned_bell" Number="1" Chance="3" />
       <object Blueprint="QEB_Inh_Rubbing_ember_root" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_small_kings" Number="1" Chance="3" />
     </group>
   </population>
   <population Name="Tier2RuinsCreatures">
     <group Name="QebInheritance" Style="pickeach">
       <object Blueprint="QEB_Inh_Rubbing_drowned_bell" Number="1" Chance="3" />
       <object Blueprint="QEB_Inh_Rubbing_ember_root" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_small_kings" Number="1" Chance="3" />
     </group>
   </population>
   <population Name="Tier3CavePopulation">
@@ -18,6 +20,9 @@
       <object Blueprint="QEB_Inh_Rubbing_drowned_bell" Number="1" Chance="3" />
       <object Blueprint="QEB_Inh_Rubbing_ember_root" Number="1" Chance="3" />
       <object Blueprint="QEB_Inh_Rubbing_thousand_steps" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_small_kings" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_courteous_snakes" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_sleeping_kiln" Number="1" Chance="3" />
     </group>
   </population>
   <population Name="Tier3RuinsCreatures">
@@ -25,6 +30,9 @@
       <object Blueprint="QEB_Inh_Rubbing_drowned_bell" Number="1" Chance="3" />
       <object Blueprint="QEB_Inh_Rubbing_ember_root" Number="1" Chance="3" />
       <object Blueprint="QEB_Inh_Rubbing_thousand_steps" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_small_kings" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_courteous_snakes" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_sleeping_kiln" Number="1" Chance="3" />
     </group>
   </population>
   <population Name="Tier4CavePopulation">
@@ -32,6 +40,9 @@
       <object Blueprint="QEB_Inh_Rubbing_thousand_steps" Number="1" Chance="3" />
       <object Blueprint="QEB_Inh_Rubbing_thunder_cradle" Number="1" Chance="2" />
       <object Blueprint="QEB_Inh_Rubbing_hungry_valley" Number="1" Chance="2" />
+      <object Blueprint="QEB_Inh_Rubbing_courteous_snakes" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_sleeping_kiln" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_moulting_temple" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="Tier4RuinsCreatures">
@@ -39,6 +50,9 @@
       <object Blueprint="QEB_Inh_Rubbing_thousand_steps" Number="1" Chance="3" />
       <object Blueprint="QEB_Inh_Rubbing_thunder_cradle" Number="1" Chance="2" />
       <object Blueprint="QEB_Inh_Rubbing_hungry_valley" Number="1" Chance="2" />
+      <object Blueprint="QEB_Inh_Rubbing_courteous_snakes" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_sleeping_kiln" Number="1" Chance="3" />
+      <object Blueprint="QEB_Inh_Rubbing_moulting_temple" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="Tier5CaveCreatures">
@@ -46,6 +60,9 @@
       <object Blueprint="QEB_Inh_Rubbing_thunder_cradle" Number="1" Chance="2" />
       <object Blueprint="QEB_Inh_Rubbing_hungry_valley" Number="1" Chance="2" />
       <object Blueprint="QEB_Inh_Rubbing_broken_mandate" Number="1" Chance="2" />
+      <object Blueprint="QEB_Inh_Rubbing_twin_quarry" Number="1" Chance="2" />
+      <object Blueprint="QEB_Inh_Rubbing_buried_caravan" Number="1" Chance="2" />
+      <object Blueprint="QEB_Inh_Rubbing_moulting_temple" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="Tier5RuinsCreatures">
@@ -53,38 +70,51 @@
       <object Blueprint="QEB_Inh_Rubbing_thunder_cradle" Number="1" Chance="2" />
       <object Blueprint="QEB_Inh_Rubbing_hungry_valley" Number="1" Chance="2" />
       <object Blueprint="QEB_Inh_Rubbing_broken_mandate" Number="1" Chance="2" />
+      <object Blueprint="QEB_Inh_Rubbing_twin_quarry" Number="1" Chance="2" />
+      <object Blueprint="QEB_Inh_Rubbing_buried_caravan" Number="1" Chance="2" />
+      <object Blueprint="QEB_Inh_Rubbing_moulting_temple" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="Tier6CavePopulation">
     <group Name="QebInheritance" Style="pickeach">
       <object Blueprint="QEB_Inh_Rubbing_broken_mandate" Number="1" Chance="2" />
       <object Blueprint="QEB_Inh_Rubbing_folded_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Inh_Rubbing_orchard_of_hours" Number="1" Chance="1" />
+      <object Blueprint="QEB_Inh_Rubbing_twin_quarry" Number="1" Chance="2" />
+      <object Blueprint="QEB_Inh_Rubbing_buried_caravan" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="Tier6RuinsCreatures">
     <group Name="QebInheritance" Style="pickeach">
       <object Blueprint="QEB_Inh_Rubbing_broken_mandate" Number="1" Chance="2" />
       <object Blueprint="QEB_Inh_Rubbing_folded_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Inh_Rubbing_orchard_of_hours" Number="1" Chance="1" />
+      <object Blueprint="QEB_Inh_Rubbing_twin_quarry" Number="1" Chance="2" />
+      <object Blueprint="QEB_Inh_Rubbing_buried_caravan" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="Tier7CavePopulation">
     <group Name="QebInheritance" Style="pickeach">
       <object Blueprint="QEB_Inh_Rubbing_folded_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Inh_Rubbing_orchard_of_hours" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier7RuinsCreatures">
     <group Name="QebInheritance" Style="pickeach">
       <object Blueprint="QEB_Inh_Rubbing_folded_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Inh_Rubbing_orchard_of_hours" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier8CavePopulation">
     <group Name="QebInheritance" Style="pickeach">
       <object Blueprint="QEB_Inh_Rubbing_folded_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Inh_Rubbing_orchard_of_hours" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="Tier8RuinsCreatures">
     <group Name="QebInheritance" Style="pickeach">
       <object Blueprint="QEB_Inh_Rubbing_folded_sky" Number="1" Chance="1" />
+      <object Blueprint="QEB_Inh_Rubbing_orchard_of_hours" Number="1" Chance="1" />
     </group>
   </population>
 </populations>

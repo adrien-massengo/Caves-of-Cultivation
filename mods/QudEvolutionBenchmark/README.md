@@ -1,9 +1,9 @@
-# Caves of Cultivation 1.1.0
+# Caves of Cultivation 1.2.0
 
 An unofficial, fan-made cultivation overhaul for Caves of Qud. It is not a Freehold Games product and needs your own copy of the game.
 
 Play a **Monster** that evolves five times through branching forms, or a **Human Cultivator** who gathers Qi and breaks through seven realms.
-Around both: scriptures, spiritual martial arts, body cultivation, spiritual artifacts, fourteen sects, sixteen hidden realms, hunting, alchemy and
+Around both: scriptures, spiritual martial arts, body cultivation, spiritual artifacts, fourteen sects, twenty-four hidden realms, hunting, alchemy and
 forging, wild Monsters and human cultivators who follow the same rules as you.
 
 ## Installing
@@ -20,7 +20,7 @@ To update, delete the old folder before you extract the new one. Saves of older 
 Caves of Qud 2.0.213.26 on the Steam branch `diaspora`; the Diaspora DLC is optional. The default branch 2.0.211 is not supported. Tested on Windows 10 by scripted runs of
 the real game; macOS, Linux and gamepads are not verified, and nobody has played it from beginning to end yet.
 
-Optional companions: *QEB Xuanhuan Visual Overhaul* 0.8.0 (pictures, themed interface) and *QEB Celestial Effects* 0.5.4.2 (animations; also needs *Qud Shader Library*
+Optional companions: *QEB Xuanhuan Visual Overhaul* 0.8.1 (pictures, themed interface) and *QEB Celestial Effects* 0.5.4.2 (animations; also needs *Qud Shader Library*
 from the Steam Workshop). Without them everything works.
 
 ## Keys and switches

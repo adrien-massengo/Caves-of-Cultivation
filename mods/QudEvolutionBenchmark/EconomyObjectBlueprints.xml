@@ -319,6 +319,292 @@
     <tag Name="QebEcoAffinity" Value="none" />
     <tag Name="QebEcoHabitat" Value="deepcaves,ruins4" />
   </object>
+  <object Name="QEB_Eco_WaysidePlantain" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="wayside plantain" Tile="QEB/Eco/WaysidePlantain.png" ColorString="&amp;G" DetailColor="w" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="5" />
+    <part Name="Description" Short="Flat leaves that grow where people walk. Whoever has sore feet need not look far. A common restorative ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 1 (common). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="herb-restorative" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="hills,canyon,ruins1" />
+  </object>
+  <object Name="QEB_Eco_HareEarMallow" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="hare-ear mallow" Tile="QEB/Eco/HareEarMallow.png" ColorString="&amp;M" DetailColor="g" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="15" />
+    <part Name="Description" Short="Two long soft leaves that turn toward footsteps. A fine restorative ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="herb-restorative" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="hills,canyon" />
+  </object>
+  <object Name="QEB_Eco_SevenKnotVine" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="seven-knot vine" Tile="QEB/Eco/SevenKnotVine.png" ColorString="&amp;g" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="58" />
+    <part Name="Description" Short="It ties itself into seven knots, one a year, and then flowers. The sap in the last knot closes wounds. A rare restorative ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 3 (rare). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="herb-restorative" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="deepjungle,deepcaves" />
+  </object>
+  <object Name="QEB_Eco_OxTongueDock" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="ox-tongue dock" Tile="QEB/Eco/OxTongueDock.png" ColorString="&amp;r" DetailColor="g" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="6" />
+    <part Name="Description" Short="A rough red-veined leaf as broad as a tongue. Farmers chew it before the harvest. A common vitality ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 1 (common). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="herb-vitality" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="marsh,river,flowerfield" />
+  </object>
+  <object Name="QEB_Eco_EmberAntPepper" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="ember-ant pepper" Tile="QEB/Eco/EmberAntPepper.png" ColorString="&amp;R" DetailColor="G" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="18" />
+    <part Name="Description" Short="Small, black and red, and guarded by ants that have learned to like it. A fine vitality ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="herb-vitality" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="canyon,saltdesert" />
+  </object>
+  <object Name="QEB_Eco_TigerMilkBulb" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="tiger-milk bulb" Tile="QEB/Eco/TigerMilkBulb.png" ColorString="&amp;W" DetailColor="o" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="64" />
+    <part Name="Description" Short="A striped bulb with white juice. It is said to grow where a tigress has spilled milk. A rare vitality ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 3 (rare). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="herb-vitality" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="mountains,moonstair" />
+  </object>
+  <object Name="QEB_Eco_LanternClover" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="lantern clover" Tile="QEB/Eco/LanternClover.png" ColorString="&amp;g" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="6" />
+    <part Name="Description" Short="Clover whose heads glow for a while after sunset. Children pick it to read by. A common spirit ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 1 (common). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="herb-spirit" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="flowerfield,hills,tomb" />
+  </object>
+  <object Name="QEB_Eco_WhisperingIvy" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="whispering ivy" Tile="QEB/Eco/WhisperingIvy.png" ColorString="&amp;c" DetailColor="g" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="20" />
+    <part Name="Description" Short="Ivy from the walls of empty houses. It rustles without wind, as if repeating something. A fine spirit ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="herb-spirit" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="ruins1,tomb" />
+  </object>
+  <object Name="QEB_Eco_HermitsBeard" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="hermit's beard" Tile="QEB/Eco/HermitsBeard.png" ColorString="&amp;Y" DetailColor="g" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="70" />
+    <part Name="Description" Short="Grey lichen that hangs from old wood and grows a finger in a hundred years. A rare spirit ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 3 (rare). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="herb-spirit" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="deepjungle,deepcaves" />
+  </object>
+  <object Name="QEB_Eco_SoapnutPods" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="soapnut pods" Tile="QEB/Eco/SoapnutPods.png" ColorString="&amp;w" DetailColor="y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="5" />
+    <part Name="Description" Short="Brown pods that foam in water. They wash clothes, hands and, in a pill, blood. A common purifying ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 1 (common). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="purifier" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="jungle,canyon,hills" />
+  </object>
+  <object Name="QEB_Eco_BambooCharcoal" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="bamboo charcoal" Tile="QEB/Eco/BambooCharcoal.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="17" />
+    <part Name="Description" Short="Bamboo burned without air until it rings like glass. It drinks poison. A fine purifying ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="purifier" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="jungle,ruins1" />
+  </object>
+  <object Name="QEB_Eco_ClearTearGum" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="clear-tear gum" Tile="QEB/Eco/ClearTearGum.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="62" />
+    <part Name="Description" Short="Drops of gum so clear that they are mostly found by stepping on them. A rare purifying ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 3 (rare). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="purifier" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="moonstair,reef" />
+  </object>
+  <object Name="QEB_Eco_CinderThistle" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="cinder thistle" Tile="QEB/Eco/CinderThistle.png" ColorString="&amp;O" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="18" />
+    <part Name="Description" Short="A thistle that grew up beside a forge and kept the habit. A fire ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine), flame affinity. It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="elemental-plant" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="flame" />
+    <tag Name="QebEcoHabitat" Value="hills,caves" />
+  </object>
+  <object Name="QEB_Eco_GlassSnowdrop" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="glass snowdrop" Tile="QEB/Eco/GlassSnowdrop.png" ColorString="&amp;Y" DetailColor="C" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="18" />
+    <part Name="Description" Short="It hangs its head and chimes when it is picked. A frost ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine), frost affinity. It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="elemental-plant" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="frost" />
+    <tag Name="QebEcoHabitat" Value="mountains,tomb" />
+  </object>
+  <object Name="QEB_Eco_PebbleCactus" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="pebble cactus" Tile="QEB/Eco/PebbleCactus.png" ColorString="&amp;y" DetailColor="g" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="18" />
+    <part Name="Description" Short="It looks like a stone, feels like a stone, and flowers once in ten years to prove that it is none. An earth ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine), rock affinity. It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="elemental-plant" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="rock" />
+    <tag Name="QebEcoHabitat" Value="canyon,saltdesert" />
+  </object>
+  <object Name="QEB_Eco_SparkNeedleGrass" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="spark-needle grass" Tile="QEB/Eco/SparkNeedleGrass.png" ColorString="&amp;W" DetailColor="b" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="18" />
+    <part Name="Description" Short="Stiff grass that crackles before a storm. Sheep leave it alone. A lightning ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine), bolt affinity. It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="elemental-plant" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="bolt" />
+    <tag Name="QebEcoHabitat" Value="saltdesert,mountains" />
+  </object>
+  <object Name="QEB_Eco_RainKeeperPitcher" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="rain-keeper pitcher" Tile="QEB/Eco/RainKeeperPitcher.png" ColorString="&amp;b" DetailColor="G" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="18" />
+    <part Name="Description" Short="A leaf rolled into a jug, always full of the last rain. A water ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine), drop affinity. It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="elemental-plant" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="drop" />
+    <tag Name="QebEcoHabitat" Value="jungle,reef" />
+  </object>
+  <object Name="QEB_Eco_KiteSeedDandelion" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="kite-seed dandelion" Tile="QEB/Eco/KiteSeedDandelion.png" ColorString="&amp;Y" DetailColor="c" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="17" />
+    <part Name="Description" Short="Its seeds fly against the wind when they are in a hurry. A wind ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine), feather affinity. It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="elemental-plant" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="feather" />
+    <tag Name="QebEcoHabitat" Value="mountains,canyon" />
+  </object>
+  <object Name="QEB_Eco_PottersBlueClay" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="potter's blue clay" Tile="QEB/Eco/PottersBlueClay.png" ColorString="&amp;b" DetailColor="c" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="7" />
+    <part Name="Description" Short="Clay so fine that it keeps the print of a thumb for a lifetime. A common mineral catalyst. Ingredient for the Cultivation Economy menu (Alt+A): grade 1 (common). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="mineral" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="river,marsh" />
+  </object>
+  <object Name="QEB_Eco_TigerEyePebble" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="tiger-eye pebble" Tile="QEB/Eco/TigerEyePebble.png" ColorString="&amp;o" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="24" />
+    <part Name="Description" Short="A brown pebble with a bright slit. Put it down anywhere and it seems to look at you. A fine mineral catalyst. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="mineral" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="canyon,saltdesert" />
+  </object>
+  <object Name="QEB_Eco_DrownedCoralJade" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="drowned coral-jade" Tile="QEB/Eco/DrownedCoralJade.png" ColorString="&amp;G" DetailColor="M" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="74" />
+    <part Name="Description" Short="Coral that lay under water until it had become jade, or jade that grew branches. The sellers do not agree. A rare mineral catalyst. Ingredient for the Cultivation Economy menu (Alt+A): grade 3 (rare). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="mineral" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="reef,lake" />
+  </object>
+  <object Name="QEB_Eco_ListeningWoodEar" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="listening wood-ear" Tile="QEB/Eco/ListeningWoodEar.png" ColorString="&amp;w" DetailColor="k" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="6" />
+    <part Name="Description" Short="A brown fungus in the shape of an ear. People lower their voices beside it. A common fungal ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 1 (common). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="fungus" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="jungle,ruins1" />
+  </object>
+  <object Name="QEB_Eco_NoondayPuffball" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="noonday puffball" Tile="QEB/Eco/NoondayPuffball.png" ColorString="&amp;W" DetailColor="y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="19" />
+    <part Name="Description" Short="Round as the sun and full of yellow dust. It opens at noon exactly, even underground. A fine fungal ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 2 (fine). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="fungus" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="caves,tomb" />
+  </object>
+  <object Name="QEB_Eco_CaterpillarKing" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="caterpillar-king fungus" Tile="QEB/Eco/CaterpillarKing.png" ColorString="&amp;o" DetailColor="O" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="62" />
+    <part Name="Description" Short="In winter an insect, in summer a herb. Neither of the two was asked. A rare fungal ingredient. Ingredient for the Cultivation Economy menu (Alt+A): grade 3 (rare). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="fungus" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="deepcaves,deepjungle" />
+  </object>
+  <object Name="QEB_Eco_FrozenNoon" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="splinter of frozen noon" Tile="QEB/Eco/FrozenNoon.png" ColorString="&amp;W" DetailColor="C" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="138" />
+    <part Name="Description" Short="A piece of a noon that never became afternoon. It is bright on one side and cold on both. A rare refinement ingredient of the highest sort. Ingredient for the Cultivation Economy menu (Alt+A): grade 4 (precious). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="advanced" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="moonstair,ruins4" />
+  </object>
+  <object Name="QEB_Eco_DragonWhisker" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="shed dragon whisker" Tile="QEB/Eco/DragonWhisker.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="145" />
+    <part Name="Description" Short="As long as an arm, and it still curls when it rains. The owner has not asked for it back. A rare refinement ingredient of the highest sort. Ingredient for the Cultivation Economy menu (Alt+A): grade 4 (precious). It does nothing by itself." />
+    <tag Name="QebEcoKind" Value="ingredient" />
+    <tag Name="QebEcoClass" Value="advanced" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="QebEcoAffinity" Value="none" />
+    <tag Name="QebEcoHabitat" Value="deepcaves,moonstair" />
+  </object>
   <object Name="QEB_Eco_PillHeal1" Inherits="QEB_EcoBase">
     <tag Name="QebValue070" Value="3" />
     <part Name="Render" DisplayName="jade-pulse pill" Tile="QEB/Eco/PillHeal1.png" ColorString="&amp;g" DetailColor="G" />
@@ -479,6 +765,150 @@
     <tag Name="QebEcoKind" Value="pill" />
     <tag Name="QebEcoGrade" Value="4" />
   </object>
+  <object Name="QEB_Eco_PillHeal4" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="heaven-mending pill" Tile="QEB/Eco/PillHeal4.png" ColorString="&amp;W" DetailColor="G" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="2090" />
+    <part Name="Description" Short="A cultivation pill (grade 4). Restores 80% of your maximum health at once. After it no other restorative works for 15 turns. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="heal" Magnitude="80" Duration="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="4" />
+  </object>
+  <object Name="QEB_Eco_PillIron3" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="mountain-bone pill" Tile="QEB/Eco/PillIron3.png" ColorString="&amp;w" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="365" />
+    <part Name="Description" Short="A cultivation pill (grade 3). For 150 turns, +4 AV. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="ironbone" Magnitude="4" Duration="150" Grade="3" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="3" />
+  </object>
+  <object Name="QEB_Eco_PillSpirit3" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="still-lake pill" Tile="QEB/Eco/PillSpirit3.png" ColorString="&amp;B" DetailColor="C" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="358" />
+    <part Name="Description" Short="A cultivation pill (grade 3). For 150 turns, +10 MA (mental armor). Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="spiritward" Magnitude="10" Duration="150" Grade="3" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="3" />
+  </object>
+  <object Name="QEB_Eco_PillSwift2" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="gale-step pill" Tile="QEB/Eco/PillSwift2.png" ColorString="&amp;c" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="317" />
+    <part Name="Description" Short="A cultivation pill (grade 3). For 60 turns, +12 Speed. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="swift" Magnitude="12" Duration="60" Grade="3" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="3" />
+  </object>
+  <object Name="QEB_Eco_PillWillow1" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="willow-body pill" Tile="QEB/Eco/PillWillow1.png" ColorString="&amp;g" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="8" />
+    <part Name="Description" Short="A cultivation pill (grade 1). For 150 turns, +2 DV. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="willow" Magnitude="2" Duration="150" Grade="1" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="1" />
+  </object>
+  <object Name="QEB_Eco_PillWillow2" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="reed-in-the-storm pill" Tile="QEB/Eco/PillWillow2.png" ColorString="&amp;G" DetailColor="c" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="75" />
+    <part Name="Description" Short="A cultivation pill (grade 2). For 150 turns, +4 DV. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="willow" Magnitude="4" Duration="150" Grade="2" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_PillMonkey1" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="monkey-limb pill" Tile="QEB/Eco/PillMonkey1.png" ColorString="&amp;o" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="8" />
+    <part Name="Description" Short="A cultivation pill (grade 1). For 100 turns, +2 Agility. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="agile" Magnitude="2" Duration="100" Grade="1" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="1" />
+  </object>
+  <object Name="QEB_Eco_PillMonkey2" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="gibbon-limb pill" Tile="QEB/Eco/PillMonkey2.png" ColorString="&amp;y" DetailColor="O" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="94" />
+    <part Name="Description" Short="A cultivation pill (grade 2). For 100 turns, +3 Agility. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="agile" Magnitude="3" Duration="100" Grade="2" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_PillOx1" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="ox-marrow pill" Tile="QEB/Eco/PillOx1.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="10" />
+    <part Name="Description" Short="A cultivation pill (grade 1). For 100 turns, +2 Toughness. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="tough" Magnitude="2" Duration="100" Grade="1" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="1" />
+  </object>
+  <object Name="QEB_Eco_PillHeart2" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="mountain-heart pill" Tile="QEB/Eco/PillHeart2.png" ColorString="&amp;m" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="54" />
+    <part Name="Description" Short="A cultivation pill (grade 2). For 100 turns, +3 Willpower. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="will" Magnitude="3" Duration="100" Grade="2" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_PillLamp2" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="lamp-oil pill" Tile="QEB/Eco/PillLamp2.png" ColorString="&amp;O" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="38" />
+    <part Name="Description" Short="A cultivation pill (grade 2). For 200 turns, +3 Intelligence. Candidates take it before the examination; it is not forbidden, because the examiners take it too. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="mind" Magnitude="3" Duration="200" Grade="2" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_PillTongue2" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="silver-tongue pill" Tile="QEB/Eco/PillTongue2.png" ColorString="&amp;y" DetailColor="M" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="36" />
+    <part Name="Description" Short="A cultivation pill (grade 2). For 100 turns, +3 Ego. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="tongue" Magnitude="3" Duration="100" Grade="2" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_PillCloud1" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="cloud-sandal pill" Tile="QEB/Eco/PillCloud1.png" ColorString="&amp;C" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="8" />
+    <part Name="Description" Short="A cultivation pill (grade 1). For 200 turns, you walk 20% faster (move speed). It does not make you quicker at anything else. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="stride" Magnitude="20" Duration="200" Grade="1" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="1" />
+  </object>
+  <object Name="QEB_Eco_PillPorter1" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="porter's pill" Tile="QEB/Eco/PillPorter1.png" ColorString="&amp;y" DetailColor="o" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="8" />
+    <part Name="Description" Short="A cultivation pill (grade 1). For 200 turns, you can carry 60 pounds more. Put the load down before it ends. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="porter" Magnitude="60" Duration="200" Grade="1" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="1" />
+  </object>
+  <object Name="QEB_Eco_PillWalls3" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="four-walls pill" Tile="QEB/Eco/PillWalls3.png" ColorString="&amp;M" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="139" />
+    <part Name="Description" Short="A cultivation pill (grade 3). For 200 turns, +20 heat, cold, electrical and acid resistance. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="walls" Magnitude="20" Duration="200" Grade="3" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="3" />
+  </object>
+  <object Name="QEB_Eco_PillCandle3" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="two-ended candle pill" Tile="QEB/Eco/PillCandle3.png" ColorString="&amp;R" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="312" />
+    <part Name="Description" Short="A cultivation pill (grade 3). For 40 turns, +20 Speed and -6 DV. A candle that burns at both ends gives twice the light. Use it from the inventory. Pills never stack with themselves: only one boon of each kind is active, a stronger one replaces a weaker one, and at most two pill or treasure boons run at once." />
+    <part Name="QebConsumable" Boon="candle" Magnitude="20" Duration="40" Grade="3" />
+    <tag Name="QebEcoKind" Value="pill" />
+    <tag Name="QebEcoGrade" Value="3" />
+  </object>
   <object Name="QEB_Eco_ElixirRegen2" Inherits="QEB_EcoBase">
     <tag Name="QebValue070" Value="20" />
     <part Name="Render" DisplayName="verdant-spring elixir" Tile="QEB/Eco/ElixirRegen2.png" ColorString="&amp;g" DetailColor="G" />
@@ -504,7 +934,7 @@
     <part Name="Render" DisplayName="clear-heart antidote" Tile="QEB/Eco/Antidote1.png" ColorString="&amp;c" DetailColor="C" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="69" />
-    <part Name="Description" Short="A spiritual medicine (grade 1). Cures poison. It does nothing for disease, rot or any other affliction. Use it from the inventory. Medicines cure only what they name; a restorative medicine cannot be taken twice within 15 turns." />
+    <part Name="Description" Short="A spiritual medicine (grade 1). Cures poison. It does nothing for disease, rot or any other affliction. Use it from the inventory. Medicines cure only what they name." />
     <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="1" Cleanse="Poisoned" />
     <tag Name="QebEcoKind" Value="medicine" />
     <tag Name="QebEcoGrade" Value="1" />
@@ -514,7 +944,7 @@
     <part Name="Render" DisplayName="still-mind draught" Tile="QEB/Eco/Draught2.png" ColorString="&amp;B" DetailColor="b" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="27" />
-    <part Name="Description" Short="A spiritual medicine (grade 2). Ends confusion, dazing and disorientation. It does nothing for fear, disease or poison. Use it from the inventory. Medicines cure only what they name; a restorative medicine cannot be taken twice within 15 turns." />
+    <part Name="Description" Short="A spiritual medicine (grade 2). Ends confusion, dazing and disorientation. It does nothing for fear, disease or poison. Use it from the inventory. Medicines cure only what they name." />
     <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="2" Cleanse="Confused,Dazed,Disoriented" />
     <tag Name="QebEcoKind" Value="medicine" />
     <tag Name="QebEcoGrade" Value="2" />
@@ -524,7 +954,7 @@
     <part Name="Render" DisplayName="frost-and-flame tonic" Tile="QEB/Eco/Tonic2.png" ColorString="&amp;O" DetailColor="C" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="25" />
-    <part Name="Description" Short="A spiritual medicine (grade 2). Puts out fire on you and thaws you from freezing. It does nothing else. Use it from the inventory. Medicines cure only what they name; a restorative medicine cannot be taken twice within 15 turns." />
+    <part Name="Description" Short="A spiritual medicine (grade 2). Puts out fire on you and thaws you from freezing. It does nothing else. Use it from the inventory. Medicines cure only what they name." />
     <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="2" Cleanse="Burning,Frozen" />
     <tag Name="QebEcoKind" Value="medicine" />
     <tag Name="QebEcoGrade" Value="2" />
@@ -534,7 +964,7 @@
     <part Name="Render" DisplayName="vein-stanching powder" Tile="QEB/Eco/Powder1.png" ColorString="&amp;r" DetailColor="R" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="59" />
-    <part Name="Description" Short="A spiritual medicine (grade 1). Stops bleeding. It does not heal. Use it from the inventory. Medicines cure only what they name; a restorative medicine cannot be taken twice within 15 turns." />
+    <part Name="Description" Short="A spiritual medicine (grade 1). Stops bleeding. It does not heal. Use it from the inventory. Medicines cure only what they name." />
     <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="1" Cleanse="Bleeding" />
     <tag Name="QebEcoKind" Value="medicine" />
     <tag Name="QebEcoGrade" Value="1" />
@@ -544,10 +974,73 @@
     <part Name="Render" DisplayName="steadfast-heart draught" Tile="QEB/Eco/Calm2.png" ColorString="&amp;m" DetailColor="M" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
     <part Name="Commerce" Value="27" />
-    <part Name="Description" Short="A spiritual medicine (grade 2). Ends terror. It does nothing for other afflictions. Use it from the inventory. Medicines cure only what they name; a restorative medicine cannot be taken twice within 15 turns." />
+    <part Name="Description" Short="A spiritual medicine (grade 2). Ends terror. It does nothing for other afflictions. Use it from the inventory. Medicines cure only what they name." />
     <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="2" Cleanse="Terrified" />
     <tag Name="QebEcoKind" Value="medicine" />
     <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_ElixirRegen4" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="spring-without-end elixir" Tile="QEB/Eco/ElixirRegen4.png" ColorString="&amp;W" DetailColor="g" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1976" />
+    <part Name="Description" Short="A spiritual medicine (grade 4). Heals 8% of your maximum health each turn for 10 turns. Use it from the inventory. Medicines cure only what they name; a restorative medicine cannot be taken twice within 15 turns." />
+    <part Name="QebConsumable" Boon="regen" Magnitude="8" Duration="10" Grade="4" Cleanse="" />
+    <tag Name="QebEcoKind" Value="medicine" />
+    <tag Name="QebEcoGrade" Value="4" />
+  </object>
+  <object Name="QEB_Eco_Eyewash1" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="morning-eye wash" Tile="QEB/Eco/Eyewash1.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="7" />
+    <part Name="Description" Short="A spiritual medicine (grade 1). Ends blindness. It does nothing for darkness. Use it from the inventory. Medicines cure only what they name." />
+    <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="1" Cleanse="Blind" />
+    <tag Name="QebEcoKind" Value="medicine" />
+    <tag Name="QebEcoGrade" Value="1" />
+  </object>
+  <object Name="QEB_Eco_Liniment2" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="long-road liniment" Tile="QEB/Eco/Liniment2.png" ColorString="&amp;g" DetailColor="o" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="25" />
+    <part Name="Description" Short="A spiritual medicine (grade 2). Cures hobbled and crippled legs. It smells of horses. Use it from the inventory. Medicines cure only what they name." />
+    <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="2" Cleanse="Hobbled,Cripple" />
+    <tag Name="QebEcoKind" Value="medicine" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_Decoction3" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="nine-boilings decoction" Tile="QEB/Eco/Decoction3.png" ColorString="&amp;y" DetailColor="G" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="179" />
+    <part Name="Description" Short="A spiritual medicine (grade 3). Drives out glotrot, ironshank and monochrome while they are still a sore throat, stiff legs or blurry vision. It does nothing for a disease that has broken out. Use it from the inventory. Medicines cure only what they name." />
+    <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="3" Cleanse="GlotrotOnset,IronshankOnset,MonochromeOnset" />
+    <tag Name="QebEcoKind" Value="medicine" />
+    <tag Name="QebEcoGrade" Value="3" />
+  </object>
+  <object Name="QEB_Eco_ColdTea2" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="cold tea for lovers" Tile="QEB/Eco/ColdTea2.png" ColorString="&amp;M" DetailColor="c" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="28" />
+    <part Name="Description" Short="A spiritual medicine (grade 2). Ends lovesickness and shame. It does nothing for the reasons. Use it from the inventory. Medicines cure only what they name." />
+    <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="2" Cleanse="Lovesick,Shamed" />
+    <tag Name="QebEcoKind" Value="medicine" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_Stomach1" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="settled-stomach powder" Tile="QEB/Eco/Stomach1.png" ColorString="&amp;w" DetailColor="G" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="6" />
+    <part Name="Description" Short="A spiritual medicine (grade 1). Settles the stomach: you are no longer ill. It does nothing for poison. Use it from the inventory. Medicines cure only what they name." />
+    <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="1" Cleanse="Ill" />
+    <tag Name="QebEcoKind" Value="medicine" />
+    <tag Name="QebEcoGrade" Value="1" />
+  </object>
+  <object Name="QEB_Eco_Steady1" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="steady-hand drops" Tile="QEB/Eco/Steady1.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="6" />
+    <part Name="Description" Short="A spiritual medicine (grade 1). You are no longer shaken. It does nothing for terror. Use it from the inventory. Medicines cure only what they name." />
+    <part Name="QebConsumable" Boon="cleanse" Magnitude="0" Duration="0" Grade="1" Cleanse="Shaken" />
+    <tag Name="QebEcoKind" Value="medicine" />
+    <tag Name="QebEcoGrade" Value="1" />
   </object>
   <object Name="QEB_Eco_TalismanWard" Inherits="QEB_EcoBase">
     <tag Name="QebValue070" Value="116" />
@@ -626,6 +1119,77 @@
     <tag Name="NeverStack" Value="1" />
     <tag Name="QebEcoGrade" Value="4" />
   </object>
+  <object Name="QEB_Eco_TalismanWillow" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="willow-leaf charm" Tile="QEB/Eco/TalismanWillow.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="63" />
+    <part Name="Description" Short="A spiritual treasure (grade 2). Activate: for 20 turns, +4 DV. Cooldown 150 turns. Needs no equipment slot, so any body can use it. It grants no ability, mutation or permanent benefit; it can be refined (Cooldown Tempering). Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="willow" Magnitude="4" Duration="20" Cooldown="150" Charges="0" MaxCharges="0" Grade="2" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_CharmCloud" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="cloud-sandal charm" Tile="QEB/Eco/CharmCloud.png" ColorString="&amp;C" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="96" />
+    <part Name="Description" Short="A spiritual treasure (grade 2). Activate: for 20 turns, you walk 40% faster (move speed). Cooldown 150 turns. Needs no equipment slot, so any body can use it. It grants no ability, mutation or permanent benefit; it can be refined (Cooldown Tempering). Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="stride" Magnitude="40" Duration="20" Cooldown="150" Charges="0" MaxCharges="0" Grade="2" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_SealVitriol" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="vitriol-seal relic" Tile="QEB/Eco/SealVitriol.png" ColorString="&amp;G" DetailColor="y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="762" />
+    <part Name="Description" Short="A spiritual treasure (grade 3). Activate: for 40 turns, +40 acid resistance. Cooldown 250 turns. Needs no equipment slot, so any body can use it. It grants no ability, mutation or permanent benefit; it can be refined (Cooldown Tempering). Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="ward_acid" Magnitude="40" Duration="40" Cooldown="250" Charges="0" MaxCharges="0" Grade="3" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="3" />
+  </object>
+  <object Name="QEB_Eco_BellStill" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="bell of the still pond" Tile="QEB/Eco/BellStill.png" ColorString="&amp;o" DetailColor="C" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="670" />
+    <part Name="Description" Short="A spiritual treasure (grade 3). Activate: you are no longer confused, dazed, disoriented, terrified or shaken. It is not rung when there is nothing to end. Cooldown 200 turns. Needs no equipment slot, so any body can use it. It grants no ability, mutation or permanent benefit; it can be refined (Cooldown Tempering). Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="cleanse" Magnitude="0" Duration="0" Cooldown="200" Charges="0" MaxCharges="0" Grade="3" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="QebEcoCleanse" Value="Confused,Dazed,Disoriented,Terrified,Shaken" />
+  </object>
+  <object Name="QEB_Eco_DrumGale" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="gale drum" Tile="QEB/Eco/DrumGale.png" ColorString="&amp;r" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="758" />
+    <part Name="Description" Short="A spiritual treasure (grade 3). Activate: for 20 turns, +12 Speed. Cooldown 250 turns. Needs no equipment slot, so any body can use it. It grants no ability, mutation or permanent benefit; it can be refined (Cooldown Tempering). Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="swift" Magnitude="12" Duration="20" Cooldown="250" Charges="0" MaxCharges="0" Grade="3" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="3" />
+  </object>
+  <object Name="QEB_Eco_EwerSprings" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="nine-springs ewer" Tile="QEB/Eco/EwerSprings.png" ColorString="&amp;B" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="2258" />
+    <part Name="Description" Short="A spiritual treasure (grade 4). A vessel with up to 3 charges. Activate: spend 1 charge, and you heal 6% of your maximum health each turn for 10 turns. Cooldown 30 turns. It never refills by itself; restorative herbs and a purifying ingredient refill it, by its formula. Needs no equipment slot, so any body can use it. It grants no ability, mutation or permanent benefit; it can be refined (Cooldown Tempering). Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="regen" Magnitude="6" Duration="10" Cooldown="30" Charges="3" MaxCharges="3" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+  </object>
+  <object Name="QEB_Eco_MirrorWalls" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="mirror of the four walls" Tile="QEB/Eco/MirrorWalls.png" ColorString="&amp;Y" DetailColor="M" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="5280" />
+    <part Name="Description" Short="A spiritual treasure (grade 4). Activate: for 30 turns, +30 heat, cold, electrical and acid resistance. Cooldown 500 turns. Needs no equipment slot, so any body can use it. It grants no ability, mutation or permanent benefit; it can be refined (Cooldown Tempering). Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="walls" Magnitude="30" Duration="30" Cooldown="500" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+  </object>
   <object Name="QEB_Eco_JianQiTempered" Inherits="BaseLongBlade">
     <tag Name="QebValue070" Value="832" />
     <removetag Name="DynamicObjectsTable:Items" />
@@ -675,6 +1239,54 @@
     <part Name="Description" Short="A vest of small jade scales laced onto hide. A rare spiritual armour built on leather armour. It can be refined. Built on a native base so it keeps every native modification; it can take one cultivation refinement path." />
     <part Name="Armor" AV="4" DV="0" MA="1" WornOn="Body" />
     <part Name="Physics" Weight="4" />
+    <tag Name="QebEcoKind" Value="equipment" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_DaggerNeedle" Inherits="BaseDagger">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removepart Name="Examiner" />
+    <tag Name="QebEco" />
+    <part Name="Render" DisplayName="needle-grass dagger" Tile="QEB/Eco/DaggerNeedle.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Commerce" Value="288" />
+    <part Name="Description" Short="A dagger as thin as a blade of grass, with one spirit-jade bead in the grip. A rare cultivation weapon built on a dagger. It can be refined. Built on a native base so it keeps every native modification; it can take one cultivation refinement path." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="2" BaseDamage="1d6+1" PenBonus="1" HitBonus="2" Skill="ShortBlades" Stat="Strength" />
+    <part Name="Physics" Weight="1" />
+    <tag Name="QebEcoKind" Value="equipment" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_AxeMoonwood" Inherits="BaseAxe">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removepart Name="Examiner" />
+    <tag Name="QebEco" />
+    <part Name="Render" DisplayName="moonwood axe" Tile="QEB/Eco/AxeMoonwood.png" ColorString="&amp;c" DetailColor="W" />
+    <part Name="Commerce" Value="2277" />
+    <part Name="Description" Short="A woodcutter's axe. The tree on the moon grows back after every stroke, and the axe has stayed sharp from the practice. A rare cultivation weapon built on a battle axe. It can be refined. Built on a native base so it keeps every native modification; it can take one cultivation refinement path." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="2" BaseDamage="2d5+2" PenBonus="1" HitBonus="0" Skill="Axe" Stat="Strength" />
+    <part Name="Physics" Weight="5" />
+    <tag Name="QebEcoKind" Value="equipment" />
+    <tag Name="QebEcoGrade" Value="3" />
+  </object>
+  <object Name="QEB_Eco_SandalsCloud" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removepart Name="Examiner" />
+    <tag Name="QebEco" />
+    <part Name="Render" DisplayName="mist-straw sandals" Tile="QEB/Eco/SandalsCloud.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Commerce" Value="114" />
+    <part Name="Description" Short="Straw sandals with one thread of morning mist plaited into each. A rare spiritual armour for the feet. It can be refined. Built on a native base so it keeps every native modification; it can take one cultivation refinement path." />
+    <part Name="Armor" AV="1" DV="1" MA="0" WornOn="Feet" />
+    <part Name="Physics" Weight="1" />
+    <tag Name="QebEcoKind" Value="equipment" />
+    <tag Name="QebEcoGrade" Value="2" />
+  </object>
+  <object Name="QEB_Eco_HatBamboo" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removepart Name="Examiner" />
+    <tag Name="QebEco" />
+    <part Name="Render" DisplayName="ferryman's bamboo hat" Tile="QEB/Eco/HatBamboo.png" ColorString="&amp;y" DetailColor="g" />
+    <part Name="Commerce" Value="90" />
+    <part Name="Description" Short="A broad hat that has heard many confessions between two banks and passed on none. A rare spiritual armour for the head. It can be refined. Built on a native base so it keeps every native modification; it can take one cultivation refinement path." />
+    <part Name="Armor" AV="1" DV="0" MA="2" WornOn="Head" />
+    <part Name="Physics" Weight="1" />
     <tag Name="QebEcoKind" Value="equipment" />
     <tag Name="QebEcoGrade" Value="2" />
   </object>
@@ -802,6 +1414,118 @@
     <part Name="Commerce" Value="60" />
     <part Name="Description" Short="Teaches the sanctified-ward and baneful-edge refinement paths (holy and demonic residues). Study it from the inventory to learn: Sanctified Ward refinement, layer 1; Sanctified Ward refinement, layer 2; Baneful Edge refinement, layer 1; Baneful Edge refinement, layer 2. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
     <part Name="QebManual" Manual="SlipSanctify" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipWillow" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Willow and Monkey" Tile="QEB/Eco/SlipWillow.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="60" />
+    <part Name="Description" Short="Sets out the willow-body, reed-in-the-storm, monkey-limb and gibbon-limb pill formulae. Study it from the inventory to learn: willow-body pill; reed-in-the-storm pill; monkey-limb pill; gibbon-limb pill. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipWillow" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipHeart" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Ox and Mountain" Tile="QEB/Eco/SlipHeart.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="50" />
+    <part Name="Description" Short="Sets out the ox-marrow, mountain-heart and mountain-bone pill formulae. Study it from the inventory to learn: mountain-bone pill; ox-marrow pill; mountain-heart pill. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipHeart" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipLamp" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Three Scholars" Tile="QEB/Eco/SlipLamp.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="50" />
+    <part Name="Description" Short="Sets out the lamp-oil, silver-tongue and still-lake pill formulae. Study it from the inventory to learn: still-lake pill; lamp-oil pill; silver-tongue pill. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipLamp" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipRoad" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: The Long Road" Tile="QEB/Eco/SlipRoad.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="50" />
+    <part Name="Description" Short="Sets out the cloud-sandal and porter's pill formulae and the cloud-sandal charm. Study it from the inventory to learn: cloud-sandal pill; porter's pill; cloud-sandal charm. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipRoad" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipGale" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Gale and Candle" Tile="QEB/Eco/SlipGale.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="50" />
+    <part Name="Description" Short="Sets out the gale-step and two-ended candle pill formulae and the gale drum. Study it from the inventory to learn: gale-step pill; two-ended candle pill; gale drum. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipGale" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipHeal4" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Mending of Heaven" Tile="QEB/Eco/SlipHeal4.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Sets out the heaven-mending pill and the spring-without-end elixir formulae. Study it from the inventory to learn: heaven-mending pill; spring-without-end elixir. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipHeal4" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipWalls" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Four Walls" Tile="QEB/Eco/SlipWalls.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Sets out the four-walls pill and the mirror of the four walls. Study it from the inventory to learn: four-walls pill; mirror of the four walls. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipWalls" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipEyes" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Eyes and Legs" Tile="QEB/Eco/SlipEyes.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Sets out the morning-eye wash and the long-road liniment formulae. Study it from the inventory to learn: morning-eye wash; long-road liniment. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipEyes" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipBitter" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Bitter Medicine" Tile="QEB/Eco/SlipBitter.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Sets out the settled-stomach powder and the nine-boilings decoction formulae. Study it from the inventory to learn: nine-boilings decoction; settled-stomach powder. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipBitter" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipCalm" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Cold Tea" Tile="QEB/Eco/SlipCalm.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="50" />
+    <part Name="Description" Short="Sets out the steady-hand drops, the cold tea for lovers and the bell of the still pond. Study it from the inventory to learn: cold tea for lovers; steady-hand drops; bell of the still pond. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipCalm" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipCharms" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Leaf and Vitriol" Tile="QEB/Eco/SlipCharms.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Sets out the willow-leaf charm and the vitriol-seal relic formulae. Study it from the inventory to learn: willow-leaf charm; vitriol-seal relic. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipCharms" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipEwer" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Nine Springs" Tile="QEB/Eco/SlipEwer.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Sets out the nine-springs ewer and its refilling. Study it from the inventory to learn: nine-springs ewer; refill a nine-springs ewer (+1 charge). It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipEwer" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipForge2" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Tools of the Road" Tile="QEB/Eco/SlipForge2.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="60" />
+    <part Name="Description" Short="Sets out the needle-grass dagger, the moonwood axe, the mist-straw sandals and the ferryman's bamboo hat. Study it from the inventory to learn: needle-grass dagger; moonwood axe; mist-straw sandals; ferryman's bamboo hat. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipForge2" />
+    <tag Name="QebEcoKind" Value="manual" />
+  </object>
+  <object Name="QEB_Eco_SlipMarrow" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="jade slip: Salve, Broth and Wine" Tile="QEB/Eco/SlipMarrow.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="140" />
+    <part Name="Description" Short="Sets out the three household medicines of body cultivation in all four grades. Study it from the inventory to learn: mortal-grade bone-setter's salve; mortal-grade marrow broth; mortal-grade tiger-bone wine; earth-grade bone-setter's salve; earth-grade marrow broth; earth-grade tiger-bone wine; sky-grade bone-setter's salve; sky-grade marrow broth; sky-grade tiger-bone wine; heaven-grade bone-setter's salve; heaven-grade marrow broth; heaven-grade tiger-bone wine. It is used up when studied, and what you learn stays with this game even if the Cultivation Economy option is turned off." />
+    <part Name="QebManual" Manual="SlipMarrow" />
     <tag Name="QebEcoKind" Value="manual" />
   </object>
 </objects>

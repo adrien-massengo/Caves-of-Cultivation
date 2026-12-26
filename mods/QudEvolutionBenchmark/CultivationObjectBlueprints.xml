@@ -20,6 +20,18 @@
     <part Name="Description" Short="A faceted pale-blue stone that holds a little Qi. Absorb it from the inventory and your next turns of cultivation draw Qi in at double the rate and refine more of it. Stones add up; the effect is spent only while you cultivate, so it cannot be wasted by waiting." />
     <part Name="QebSpiritStone" />
   </object>
+  <object Name="QEB_Cv_StoneChip" Inherits="QEB_Cv_SpiritStone">
+    <part Name="Render" DisplayName="spirit stone chip" Tile="QEB/Cultivation/stone_chip.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="13" />
+    <part Name="Description" Short="What is left when a spirit stone has been shared among three. Absorb it from the inventory for 40 turns of cultivation in which you draw Qi in at double the rate and refine more of it. It is too small to study by." />
+    <tag Name="QebStoneTurns" Value="40" />
+  </object>
+  <object Name="QEB_Cv_ClearStone" Inherits="QEB_Cv_SpiritStone">
+    <part Name="Render" DisplayName="clear-water spirit stone" Tile="QEB/Cultivation/clear_stone.png" ColorString="&amp;Y" DetailColor="b" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="A spirit stone without a single cloud in it. The great houses pay their debts in these. Absorb it from the inventory for 360 turns of cultivation in which you draw Qi in at double the rate and refine more of it. It is too bright to study by, and it is refused, and not used up, when less than half of it would fit." />
+    <tag Name="QebStoneTurns" Value="360" />
+  </object>
   <object Name="QEB_Cv_JadePendant" Inherits="QEB_Cv_Base">
     <part Name="Render" DisplayName="family jade pendant" Tile="QEB/Cultivation/pendant.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Physics" Weight="1" Category="Trade Goods" />
@@ -666,6 +678,70 @@
     <tag Name="QebScriptureGrade" Value="3" />
     <tag Name="QebScriptureRarity" Value="legendary" />
   </object>
+  <object Name="QEB_Cv_Scr_barley_field" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Barley-Field Breathing" Tile="QEB/Cultivation/scr_barley_field.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="25" />
+    <part Name="Description" Short="In with the wind and out with the barley. It is sung at work, and half of the song is about the weather. Mortal-grade, wood, even temper. While it is your scripture: unbroken cultivation tires you 20% later; holds 4% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="barley_field" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="0" />
+    <tag Name="QebScriptureRarity" Value="common" />
+  </object>
+  <object Name="QEB_Cv_Scr_ferry_count" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Night Ferry Count" Tile="QEB/Cultivation/scr_ferry_count.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Commerce" Value="25" />
+    <part Name="Description" Short="Forty strokes to the far bank, counted in the dark, where nobody can see the water. Ferry people are always surprised to hear that this is cultivation. Mortal-grade, void, quick breath. While it is your scripture: absorbs 5% more Qi underground; mastery grows 6% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="ferry_count" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="0" />
+    <tag Name="QebScriptureRarity" Value="common" />
+  </object>
+  <object Name="QEB_Cv_Scr_night_watch" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Night-Watch Round" Tile="QEB/Cultivation/scr_night_watch.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="All is well, calls the watch, and goes on to the next corner. The method is the walk between two calls. Earth-grade, yin, patient refining. While it is your scripture: +8% cold resistance; unbroken cultivation tires you 20% later; refines Qi into Progress 4% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="night_watch" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Cv_Scr_hive_keeper" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Hive-Keeper's Canon" Tile="QEB/Cultivation/scr_hive_keeper.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="Move slowly, be polite, and take only what is left over. For nine pages it is about bees, and for one about Qi. Earth-grade, light, steady guard. While it is your scripture: +2 mental armor; holds 6% more spiritual energy; a failed breakthrough costs 15% less Progress, rest time and injury. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="hive_keeper" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+  </object>
+  <object Name="QEB_Cv_Scr_struck_flint" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Canon of the Struck Flint" Tile="QEB/Cultivation/scr_struck_flint.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="There is nothing warm in a flint. The canon asks where the fire was, and teaches the reader to strike there. Sky-grade, fire, keen edge. While it is your scripture: refines Qi into Progress 7% faster; +15% heat resistance; +1 defensive value. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="struck_flint" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_weighed_heart" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Canon of the Weighed Heart" Tile="QEB/Cultivation/scr_weighed_heart.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="On one page a heart is laid on a scale. The other pan stays empty, and the reader is asked to wait until it moves. Sky-grade, blood, even temper. While it is your scripture: +3 points of major breakthrough success; a failed breakthrough costs 35% less Progress, rest time and injury; holds 10% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="weighed_heart" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+  </object>
+  <object Name="QEB_Cv_Scr_star_fell_up" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of the Star That Fell Upward" Tile="QEB/Cultivation/scr_star_fell_up.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="Every star in it falls upward. The commentaries call that a mistake of the copyist. Those who practise it have stopped writing commentaries. Heaven-grade, space, keen edge. While it is your scripture: +8 move speed; refines Qi into Progress 9% faster; absorbs 16% more Qi on the surface (outside caves and ruins); +2 defensive value. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="star_fell_up" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
+  <object Name="QEB_Cv_Scr_last_harvest" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of the Last Harvest" Tile="QEB/Cultivation/scr_last_harvest.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="The field is cut and the barn is full, and still somebody walks along the rows with a lamp. It never says what was sown there. Heaven-grade, wood, patient refining. While it is your scripture: holds 24% more spiritual energy; a failed breakthrough costs 45% less Progress, rest time and injury; mastery grows 20% faster; refines Qi into Progress 8% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="last_harvest" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+  </object>
   <object Name="QEB_Cv_Scr_sleeping_ember" Inherits="QEB_Cv_Base">
     <part Name="Render" DisplayName="scripture: Sutra of the Sleeping Ember" Tile="QEB/Cultivation/scr_sleeping_ember.png" ColorString="&amp;g" DetailColor="Y" />
     <part Name="Commerce" Value="120" />
@@ -700,6 +776,42 @@
     <part Name="QebScripture" ScriptureId="empty_seat" Quality="1" />
     <tag Name="QebScriptureGrade" Value="3" />
     <tag Name="QebScriptureRarity" Value="legendary" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Cv_Scr_stopped_hours" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of the Stopped Hours" Tile="QEB/Cultivation/scr_stopped_hours.png" ColorString="&amp;B" DetailColor="O" />
+    <part Name="Commerce" Value="3000" />
+    <part Name="Description" Short="Written on fruit leaves that never wilted. It speaks of one quiet hour a day, and at the end of the hour the shadow on the dial has not moved. Heaven-grade, light, patient refining. While it is your scripture: refines Qi into Progress 11% faster; unbroken cultivation tires you 45% later; mastery grows 20% faster; holds 12% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="stopped_hours" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="3" />
+    <tag Name="QebScriptureRarity" Value="legendary" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Cv_Scr_buried_road" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Scripture of the Buried Road" Tile="QEB/Cultivation/scr_buried_road.png" ColorString="&amp;b" DetailColor="y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="A list of wells and distances, written by somebody who walked under the desert instead of across it. Read as a route for the breath, it never surfaces before it has arrived. Sky-grade, earth, even temper. While it is your scripture: absorbs 8% more Qi underground; holds 14% more spiritual energy; a failed breakthrough costs 25% less Progress, rest time and injury. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="buried_road" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Cv_Scr_second_cup" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Classic of the Second Cup" Tile="QEB/Cultivation/scr_second_cup.png" ColorString="&amp;g" DetailColor="y" />
+    <part Name="Commerce" Value="120" />
+    <part Name="Description" Short="Rules for guests, in a very fine hand. The first cup is for the thirst and the second for the talk, and between the two there is all the time that a breath needs. Earth-grade, wood, even temper. While it is your scripture: +2 mental armor; unbroken cultivation tires you 20% later; holds 8% more spiritual energy. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="second_cup" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="1" />
+    <tag Name="QebScriptureRarity" Value="uncommon" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Cv_Scr_shed_skin" Inherits="QEB_Cv_Base">
+    <part Name="Render" DisplayName="scripture: Canon of the Shed Skin" Tile="QEB/Cultivation/scr_shed_skin.png" ColorString="&amp;b" DetailColor="y" />
+    <part Name="Commerce" Value="600" />
+    <part Name="Description" Short="Pressed into the inside of an old hide. What has become too small is not mended, it says: it is thanked, opened along the back, and left behind. Sky-grade, blood, steady guard. While it is your scripture: a failed breakthrough costs 40% less Progress, rest time and injury; +1 armor value; +12% cold resistance; refines Qi into Progress 4% faster. Study it from the inventory (it takes turns), then take it up as your scripture; the book is not used up and may be sold once you know it. This is a cultivation scripture, not an alchemy formula." />
+    <part Name="QebScripture" ScriptureId="shed_skin" Quality="1" />
+    <tag Name="QebScriptureGrade" Value="2" />
+    <tag Name="QebScriptureRarity" Value="rare" />
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
 </objects>

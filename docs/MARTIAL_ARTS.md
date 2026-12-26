@@ -6,7 +6,7 @@ The system belongs to Human Cultivators and has its own option, **Spiritual Mart
 
 ## What a technique is
 
-There are **160 techniques**: 112 taught by the sects (eight each) and 48 independent. Four of the independent ones are legacies found only with the keepers of the [Ancient Inheritances](ANCIENT_INHERITANCES.md) (0.9.6). Four of the independent ones are the orbit methods of 0.9.5, which work differently and have their own section below. Every other technique has:
+There are **192 techniques**: 112 taught by the sects (eight each) and 80 independent. Eight of the independent ones are legacies found only with the keepers of the [Ancient Inheritances](ANCIENT_INHERITANCES.md). Four of the independent ones are the orbit methods of 0.9.5, which work differently and have their own section below. Every other technique has:
 
 - a **category**: Offensive, Defensive, Evasive or Movement;
 - a **grade**: Mortal, Earth, Sky or Heaven (a higher grade is stronger and costs more, and asks for a realm: Earth needs Qi Gathering, Sky needs Foundation Establishment, Heaven needs Golden Core);

@@ -29,6 +29,11 @@
   <art Id="blood_kindling" Name="Blood-Kindling Recovery" Vigor="80" Cooldown="80" Turns="8" Text="You set your blood alight to close your wounds: you heal every turn for a while. It cannot run with another regeneration or mending." />
   <art Id="loosened_sinew" Name="Loosened Sinew Stride" Vigor="50" Cooldown="40" Turns="8" Text="You let every sinew run long: you move faster and are harder to hit for a while." />
   <art Id="furnace_skin" Name="Furnace Skin" Vigor="50" Cooldown="50" Turns="10" Text="Your skin glows like banked coals: resistance to heat, cold, electricity and acid, and a little armour, for a while." />
+  <art Id="tortoise_house" Name="Tortoise in Its House" Vigor="60" Cooldown="45" Turns="8" Kind="tortoise" Text="You draw in and let nothing through: far more armour than a rooted stance gives, but you can hardly move from the spot. It cannot be held together with another guard." />
+  <art Id="quarry_stamp" Name="Quarry Stamp" Vigor="60" Cooldown="50" Turns="0" Kind="stamp" Text="You stamp once, as the crews do before the block is let go. Every enemy beside you that stands on the ground may be thrown off its feet." />
+  <art Id="closed_wound" Name="Closing the Red Door" Vigor="80" Cooldown="100" Turns="0" Kind="seal" Text="You shut your wounds as one shuts a door: some of your health comes back at once, and you stop bleeding." />
+  <art Id="eel_from_net" Name="Eel Out of the Net" Vigor="40" Cooldown="40" Turns="3" Kind="eel" Text="For a moment there is nothing on you to hold: you come free of webs, snares and holds, you are back on your feet, and for a few turns you are very hard to hit." />
+  <art Id="bellows_breath" Name="Breath of the Bellows" Vigor="40" Cooldown="40" Turns="0" Kind="bellows" Text="One long breath out. It puts out the fire on you and drives the gas away from around you." />
   <method Id="stone_lifting" Name="Stone-Lifting Stance Manual" Grade="0" Spec="bulwark" Element="earth" Sect="iron_mountain" Req="member" Blueprint="QEB_Body_Man_stone_lifting" Tile="QEB/Body/man_stone_lifting.png" Props="av=1" Text="Lift the same stone each dawn until the stance no longer shakes. The first lesson of the Temple." />
   <method Id="copper_hide" Name="Hundred-Forging Copper Hide" Grade="1" Spec="bulwark" Element="metal" Sect="iron_mountain" Req="member,rank&gt;=2" Blueprint="QEB_Body_Man_copper_hide" Tile="QEB/Body/man_copper_hide.png" Props="av=1;heat=8" Text="The skin is struck and oiled a hundred times over, as a smith folds copper." />
   <method Id="jade_bone" Name="Nine-Turn Jade Bone Mantra" Grade="2" Spec="titan" Element="earth" Sect="iron_mountain" Req="member,rank&gt;=3" Blueprint="QEB_Body_Man_jade_bone" Tile="QEB/Body/man_jade_bone.png" Props="av=1;cold=10" Text="Nine turns of a low mantra, each sinking deeper, until the bones ring like jade." />
@@ -61,6 +66,16 @@
   <method Id="thousand_faces" Name="Body of a Thousand Faces" Grade="3" Spec="fleet" Element="shadow" Sect="" Req="" Blueprint="QEB_Body_Man_thousand_faces" Tile="QEB/Body/man_thousand_faces.png" Props="dv=2;move=8" Text="The bones are taught to lie. The face follows gladly." />
   <method Id="unfilled_vessel" Name="Unfilled Vessel Body" Grade="3" Spec="undying" Element="void" Sect="" Req="" Blueprint="QEB_Body_Man_unfilled_vessel" Tile="QEB/Body/man_unfilled_vessel.png" Props="av=1;cold=12;acid=15" Text="The body is a jar. Pour it out every evening, and in the morning it is a little larger." />
   <method Id="ninth_stroke" Name="Ninth Stroke Tribulation Body" Grade="3" Spec="titan" Element="lightning" Sect="" Req="" Blueprint="QEB_Body_Man_ninth_stroke" Tile="QEB/Body/man_ninth_stroke.png" Props="av=2;dv=1;electric=15;heat=10" Text="Eight strokes break the body. The ninth finds that it has become a drum." />
+  <method Id="stubborn_mule" Name="Stubborn Mule Method" Grade="0" Spec="bulwark" Element="wood" Sect="" Req="" Blueprint="QEB_Body_Man_stubborn_mule" Tile="QEB/Body/man_stubborn_mule.png" Props="av=1" Text="Plant your feet and disagree. Every village has somebody who teaches it without knowing." Art="tortoise_house" />
+  <method Id="blood_stilling" Name="Midwife's Blood-Stilling" Grade="0" Spec="undying" Element="blood" Sect="" Req="" Blueprint="QEB_Body_Man_blood_stilling" Tile="QEB/Body/man_blood_stilling.png" Props="heat=3;cold=3" Text="Three presses of the thumb, and one word to the blood. It is older than any sect." Art="closed_wound" />
+  <method Id="glassblower" Name="Glassblower's Lungs" Grade="0" Spec="furnace" Element="fire" Sect="" Req="" Blueprint="QEB_Body_Man_glassblower" Tile="QEB/Body/man_glassblower.png" Props="heat=6" Text="One breath, as long as the pipe, and never drawn back in." Art="bellows_breath" />
+  <method Id="pile_driver" Name="Pile-Driver's Song" Grade="1" Spec="titan" Element="earth" Sect="" Req="" Blueprint="QEB_Body_Man_pile_driver" Tile="QEB/Body/man_pile_driver.png" Props="av=1;cold=3" Text="Nine people, one rope, one block of stone, and a song that tells them when to let go." Art="quarry_stamp" />
+  <method Id="net_mender" Name="Net-Mender's Bones" Grade="1" Spec="fleet" Element="water" Sect="" Req="" Blueprint="QEB_Body_Man_net_mender" Tile="QEB/Body/man_net_mender.png" Props="dv=1;move=3;cold=6" Text="Whoever has mended nets all winter knows where the holes are." Art="eel_from_net" />
+  <method Id="deep_bellows" Name="Stoker of the Deep Forge" Grade="1" Spec="furnace" Element="metal" Sect="" Req="" Blueprint="QEB_Body_Man_deep_bellows" Tile="QEB/Body/man_deep_bellows.png" Props="heat=12;electric=6" Text="The fire down there never sleeps, because somebody at the bellows does not sleep either." Art="bellows_breath" />
+  <method Id="house_on_back" Name="House-on-the-Back Method" Grade="2" Spec="bulwark" Element="water" Sect="" Req="" Blueprint="QEB_Body_Man_house_on_back" Tile="QEB/Body/man_house_on_back.png" Props="av=1;cold=8;acid=12" Text="A tortoise was once asked why it never leaves home. It is still thinking about the question." Art="tortoise_house" />
+  <method Id="lizard_tail" Name="Lizard-Tail Method" Grade="2" Spec="undying" Element="yin" Sect="" Req="" Blueprint="QEB_Body_Man_lizard_tail" Tile="QEB/Body/man_lizard_tail.png" Props="av=1;heat=8;acid=10" Text="What is lost is let go of at once, and what is left closes the door behind it." Art="closed_wound" />
+  <method Id="mountain_ox" Name="Old Mountain Ox Body" Grade="3" Spec="titan" Element="earth" Sect="" Req="" Blueprint="QEB_Body_Man_mountain_ox" Tile="QEB/Body/man_mountain_ox.png" Props="av=2;dv=1;heat=12;acid=15" Text="Nothing about it is quick. The ground announces it a good while before it comes." Art="quarry_stamp" />
+  <method Id="smoke_in_the_hand" Name="Smoke-in-the-Hand Body" Grade="3" Spec="fleet" Element="fire" Sect="" Req="" Blueprint="QEB_Body_Man_smoke_in_the_hand" Tile="QEB/Body/man_smoke_in_the_hand.png" Props="dv=3;move=8;heat=15" Text="Close your hand on smoke, and then look at your hand." Art="eel_from_net" />
   <acq Method="roc_body" Type="realm_cache" Realm="azure_sword_tomb" Chance="50" />
   <acq Method="deathless_toad" Type="realm_cache" Realm="nine_springs_hollow" Chance="50" />
   <acq Method="ninefold_wyrm" Type="realm_cache" Realm="jade_spirit_garden" Chance="50" />
@@ -81,6 +96,18 @@
   <medicine Blueprint="QEB_Body_Pill2" Kind="pill" Grade="2" Essence="150" Vigor="50" Turns="0" Scald="0" />
   <medicine Blueprint="QEB_Body_Pill3" Kind="pill" Grade="3" Essence="600" Vigor="50" Turns="0" Scald="0" />
   <medicine Blueprint="QEB_Body_Pill4" Kind="pill" Grade="4" Essence="2400" Vigor="50" Turns="0" Scald="0" />
+  <medicine Blueprint="QEB_Body_Salve1" Kind="salve" Grade="1" Essence="15" Vigor="80" Turns="0" Scald="0" />
+  <medicine Blueprint="QEB_Body_Salve2" Kind="salve" Grade="2" Essence="60" Vigor="80" Turns="0" Scald="0" />
+  <medicine Blueprint="QEB_Body_Salve3" Kind="salve" Grade="3" Essence="240" Vigor="80" Turns="0" Scald="0" />
+  <medicine Blueprint="QEB_Body_Salve4" Kind="salve" Grade="4" Essence="960" Vigor="80" Turns="0" Scald="0" />
+  <medicine Blueprint="QEB_Body_Broth1" Kind="broth" Grade="1" Essence="75" Vigor="0" Turns="0" Scald="0" Mend="25" />
+  <medicine Blueprint="QEB_Body_Broth2" Kind="broth" Grade="2" Essence="300" Vigor="0" Turns="0" Scald="0" Mend="25" />
+  <medicine Blueprint="QEB_Body_Broth3" Kind="broth" Grade="3" Essence="1200" Vigor="0" Turns="0" Scald="0" Mend="25" />
+  <medicine Blueprint="QEB_Body_Broth4" Kind="broth" Grade="4" Essence="4800" Vigor="0" Turns="0" Scald="0" Mend="25" />
+  <medicine Blueprint="QEB_Body_Wine1" Kind="wine" Grade="1" Essence="225" Vigor="0" Turns="0" Scald="0" Tire="40" />
+  <medicine Blueprint="QEB_Body_Wine2" Kind="wine" Grade="2" Essence="900" Vigor="0" Turns="0" Scald="0" Tire="40" />
+  <medicine Blueprint="QEB_Body_Wine3" Kind="wine" Grade="3" Essence="3600" Vigor="0" Turns="0" Scald="0" Tire="40" />
+  <medicine Blueprint="QEB_Body_Wine4" Kind="wine" Grade="4" Essence="14400" Vigor="0" Turns="0" Scald="0" Tire="40" />
   <npc Sect="iron_mountain" Role="master" Offset="0" />
   <npc Sect="iron_mountain" Role="elder" Offset="0" />
   <npc Sect="iron_mountain" Role="core" Offset="-1" />

@@ -20,8 +20,8 @@ From the [Releases page](../../releases):
 
 | File | Holds the folder | What it is |
 |---|---|---|
-| `CavesOfCultivation-1.1.0.zip` | `QudEvolutionBenchmark` | the mod; **the only one you need** |
-| `QebXuanhuanVisual-0.8.0.zip` | `QebXuanhuanVisual` | optional: original pictures, themed interface, visible equipment |
+| `CavesOfCultivation-1.2.0.zip` | `QudEvolutionBenchmark` | the mod; **the only one you need** |
+| `QebXuanhuanVisual-0.8.1.zip` | `QebXuanhuanVisual` | optional: original pictures, themed interface, visible equipment |
 | `QebCelestialFx-0.5.4.2.zip` | `QebCelestialFx` | optional: elemental animations; also needs *Qud Shader Library* (step 5) |
 
 Each release also has the file `SHA256SUMS.txt`. To check a download, compare `Get-FileHash <file> -Algorithm SHA256` (PowerShell) with it.

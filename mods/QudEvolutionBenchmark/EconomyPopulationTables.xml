@@ -4,92 +4,150 @@
 <populations Encoding="utf-8">
   <population Name="BananaGroveCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_BambooCharcoal" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_RainKeeperPitcher" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="CryptCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_GlassSnowdrop" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="3" />
       <object Blueprint="QEB_Eco_SlipSanctify" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="DeepJungleZoneGlobals-Creatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="1.25" />
+      <object Blueprint="QEB_Eco_SevenKnotVine" Number="1" Chance="1.25" />
+      <object Blueprint="QEB_Eco_HermitsBeard" Number="1" Chance="1.25" />
+      <object Blueprint="QEB_Eco_CaterpillarKing" Number="1" Chance="1.25" />
     </group>
   </population>
   <population Name="DesertCanyonCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_PebbleCactus" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_KiteSeedDandelion" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_TigerEyePebble" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="1.5" />
     </group>
   </population>
   <population Name="DesertCanyonPerSector">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_PebbleCactus" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_KiteSeedDandelion" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_TigerEyePebble" Number="1" Chance="3.43" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="1.5" />
     </group>
   </population>
   <population Name="FlowerFieldsPopulation">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="22" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="1" Chance="7.33" />
     </group>
   </population>
   <population Name="FlowerfieldCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="22" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="1" Chance="7.33" />
     </group>
   </population>
   <population Name="HillCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="8.8" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="8.8" />
+      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="1" Chance="8.8" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="1" Chance="8.8" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="1" Chance="8.8" />
+      <object Blueprint="QEB_Eco_CinderThistle" Number="1" Chance="4" />
     </group>
   </population>
   <population Name="HillsPerSector">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="8.8" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="8.8" />
+      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="1" Chance="8.8" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="1" Chance="8.8" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="1" Chance="8.8" />
+      <object Blueprint="QEB_Eco_CinderThistle" Number="1" Chance="4" />
     </group>
   </population>
   <population Name="JungleCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_BambooCharcoal" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_RainKeeperPitcher" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="JungleZoneGlobals">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_BambooCharcoal" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_RainKeeperPitcher" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="LakeHinnomPerSector">
@@ -97,217 +155,344 @@
       <object Blueprint="QEB_Eco_MendingLotus" Number="1" Chance="12" />
       <object Blueprint="QEB_Eco_ClearHeartReed" Number="1" Chance="22" />
       <object Blueprint="QEB_Eco_WhiteCraneSalt" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_LustralDewPearl" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_LustralDewPearl" Number="1" Chance="2.5" />
       <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="12" />
       <object Blueprint="QEB_Eco_TidalLily" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_DrownedCoralJade" Number="1" Chance="2.5" />
     </group>
   </population>
   <population Name="MoonStairZoneGlobals-Creatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_PrimordialDew" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipAmulet" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_PrimordialDew" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TigerMilkBulb" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_ClearTearGum" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_FrozenNoon" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_DragonWhisker" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipBitter" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipAmulet" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipWalls" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="MountainCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_TigerMilkBulb" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_GlassSnowdrop" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_SparkNeedleGrass" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_KiteSeedDandelion" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="1.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="3" />
     </group>
   </population>
   <population Name="MountainsPerSector">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_TigerMilkBulb" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_GlassSnowdrop" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_SparkNeedleGrass" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_KiteSeedDandelion" Number="1" Chance="6.86" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="1.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="3" />
     </group>
   </population>
   <population Name="PalladiumReefZoneGlobals">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_WhiteCraneSalt" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_LustralDewPearl" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_WhiteCraneSalt" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_LustralDewPearl" Number="1" Chance="1.67" />
+      <object Blueprint="QEB_Eco_ClearTearGum" Number="1" Chance="1.67" />
+      <object Blueprint="QEB_Eco_RainKeeperPitcher" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_DrownedCoralJade" Number="1" Chance="1.67" />
     </group>
   </population>
   <population Name="RiversZoneGlobals">
     <group Name="QebEco" Style="pickeach">
       <object Blueprint="QEB_Eco_MendingLotus" Number="1" Chance="12" />
       <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="1" Chance="22" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="1" Chance="7.33" />
       <object Blueprint="QEB_Eco_TidalLily" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="1" Chance="7.33" />
     </group>
   </population>
   <population Name="SaltDesertPerSector">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_WhiteCraneSalt" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_WhiteCraneSalt" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_PebbleCactus" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_SparkNeedleGrass" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_TigerEyePebble" Number="1" Chance="4" />
     </group>
   </population>
   <population Name="SaltDuneCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_WhiteCraneSalt" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_WhiteCraneSalt" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_PebbleCactus" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_SparkNeedleGrass" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_TigerEyePebble" Number="1" Chance="4" />
     </group>
   </population>
   <population Name="SaltMarshZoneGlobals">
     <group Name="QebEco" Style="pickeach">
       <object Blueprint="QEB_Eco_MendingLotus" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="1" Chance="22" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="13.2" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="1" Chance="13.2" />
       <object Blueprint="QEB_Eco_TidalLily" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="13.2" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="1" Chance="13.2" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="1" Chance="13.2" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="Tier1RuinsCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_BambooCharcoal" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="1.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_TalismanWard" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_TalismanIron" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_VestJadeScale" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanWard" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanWillow" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanIron" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_CharmCloud" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_VestJadeScale" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_SandalsCloud" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_HatBamboo" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_DaggerNeedle" Number="1" Chance="0.25" />
     </group>
   </population>
   <population Name="Tier2CaveCreatures">
     <group Name="QebEco" Style="pickeach">
       <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="8.57" />
       <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="8.57" />
       <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="8.57" />
       <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_CinderThistle" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="1.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="3" />
     </group>
   </population>
   <population Name="Tier2RuinsCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_BambooCharcoal" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="1.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_TalismanWard" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_TalismanIron" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_VestJadeScale" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanWard" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanWillow" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanIron" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_CharmCloud" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_VestJadeScale" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_SandalsCloud" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_HatBamboo" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_DaggerNeedle" Number="1" Chance="0.25" />
     </group>
   </population>
   <population Name="Tier3CavePopulation">
     <group Name="QebEco" Style="pickeach">
       <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="8.57" />
       <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="8.57" />
       <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="8.57" />
       <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_CinderThistle" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="1.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="3" />
     </group>
   </population>
   <population Name="Tier3RuinsCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_BambooCharcoal" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="1.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_TalismanWard" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_TalismanIron" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_VestJadeScale" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanWard" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanWillow" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanIron" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_CharmCloud" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_VestJadeScale" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_SandalsCloud" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_HatBamboo" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_DaggerNeedle" Number="1" Chance="0.25" />
     </group>
   </population>
   <population Name="Tier4CavePopulation">
     <group Name="QebEco" Style="pickeach">
       <object Blueprint="QEB_Eco_BloodGinseng" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="8.57" />
       <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_RimeOrchid" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_StoneMarrowFern" Number="1" Chance="8.57" />
       <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="8.57" />
       <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_CinderThistle" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="1.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="3" />
     </group>
   </population>
   <population Name="Tier4RuinsCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_EmberBloom" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_ThunderVine" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_BambooCharcoal" Number="1" Chance="8.57" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="1.33" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="1.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_TalismanWard" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_TalismanIron" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_VestJadeScale" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanWard" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanWillow" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TalismanIron" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_CharmCloud" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_VestJadeScale" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_SandalsCloud" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_HatBamboo" Number="1" Chance="0.25" />
+      <object Blueprint="QEB_Eco_DaggerNeedle" Number="1" Chance="0.25" />
     </group>
   </population>
   <population Name="Tier5CaveCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="2" />
       <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="12" />
       <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SevenKnotVine" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_HermitsBeard" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_CaterpillarKing" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_DragonWhisker" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipCharms" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipGale" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipEwer" Number="1" Chance="1" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_DrumGale" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_BellStill" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealVitriol" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier5RuinsCreatures">
@@ -317,36 +502,58 @@
       <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="5" />
       <object Blueprint="QEB_Eco_LustralDewPearl" Number="1" Chance="5" />
       <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_TribulationAsh" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_PrimordialDew" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TribulationAsh" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_PrimordialDew" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_FrozenNoon" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipCharms" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipGale" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipEwer" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipBitter" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipHeal4" Number="1" Chance="0.5" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="2" />
       <object Blueprint="QEB_Eco_SlipSanctify" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipForge" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SlipAmulet" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_RobeCloud" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipForge" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipForge2" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipAmulet" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipWalls" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_DrumGale" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_BellStill" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealVitriol" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_RobeCloud" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_AxeMoonwood" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier6CavePopulation">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="2" />
       <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="12" />
       <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SevenKnotVine" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_HermitsBeard" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_CaterpillarKing" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_DragonWhisker" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipCharms" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipGale" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipEwer" Number="1" Chance="1" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_DrumGale" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_BellStill" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealVitriol" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier6RuinsCreatures">
@@ -356,36 +563,58 @@
       <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="5" />
       <object Blueprint="QEB_Eco_LustralDewPearl" Number="1" Chance="5" />
       <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_TribulationAsh" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_PrimordialDew" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TribulationAsh" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_PrimordialDew" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_FrozenNoon" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipCharms" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipGale" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipEwer" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipBitter" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipHeal4" Number="1" Chance="0.5" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="2" />
       <object Blueprint="QEB_Eco_SlipSanctify" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipForge" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SlipAmulet" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_RobeCloud" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipForge" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipForge2" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipAmulet" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipWalls" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_DrumGale" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_BellStill" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealVitriol" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_RobeCloud" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_AxeMoonwood" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier7CavePopulation">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="2" />
       <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="12" />
       <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SevenKnotVine" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_HermitsBeard" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_CaterpillarKing" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_DragonWhisker" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipCharms" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipGale" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipEwer" Number="1" Chance="1" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_DrumGale" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_BellStill" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealVitriol" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier7RuinsCreatures">
@@ -395,36 +624,58 @@
       <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="5" />
       <object Blueprint="QEB_Eco_LustralDewPearl" Number="1" Chance="5" />
       <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_TribulationAsh" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_PrimordialDew" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TribulationAsh" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_PrimordialDew" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_FrozenNoon" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipCharms" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipGale" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipEwer" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipBitter" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipHeal4" Number="1" Chance="0.5" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="2" />
       <object Blueprint="QEB_Eco_SlipSanctify" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipForge" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SlipAmulet" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_RobeCloud" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipForge" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipForge2" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipAmulet" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipWalls" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_DrumGale" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_BellStill" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealVitriol" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_RobeCloud" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_AxeMoonwood" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier8CavePopulation">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="2" />
       <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="12" />
       <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SevenKnotVine" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_HermitsBeard" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_CaterpillarKing" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_DragonWhisker" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipCharms" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipGale" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipEwer" Number="1" Chance="1" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_DrumGale" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_BellStill" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealVitriol" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier8RuinsCreatures">
@@ -434,40 +685,63 @@
       <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="5" />
       <object Blueprint="QEB_Eco_LustralDewPearl" Number="1" Chance="5" />
       <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_TribulationAsh" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_PrimordialDew" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="3" />
-      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_TribulationAsh" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_PrimordialDew" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_PhoenixEmberResin" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_FrozenNoon" Number="1" Chance="2.25" />
+      <object Blueprint="QEB_Eco_SlipSeals" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipCharms" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipGale" Number="1" Chance="0.667" />
+      <object Blueprint="QEB_Eco_SlipVessel" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipEwer" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipBitter" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipHeal4" Number="1" Chance="0.5" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="2" />
       <object Blueprint="QEB_Eco_SlipSanctify" Number="1" Chance="2" />
-      <object Blueprint="QEB_Eco_SlipForge" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SlipAmulet" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="1" />
-      <object Blueprint="QEB_Eco_RobeCloud" Number="1" Chance="1" />
+      <object Blueprint="QEB_Eco_SlipForge" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipForge2" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipAmulet" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SlipWalls" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealEmber" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_DrumGale" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealRime" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_BellStill" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealThunder" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_SealVitriol" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_RobeCloud" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Eco_AxeMoonwood" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="TombCreatures">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_GraveBloomCap" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="1" Chance="11" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_GlassSnowdrop" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="3" />
       <object Blueprint="QEB_Eco_SlipSanctify" Number="1" Chance="2" />
     </group>
   </population>
   <population Name="Village Apothecary 0">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="70" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="65" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="60" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="55" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="17.5" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1-3" Chance="17.5" />
       <object Blueprint="QEB_Eco_PillHeal1" Number="1-2" Chance="45" />
       <object Blueprint="QEB_Eco_Antidote1" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="30" />
+      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Eyewash1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Stomach1" Number="1-2" Chance="10" />
     </group>
   </population>
   <population Name="Village Apothecary 1">
@@ -525,14 +799,21 @@
       <object Blueprint="QEB_HuntMat_void_r" Number="1-3" Chance="8" />
       <object Blueprint="QEB_HuntMat_water_r" Number="1-3" Chance="8" />
       <object Blueprint="QEB_HuntMat_wind_r" Number="1-3" Chance="8" />
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="70" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="65" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="60" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="55" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="17.5" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1-3" Chance="17.5" />
       <object Blueprint="QEB_Eco_PillHeal1" Number="1-2" Chance="45" />
       <object Blueprint="QEB_Eco_Antidote1" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="30" />
+      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Eyewash1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Stomach1" Number="1-2" Chance="10" />
     </group>
   </population>
   <population Name="Village Apothecary 2">
@@ -590,22 +871,39 @@
       <object Blueprint="QEB_HuntMat_void_r" Number="1-3" Chance="8" />
       <object Blueprint="QEB_HuntMat_water_r" Number="1-3" Chance="8" />
       <object Blueprint="QEB_HuntMat_wind_r" Number="1-3" Chance="8" />
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="70" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="65" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="60" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="55" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="17.5" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1-3" Chance="17.5" />
       <object Blueprint="QEB_Eco_PillHeal1" Number="1-2" Chance="45" />
       <object Blueprint="QEB_Eco_Antidote1" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="20" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Eyewash1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Stomach1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="6" />
     </group>
   </population>
   <population Name="Village Apothecary 3">
@@ -716,27 +1014,50 @@
       <object Blueprint="QEB_HuntEss_venom_1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntEss_void_1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntEss_wisp_1" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="70" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="65" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="60" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="55" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="17.5" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1-3" Chance="17.5" />
       <object Blueprint="QEB_Eco_PillHeal1" Number="1-2" Chance="45" />
       <object Blueprint="QEB_Eco_Antidote1" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="20" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Eyewash1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Stomach1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="6" />
       <object Blueprint="QEB_Eco_PillHeal2" Number="1-2" Chance="20" />
-      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="15" />
+      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Steady1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_ColdTea2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_Liniment2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillOx1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillMonkey1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillWillow1" Number="1" Chance="7.5" />
     </group>
   </population>
   <population Name="Village Apothecary 4">
@@ -847,28 +1168,52 @@
       <object Blueprint="QEB_HuntEss_venom_1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntEss_void_1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntEss_wisp_1" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="70" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="65" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="60" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="55" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="17.5" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1-3" Chance="17.5" />
       <object Blueprint="QEB_Eco_PillHeal1" Number="1-2" Chance="45" />
       <object Blueprint="QEB_Eco_Antidote1" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="20" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Eyewash1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Stomach1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="6" />
       <object Blueprint="QEB_Eco_PillHeal2" Number="1-2" Chance="20" />
-      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="7" />
+      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Steady1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_ColdTea2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_Liniment2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillOx1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillMonkey1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillWillow1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="3.5" />
     </group>
   </population>
   <population Name="Village Apothecary 5">
@@ -1013,31 +1358,58 @@
       <object Blueprint="QEB_HuntMat_void_s1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntMat_water_s1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntMat_wind_s1" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="70" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="65" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="60" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="55" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="17.5" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1-3" Chance="17.5" />
       <object Blueprint="QEB_Eco_PillHeal1" Number="1-2" Chance="45" />
       <object Blueprint="QEB_Eco_Antidote1" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="20" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Eyewash1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Stomach1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="6" />
       <object Blueprint="QEB_Eco_PillHeal2" Number="1-2" Chance="20" />
-      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="7" />
-      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="8" />
-      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Steady1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_ColdTea2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_Liniment2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillOx1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillMonkey1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillWillow1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="3.5" />
+      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SevenKnotVine" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_TigerMilkBulb" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_HermitsBeard" Number="1" Chance="4" />
       <object Blueprint="QEB_Eco_ElixirRegen2" Number="1" Chance="10" />
     </group>
   </population>
@@ -1183,34 +1555,63 @@
       <object Blueprint="QEB_HuntMat_void_s1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntMat_water_s1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntMat_wind_s1" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="70" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="65" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="60" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="55" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="17.5" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1-3" Chance="17.5" />
       <object Blueprint="QEB_Eco_PillHeal1" Number="1-2" Chance="45" />
       <object Blueprint="QEB_Eco_Antidote1" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="20" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Eyewash1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Stomach1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="6" />
       <object Blueprint="QEB_Eco_PillHeal2" Number="1-2" Chance="20" />
-      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="7" />
-      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="8" />
-      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Steady1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_ColdTea2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_Liniment2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillOx1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillMonkey1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillWillow1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="3.5" />
+      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SevenKnotVine" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_TigerMilkBulb" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_HermitsBeard" Number="1" Chance="4" />
       <object Blueprint="QEB_Eco_ElixirRegen2" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_SlipBitter" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeal4" Number="1" Chance="1.5" />
     </group>
   </population>
   <population Name="Village Apothecary 7">
@@ -1355,34 +1756,63 @@
       <object Blueprint="QEB_HuntMat_void_s1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntMat_water_s1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntMat_wind_s1" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="70" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="65" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="60" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="55" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="17.5" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1-3" Chance="17.5" />
       <object Blueprint="QEB_Eco_PillHeal1" Number="1-2" Chance="45" />
       <object Blueprint="QEB_Eco_Antidote1" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="20" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Eyewash1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Stomach1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="6" />
       <object Blueprint="QEB_Eco_PillHeal2" Number="1-2" Chance="20" />
-      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="7" />
-      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="8" />
-      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Steady1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_ColdTea2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_Liniment2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillOx1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillMonkey1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillWillow1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="3.5" />
+      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SevenKnotVine" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_TigerMilkBulb" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_HermitsBeard" Number="1" Chance="4" />
       <object Blueprint="QEB_Eco_ElixirRegen2" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_SlipBitter" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeal4" Number="1" Chance="1.5" />
     </group>
   </population>
   <population Name="Village Apothecary 8">
@@ -1527,92 +1957,139 @@
       <object Blueprint="QEB_HuntMat_void_s1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntMat_water_s1" Number="1" Chance="4" />
       <object Blueprint="QEB_HuntMat_wind_s1" Number="1" Chance="4" />
-      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="70" />
-      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="65" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="60" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="55" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Eco_JadeVeinGrass" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_WaysidePlantain" Number="3-6" Chance="35" />
+      <object Blueprint="QEB_Eco_BloodGinseng" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="3-6" Chance="32.5" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_SoapnutPods" Number="3-5" Chance="30" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_LanternClover" Number="2-5" Chance="27.5" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1-3" Chance="17.5" />
+      <object Blueprint="QEB_Eco_ListeningWoodEar" Number="1-3" Chance="17.5" />
       <object Blueprint="QEB_Eco_PillHeal1" Number="1-2" Chance="45" />
       <object Blueprint="QEB_Eco_Antidote1" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="30" />
-      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="25" />
-      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="20" />
-      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_Powder1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Eyewash1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_Stomach1" Number="1-2" Chance="10" />
+      <object Blueprint="QEB_Eco_MendingLotus" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_HareEarMallow" Number="1-2" Chance="15" />
+      <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_WhisperingIvy" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_EmberAntPepper" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_MoonvaultCap" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_NoondayPuffball" Number="1" Chance="10" />
+      <object Blueprint="QEB_Eco_SlipBody" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipWillow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMarrow" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipMind" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipLamp" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipCalm" Number="1" Chance="3.33" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SlipTalisman" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_SlipRoad" Number="1" Chance="6" />
       <object Blueprint="QEB_Eco_PillHeal2" Number="1-2" Chance="20" />
-      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="15" />
-      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="7" />
-      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="8" />
-      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="8" />
+      <object Blueprint="QEB_Eco_Draught2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Steady1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_ColdTea2" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_Tonic2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_Liniment2" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillIron1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillOx1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillMonkey1" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_PillSpirit1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_PillWillow1" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Eco_SlipWards" Number="1" Chance="3.5" />
+      <object Blueprint="QEB_Eco_SlipHeart" Number="1" Chance="3.5" />
+      <object Blueprint="QEB_Eco_SoulMendOrchid" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_SevenKnotVine" Number="1" Chance="5" />
+      <object Blueprint="QEB_Eco_DragonbloodFruit" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_TigerMilkBulb" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_NineDawnBlossom" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_HermitsBeard" Number="1" Chance="4" />
       <object Blueprint="QEB_Eco_ElixirRegen2" Number="1" Chance="10" />
-      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="5" />
-      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_SlipRestore3" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_SlipBitter" Number="1" Chance="2.5" />
+      <object Blueprint="QEB_Eco_SlipFortify" Number="1" Chance="1.5" />
+      <object Blueprint="QEB_Eco_SlipHeal4" Number="1" Chance="1.5" />
     </group>
   </population>
   <population Name="Village Tinker 1">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="60" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="3-6" Chance="30" />
     </group>
   </population>
   <population Name="Village Tinker 2">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="60" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="3-6" Chance="30" />
     </group>
   </population>
   <population Name="Village Tinker 3">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="60" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="25" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_TigerEyePebble" Number="1-2" Chance="12.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="8" />
     </group>
   </population>
   <population Name="Village Tinker 4">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="60" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="25" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_TigerEyePebble" Number="1-2" Chance="12.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="8" />
     </group>
   </population>
   <population Name="Village Tinker 5">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="60" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="25" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_TigerEyePebble" Number="1-2" Chance="12.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="8" />
-      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_DrownedCoralJade" Number="1" Chance="3" />
     </group>
   </population>
   <population Name="Village Tinker 6">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="60" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="25" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_TigerEyePebble" Number="1-2" Chance="12.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="8" />
-      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_DrownedCoralJade" Number="1" Chance="3" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="5" />
     </group>
   </population>
   <population Name="Village Tinker 7">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="60" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="25" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_TigerEyePebble" Number="1-2" Chance="12.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="8" />
-      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_DrownedCoralJade" Number="1" Chance="3" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="5" />
     </group>
   </population>
   <population Name="Village Tinker 8">
     <group Name="QebEco" Style="pickeach">
-      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="60" />
-      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="25" />
+      <object Blueprint="QEB_Eco_CinnabarPowder" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="3-6" Chance="30" />
+      <object Blueprint="QEB_Eco_SpiritJadeShard" Number="1-2" Chance="12.5" />
+      <object Blueprint="QEB_Eco_TigerEyePebble" Number="1-2" Chance="12.5" />
       <object Blueprint="QEB_Eco_SlipRefine2" Number="1" Chance="8" />
-      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="6" />
+      <object Blueprint="QEB_Eco_StarIronFilings" Number="1" Chance="3" />
+      <object Blueprint="QEB_Eco_DrownedCoralJade" Number="1" Chance="3" />
       <object Blueprint="QEB_Eco_SlipRefine3" Number="1" Chance="5" />
     </group>
   </population>
@@ -1620,18 +2097,23 @@
     <group Name="QebEco" Style="pickeach">
       <object Blueprint="QEB_Eco_MendingLotus" Number="1" Chance="12" />
       <object Blueprint="QEB_Eco_SpiritDewLeaf" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="1" Chance="22" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="1" Chance="7.33" />
       <object Blueprint="QEB_Eco_TidalLily" Number="1" Chance="12" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="1" Chance="7.33" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="1" Chance="7.33" />
     </group>
   </population>
   <population Name="WatervineCreatures">
     <group Name="QebEco" Style="pickeach">
       <object Blueprint="QEB_Eco_MendingLotus" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_ClearHeartReed" Number="1" Chance="22" />
+      <object Blueprint="QEB_Eco_QiGatheringMoss" Number="1" Chance="13.2" />
+      <object Blueprint="QEB_Eco_ClearHeartReed" Number="1" Chance="13.2" />
       <object Blueprint="QEB_Eco_TidalLily" Number="1" Chance="12" />
-      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="22" />
-      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="4" />
+      <object Blueprint="QEB_Eco_GloomLingzhi" Number="1" Chance="13.2" />
+      <object Blueprint="QEB_Eco_OxTongueDock" Number="1" Chance="13.2" />
+      <object Blueprint="QEB_Eco_PottersBlueClay" Number="1" Chance="13.2" />
+      <object Blueprint="QEB_Eco_SlipRestore" Number="1" Chance="2" />
+      <object Blueprint="QEB_Eco_SlipEyes" Number="1" Chance="2" />
     </group>
   </population>
 </populations>

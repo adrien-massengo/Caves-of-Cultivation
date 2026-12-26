@@ -42,6 +42,14 @@ namespace QudEvolutionBenchmark
         // True while a blood price is being paid: the caster's own redirect/intake effects ignore that packet.
         public static bool SelfPay;
         public static int MaxHP(GameObject o) { var hp = o == null ? null : o.GetStat("Hitpoints"); return hp == null ? 0 : Math.Max(1, hp.BaseValue); }
+        // Max HP without anybody's shifts, ours or another mod's. Every share of ours is reckoned from it: from BaseValue, a
+        // stranger's share that follows ours would change ours at the next recompute, and ours would no longer fit when it goes.
+        public static int BareMax(Statistic hp)
+        {
+            if (hp == null) return 0; int n = hp.BaseValue; var s = hp.Shifts;
+            if (s != null) for (int i = 0, c = s.Count; i < c; i++) { var x = s[i]; if (x.BaseValue) n -= x.Amount; }
+            return n;
+        }
         // One library heal (G-HP heal cap: 25% of max HP per target per game turn from all library sources). Returns HP
         // restored. overflowToWard: the part beyond missing HP tops an existing QebApexWard pool (at most +20).
         public static int Heal(GameObject healer, GameObject t, int amount, bool overflowToWard = false)
@@ -634,7 +642,7 @@ namespace XRL.World.Effects
             if (o == null) return;
             if (Variant == "fed" && Passive) Stacks = QudEvolutionBenchmark.QebMechanics.CounterGet(o, "Fed");
             var hp = o.GetStat("Hitpoints"); if (hp == null) return;
-            int current = StatShifter.GetStatShift(o, "Hitpoints", true), baseMax = hp.BaseValue - current; if (baseMax <= 0) return;
+            int current = StatShifter.GetStatShift(o, "Hitpoints", true), baseMax = QebVital.BareMax(hp); if (baseMax <= 0) return;
             int want = baseMax * Pct * Math.Max(0, Stacks) / 100;
             if (want > 0)
             {

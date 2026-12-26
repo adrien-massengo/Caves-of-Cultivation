@@ -374,6 +374,8 @@ namespace XRL.World.Parts
     public class QebSpiritStone : IPart
     {
         public const string Cmd = "QebCvAbsorbStone";
+        /// <summary>v1.2.0: the turns that this stone gives: the tag QebStoneTurns of its blueprint, else those of a common spirit stone.</summary>
+        public static int TurnsOf(GameObject o) { int n; return o != null && int.TryParse(o.GetTag("QebStoneTurns", ""), out n) && n > 0 ? n : QebCv.R.StoneTurns; }
         public override bool WantEvent(int ID, int cascade) { return base.WantEvent(ID, cascade) || ID == GetInventoryActionsEvent.ID || ID == InventoryActionEvent.ID; }
         public override bool HandleEvent(GetInventoryActionsEvent E)
         {
@@ -386,9 +388,11 @@ namespace XRL.World.Parts
             E.RequestInterfaceExit();
             var cv = E.Actor == null ? null : E.Actor.GetPart<QebCultivation>(); var R = QebCv.R;
             if (cv == null || !cv.Started) return false;
+            int turns = TurnsOf(ParentObject);
             if (cv.Boost >= R.StoneCap) { if (E.Actor.IsPlayer()) Popup.ShowFail("You already hold all the Qi you can use."); return false; }
+            if (turns > R.StoneTurns && R.StoneCap - cv.Boost < turns / 2) { if (E.Actor.IsPlayer()) Popup.ShowFail("You hold so much Qi that less than half of this stone would fit. It is not used."); return false; }
             ParentObject.SplitFromStack();
-            cv.Boost = Math.Min(R.StoneCap, cv.Boost + R.StoneTurns);
+            cv.Boost = Math.Min(R.StoneCap, cv.Boost + turns);
             ParentObject.Obliterate();
             QebCv.Say("{{C|The spirit stone crumbles and its Qi settles into you: " + cv.Boost + " turns in which you draw in and refine more Qi.}}");
             E.Actor.UseEnergy(1000, "Item");

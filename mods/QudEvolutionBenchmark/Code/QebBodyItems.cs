@@ -9,6 +9,7 @@ using XRL.Core;
 using XRL.UI;
 using XRL.World;
 using XRL.World.Capabilities;
+using XRL.World.Effects;
 using XRL.World.Parts;
 
 namespace QudEvolutionBenchmark
@@ -50,8 +51,11 @@ namespace QudEvolutionBenchmark
                 if (p.AreHostilesNearby()) return "You cannot lie in a bath with enemies close by.";
                 if (AutoAct.IsActive()) return "You are busy.";
             }
-            if (QebBodyMath.Fits(r, d.Essence, ecap - have) || d.Kind == "pill" && QebBodyMath.Fits(r, d.Vigor / 100.0 * vcap, vcap - vigor)) return null;
-            return "You hold " + (long)have + " Essence of " + (long)ecap + ": less than half of this dose would fit" + (d.Kind == "pill" ? ", and you are not tired enough for its other half" : "") + ". It is not used.";
+            if (d.Tire > 0 && vigor < d.Tire / 100.0 * vcap) return "You are too tired for it: it takes " + (long)(d.Tire / 100.0 * vcap) + " Vigor, and you have " + (long)vigor + ".";
+            if (d.Mend > 0) { var res = QebEcoBoon.FindResidue(p); if (res != null) return "Your meridians still ring from the last restorative; wait " + res.Duration + " more turn" + (res.Duration == 1 ? "" : "s") + "."; }
+            bool rests = d.Kind != "bath" && d.Vigor > 0;
+            if (QebBodyMath.Fits(r, d.Essence, ecap - have) || rests && QebBodyMath.Fits(r, d.Vigor / 100.0 * vcap, vcap - vigor) || d.Mend > 0 && QebBodyMath.Fits(r, d.Mend / 100.0 * p.baseHitpoints, p.baseHitpoints - p.hitpoints)) return null;
+            return "You hold " + (long)have + " Essence of " + (long)ecap + ": less than half of this dose would fit" + (rests ? ", and you are not tired enough for its other half" : d.Mend > 0 ? ", and you are not wounded enough for its other half" : "") + ". It is not used.";
         }
 
         /// <summary>Use one unit: checked, then taken by 'consume', then given. False = nothing changed.</summary>
@@ -77,6 +81,11 @@ namespace QudEvolutionBenchmark
             double before = body.Essence; body.Essence = Math.Min(cap, body.Essence + d.Essence);
             string s = "The " + name + " goes into your flesh: " + (long)(body.Essence - before) + " Essence";
             if (d.Vigor > 0) { double v = body.VigorNow(), nv = Math.Min(vcap, v + d.Vigor / 100.0 * vcap); body.SetVigor(nv, XRLCore.CurrentTurn); s += " and " + (long)(nv - v) + " Vigor"; }
+            if (d.Tire > 0) { double v = body.VigorNow(), nv = Math.Max(0, v - d.Tire / 100.0 * vcap); body.SetVigor(nv, XRLCore.CurrentTurn); s += ", for " + (long)(v - nv) + " Vigor"; }
+            if (d.Mend > 0 && p.hitpoints < p.baseHitpoints)
+            {
+                int had = p.hitpoints; p.Heal(Math.Max(1, (int)(p.baseHitpoints * d.Mend / 100.0)), Message: false, FloatText: true); p.ApplyEffect(new QebPillResidue(QebEcoBoon.ResidueTurns)); s += " and " + (p.hitpoints - had) + " hit points";
+            }
             s += ".";
             if (d.Scald > 0)
             {

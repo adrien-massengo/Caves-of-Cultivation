@@ -325,7 +325,7 @@ namespace XRL.World.Effects
         void Recompute()
         {
             var o = Object; var hp = o == null ? null : o.GetStat("Hitpoints"); if (hp == null) return;
-            int current = StatShifter.GetStatShift(o, "Hitpoints", true), baseMax = hp.BaseValue - current; if (baseMax <= 0) return;
+            int current = StatShifter.GetStatShift(o, "Hitpoints", true), baseMax = QebVital.BareMax(hp); if (baseMax <= 0) return;
             int want = -baseMax * Pct / 100;
             want = Math.Max(want, -baseMax / 2);                 // G-HP floor
             want = Math.Max(want, -(hp.Value - current - 1));     // current HP stays >= 1

@@ -6,7 +6,8 @@ using System.Collections.Generic;
 namespace QudEvolutionBenchmark
 {
     /// <summary>What one use of a body art gives (the amounts grow with the method's grade and the body realm).</summary>
-    public struct QebBodyArtValues { public int AV, Strength, DV, Move, Resist, Turns; public double HealPct; }
+    /// <summary>Save: the number that a creature thrown off its feet must reach. HealNow: percent of the hit points at once. Reach: cells of a breath.</summary>
+    public struct QebBodyArtValues { public int AV, Strength, DV, Move, Resist, Turns, Save, HealNow, Reach; public double HealPct; }
 
     public static class QebBodyMath
     {
@@ -91,6 +92,11 @@ namespace QudEvolutionBenchmark
                 case "undying": v.HealPct = 2 + grade / 2.0; break;
                 case "fleet": v.Move = 30 + 10 * grade; v.DV = 2 + grade; break;
                 case "furnace": v.Resist = 15 + 5 * grade; v.AV = 1; break;
+                case "tortoise": v.AV = 5 + 2 * grade + realm / 3; v.Move = -60; v.Turns = baseTurns + grade; break;      // v1.2.0: twice the armour of a rooted stance, and hardly a step
+                case "stamp": v.Save = 14 + 2 * grade + realm; break;
+                case "seal": v.HealNow = 10 + 2 * grade; break;
+                case "eel": v.DV = 4 + 2 * grade; break;
+                case "bellows": v.Reach = 1 + grade / 2; break;
             }
             return v;
         }

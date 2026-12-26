@@ -4,6 +4,21 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 1.2.0 "Eight Quiet Doors" (2026-12-26)
+
+Gameplay mod 1.2.0 and QEB Xuanhuan Visual Overhaul 0.8.1; QEB Celestial Effects 0.5.4.2 is the unchanged archive. The second step that enlarges the mod: more kinds of things, not more finds.
+
+- **Eight new ancient inheritances**, sixteen in all, and each new one has a rule of its own that the gate tells you before you step through: an orchard where you may take one fruit of three, a quarry with two masters, a caravan where every coffer you open brings something nearer, a granary where everybody is asleep, a pavilion where you are a guest, a kiln with a short way that burns, a temple whose keeper has shed a skin, and a last door. Each holds a relic and a teaching. See [ANCIENT_INHERITANCES.md](docs/ANCIENT_INHERITANCES.md).
+- **81 artifacts and talismans**, so there are 162, twice as many as before, with their pictures, and 81 formulae to make them.
+- **74 cultivation goods and 47 more formulae:** pills, medicines, charms, relics, treasures, weapons and clothing, body medicines that you can now make yourself, and spirit stones in three sizes. 21 new jade slips teach them.
+- **32 techniques and 12 scriptures** that belong to no sect.
+- **Ten body methods and five body arts.** A method no longer has to share its art with every other method of its kind: draw in like a tortoise, stamp, close your wounds, slip out of a net, or breathe out the fire.
+- **Merchants, coffers and wild finds** hold these things in place of a part of the old ones. You find about as much as before.
+- **Repaired:** techniques that raise somebody's maximum health for a while no longer count the changes of other effects too. Nine pictures of the Starless Well are easier to read.
+- **Texts:** a medicine that only cures no longer speaks of the 15 turns between two restoratives, which never applied to it.
+
+**Saves:** saves of 1.1.0 and older load. The new gates find a place on free ground; nothing you know moves. Areas you have already visited and merchants that are already stocked keep what they have until they are stocked again.
+
 ## 1.1.0 "Fourteen Houses" (2026-12-24)
 
 Gameplay mod 1.1.0; QEB Xuanhuan Visual Overhaul 0.8.0 and QEB Celestial Effects 0.5.4.2 are the unchanged archives. The first of several steps that enlarge the mod.

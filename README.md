@@ -8,7 +8,7 @@ absorbs Qi and breaks through seven realms.
 > **Unofficial fan mod.** Caves of Cultivation is not made, endorsed or supported by Freehold Games or the game's publisher, and it is
 > not a Freehold Games product. You need your own copy of **Caves of Qud**. No file of the game is included here.
 
-**Download:** [the latest release](../../releases/latest) (version 1.1.0). **Install:** [INSTALL.md](INSTALL.md).
+**Download:** [the latest release](../../releases/latest) (version 1.2.0). **Install:** [INSTALL.md](INSTALL.md).
 Back up your saves first. It is tested by programs and scripted runs of the real game on Windows; nobody has played it from beginning to end yet.
 
 ## What it is
@@ -29,12 +29,12 @@ A short tour with pictures: **[Showcase](docs/SHOWCASE.md)**.
 |---|---|
 | [Monster evolution](docs/GAMEPLAY_GUIDE.md) | branching forms with their own bodies, natural weapons, organs, techniques, Dao Domains and ultimates |
 | [Cultivation](docs/HUMAN_CULTIVATION.md) | seven realms, four spiritual talents, breakthroughs that can fail |
-| [Scriptures](docs/SCRIPTURES.md) | 84 original scriptures in four grades (Mortal, Earth, Sky, Heaven), 56 of them taught by the sects; learned from real manuals, mastered by practice |
-| [Martial arts](docs/MARTIAL_ARTS.md) | 160 original techniques (112 taught by the sects, 48 independent) in fifteen elements: strikes, guards, sidesteps, leaps |
+| [Scriptures](docs/SCRIPTURES.md) | 96 original scriptures in four grades (Mortal, Earth, Sky, Heaven), 56 of them taught by the sects; learned from real manuals, mastered by practice |
+| [Martial arts](docs/MARTIAL_ARTS.md) | 192 original techniques (112 taught by the sects, 80 independent) in fifteen elements: strikes, guards, sidesteps, leaps |
 | [Body cultivation](docs/BODY_CULTIVATION.md) | a second path beside or instead of the first, with methods, medicine and body arts |
-| [Spiritual arsenal](docs/SPIRITUAL_ARSENAL.md) | 81 spiritual artifacts and talismans that a cultivator binds to themselves and whose powers they can use |
+| [Spiritual arsenal](docs/SPIRITUAL_ARSENAL.md) | 162 spiritual artifacts and talismans that a cultivator binds to themselves and whose powers they can use |
 | [Sects](docs/SECTS.md) | fourteen sects with compounds, ranks, assignments, territories and eight hidden realms |
-| [Ancient inheritances](docs/ANCIENT_INHERITANCES.md) | eight hidden realms that no sect keeps, each with a legacy that exists nowhere else |
+| [Ancient inheritances](docs/ANCIENT_INHERITANCES.md) | sixteen hidden realms that no sect keeps, each with a legacy that exists nowhere else |
 | [A living world](docs/WORLD_SPAWNING.md) | wild Monsters with [techniques of their own](docs/CULTIVATION_COMBAT.md), human cultivators of every realm, [twelve factions](docs/FACTIONS.md) of wild creatures |
 | [Hunting](docs/SPIRITUAL_HUNTING.md) and [economy](docs/CULTIVATION_ECONOMY.md) | remains, herbs, pills, medicine, forging, refinement, trade |
 | Names and pictures | Xuanhuan names for [items](docs/GLOSSARY_ITEMS.md), [creatures](docs/GLOSSARY_CREATURES.md) and [places](docs/GLOSSARY_PLACES.md), original art throughout |
@@ -65,7 +65,7 @@ Details, the optional companions and troubleshooting: [INSTALL.md](INSTALL.md).
 ## Dependencies
 
 - **Required:** Caves of Qud on the Steam branch `diaspora`. The gameplay mod needs nothing else.
-- **Optional:** *QEB Xuanhuan Visual Overhaul* 0.8.0 (original tiles, themed interface, visible equipment) and
+- **Optional:** *QEB Xuanhuan Visual Overhaul* 0.8.1 (original tiles, themed interface, visible equipment) and
   *QEB Celestial Effects* 0.5.4.2 (elemental shader animations; needs the separate Steam Workshop mod *Qud Shader Library*).
   Without them everything works; the mod's own creatures and items keep their pictures, and only the things of the base game look as they always did.
 - The **Diaspora DLC** is optional, and the mod leaves its content as it is.
@@ -78,7 +78,7 @@ Mods that change genotypes, mutations or the character sheet may conflict. Detai
 
 ## Roadmap
 
-1.1.0 is the last step of the road planned since 0.5.4; each step is in the [CHANGELOG](CHANGELOG.md) and the [ROADMAP](ROADMAP.md). Nothing further is promised.
+1.2.0 is the last step of the road planned since 0.5.4; each step is in the [CHANGELOG](CHANGELOG.md) and the [ROADMAP](ROADMAP.md). Nothing further is promised.
 
 ## Documentation and links
 

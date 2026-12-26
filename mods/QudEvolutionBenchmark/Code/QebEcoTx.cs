@@ -166,7 +166,7 @@ namespace QudEvolutionBenchmark
                 {
                     GameObject gourd = target;
                     if (gourd == null) foreach (var o in Inventory(actor)) { var tr = o.GetPart<QebTreasure>(); if (o.Blueprint == r.Target && tr != null && tr.MaxCharges > 0 && tr.Charges < tr.MaxCharges) { gourd = o; break; } }
-                    string tw = gourd == null ? "You have no spirit-mending gourd that needs refilling." : GourdCheck(actor, gourd, r.Target);
+                    string tw = gourd == null ? "You have no " + OutName(r.Target) + " that needs refilling." : GourdCheck(actor, gourd, r.Target);
                     if (tw != null) return Refuse(p, tw);
                     p.Target = gourd; p.Summary = "+1 charge for " + Display(gourd) + ".";
                 }
@@ -187,11 +187,11 @@ namespace QudEvolutionBenchmark
 
         static string GourdCheck(GameObject actor, GameObject g, string bp)
         {
-            if (g == null || !GameObject.Validate(g)) return "That gourd is gone.";
-            if (g.InInventory != actor && g.Equipped != actor) return "The gourd is not in your possession.";
+            if (g == null || !GameObject.Validate(g)) return "That vessel is gone.";
+            if (g.InInventory != actor && g.Equipped != actor) return "The vessel is not in your possession.";
             var tr = g.GetPart<QebTreasure>();
             if (g.Blueprint != bp || tr == null || tr.MaxCharges <= 0) return "That is not a refillable vessel.";
-            if (tr.Charges >= tr.MaxCharges) return "That gourd is already full.";
+            if (tr.Charges >= tr.MaxCharges) return "That vessel is already full.";
             return null;
         }
 

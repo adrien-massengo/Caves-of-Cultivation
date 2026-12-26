@@ -11,6 +11,13 @@
     <part Name="Physics" Takeable="false" Solid="true" Weight="9999" />
     <tag Name="BaseObject" Value="*noinherit" />
   </object>
+  <object Name="QEB_Inh_Tree" Inherits="Furniture">
+    <part Name="Physics" Takeable="false" Solid="true" Weight="999999" FlameTemperature="999999" VaporTemperature="999999" />
+    <part Name="NoDamage" />
+    <tag Name="ExcavatoryTerrainFeature" />
+    <part Name="QebInhFruit" />
+    <tag Name="BaseObject" Value="*noinherit" />
+  </object>
   <object Name="QEB_Inh_Wall_drowned_bell" Inherits="Shale">
     <removepart Name="ShaleVines" />
     <removetag Name="PaintedWall" />
@@ -550,6 +557,611 @@
     <part Name="Commerce" Value="2000" />
     <part Name="Description" Short="A rare spiritual treasure (grade 4), the legacy of the Empty Seat. A splinter of old wood, dark from hands. The world hesitates before it touches whoever holds it. Activate: for 30 turns, +3 AV, +6 MA, +2 DV. Cooldown 500 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
     <part Name="QebTreasure" Boon="fortify" Magnitude="3" Duration="30" Cooldown="500" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Wall_orchard_of_hours" Inherits="Shale">
+    <removepart Name="ShaleVines" />
+    <removetag Name="PaintedWall" />
+    <removetag Name="PaintWith" />
+    <removebuilder Name="Animated" />
+    <part Name="Render" DisplayName="hedge of still leaves" Tile="QEB/Inheritance/orchard_of_hours_wall.png" ColorString="&amp;g^k" TileColor="&amp;g^k" DetailColor="G" Occluding="true" />
+    <part Name="Description" Short="A clipped hedge, higher than a house. No leaf in it moves, and none has fallen since the garden was closed." />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Floor_orchard_of_hours" Inherits="Floor">
+    <part Name="Render" DisplayName="raked gravel" Tile="QEB/Inheritance/orchard_of_hours_floor.png" ColorString="&amp;K" DetailColor="g" RenderString="." RenderLayer="0" RenderIfDark="true" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Mark_orchard_of_hours" Inherits="QEB_Inh_Mark">
+    <part Name="Render" DisplayName="hour stone" Tile="QEB/Inheritance/orchard_of_hours_mark.png" ColorString="&amp;y" DetailColor="W" />
+    <part Name="Description" Short="A stone with one hour carved into it, set at its place on a dial as wide as the garden. The shadow on it does not move." />
+    <part Name="LightSource" Lit="true" Radius="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Gate_orchard_of_hours" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="sealed way" Tile="QEB/Inheritance/orchard_of_hours_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="Two fruit trees in the jungle have grown together into an arch. On one side of it there is a blossom that is always just falling." />
+    <part Name="LightSource" Lit="true" Radius="4" />
+    <part Name="QebInhGate" Inheritance="orchard_of_hours" Mode="enter" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Exit_orchard_of_hours" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="LightSource" Lit="true" Radius="3" />
+    <part Name="QebInhGate" Inheritance="orchard_of_hours" Mode="exit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Cache_orchard_of_hours" Inherits="Chest">
+    <part Name="Render" DisplayName="old coffer" Tile="QEB/Inheritance/coffer.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Description" Short="A small coffer. Whoever closed it took care that it could be opened again." />
+    <inventoryobject Blueprint="QEB_Eco_NineDawnBlossom" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_DragonbloodFruit" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_PrimordialDew" Number="1-2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Rubbing_orchard_of_hours" Inherits="Item">
+    <part Name="Render" DisplayName="stone rubbing" Tile="QEB/Inheritance/rubbing.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Physics" Weight="0" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Ink on thin paper, rubbed from a stone that stood beside an old way. It shows how to reach the Orchard of Stopped Hours. Whoever reads it notes the place in the journal; the ink does not survive it." />
+    <part Name="QebInhRubbing" Inheritance="orchard_of_hours" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Seal_orchard_of_hours" Inherits="Item">
+    <part Name="Render" DisplayName="seal of the Orchard of Stopped Hours" Tile="QEB/Inheritance/seal.png" ColorString="&amp;r" DetailColor="W" />
+    <part Name="Physics" Weight="0" Category="Trade Goods" />
+    <part Name="Commerce" Value="5" />
+    <part Name="Description" Short="A square seal of dark jade, taken from the keeper of the Orchard of Stopped Hours. Three such seals from three keepers open a way that nothing else opens. It is shown, not spent." />
+    <tag Name="QebInhSeal" Value="orchard_of_hours" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Relic_StoppedDial" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="gnomon of the stopped dial" Tile="QEB/Inheritance/relic_StoppedDial.png" ColorString="&amp;W" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1500" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4), the legacy of the Orchard of Stopped Hours. The bronze finger of a sundial. Where it points no time passes, and no acid finds the time to bite. Activate: for 40 turns, +60 acid resistance. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="ward_acid" Magnitude="60" Duration="40" Cooldown="400" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Fruit_FirstHour" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="pear of the first hour" Tile="QEB/Inheritance/fruit_FirstHour.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1000" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4) from the Orchard of Stopped Hours. A green pear, cold with dew from a morning long ago. In the hand it is always early, and there is time for everything. Activate: for 60 turns, +20 Speed. Cooldown 600 turns. It is not eaten and does not spoil. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="swift" Magnitude="20" Duration="60" Cooldown="600" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Fruit_NoonHour" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="peach of the noon hour" Tile="QEB/Inheritance/fruit_NoonHour.png" ColorString="&amp;O" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1000" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4) from the Orchard of Stopped Hours. A peach as warm as if the sun stood right above it. Whoever holds it has the strength of the middle of the day, when nobody is tired yet. Activate: for 60 turns, +5 Strength. Cooldown 600 turns. It is not eaten and does not spoil. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="might" Magnitude="5" Duration="60" Cooldown="600" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Fruit_LastHour" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="plum of the last hour" Tile="QEB/Inheritance/fruit_LastHour.png" ColorString="&amp;m" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1000" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4) from the Orchard of Stopped Hours. A dark plum with a bloom like evening on it. The mind grows quiet beside it, as a house does when the last guest has gone. Activate: for 60 turns, +10 MA. Cooldown 600 turns. It is not eaten and does not spoil. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="spiritward" Magnitude="10" Duration="60" Cooldown="600" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Tree_orchard_of_hours" Inherits="QEB_Inh_Tree">
+    <part Name="Render" DisplayName="tree of one hour" Tile="QEB/Inheritance/tree.png" ColorString="&amp;g" DetailColor="W" RenderLayer="5" />
+    <part Name="Description" Short="An old fruit tree, pruned with great patience. One fruit hangs on it, and there is light in the fruit." />
+    <part Name="LightSource" Lit="true" Radius="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Wall_twin_quarry" Inherits="Shale">
+    <removepart Name="ShaleVines" />
+    <removetag Name="PaintedWall" />
+    <removetag Name="PaintWith" />
+    <removebuilder Name="Animated" />
+    <part Name="Render" DisplayName="cut stone face" Tile="QEB/Inheritance/twin_quarry_wall.png" ColorString="&amp;w^k" TileColor="&amp;w^k" DetailColor="W" Occluding="true" />
+    <part Name="Description" Short="Rock cut in high steps. The marks of a hammer run down one side of each block, the marks of frost down the other." />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Floor_twin_quarry" Inherits="Floor">
+    <part Name="Render" DisplayName="quarry dust" Tile="QEB/Inheritance/twin_quarry_floor.png" ColorString="&amp;K" DetailColor="w" RenderString="." RenderLayer="0" RenderIfDark="true" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Mark_twin_quarry" Inherits="QEB_Inh_Mark">
+    <part Name="Render" DisplayName="block with two signatures" Tile="QEB/Inheritance/twin_quarry_mark.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Description" Short="A finished block that was never fetched. Two marks are cut into it, a hammer and a chisel, and each has tried to stand a little higher than the other." />
+    <part Name="LightSource" Lit="true" Radius="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Gate_twin_quarry" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="sealed way" Tile="QEB/Inheritance/twin_quarry_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="Two old cart tracks in the hills run side by side into the same rock face and do not come out again." />
+    <part Name="LightSource" Lit="true" Radius="4" />
+    <part Name="QebInhGate" Inheritance="twin_quarry" Mode="enter" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Exit_twin_quarry" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="LightSource" Lit="true" Radius="3" />
+    <part Name="QebInhGate" Inheritance="twin_quarry" Mode="exit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Cache_twin_quarry" Inherits="Chest">
+    <part Name="Render" DisplayName="old coffer" Tile="QEB/Inheritance/coffer.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Description" Short="A small coffer. Whoever closed it took care that it could be opened again." />
+    <inventoryobject Blueprint="QEB_Eco_StarIronFilings" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_ThunderVine" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_TribulationAsh" Number="1-2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Rubbing_twin_quarry" Inherits="Item">
+    <part Name="Render" DisplayName="stone rubbing" Tile="QEB/Inheritance/rubbing.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Physics" Weight="0" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Ink on thin paper, rubbed from a stone that stood beside an old way. It shows how to reach the Quarry of Two Masters. Whoever reads it notes the place in the journal; the ink does not survive it." />
+    <part Name="QebInhRubbing" Inheritance="twin_quarry" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Seal_twin_quarry" Inherits="Item">
+    <part Name="Render" DisplayName="seal of the Quarry of Two Masters" Tile="QEB/Inheritance/seal.png" ColorString="&amp;r" DetailColor="W" />
+    <part Name="Physics" Weight="0" Category="Trade Goods" />
+    <part Name="Commerce" Value="5" />
+    <part Name="Description" Short="A square seal of dark jade, taken from the keeper of the Quarry of Two Masters. Three such seals from three keepers open a way that nothing else opens. It is shown, not spent." />
+    <tag Name="QebInhSeal" Value="twin_quarry" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Relic_TwinLevel" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="mason's level of the two masters" Tile="QEB/Inheritance/relic_TwinLevel.png" ColorString="&amp;W" DetailColor="C" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1400" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4), the legacy of the Quarry of Two Masters. A bronze bar for laying stones straight, with a drop of water in it that never froze. It is the only tool both of them used, and whoever carries it stands as squarely as a wall. Activate: for 30 turns, +4 AV. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="ironbone" Magnitude="4" Duration="30" Cooldown="400" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Wall_buried_caravan" Inherits="Shale">
+    <removepart Name="ShaleVines" />
+    <removetag Name="PaintedWall" />
+    <removetag Name="PaintWith" />
+    <removebuilder Name="Animated" />
+    <part Name="Render" DisplayName="packed sand" Tile="QEB/Inheritance/buried_caravan_wall.png" ColorString="&amp;W^k" TileColor="&amp;W^k" DetailColor="w" Occluding="true" />
+    <part Name="Description" Short="Sand, pressed by its own weight until it stands like stone. Ropes and the ribs of a cart look out of it." />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Floor_buried_caravan" Inherits="Floor">
+    <part Name="Render" DisplayName="trodden sand" Tile="QEB/Inheritance/buried_caravan_floor.png" ColorString="&amp;K" DetailColor="W" RenderString="." RenderLayer="0" RenderIfDark="true" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Mark_buried_caravan" Inherits="QEB_Inh_Mark">
+    <part Name="Render" DisplayName="buried cart" Tile="QEB/Inheritance/buried_caravan_mark.png" ColorString="&amp;w" DetailColor="r" />
+    <part Name="Description" Short="A cart with one wheel in the air. The cloth over it is still tied down with great care." />
+    <part Name="LightSource" Lit="true" Radius="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Gate_buried_caravan" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="sealed way" Tile="QEB/Inheritance/buried_caravan_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="A line of camel bells hangs in the dune wall, each a little deeper in the sand than the one before. The last one still rings." />
+    <part Name="LightSource" Lit="true" Radius="4" />
+    <part Name="QebInhGate" Inheritance="buried_caravan" Mode="enter" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Exit_buried_caravan" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="LightSource" Lit="true" Radius="3" />
+    <part Name="QebInhGate" Inheritance="buried_caravan" Mode="exit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Cache_buried_caravan" Inherits="Chest">
+    <part Name="Render" DisplayName="old coffer" Tile="QEB/Inheritance/coffer.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Description" Short="A small coffer. Whoever closed it took care that it could be opened again." />
+    <part Name="NoDamage" />
+    <inventoryobject Blueprint="QEB_Eco_DragonbloodFruit" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_PhoenixEmberResin" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_StarIronFilings" Number="1-2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Rubbing_buried_caravan" Inherits="Item">
+    <part Name="Render" DisplayName="stone rubbing" Tile="QEB/Inheritance/rubbing.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Physics" Weight="0" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Ink on thin paper, rubbed from a stone that stood beside an old way. It shows how to reach the Caravan Under the Sand. Whoever reads it notes the place in the journal; the ink does not survive it." />
+    <part Name="QebInhRubbing" Inheritance="buried_caravan" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Seal_buried_caravan" Inherits="Item">
+    <part Name="Render" DisplayName="seal of the Caravan Under the Sand" Tile="QEB/Inheritance/seal.png" ColorString="&amp;r" DetailColor="W" />
+    <part Name="Physics" Weight="0" Category="Trade Goods" />
+    <part Name="Commerce" Value="5" />
+    <part Name="Description" Short="A square seal of dark jade, taken from the keeper of the Caravan Under the Sand. Three such seals from three keepers open a way that nothing else opens. It is shown, not spent." />
+    <tag Name="QebInhSeal" Value="buried_caravan" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Relic_TollPurse" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="purse of the toll-taker" Tile="QEB/Inheritance/relic_TollPurse.png" ColorString="&amp;w" DetailColor="O" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1400" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4), the legacy of the Caravan Under the Sand. A leather purse full of cool sand from very far below. Noon has never found its way into it. Activate: for 40 turns, +60 heat resistance. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="ward_flame" Magnitude="60" Duration="40" Cooldown="400" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Wall_small_kings" Inherits="Shale">
+    <removepart Name="ShaleVines" />
+    <removetag Name="PaintedWall" />
+    <removetag Name="PaintWith" />
+    <removebuilder Name="Animated" />
+    <part Name="Render" DisplayName="stacked grain sacks" Tile="QEB/Inheritance/small_kings_wall.png" ColorString="&amp;y^k" TileColor="&amp;y^k" DetailColor="w" Occluding="true" />
+    <part Name="Description" Short="Sacks of grain, stacked to the roof and hardened by age. Somebody has written a name on each: they are all kings." />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Floor_small_kings" Inherits="Floor">
+    <part Name="Render" DisplayName="swept boards" Tile="QEB/Inheritance/small_kings_floor.png" ColorString="&amp;K" DetailColor="w" RenderString="." RenderLayer="0" RenderIfDark="true" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Mark_small_kings" Inherits="QEB_Inh_Mark">
+    <part Name="Render" DisplayName="very small throne" Tile="QEB/Inheritance/small_kings_mark.png" ColorString="&amp;W" DetailColor="r" />
+    <part Name="Description" Short="A throne for somebody who reaches to your knee. There are several in this hall, and none is a finger higher than the others." />
+    <part Name="LightSource" Lit="true" Radius="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Gate_small_kings" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="sealed way" Tile="QEB/Inheritance/small_kings_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="A door in the root of a jungle tree, no higher than your hip, with a brass handle that has been polished every day." />
+    <part Name="LightSource" Lit="true" Radius="4" />
+    <part Name="QebInhGate" Inheritance="small_kings" Mode="enter" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Exit_small_kings" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="LightSource" Lit="true" Radius="3" />
+    <part Name="QebInhGate" Inheritance="small_kings" Mode="exit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Cache_small_kings" Inherits="Chest">
+    <part Name="Render" DisplayName="old coffer" Tile="QEB/Inheritance/coffer.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Description" Short="A small coffer. Whoever closed it took care that it could be opened again." />
+    <part Name="NoDamage" />
+    <inventoryobject Blueprint="QEB_Eco_MendingLotus" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_StoneMarrowFern" Number="1-2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Rubbing_small_kings" Inherits="Item">
+    <part Name="Render" DisplayName="stone rubbing" Tile="QEB/Inheritance/rubbing.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Physics" Weight="0" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Ink on thin paper, rubbed from a stone that stood beside an old way. It shows how to reach the Granary of the Small Kings. Whoever reads it notes the place in the journal; the ink does not survive it." />
+    <part Name="QebInhRubbing" Inheritance="small_kings" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Seal_small_kings" Inherits="Item">
+    <part Name="Render" DisplayName="seal of the Granary of the Small Kings" Tile="QEB/Inheritance/seal.png" ColorString="&amp;r" DetailColor="W" />
+    <part Name="Physics" Weight="0" Category="Trade Goods" />
+    <part Name="Commerce" Value="5" />
+    <part Name="Description" Short="A square seal of dark jade, taken from the keeper of the Granary of the Small Kings. Three such seals from three keepers open a way that nothing else opens. It is shown, not spent." />
+    <tag Name="QebInhSeal" Value="small_kings" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Relic_SmallCrown" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="crown of the smallest king" Tile="QEB/Inheritance/relic_SmallCrown.png" ColorString="&amp;W" DetailColor="r" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="700" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 3), the legacy of the Granary of the Small Kings. It fits on two fingers. Whoever wears it feels, for a short while, much larger than they are. Activate: for 25 turns, +3 Strength. Cooldown 300 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="might" Magnitude="3" Duration="25" Cooldown="300" Charges="0" MaxCharges="0" Grade="3" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Wall_courteous_snakes" Inherits="Shale">
+    <removepart Name="ShaleVines" />
+    <removetag Name="PaintedWall" />
+    <removetag Name="PaintWith" />
+    <removebuilder Name="Animated" />
+    <part Name="Render" DisplayName="lacquered screen" Tile="QEB/Inheritance/courteous_snakes_wall.png" ColorString="&amp;g^k" TileColor="&amp;g^k" DetailColor="W" Occluding="true" />
+    <part Name="Description" Short="A screen of green lacquer with a golden scale pattern. Behind it somebody is always just moving on." />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Floor_courteous_snakes" Inherits="Floor">
+    <part Name="Render" DisplayName="polished floor" Tile="QEB/Inheritance/courteous_snakes_floor.png" ColorString="&amp;K" DetailColor="G" RenderString="." RenderLayer="0" RenderIfDark="true" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Mark_courteous_snakes" Inherits="QEB_Inh_Mark">
+    <part Name="Render" DisplayName="tea table" Tile="QEB/Inheritance/courteous_snakes_mark.png" ColorString="&amp;w" DetailColor="G" />
+    <part Name="Description" Short="A low table with a pot and two cups. The tea is hot. One cup has been turned so that its handle points to you." />
+    <part Name="LightSource" Lit="true" Radius="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Gate_courteous_snakes" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="sealed way" Tile="QEB/Inheritance/courteous_snakes_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="A round garden door stands alone among the flowers. A little sign hangs on it: please come in, please wipe your feet, if you have any." />
+    <part Name="LightSource" Lit="true" Radius="4" />
+    <part Name="QebInhGate" Inheritance="courteous_snakes" Mode="enter" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Exit_courteous_snakes" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="LightSource" Lit="true" Radius="3" />
+    <part Name="QebInhGate" Inheritance="courteous_snakes" Mode="exit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Cache_courteous_snakes" Inherits="Chest">
+    <part Name="Render" DisplayName="tomb coffer" Tile="QEB/Inheritance/coffer.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Description" Short="A small coffer. Whoever closed it took care that it could be opened again." />
+    <part Name="NoDamage" />
+    <inventoryobject Blueprint="QEB_Eco_MendingLotus" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_ThunderVine" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_EmberBloom" Number="1-2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Rubbing_courteous_snakes" Inherits="Item">
+    <part Name="Render" DisplayName="stone rubbing" Tile="QEB/Inheritance/rubbing.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Physics" Weight="0" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Ink on thin paper, rubbed from a stone that stood beside an old way. It shows how to reach the Pavilion of Courteous Snakes. Whoever reads it notes the place in the journal; the ink does not survive it." />
+    <part Name="QebInhRubbing" Inheritance="courteous_snakes" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Seal_courteous_snakes" Inherits="Item">
+    <part Name="Render" DisplayName="seal of the Pavilion of Courteous Snakes" Tile="QEB/Inheritance/seal.png" ColorString="&amp;r" DetailColor="W" />
+    <part Name="Physics" Weight="0" Category="Trade Goods" />
+    <part Name="Commerce" Value="5" />
+    <part Name="Description" Short="A square seal of dark jade, taken from the keeper of the Pavilion of Courteous Snakes. Three such seals from three keepers open a way that nothing else opens. It is shown, not spent." />
+    <tag Name="QebInhSeal" Value="courteous_snakes" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Relic_NinthCup" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="ninth cup of the hostess" Tile="QEB/Inheritance/relic_NinthCup.png" ColorString="&amp;G" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="800" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 3), the legacy of the Pavilion of Courteous Snakes. A thin green cup that is never quite empty. A sip of it and the voice in your head uses only the politest words. Activate: for 30 turns, +8 MA. Cooldown 300 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="spiritward" Magnitude="8" Duration="30" Cooldown="300" Charges="0" MaxCharges="0" Grade="3" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Wall_sleeping_kiln" Inherits="Shale">
+    <removetag Name="Diggable" />
+    <part Name="NoDamage" />
+    <removepart Name="ShaleVines" />
+    <removetag Name="PaintedWall" />
+    <removetag Name="PaintWith" />
+    <removebuilder Name="Animated" />
+    <part Name="Render" DisplayName="kiln brick" Tile="QEB/Inheritance/sleeping_kiln_wall.png" ColorString="&amp;r^k" TileColor="&amp;r^k" DetailColor="w" Occluding="true" />
+    <part Name="Description" Short="Brick that was fired a thousand times with everything else in here. No tool leaves a mark on it." />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Marked_sleeping_kiln" Inherits="QEB_Inh_Wall_sleeping_kiln">
+    <part Name="Render" DisplayName="thin kiln wall" Tile="QEB/Inheritance/sleeping_kiln_marked.png" ColorString="&amp;R^k" TileColor="&amp;R^k" DetailColor="W" Occluding="true" />
+    <part Name="Description" Short="A wall one brick thick, with a glow in its joints. The heat behind it presses against it like a hand." />
+    <part Name="QebInhMarked" Inheritance="sleeping_kiln" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Floor_sleeping_kiln" Inherits="Floor">
+    <part Name="Render" DisplayName="ash floor" Tile="QEB/Inheritance/sleeping_kiln_floor.png" ColorString="&amp;K" DetailColor="r" RenderString="." RenderLayer="0" RenderIfDark="true" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Mark_sleeping_kiln" Inherits="QEB_Inh_Mark">
+    <part Name="Render" DisplayName="pot that was never collected" Tile="QEB/Inheritance/sleeping_kiln_mark.png" ColorString="&amp;w" DetailColor="r" />
+    <part Name="Description" Short="A tall jar with a perfect glaze. A paper ticket still hangs from its neck. Nobody came for it." />
+    <part Name="LightSource" Lit="true" Radius="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Gate_sleeping_kiln" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="sealed way" Tile="QEB/Inheritance/sleeping_kiln_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="The mouth of a kiln in the side of a dune. The sand in front of it has melted into a smooth green doorstep." />
+    <part Name="LightSource" Lit="true" Radius="4" />
+    <part Name="QebInhGate" Inheritance="sleeping_kiln" Mode="enter" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Exit_sleeping_kiln" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="LightSource" Lit="true" Radius="3" />
+    <part Name="QebInhGate" Inheritance="sleeping_kiln" Mode="exit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Cache_sleeping_kiln" Inherits="Chest">
+    <part Name="Render" DisplayName="old coffer" Tile="QEB/Inheritance/coffer.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Description" Short="A small coffer. Whoever closed it took care that it could be opened again." />
+    <part Name="NoDamage" />
+    <inventoryobject Blueprint="QEB_Eco_EmberBloom" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_StoneMarrowFern" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_CrimsonVeinRoot" Number="1-2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Rubbing_sleeping_kiln" Inherits="Item">
+    <part Name="Render" DisplayName="stone rubbing" Tile="QEB/Inheritance/rubbing.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Physics" Weight="0" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Ink on thin paper, rubbed from a stone that stood beside an old way. It shows how to reach the Kiln That Fired Itself. Whoever reads it notes the place in the journal; the ink does not survive it." />
+    <part Name="QebInhRubbing" Inheritance="sleeping_kiln" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Seal_sleeping_kiln" Inherits="Item">
+    <part Name="Render" DisplayName="seal of the Kiln That Fired Itself" Tile="QEB/Inheritance/seal.png" ColorString="&amp;r" DetailColor="W" />
+    <part Name="Physics" Weight="0" Category="Trade Goods" />
+    <part Name="Commerce" Value="5" />
+    <part Name="Description" Short="A square seal of dark jade, taken from the keeper of the Kiln That Fired Itself. Three such seals from three keepers open a way that nothing else opens. It is shown, not spent." />
+    <tag Name="QebInhSeal" Value="sleeping_kiln" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Relic_LastShard" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="shard of the last firing" Tile="QEB/Inheritance/relic_LastShard.png" ColorString="&amp;r" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="800" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 3), the legacy of the Kiln That Fired Itself. A piece of a bowl that did not break when it was dropped, only when it was praised. It lends its hardness to whoever does not praise it. Activate: for 25 turns, +3 AV. Cooldown 300 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="ironbone" Magnitude="3" Duration="25" Cooldown="300" Charges="0" MaxCharges="0" Grade="3" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Wall_moulting_temple" Inherits="Shale">
+    <removepart Name="ShaleVines" />
+    <removetag Name="PaintedWall" />
+    <removetag Name="PaintWith" />
+    <removebuilder Name="Animated" />
+    <part Name="Render" DisplayName="scaled temple stone" Tile="QEB/Inheritance/moulting_temple_wall.png" ColorString="&amp;g^k" TileColor="&amp;g^k" DetailColor="G" Occluding="true" />
+    <part Name="Description" Short="Every stone has been cut like a scale and laid over the one below. In the wet season the whole wall seems to breathe." />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Skin_moulting_temple" Inherits="QEB_Inh_Mark">
+    <part Name="Render" DisplayName="shed skin" Tile="QEB/Inheritance/moulting_temple_skin.png" ColorString="&amp;y" DetailColor="Y" />
+    <part Name="Description" Short="A whole skin with every scale in its place, thin as paper. The back is open from the neck to the tail." />
+    <part Name="NoDamage" />
+    <part Name="LightSource" Lit="true" Radius="1" />
+    <part Name="QebInhSkin" Inheritance="moulting_temple" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Floor_moulting_temple" Inherits="Floor">
+    <part Name="Render" DisplayName="mossy slab" Tile="QEB/Inheritance/moulting_temple_floor.png" ColorString="&amp;K" DetailColor="g" RenderString="." RenderLayer="0" RenderIfDark="true" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Mark_moulting_temple" Inherits="QEB_Inh_Mark">
+    <part Name="Render" DisplayName="altar with an old hide" Tile="QEB/Inheritance/moulting_temple_mark.png" ColorString="&amp;y" DetailColor="G" />
+    <part Name="Description" Short="A low altar. The hide over it is from long ago and as hard as wood. Nobody could get into it any more, and no flame takes hold of it." />
+    <part Name="LightSource" Lit="true" Radius="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Gate_moulting_temple" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="sealed way" Tile="QEB/Inheritance/moulting_temple_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="Two trees have grown into an arch, and the bark has come off them in one piece. It hangs in the opening like a curtain." />
+    <part Name="LightSource" Lit="true" Radius="4" />
+    <part Name="QebInhGate" Inheritance="moulting_temple" Mode="enter" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Exit_moulting_temple" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="LightSource" Lit="true" Radius="3" />
+    <part Name="QebInhGate" Inheritance="moulting_temple" Mode="exit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Cache_moulting_temple" Inherits="Chest">
+    <part Name="Render" DisplayName="old coffer" Tile="QEB/Inheritance/coffer.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Description" Short="A small coffer. Whoever closed it took care that it could be opened again." />
+    <part Name="NoDamage" />
+    <inventoryobject Blueprint="QEB_Eco_MendingLotus" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_ThunderVine" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_JadeVeinGrass" Number="1-2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Rubbing_moulting_temple" Inherits="Item">
+    <part Name="Render" DisplayName="stone rubbing" Tile="QEB/Inheritance/rubbing.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Physics" Weight="0" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Ink on thin paper, rubbed from a stone that stood beside an old way. It shows how to reach the Temple of the Shed Skin. Whoever reads it notes the place in the journal; the ink does not survive it." />
+    <part Name="QebInhRubbing" Inheritance="moulting_temple" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Seal_moulting_temple" Inherits="Item">
+    <part Name="Render" DisplayName="seal of the Temple of the Shed Skin" Tile="QEB/Inheritance/seal.png" ColorString="&amp;r" DetailColor="W" />
+    <part Name="Physics" Weight="0" Category="Trade Goods" />
+    <part Name="Commerce" Value="5" />
+    <part Name="Description" Short="A square seal of dark jade, taken from the keeper of the Temple of the Shed Skin. Three such seals from three keepers open a way that nothing else opens. It is shown, not spent." />
+    <tag Name="QebInhSeal" Value="moulting_temple" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Relic_OldestScale" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="oldest scale" Tile="QEB/Inheritance/relic_OldestScale.png" ColorString="&amp;g" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="1300" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4), the legacy of the Temple of the Shed Skin. The first scale of the first skin, no larger than a fingernail. It remembers being an egg, and it has not been cold since. Activate: for 40 turns, +60 cold resistance. Cooldown 400 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="ward_frost" Magnitude="60" Duration="40" Cooldown="400" Charges="0" MaxCharges="0" Grade="4" />
+    <tag Name="QebEcoKind" Value="treasure" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Wall_unwritten_door" Inherits="Shale">
+    <removepart Name="ShaleVines" />
+    <removetag Name="PaintedWall" />
+    <removetag Name="PaintWith" />
+    <removebuilder Name="Animated" />
+    <part Name="Render" DisplayName="wall of blank pages" Tile="QEB/Inheritance/unwritten_door_wall.png" ColorString="&amp;y^k" TileColor="&amp;y^k" DetailColor="K" Occluding="true" />
+    <part Name="Description" Short="Pages, stacked on edge, thousands to a hand's breadth. All of them are empty, and all of them have been turned." />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Floor_unwritten_door" Inherits="Floor">
+    <part Name="Render" DisplayName="unwritten floor" Tile="QEB/Inheritance/unwritten_door_floor.png" ColorString="&amp;K" DetailColor="y" RenderString="." RenderLayer="0" RenderIfDark="true" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Mark_unwritten_door" Inherits="QEB_Inh_Mark">
+    <part Name="Render" DisplayName="door without a wall" Tile="QEB/Inheritance/unwritten_door_mark.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Description" Short="A plain door in its frame, standing by itself. On the other side of it is the other side of it." />
+    <part Name="LightSource" Lit="true" Radius="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Gate_unwritten_door" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="sealed way" Tile="QEB/Inheritance/unwritten_door_gate.png" ColorString="&amp;C" DetailColor="Y" RenderLayer="3" />
+    <part Name="Description" Short="The outline of a door, drawn in the air with one line. No chronicle mentions it, and it is ajar." />
+    <part Name="LightSource" Lit="true" Radius="4" />
+    <part Name="QebInhGate" Inheritance="unwritten_door" Mode="enter" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Exit_unwritten_door" Inherits="QEB_Inh_Passage">
+    <part Name="Render" DisplayName="golden gate" Tile="QEB/Sect/realm_return.png" ColorString="&amp;Y" DetailColor="r" RenderLayer="3" />
+    <part Name="Description" Short="A warm oval of gold light. It leads back to the ordinary world, and it stays open." />
+    <part Name="LightSource" Lit="true" Radius="3" />
+    <part Name="QebInhGate" Inheritance="unwritten_door" Mode="exit" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Cache_unwritten_door" Inherits="Chest">
+    <part Name="Render" DisplayName="old coffer" Tile="QEB/Inheritance/coffer.png" ColorString="&amp;w" DetailColor="Y" />
+    <part Name="Description" Short="A small coffer. Whoever closed it took care that it could be opened again." />
+    <part Name="NoDamage" />
+    <inventoryobject Blueprint="QEB_Eco_GraveBloomCap" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_ThunderVine" Number="1-2" />
+    <inventoryobject Blueprint="QEB_Eco_JadeVeinGrass" Number="1-2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Rubbing_unwritten_door" Inherits="Item">
+    <part Name="Render" DisplayName="stone rubbing" Tile="QEB/Inheritance/rubbing.png" ColorString="&amp;y" DetailColor="K" />
+    <part Name="Physics" Weight="0" Category="Books" />
+    <part Name="Commerce" Value="40" />
+    <part Name="Description" Short="Ink on thin paper, rubbed from a stone that stood beside an old way. It shows how to reach the Door Nobody Wrote Down. Whoever reads it notes the place in the journal; the ink does not survive it." />
+    <part Name="QebInhRubbing" Inheritance="unwritten_door" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Seal_unwritten_door" Inherits="Item">
+    <part Name="Render" DisplayName="seal of the Door Nobody Wrote Down" Tile="QEB/Inheritance/seal.png" ColorString="&amp;r" DetailColor="W" />
+    <part Name="Physics" Weight="0" Category="Trade Goods" />
+    <part Name="Commerce" Value="5" />
+    <part Name="Description" Short="A square seal of dark jade, taken from the keeper of the Door Nobody Wrote Down. Three such seals from three keepers open a way that nothing else opens. It is shown, not spent." />
+    <tag Name="QebInhSeal" Value="unwritten_door" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Inh_Relic_BlankKey" Inherits="QEB_EcoBase">
+    <part Name="Render" DisplayName="key without teeth" Tile="QEB/Inheritance/relic_BlankKey.png" ColorString="&amp;c" DetailColor="Y" />
+    <part Name="Physics" Weight="1" Category="Trade Goods" />
+    <part Name="Commerce" Value="2000" />
+    <part Name="Description" Short="A rare spiritual treasure (grade 4), the legacy of the Door Nobody Wrote Down. A smooth silver key. It opens nothing, because nothing that it was made for was ever closed. Activate: for 30 turns, +25 Speed. Cooldown 500 turns. It grants no ability, mutation or permanent benefit. Its boon follows the same stacking limits as pills." />
+    <part Name="QebTreasure" Boon="swift" Magnitude="25" Duration="30" Cooldown="500" Charges="0" MaxCharges="0" Grade="4" />
     <tag Name="QebEcoKind" Value="treasure" />
     <tag Name="NeverStack" Value="1" />
     <tag Name="QebEcoGrade" Value="4" />

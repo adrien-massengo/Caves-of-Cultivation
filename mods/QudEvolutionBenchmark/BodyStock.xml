@@ -4,168 +4,232 @@
 <populations Encoding="utf-8">
   <population Name="BookBinderInventory">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_quarryman" Number="1" Chance="20" />
-      <object Blueprint="QEB_Body_Man_river_bather" Number="1" Chance="20" />
-      <object Blueprint="QEB_Body_Man_caravan" Number="1" Chance="20" />
-      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="6" />
-      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="6" />
-      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="2" />
-      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="2" />
+      <object Blueprint="QEB_Body_Man_quarryman" Number="1" Chance="10" />
+      <object Blueprint="QEB_Body_Man_river_bather" Number="1" Chance="10" />
+      <object Blueprint="QEB_Body_Man_caravan" Number="1" Chance="10" />
+      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="2.4" />
+      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="2.4" />
+      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_stubborn_mule" Number="1" Chance="10" />
+      <object Blueprint="QEB_Body_Man_blood_stilling" Number="1" Chance="10" />
+      <object Blueprint="QEB_Body_Man_glassblower" Number="1" Chance="10" />
+      <object Blueprint="QEB_Body_Man_pile_driver" Number="1" Chance="2.4" />
+      <object Blueprint="QEB_Body_Man_net_mender" Number="1" Chance="2.4" />
+      <object Blueprint="QEB_Body_Man_deep_bellows" Number="1" Chance="2.4" />
+      <object Blueprint="QEB_Body_Man_house_on_back" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_lizard_tail" Number="1" Chance="1" />
     </group>
   </population>
   <population Name="QebSectStock_iron_mountain">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Blood1" Number="1-3" Chance="70" />
-      <object Blueprint="QEB_Body_Blood2" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Body_Bath1" Number="1-3" Chance="70" />
-      <object Blueprint="QEB_Body_Bath2" Number="1-2" Chance="40" />
-      <object Blueprint="QEB_Body_Pill1" Number="1-3" Chance="70" />
-      <object Blueprint="QEB_Body_Pill2" Number="1-2" Chance="40" />
+      <object Blueprint="QEB_Body_Blood1" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Body_Blood2" Number="1-2" Chance="20" />
+      <object Blueprint="QEB_Body_Bath1" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Body_Bath2" Number="1-2" Chance="20" />
+      <object Blueprint="QEB_Body_Pill1" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Body_Pill2" Number="1-2" Chance="20" />
+      <object Blueprint="QEB_Body_Salve1" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Body_Salve2" Number="1-2" Chance="20" />
+      <object Blueprint="QEB_Body_Broth1" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Body_Broth2" Number="1-2" Chance="20" />
+      <object Blueprint="QEB_Body_Wine1" Number="1-3" Chance="35" />
+      <object Blueprint="QEB_Body_Wine2" Number="1-2" Chance="20" />
     </group>
   </population>
   <population Name="ScribeInventory_Legendary">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="8" />
-      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="8" />
+      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="4" />
+      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="4" />
+      <object Blueprint="QEB_Body_Man_house_on_back" Number="1" Chance="4" />
+      <object Blueprint="QEB_Body_Man_lizard_tail" Number="1" Chance="4" />
     </group>
   </population>
   <population Name="Tier2CaveCreatures">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="2" />
-      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="2" />
+      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_pile_driver" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_net_mender" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_deep_bellows" Number="1" Chance="0.8" />
     </group>
   </population>
   <population Name="Tier2RuinsCreatures">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="2" />
-      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="2" />
+      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_pile_driver" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_net_mender" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_deep_bellows" Number="1" Chance="0.8" />
     </group>
   </population>
   <population Name="Tier3CavePopulation">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="2" />
-      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="2" />
+      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_pile_driver" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_net_mender" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_deep_bellows" Number="1" Chance="0.8" />
     </group>
   </population>
   <population Name="Tier3RuinsCreatures">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="2" />
-      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="2" />
+      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_pile_driver" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_net_mender" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_deep_bellows" Number="1" Chance="0.8" />
     </group>
   </population>
   <population Name="Tier4CavePopulation">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="2" />
-      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="2" />
+      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_pile_driver" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_net_mender" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_deep_bellows" Number="1" Chance="0.8" />
     </group>
   </population>
   <population Name="Tier4RuinsCreatures">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_house_on_back" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_lizard_tail" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier5CaveCreatures">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_house_on_back" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_lizard_tail" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier5RuinsCreatures">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_house_on_back" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_lizard_tail" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier6CavePopulation">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_thunder_marrow" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_white_ape" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_house_on_back" Number="1" Chance="0.5" />
+      <object Blueprint="QEB_Body_Man_lizard_tail" Number="1" Chance="0.5" />
     </group>
   </population>
   <population Name="Tier6RuinsCreatures">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_ninefold_wyrm" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_ninefold_wyrm" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_mountain_ox" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_smoke_in_the_hand" Number="1" Chance="0.8" />
     </group>
   </population>
   <population Name="Tier7CavePopulation">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_ninefold_wyrm" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_ninefold_wyrm" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_mountain_ox" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_smoke_in_the_hand" Number="1" Chance="0.8" />
     </group>
   </population>
   <population Name="Tier7RuinsCreatures">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_ninefold_wyrm" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_ninefold_wyrm" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_mountain_ox" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_smoke_in_the_hand" Number="1" Chance="0.8" />
     </group>
   </population>
   <population Name="Tier8CavePopulation">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_ninefold_wyrm" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_ninefold_wyrm" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_mountain_ox" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_smoke_in_the_hand" Number="1" Chance="0.8" />
     </group>
   </population>
   <population Name="Tier8RuinsCreatures">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_ninefold_wyrm" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="1" />
-      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="1" />
+      <object Blueprint="QEB_Body_Man_ninefold_wyrm" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_deathless_toad" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_roc_body" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_sun_furnace" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_still_lake" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_thousand_faces" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_unfilled_vessel" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_ninth_stroke" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_mountain_ox" Number="1" Chance="0.8" />
+      <object Blueprint="QEB_Body_Man_smoke_in_the_hand" Number="1" Chance="0.8" />
     </group>
   </population>
   <population Name="Village Apothecary 1">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_quarryman" Number="1" Chance="15" />
-      <object Blueprint="QEB_Body_Man_river_bather" Number="1" Chance="15" />
-      <object Blueprint="QEB_Body_Man_caravan" Number="1" Chance="15" />
+      <object Blueprint="QEB_Body_Man_quarryman" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_river_bather" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_caravan" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_stubborn_mule" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_blood_stilling" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_glassblower" Number="1" Chance="7.5" />
     </group>
   </population>
   <population Name="Village Apothecary 2">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_quarryman" Number="1" Chance="15" />
-      <object Blueprint="QEB_Body_Man_river_bather" Number="1" Chance="15" />
-      <object Blueprint="QEB_Body_Man_caravan" Number="1" Chance="15" />
-      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="3" />
-      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="3" />
+      <object Blueprint="QEB_Body_Man_quarryman" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_river_bather" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_caravan" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="1.2" />
+      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="1.2" />
+      <object Blueprint="QEB_Body_Man_stubborn_mule" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_blood_stilling" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_glassblower" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_pile_driver" Number="1" Chance="1.2" />
+      <object Blueprint="QEB_Body_Man_net_mender" Number="1" Chance="1.2" />
+      <object Blueprint="QEB_Body_Man_deep_bellows" Number="1" Chance="1.2" />
     </group>
   </population>
   <population Name="Village Apothecary 3">
     <group Name="QebBody" Style="pickeach">
-      <object Blueprint="QEB_Body_Man_quarryman" Number="1" Chance="15" />
-      <object Blueprint="QEB_Body_Man_river_bather" Number="1" Chance="15" />
-      <object Blueprint="QEB_Body_Man_caravan" Number="1" Chance="15" />
-      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="4" />
-      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="4" />
+      <object Blueprint="QEB_Body_Man_quarryman" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_river_bather" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_caravan" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_salt_cured" Number="1" Chance="1.6" />
+      <object Blueprint="QEB_Body_Man_tiger_crouch" Number="1" Chance="1.6" />
+      <object Blueprint="QEB_Body_Man_stubborn_mule" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_blood_stilling" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_glassblower" Number="1" Chance="7.5" />
+      <object Blueprint="QEB_Body_Man_pile_driver" Number="1" Chance="1.6" />
+      <object Blueprint="QEB_Body_Man_net_mender" Number="1" Chance="1.6" />
+      <object Blueprint="QEB_Body_Man_deep_bellows" Number="1" Chance="1.6" />
     </group>
   </population>
 </populations>

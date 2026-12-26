@@ -1,10 +1,10 @@
-# Cultivation Economy (0.7.0, professions in 0.7.1)
+# Cultivation Economy (0.7.0, professions in 0.7.1, enlarged in 1.2.0)
 
 Open the menu with **Alt+A** (the key at the A position of a QWERTY keyboard; on other layouts the game shows its own letter, e.g. Alt+Q on AZERTY; rebind it in the game's key settings, command *Cultivation economy*). Option: *Cultivation economy* (default Yes).
 
 ## What is new
 
-Everything you hunt (beast cores, lineage signatures and remnants, elemental essences, alignment residues; see [SPIRITUAL_HUNTING.md](SPIRITUAL_HUNTING.md)) has a use. So have 26 new herbs, minerals and fungi, found in the wild and sold by apothecaries and tinkers.
+Everything you hunt (beast cores, lineage signatures and remnants, elemental essences, alignment residues; see [SPIRITUAL_HUNTING.md](SPIRITUAL_HUNTING.md)) has a use. So have 52 new herbs, minerals and fungi, found in the wild and sold by apothecaries and tinkers.
 The menu has these sections:
 
 1. **Alchemy**: cultivation pills (temporary boons, or instant recovery).
@@ -15,6 +15,8 @@ The menu has these sections:
 6. **Recipe information**: every formula you know, what it needs, and why it is unavailable.
 
 Each operation lists the exact items it will use, and nothing happens until you confirm. If anything fails, the whole operation is undone.
+
+**Since 1.2.0** there are twice as many ingredients, pills, medicines and treasures. New kinds of boon: agility, toughness, willpower, intelligence, ego, dodging, walking speed, a stronger back, resistance to all four elements at once, and one pill that makes you quicker and easier to hit. New medicines end blindness, a hobbled or crippled leg, lovesickness and shame, a sick stomach, shaking, and the first signs of glotrot, ironshank and monochrome. Fourteen new jade slips teach the formulae. There are more kinds, not more finds: the new things share the places of the old ones, so you find as much as before.
 
 ## Rules you can rely on
 
@@ -67,6 +69,13 @@ Where an ingredient is listed for a ruins tier, the game's own tables also pass 
 | spirit-dew leaf | herb-spirit | 2 | jungle, river, mountains | apothecary>=2 |
 | nine-dawn blossom | herb-spirit | 3 | moonstair, ruins4, mountains | apothecary>=5 |
 | clear-heart reed | purifier | 1 | river, marsh, lake | apothecary>=0 |
+| white-crane salt | purifier | 2 | saltdesert, lake, reef | |
+| lustral dew-pearl | purifier | 3 | reef, lake, ruins4 | |
+| ember bloom | elemental-plant | 2 | canyon, saltdesert, ruins1 | |
+| rime orchid | elemental-plant | 2 | mountains, caves, lake | |
+| stone-marrow fern | elemental-plant | 2 | hills, mountains, caves | |
+| thunder vine | elemental-plant | 2 | jungle, ruins1, canyon | |
+| tidal lily | elemental-plant | 2 | river, lake, marsh | |
 | white-crane salt | purifier | 2 | saltdesert, lake, reef | never |
 | lustral dew-pearl | purifier | 3 | reef, lake, ruins4 | never |
 | ember bloom | elemental-plant | 2 | canyon, saltdesert, ruins1 | never |
@@ -79,6 +88,36 @@ Where an ingredient is listed for a ruins tier, the game's own tables also pass 
 | star-iron filings | mineral | 3 | deepcaves, ruins4 | tinker>=5 |
 | gloom lingzhi | fungus | 1 | caves, marsh, tomb | apothecary>=0 |
 | moonvault cap | fungus | 2 | caves, deepcaves, jungle | apothecary>=2 |
+| grave-bloom cap | fungus | 2 | tomb, ruins1, deepcaves | |
+| tribulation ash | advanced | 4 | ruins4 | |
+| primordial dew | advanced | 4 | moonstair, ruins4 | |
+| phoenix-ember resin | advanced | 4 | deepcaves, ruins4 | |
+| wayside plantain | herb-restorative | 1 | hills, canyon, ruins1 | apothecary>=0 |
+| hare-ear mallow | herb-restorative | 2 | hills, canyon | apothecary>=2 |
+| seven-knot vine | herb-restorative | 3 | deepjungle, deepcaves | apothecary>=5 |
+| ox-tongue dock | herb-vitality | 1 | marsh, river, flowerfield | apothecary>=0 |
+| ember-ant pepper | herb-vitality | 2 | canyon, saltdesert | apothecary>=2 |
+| tiger-milk bulb | herb-vitality | 3 | mountains, moonstair | apothecary>=5 |
+| lantern clover | herb-spirit | 1 | flowerfield, hills, tomb | apothecary>=0 |
+| whispering ivy | herb-spirit | 2 | ruins1, tomb | apothecary>=2 |
+| hermit's beard | herb-spirit | 3 | deepjungle, deepcaves | apothecary>=5 |
+| soapnut pods | purifier | 1 | jungle, canyon, hills | apothecary>=0 |
+| bamboo charcoal | purifier | 2 | jungle, ruins1 | |
+| clear-tear gum | purifier | 3 | moonstair, reef | |
+| cinder thistle | elemental-plant | 2 | hills, caves | |
+| glass snowdrop | elemental-plant | 2 | mountains, tomb | |
+| pebble cactus | elemental-plant | 2 | canyon, saltdesert | |
+| spark-needle grass | elemental-plant | 2 | saltdesert, mountains | |
+| rain-keeper pitcher | elemental-plant | 2 | jungle, reef | |
+| kite-seed dandelion | elemental-plant | 2 | mountains, canyon | |
+| potter's blue clay | mineral | 1 | river, marsh | tinker>=1 |
+| tiger-eye pebble | mineral | 2 | canyon, saltdesert | tinker>=3 |
+| drowned coral-jade | mineral | 3 | reef, lake | tinker>=5 |
+| listening wood-ear | fungus | 1 | jungle, ruins1 | apothecary>=0 |
+| noonday puffball | fungus | 2 | caves, tomb | apothecary>=2 |
+| caterpillar-king fungus | fungus | 3 | deepcaves, deepjungle | |
+| splinter of frozen noon | advanced | 4 | moonstair, ruins4 | |
+| shed dragon whisker | advanced | 4 | deepcaves, moonstair | |
 | grave-bloom cap | fungus | 2 | tomb, ruins1, deepcaves | never |
 | tribulation ash | advanced | 4 | ruins4 | never |
 | primordial dew | advanced | 4 | moonstair, ruins4 | never |
@@ -125,6 +164,53 @@ Where an ingredient is listed for a ruins tier, the game's own tables also pass 
 | heaven-grade refined beast blood | medicine | 3 | basic | Blood4 x1 | `1x[kind=core;group=body;grade>=4]; 3x[kind=remains;grade>=2]` |
 | heaven-grade medicinal bath | medicine | 3 | basic | Bath4 x1 | `3x[kind=herb-vitality;grade>=3]; 2x[kind=mineral;grade>=3]; 1x[kind=core;group=body;grade>=4]; 2x[kind=remains;grade>=2]` |
 | heaven-grade tendon-tempering pill | pill | 3 | basic | Pill4 x3 | `3x[kind=herb-vitality;grade>=3]; 1x[kind=core;group=body;grade>=4]` |
+| heaven-mending pill | pill | 3 | SlipHeal4 | PillHeal4 x1 | `2x[kind=herb-restorative;grade>=3]; 1x[kind=advanced;grade>=4]; 1x[kind=core;group=spirit; body;grade>=4]; 1x[kind=essence;affinity=leaf; grain; wisp; feather;grade>=2]` |
+| mountain-bone pill | pill | 2 | SlipHeart | PillIron3 x2 | `1x[kind=herb-vitality;grade>=3]; 1x[kind=mineral;grade>=3]; 1x[kind=core;group=body;grade>=3]; 1x[kind=signature;theme=draconic; vital;grade>=1]` |
+| still-lake pill | pill | 2 | SlipLamp | PillSpirit3 x2 | `1x[kind=herb-spirit;grade>=3]; 1x[kind=purifier;grade>=3]; 1x[kind=core;group=spirit;grade>=3]; 1x[kind=signature;theme=spirit; pure;grade>=1]` |
+| gale-step pill | pill | 2 | SlipGale | PillSwift2 x2 | `2x[kind=elemental-plant;affinity=feather]; 1x[kind=herb-spirit;grade>=3]; 1x[kind=core;group=wonder;grade>=3]; 1x[kind=essence;affinity=feather; wisp;grade>=1]` |
+| willow-body pill | pill | 0 | SlipWillow | PillWillow1 x3 | `1x[kind=herb-spirit;grade>=1]; 1x[kind=herb-restorative;grade>=1]; 1x[kind=essence;affinity=leaf; grain; feather;grade>=0]` |
+| reed-in-the-storm pill | pill | 1 | SlipWillow | PillWillow2 x2 | `1x[kind=herb-spirit;grade>=2]; 1x[kind=elemental-plant;affinity=feather]; 1x[kind=essence;affinity=leaf; feather;grade>=1]; 1x[kind=core;group=wonder;grade>=1]` |
+| monkey-limb pill | pill | 0 | SlipWillow | PillMonkey1 x3 | `1x[kind=herb-vitality;grade>=1]; 1x[kind=fungus;grade>=1]; 1x[kind=core;group=body;grade>=0]` |
+| gibbon-limb pill | pill | 1 | SlipWillow | PillMonkey2 x2 | `1x[kind=herb-vitality;grade>=2]; 1x[kind=fungus;grade>=2]; 1x[kind=core;group=body;grade>=2]; 1x[kind=signature;theme=wonder; venom;grade>=0]` |
+| ox-marrow pill | pill | 0 | SlipHeart | PillOx1 x3 | `2x[kind=herb-vitality;grade>=1]; 1x[kind=mineral;grade>=1]; 1x[kind=remnant]` |
+| mountain-heart pill | pill | 1 | SlipHeart | PillHeart2 x2 | `1x[kind=mineral;grade>=2]; 1x[kind=herb-spirit;grade>=2]; 1x[kind=core;group=spirit;grade>=1]` |
+| lamp-oil pill | pill | 1 | SlipLamp | PillLamp2 x2 | `1x[kind=fungus;grade>=2]; 1x[kind=herb-spirit;grade>=2]; 1x[kind=essence;affinity=flame; ray;grade>=0]` |
+| silver-tongue pill | pill | 1 | SlipLamp | PillTongue2 x2 | `1x[kind=purifier;grade>=2]; 1x[kind=herb-restorative;grade>=2]; 1x[kind=signature;theme=pure; wonder;grade>=0]` |
+| cloud-sandal pill | pill | 0 | SlipRoad | PillCloud1 x3 | `1x[kind=fungus;grade>=1]; 1x[kind=herb-spirit;grade>=1]; 1x[kind=essence;affinity=feather; wisp;grade>=0]` |
+| porter's pill | pill | 0 | SlipRoad | PillPorter1 x3 | `2x[kind=herb-vitality;grade>=1]; 1x[kind=essence;affinity=rock; chain;grade>=0]` |
+| four-walls pill | pill | 2 | SlipWalls | PillWalls3 x2 | `1x[kind=elemental-plant;affinity=flame]; 1x[kind=elemental-plant;affinity=frost]; 1x[kind=elemental-plant;affinity=bolt]; 1x[kind=essence;affinity=flame; frost; bolt; acid;grade>=1]; 1x[kind=core;group=wonder;grade>=2]` |
+| two-ended candle pill | pill | 2 | SlipGale | PillCandle3 x2 | `1x[kind=elemental-plant;affinity=flame]; 1x[kind=herb-vitality;grade>=3]; 1x[kind=core;group=wonder;grade>=3]; 1x[kind=signature;theme=infernal;grade>=1]` |
+| spring-without-end elixir | medicine | 3 | SlipHeal4 | ElixirRegen4 x1 | `2x[kind=herb-restorative;grade>=3]; 1x[kind=advanced;grade>=4]; 1x[kind=purifier;grade>=3]; 1x[kind=core;grade>=4]` |
+| morning-eye wash | medicine | 0 | SlipEyes | Eyewash1 x3 | `1x[kind=purifier;grade>=1]; 1x[kind=herb-restorative;grade>=1]; 1x[kind=essence;affinity=drop; ray; wisp;grade>=0]` |
+| long-road liniment | medicine | 1 | SlipEyes | Liniment2 x2 | `1x[kind=herb-vitality;grade>=2]; 1x[kind=fungus;grade>=1]; 1x[kind=essence;affinity=bone; scale; rock; chain; shard]` |
+| nine-boilings decoction | medicine | 2 | SlipBitter | Decoction3 x2 | `1x[kind=purifier;grade>=3]; 1x[kind=fungus;grade>=3]; 1x[kind=herb-restorative;grade>=2]; 1x[kind=signature;theme=vital; venom;grade>=1]` |
+| cold tea for lovers | medicine | 1 | SlipCalm | ColdTea2 x2 | `1x[kind=purifier;grade>=1]; 1x[kind=elemental-plant;affinity=frost]; 1x[kind=signature;theme=spirit; wonder;grade>=0]` |
+| settled-stomach powder | medicine | 0 | SlipBitter | Stomach1 x3 | `1x[kind=purifier;grade>=1]; 1x[kind=fungus;grade>=1]; 1x[kind=remnant]` |
+| steady-hand drops | medicine | 0 | SlipCalm | Steady1 x3 | `1x[kind=herb-restorative;grade>=1]; 1x[kind=herb-spirit;grade>=1]; 1x[kind=remnant]` |
+| willow-leaf charm | treasure | 1 | SlipCharms | TalismanWillow x1 | `1x[kind=herb-spirit;grade>=1]; 1x[kind=herb-restorative;grade>=1]; 1x[kind=core;group=wonder;grade>=1]; 1x[kind=essence;affinity=leaf; feather;grade>=0]` |
+| cloud-sandal charm | treasure | 1 | SlipRoad | CharmCloud x1 | `1x[kind=elemental-plant;affinity=feather]; 1x[kind=mineral;grade>=1]; 1x[kind=core;group=wonder;grade>=1]; 1x[kind=signature;theme=wonder;grade>=0]` |
+| vitriol-seal relic | treasure | 2 | SlipCharms | SealVitriol x1 | `2x[kind=fungus;grade>=2]; 1x[kind=essence;affinity=acid;grade>=2]; 1x[kind=core;group=wonder;grade>=3]; 1x[kind=signature;theme=venom;grade>=1]` |
+| bell of the still pond | treasure | 2 | SlipCalm | BellStill x1 | `1x[kind=mineral;grade>=3]; 2x[kind=purifier;grade>=2]; 1x[kind=core;group=spirit;grade>=3]; 1x[kind=signature;theme=pure;grade>=1]` |
+| gale drum | treasure | 2 | SlipGale | DrumGale x1 | `2x[kind=elemental-plant;affinity=feather]; 1x[kind=essence;affinity=feather; bolt;grade>=2]; 1x[kind=core;group=body;grade>=3]; 1x[kind=signature;theme=wonder;grade>=1]` |
+| nine-springs ewer | treasure | 3 | SlipEwer | EwerSprings x1 | `2x[kind=mineral;grade>=3]; 2x[kind=purifier;grade>=3]; 1x[kind=core;group=spirit;grade>=4]; 1x[kind=signature;theme=pure; vital;grade>=2]` |
+| refill a nine-springs ewer (+1 charge) | refill | 2 | SlipEwer | EwerSprings x0 | `1x[kind=herb-restorative;grade>=2]; 2x[kind=purifier;grade>=2]` |
+| mirror of the four walls | treasure | 3 | SlipWalls | MirrorWalls x1 | `2x[kind=advanced;grade>=4]; 1x[kind=mineral;grade>=3]; 1x[kind=core;group=wonder;grade>=5]; 1x[kind=signature;theme=wonder;grade>=2]` |
+| needle-grass dagger | treasure | 2 | SlipForge2 | DaggerNeedle x1 | `1x[kind=mineral;grade>=2]; 1x[kind=elemental-plant;affinity=bolt]; 1x[kind=core;group=body;grade>=2]; 1x[kind=signature;theme=venom; might;grade>=1]` |
+| moonwood axe | treasure | 3 | SlipForge2 | AxeMoonwood x1 | `1x[kind=mineral;grade>=3]; 1x[kind=herb-spirit;grade>=3]; 1x[kind=advanced;grade>=4]; 1x[kind=core;group=body;grade>=4]; 1x[kind=signature;theme=vital; spirit;grade>=2]` |
+| mist-straw sandals | treasure | 1 | SlipForge2 | SandalsCloud x1 | `1x[kind=elemental-plant;affinity=feather]; 1x[kind=herb-vitality;grade>=2]; 1x[kind=core;group=wonder;grade>=1]; 1x[kind=signature;theme=wonder; vital;grade>=0]` |
+| ferryman's bamboo hat | treasure | 1 | SlipForge2 | HatBamboo x1 | `1x[kind=purifier;grade>=2]; 1x[kind=herb-spirit;grade>=1]; 1x[kind=core;group=spirit;grade>=1]; 1x[kind=signature;theme=venom; spirit;grade>=0]` |
+| mortal-grade bone-setter's salve | medicine | 0 | SlipMarrow | Salve1 x3 | `1x[kind=herb-restorative;grade>=1]; 1x[kind=fungus;grade>=1]; 1x[kind=core;group=body;grade>=0]` |
+| mortal-grade marrow broth | medicine | 0 | SlipMarrow | Broth1 x2 | `1x[kind=herb-restorative;grade>=1]; 1x[kind=herb-vitality;grade>=1]; 1x[kind=core;group=body;grade>=0]; 1x[kind=remains; remnant]` |
+| mortal-grade tiger-bone wine | medicine | 0 | SlipMarrow | Wine1 x1 | `1x[kind=purifier;grade>=1]; 1x[kind=herb-vitality;grade>=1]; 1x[kind=core;group=body;grade>=0]; 2x[kind=remains; remnant]` |
+| earth-grade bone-setter's salve | medicine | 1 | SlipMarrow | Salve2 x3 | `1x[kind=herb-restorative;grade>=2]; 1x[kind=fungus;grade>=2]; 1x[kind=core;group=body;grade>=1]` |
+| earth-grade marrow broth | medicine | 1 | SlipMarrow | Broth2 x2 | `1x[kind=herb-restorative;grade>=2]; 1x[kind=herb-vitality;grade>=2]; 1x[kind=core;group=body;grade>=2]; 1x[kind=remains;grade>=1]` |
+| earth-grade tiger-bone wine | medicine | 1 | SlipMarrow | Wine2 x1 | `1x[kind=purifier;grade>=2]; 1x[kind=herb-vitality;grade>=2]; 1x[kind=core;group=body;grade>=2]; 2x[kind=remains;grade>=1]` |
+| sky-grade bone-setter's salve | medicine | 2 | SlipMarrow | Salve3 x3 | `1x[kind=herb-restorative;grade>=3]; 1x[kind=fungus;grade>=3]; 1x[kind=core;group=body;grade>=3]` |
+| sky-grade marrow broth | medicine | 2 | SlipMarrow | Broth3 x2 | `1x[kind=herb-restorative;grade>=3]; 1x[kind=herb-vitality;grade>=3]; 1x[kind=core;group=body;grade>=3]; 1x[kind=remains;grade>=2]` |
+| sky-grade tiger-bone wine | medicine | 2 | SlipMarrow | Wine3 x1 | `1x[kind=purifier;grade>=3]; 1x[kind=herb-vitality;grade>=3]; 1x[kind=core;group=body;grade>=3]; 2x[kind=remains;grade>=2]` |
+| heaven-grade bone-setter's salve | medicine | 3 | SlipMarrow | Salve4 x3 | `1x[kind=herb-restorative;grade>=3]; 1x[kind=fungus;grade>=3]; 1x[kind=core;group=body;grade>=4]` |
+| heaven-grade marrow broth | medicine | 3 | SlipMarrow | Broth4 x2 | `1x[kind=herb-restorative;grade>=3]; 1x[kind=herb-vitality;grade>=3]; 1x[kind=core;group=body;grade>=4]; 1x[kind=remains;grade>=2]` |
+| heaven-grade tiger-bone wine | medicine | 3 | SlipMarrow | Wine4 x1 | `1x[kind=purifier;grade>=3]; 1x[kind=herb-vitality;grade>=3]; 1x[kind=core;group=body;grade>=4]; 2x[kind=remains;grade>=2]` |
 | Vein Opening 1 | refinement | 0 | basic | refines spiritual artifact | `1x[kind=core;group=wonder;grade>=1]; 1x[kind=essence;grade>=1]; 1x[kind=herb-spirit;grade>=2]` |
 | Vein Opening 2 | refinement | 1 | SlipArsWorn | refines spiritual artifact | `1x[kind=core;group=wonder;grade>=2]; 1x[kind=essence;grade>=2]; 1x[kind=herb-spirit;grade>=3]` |
 | Vein Opening 3 | refinement | 2 | SlipArsHeaven | refines spiritual artifact | `1x[kind=core;group=wonder;grade>=3]; 1x[kind=essence;grade>=2]; 1x[kind=signature;grade>=2]` |
@@ -175,6 +261,13 @@ Ingredient pattern keys: `kind` (core, signature, remnant, essence, alignment, h
 | thunder-seal relic | activated | ward_bolt | 40 | 40 | 250 | 0 |
 | spirit-mending gourd | activated | heal | 30 | 0 | 20 | 3 |
 | heaven-gazing amulet | activated | fortify | 3 | 30 | 500 | 0 |
+| willow-leaf charm | activated | willow | 4 | 20 | 150 | 0 |
+| cloud-sandal charm | activated | stride | 40 | 20 | 150 | 0 |
+| vitriol-seal relic | activated | ward_acid | 40 | 40 | 250 | 0 |
+| bell of the still pond | activated | cleanse | 0 | 0 | 200 | 0 |
+| gale drum | activated | swift | 12 | 20 | 250 | 0 |
+| nine-springs ewer | activated | regen | 6 | 10 | 30 | 3 |
+| mirror of the four walls | activated | walls | 30 | 30 | 500 | 0 |
 | qi-tempered jian | equipment:weapon |  |  |  |  |  |
 | spirit-grain staff | equipment:weapon |  |  |  |  |  |
 | cloud-silk robe | equipment:armor |  |  |  |  |  |

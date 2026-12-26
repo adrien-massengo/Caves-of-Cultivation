@@ -1262,7 +1262,7 @@
   <object Name="QEB_Ars_TalFireSpark" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{y|fire-spark talisman}}" Tile="QEB/Arsenal/TalFireSpark.png" ColorString="&amp;R" DetailColor="W" />
     <part Name="Commerce" Value="14" />
-    <part Name="Description" Short="Yellow paper, red ink, and a singed corner. Mortal-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="Yellow paper, red ink, and a singed corner. Mortal-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalFireSpark" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="1" />
@@ -1272,7 +1272,7 @@
   <object Name="QEB_Ars_TalThornVine" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{y|thorn-vine talisman}}" Tile="QEB/Arsenal/TalThornVine.png" ColorString="&amp;g" DetailColor="W" />
     <part Name="Commerce" Value="14" />
-    <part Name="Description" Short="The brush strokes have thorns. Mortal-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="The brush strokes have thorns. Mortal-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalThornVine" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="1" />
@@ -1282,7 +1282,7 @@
   <object Name="QEB_Ars_TalGoldenLight" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{y|golden-light talisman}}" Tile="QEB/Arsenal/TalGoldenLight.png" ColorString="&amp;W" DetailColor="O" />
     <part Name="Commerce" Value="14" />
-    <part Name="Description" Short="Paste it over the heart and breathe out. Mortal-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="Paste it over the heart and breathe out. Mortal-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalGoldenLight" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="1" />
@@ -1292,7 +1292,7 @@
   <object Name="QEB_Ars_TalFrostSeal" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{G|frost-seal talisman}}" Tile="QEB/Arsenal/TalFrostSeal.png" ColorString="&amp;C" DetailColor="Y" />
     <part Name="Commerce" Value="88" />
-    <part Name="Description" Short="Store it away from the tea. Earth-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="Store it away from the tea. Earth-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalFrostSeal" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="2" />
@@ -1302,7 +1302,7 @@
   <object Name="QEB_Ars_TalReturningSpring" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{G|returning-spring talisman}}" Tile="QEB/Arsenal/TalReturningSpring.png" ColorString="&amp;G" DetailColor="Y" />
     <part Name="Commerce" Value="88" />
-    <part Name="Description" Short="Drink the ashes in warm water, if there is time. There is never time. Earth-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="Drink the ashes in warm water, if there is time. There is never time. Earth-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalReturningSpring" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="2" />
@@ -1312,7 +1312,7 @@
   <object Name="QEB_Ars_TalWindStep" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{G|wind-step talisman}}" Tile="QEB/Arsenal/TalWindStep.png" ColorString="&amp;c" DetailColor="Y" />
     <part Name="Commerce" Value="88" />
-    <part Name="Description" Short="Tied to the ankle, it wants to be elsewhere. Earth-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="Tied to the ankle, it wants to be elsewhere. Earth-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalWindStep" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="2" />
@@ -1322,7 +1322,7 @@
   <object Name="QEB_Ars_TalThunderCall" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{C|five-thunders talisman}}" Tile="QEB/Arsenal/TalThunderCall.png" ColorString="&amp;Y" DetailColor="B" />
     <part Name="Commerce" Value="279" />
-    <part Name="Description" Short="Five characters. Do not read them aloud indoors. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="Five characters. Do not read them aloud indoors. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalThunderCall" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="3" />
@@ -1332,7 +1332,7 @@
   <object Name="QEB_Ars_TalEarthEscape" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{C|narrow-door talisman}}" Tile="QEB/Arsenal/TalEarthEscape.png" ColorString="&amp;m" DetailColor="Y" />
     <part Name="Commerce" Value="279" />
-    <part Name="Description" Short="A door drawn in one stroke. It opens once. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="A door drawn in one stroke. It opens once. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalEarthEscape" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="3" />
@@ -1342,7 +1342,7 @@
   <object Name="QEB_Ars_TalPaperDouble" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{C|paper-double talisman}}" Tile="QEB/Arsenal/TalPaperDouble.png" ColorString="&amp;K" DetailColor="Y" />
     <part Name="Commerce" Value="279" />
-    <part Name="Description" Short="A little paper figure with your name on the back. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="A little paper figure with your name on the back. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalPaperDouble" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="3" />
@@ -1352,7 +1352,7 @@
   <object Name="QEB_Ars_TalIronGuard" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{C|iron-general talisman}}" Tile="QEB/Arsenal/TalIronGuard.png" ColorString="&amp;y" DetailColor="R" />
     <part Name="Commerce" Value="279" />
-    <part Name="Description" Short="The general on it frowns at whoever you frown at. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="The general on it frowns at whoever you frown at. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalIronGuard" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="3" />
@@ -1362,7 +1362,7 @@
   <object Name="QEB_Ars_TalHeavenFall" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{Y|heaven-falls talisman}}" Tile="QEB/Arsenal/TalHeavenFall.png" ColorString="&amp;O" DetailColor="W" />
     <part Name="Commerce" Value="668" />
-    <part Name="Description" Short="The ink was mixed with powdered star iron. Throw it far. Heaven-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="The ink was mixed with powdered star iron. Throw it far. Heaven-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalHeavenFall" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="4" />
@@ -1372,8 +1372,1385 @@
   <object Name="QEB_Ars_TalSoulSever" Inherits="QEB_Ars_Base">
     <part Name="Render" DisplayName="{{Y|soul-severing talisman}}" Tile="QEB/Arsenal/TalSoulSever.png" ColorString="&amp;M" DetailColor="W" />
     <part Name="Commerce" Value="668" />
-    <part Name="Description" Short="Written with the left hand, at midnight, by someone who then moved away. Heaven-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it asks for some spiritual energy." />
+    <part Name="Description" Short="Written with the left hand, at midnight, by someone who then moved away. Heaven-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
     <part Name="QebTalisman" Item="TalSoulSever" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SchoolJian" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|schoolroom jian}}" Tile="QEB/Arsenal/SchoolJian.png" ColorString="&amp;Y" DetailColor="K" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="The teacher's own. Every mistake it has corrected is a small notch in the edge. Mortal-grade spirit sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="3" BaseDamage="1d6" PenBonus="0" HitBonus="1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="5" />
+    <part Name="QebArtifact" Item="SchoolJian" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_MagpieJian" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|magpie jian}}" Tile="QEB/Arsenal/MagpieJian.png" ColorString="&amp;Y" DetailColor="K" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="Black and white, and always pointing at the shiniest thing in the room. Mortal-grade spirit sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="3" BaseDamage="1d6" PenBonus="0" HitBonus="1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="5" />
+    <part Name="QebArtifact" Item="MagpieJian" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_RainlineJian" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|rainline jian}}" Tile="QEB/Arsenal/RainlineJian.png" ColorString="&amp;B" DetailColor="O" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="On a wet day nobody can see it, and it prefers wet days. Earth-grade spirit sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="5" BaseDamage="1d10" PenBonus="0" HitBonus="1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="5" />
+    <part Name="QebArtifact" Item="RainlineJian" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_WidowerJian" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|widower's jian}}" Tile="QEB/Arsenal/WidowerJian.png" ColorString="&amp;Y" DetailColor="r" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="One of a pair. The scabbard still has room for the other. Earth-grade spirit sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="5" BaseDamage="1d10" PenBonus="0" HitBonus="1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="5" />
+    <part Name="QebArtifact" Item="WidowerJian" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_FirstFrostJian" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|first-frost jian}}" Tile="QEB/Arsenal/FirstFrostJian.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="On the morning it was finished the ponds froze in three valleys. It was the middle of summer. Sky-grade spirit sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="7" BaseDamage="2d6" PenBonus="0" HitBonus="1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="5" />
+    <part Name="QebArtifact" Item="FirstFrostJian" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_WrongStarJian" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|jian of the wrong star}}" Tile="QEB/Arsenal/WrongStarJian.png" ColorString="&amp;Y" DetailColor="b" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="It points to a star that is on no chart. Some of its owners have arrived. Sky-grade spirit sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="7" BaseDamage="2d6" PenBonus="0" HitBonus="1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="5" />
+    <part Name="QebArtifact" Item="WrongStarJian" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_HeldThunderJian" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|jian of the held thunder}}" Tile="QEB/Arsenal/HeldThunderJian.png" ColorString="&amp;W" DetailColor="b" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="The lightning came years ago. The thunder is still in the blade, waiting to be asked. Heaven-grade spirit sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="9" BaseDamage="2d8" PenBonus="0" HitBonus="1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="5" />
+    <part Name="QebArtifact" Item="HeldThunderJian" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_LastWordJian" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|jian of the last word}}" Tile="QEB/Arsenal/LastWordJian.png" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="No argument has ever gone on after it. It is worn on the right side, where it is easy to overlook. Heaven-grade spirit sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="9" BaseDamage="2d8" PenBonus="0" HitBonus="1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="5" />
+    <part Name="QebArtifact" Item="LastWordJian" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_ButcherDao" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|village butcher's dao}}" Tile="QEB/Arsenal/ButcherDao.png" ColorString="&amp;Y" DetailColor="K" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="Nineteen years without a whetstone. It only goes where there is nothing in the way. Mortal-grade spirit sabre. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="3" BaseDamage="1d8" PenBonus="0" HitBonus="-1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="6" />
+    <part Name="QebArtifact" Item="ButcherDao" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_IceCutterDao" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|ice-cutter's dao}}" Tile="QEB/Arsenal/IceCutterDao.png" ColorString="&amp;Y" DetailColor="K" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="Made for cutting blocks out of a winter lake, with teeth along half of the back. Mortal-grade spirit sabre. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="3" BaseDamage="1d8" PenBonus="0" HitBonus="-1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="6" />
+    <part Name="QebArtifact" Item="IceCutterDao" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_CrowhillDao" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|crow-hill dao}}" Tile="QEB/Arsenal/CrowhillDao.png" ColorString="&amp;b" DetailColor="o" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="Twelve crows are cut into the blade. At dusk there are thirteen. Earth-grade spirit sabre. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="5" BaseDamage="1d12" PenBonus="0" HitBonus="-1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="6" />
+    <part Name="QebArtifact" Item="CrowhillDao" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_ScreeDao" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|loose-scree dao}}" Tile="QEB/Arsenal/ScreeDao.png" ColorString="&amp;C" DetailColor="r" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="It is heavier on the way down than on the way up. Earth-grade spirit sabre. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="5" BaseDamage="1d12" PenBonus="0" HitBonus="-1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="6" />
+    <part Name="QebArtifact" Item="ScreeDao" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_ThinMoonDao" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|thin-moon dao}}" Tile="QEB/Arsenal/ThinMoonDao.png" ColorString="&amp;Y" DetailColor="m" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="Curved like a moon on its third night, and as red as the one that makes dogs howl. Sky-grade spirit sabre. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="7" BaseDamage="2d7" PenBonus="0" HitBonus="-1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="6" />
+    <part Name="QebArtifact" Item="ThinMoonDao" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_UnpaidDebtDao" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|dao of the unpaid debt}}" Tile="QEB/Arsenal/UnpaidDebtDao.png" ColorString="&amp;R" DetailColor="y" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="The names on the blade have been crossed out one by one. There is room for more. Heaven-grade spirit sabre. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="9" BaseDamage="2d9" PenBonus="0" HitBonus="-1" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="6" />
+    <part Name="QebArtifact" Item="UnpaidDebtDao" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_FerrySpear" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|ferryman's spear}}" Tile="QEB/Arsenal/FerrySpear.png" ColorString="&amp;C" DetailColor="R" />
+    <part Name="Commerce" Value="60" />
+    <part Name="Description" Short="Nine feet of ferry pole with an afterthought at the end. Mortal-grade spirit spear. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="3" BaseDamage="1d8" PenBonus="1" HitBonus="0" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="9" UsesTwoSlots="true" />
+    <part Name="QebArtifact" Item="FerrySpear" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_ScarecrowSpear" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|scarecrow's spear}}" Tile="QEB/Arsenal/ScarecrowSpear.png" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Commerce" Value="60" />
+    <part Name="Description" Short="It stood in a field for thirty years. No crow has come back to say what happened. Mortal-grade spirit spear. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="3" BaseDamage="1d8" PenBonus="1" HitBonus="0" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="9" UsesTwoSlots="true" />
+    <part Name="QebArtifact" Item="ScarecrowSpear" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_LanternSpear" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|lantern-hook spear}}" Tile="QEB/Arsenal/LanternSpear.png" ColorString="&amp;Y" DetailColor="r" />
+    <part Name="Commerce" Value="296" />
+    <part Name="Description" Short="A lamp hangs under the point, so that both sides can see what is coming. Earth-grade spirit spear. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="5" BaseDamage="1d12" PenBonus="1" HitBonus="0" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="9" UsesTwoSlots="true" />
+    <part Name="QebArtifact" Item="LanternSpear" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_HeronSpear" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|heron spear}}" Tile="QEB/Arsenal/HeronSpear.png" ColorString="&amp;Y" DetailColor="K" />
+    <part Name="Commerce" Value="296" />
+    <part Name="Description" Short="Leave it standing in cold water, and it will wait there all day for one fish. Earth-grade spirit spear. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="5" BaseDamage="1d12" PenBonus="1" HitBonus="0" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="9" UsesTwoSlots="true" />
+    <part Name="QebArtifact" Item="HeronSpear" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_CrossroadSpear" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|crossroads spear}}" Tile="QEB/Arsenal/CrossroadSpear.png" ColorString="&amp;R" DetailColor="Y" />
+    <part Name="Commerce" Value="946" />
+    <part Name="Description" Short="Three blades for three roads. The fourth is the one you came by. Sky-grade spirit spear. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="7" BaseDamage="2d8" PenBonus="1" HitBonus="0" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="9" UsesTwoSlots="true" />
+    <part Name="QebArtifact" Item="CrossroadSpear" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_StandingRiverSpear" Inherits="BaseLongBlade">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|spear of the standing river}}" Tile="QEB/Arsenal/StandingRiverSpear.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="2838" />
+    <part Name="Description" Short="A river once stood up to look over the hills, and somebody took hold of it. Heaven-grade spirit spear. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="9" BaseDamage="2d10" PenBonus="1" HitBonus="0" Skill="LongBlades" Stat="Strength" />
+    <part Name="Physics" Weight="9" UsesTwoSlots="true" />
+    <part Name="QebArtifact" Item="StandingRiverSpear" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_PaperCraneFlyer" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|folded paper crane}}" Tile="QEB/Arsenal/PaperCraneFlyer.png" ColorString="&amp;Y" DetailColor="b" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="A letter that was folded until it learned to fly. Nobody has read it since. Mortal-grade flying sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="PaperCraneFlyer" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_IcicleFlyer" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|temple icicle}}" Tile="QEB/Arsenal/IcicleFlyer.png" ColorString="&amp;Y" DetailColor="K" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="It broke off the roof of a temple in spring and declined to melt. Earth-grade flying sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="IcicleFlyer" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_GraveMoths" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|grave-moth blades}}" Tile="QEB/Arsenal/GraveMoths.png" ColorString="&amp;m" DetailColor="y" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="Four pale wings and no body. They settle on whoever breathes the loudest. Earth-grade flying sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="GraveMoths" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_StormShuttle" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|storm-weaver's shuttle}}" Tile="QEB/Arsenal/StormShuttle.png" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="It flies back and forth and leaves a bright thread. Do not stand in the cloth. Sky-grade flying sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="StormShuttle" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_RedSwallow" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|blood-fed swallow}}" Tile="QEB/Arsenal/RedSwallow.png" ColorString="&amp;Y" DetailColor="r" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="It leaves light and comes home heavy, and then it sleeps for a day. Sky-grade flying sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="RedSwallow" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_EclipseWheel" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|eclipse wheel}}" Tile="QEB/Arsenal/EclipseWheel.png" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="A black ring with nothing in the middle. When it passes before the sun, the birds go to sleep. Heaven-grade flying sword. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="EclipseWheel" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_PotLidShield" Inherits="BaseShield">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|pot-lid shield}}" Tile="QEB/Arsenal/PotLidShield.png" ColorString="&amp;Y" DetailColor="K" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="It belonged to the cook of an army. The dent in the middle saved the soup. Mortal-grade spirit shield. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Shield" AV="2" DV="-1" WornOn="Hand" />
+    <part Name="Physics" Weight="10" />
+    <part Name="QebArtifact" Item="PotLidShield" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TombDoorShield" Inherits="BaseShield">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|tomb-door shield}}" Tile="QEB/Arsenal/TombDoorShield.png" ColorString="&amp;Y" DetailColor="K" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="Half of a small stone door. Whoever it was made for has not complained. Earth-grade spirit shield. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Shield" AV="3" DV="-1" WornOn="Hand" />
+    <part Name="Physics" Weight="10" />
+    <part Name="QebArtifact" Item="TombDoorShield" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_OpenEyeShield" Inherits="BaseShield">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|shield of the open eye}}" Tile="QEB/Arsenal/OpenEyeShield.png" ColorString="&amp;Y" DetailColor="b" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="A painted eye as large as a plate. It blinks, but never when an arrow is coming. Sky-grade spirit shield. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Shield" AV="5" DV="-2" WornOn="Hand" />
+    <part Name="Physics" Weight="10" />
+    <part Name="QebArtifact" Item="OpenEyeShield" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_BacklessShield" Inherits="BaseShield">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|shield without a back}}" Tile="QEB/Arsenal/BacklessShield.png" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="What goes in at the front does not come out at the back. There is no back. Heaven-grade spirit shield. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Shield" AV="6" DV="-2" WornOn="Hand" />
+    <part Name="Physics" Weight="10" />
+    <part Name="QebArtifact" Item="BacklessShield" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_RopeArmour" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|knotted-rope armour}}" Tile="QEB/Arsenal/RopeArmour.png" ColorString="&amp;W" DetailColor="r" />
+    <part Name="Commerce" Value="60" />
+    <part Name="Description" Short="Old ship's rope, tied by somebody who knew every knot there is and one more. Mortal-grade spirit armour. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="3" DV="0" WornOn="Body" />
+    <part Name="Physics" Weight="22" />
+    <part Name="QebArtifact" Item="RopeArmour" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_CicadaArmour" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|cicada-shell armour}}" Tile="QEB/Arsenal/CicadaArmour.png" ColorString="&amp;Y" DetailColor="r" />
+    <part Name="Commerce" Value="296" />
+    <part Name="Description" Short="Light, brown and split along the back. Its first wearer flew away. Earth-grade spirit armour. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="4" DV="-1" WornOn="Body" />
+    <part Name="Physics" Weight="22" />
+    <part Name="QebArtifact" Item="CicadaArmour" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_WarDrumArmour" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|war-drum armour}}" Tile="QEB/Arsenal/WarDrumArmour.png" ColorString="&amp;C" DetailColor="R" />
+    <part Name="Commerce" Value="946" />
+    <part Name="Description" Short="A drum skin is stretched across the chest. Whatever strikes it is answered in step. Sky-grade spirit armour. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="6" DV="-1" WornOn="Body" />
+    <part Name="Physics" Weight="22" />
+    <part Name="QebArtifact" Item="WarDrumArmour" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_ClayGeneralArmour" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|armour of the clay general}}" Tile="QEB/Arsenal/ClayGeneralArmour.png" ColorString="&amp;o" DetailColor="K" />
+    <part Name="Commerce" Value="2838" />
+    <part Name="Description" Short="Stand still in it, and you can hear a great many others standing still behind you. Heaven-grade spirit armour. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="8" DV="-2" WornOn="Body" />
+    <part Name="Physics" Weight="22" />
+    <part Name="QebArtifact" Item="ClayGeneralArmour" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_PatchRobe" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|robe of a hundred patches}}" Tile="QEB/Arsenal/PatchRobe.png" ColorString="&amp;Y" DetailColor="r" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="Every house along the road gave one patch. No two are alike, and none has come off. Mortal-grade spirit robe. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="2" WornOn="Body" />
+    <part Name="Physics" Weight="6" />
+    <part Name="QebArtifact" Item="PatchRobe" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_FreshSnowRobe" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|fresh-snow robe}}" Tile="QEB/Arsenal/FreshSnowRobe.png" ColorString="&amp;C" DetailColor="Y" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="White, and it stays white. People step around its wearer without knowing why. Earth-grade spirit robe. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="2" DV="2" WornOn="Body" />
+    <part Name="Physics" Weight="6" />
+    <part Name="QebArtifact" Item="FreshSnowRobe" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_ActorRobe" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|leading actor's robe}}" Tile="QEB/Arsenal/ActorRobe.png" ColorString="&amp;b" DetailColor="o" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="Red outside and black inside. Not even from the first row has anybody seen it being turned. Sky-grade spirit robe. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="3" DV="2" WornOn="Body" />
+    <part Name="Physics" Weight="6" />
+    <part Name="QebArtifact" Item="ActorRobe" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_StarRiverRobe" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|robe of the river between the stars}}" Tile="QEB/Arsenal/StarRiverRobe.png" ColorString="&amp;b" DetailColor="y" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="The hem is always wet. Somewhere in its folds a very small boat is looking for the bank. Heaven-grade spirit robe. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="4" DV="3" WornOn="Body" />
+    <part Name="Physics" Weight="6" />
+    <part Name="QebArtifact" Item="StarRiverRobe" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_BoneChime" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|bone wind chime}}" Tile="QEB/Arsenal/BoneChime.png" ColorString="&amp;r" DetailColor="y" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="Five thin bones on strings. They never ring where you are standing. Mortal-grade guardian relic. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="3" />
+    <part Name="QebArtifact" Item="BoneChime" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_IncenseBurner" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|three-breath incense burner}}" Tile="QEB/Arsenal/IncenseBurner.png" ColorString="&amp;o" DetailColor="K" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="The stick in it burns for exactly three breaths, every time. It has not grown any shorter. Earth-grade guardian relic. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="3" />
+    <part Name="QebArtifact" Item="IncenseBurner" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_HeartLantern" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|red heart lantern}}" Tile="QEB/Arsenal/HeartLantern.png" ColorString="&amp;R" DetailColor="Y" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="The light in it comes and goes, about seventy times a minute, and faster when it is carried upstairs. Sky-grade guardian relic. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="3" />
+    <part Name="QebArtifact" Item="HeartLantern" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_EmptyKingdomSeal" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|seal of an empty kingdom}}" Tile="QEB/Arsenal/EmptyKingdomSeal.png" ColorString="&amp;W" DetailColor="r" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="It was cut for a kingdom that was never founded. Wherever it is set down, there the kingdom lies. Heaven-grade guardian relic. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="3" />
+    <part Name="QebArtifact" Item="EmptyKingdomSeal" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_LastWinterPearl" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|pearl of the last winter}}" Tile="QEB/Arsenal/LastWinterPearl.png" ColorString="&amp;Y" DetailColor="b" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="There is a snowstorm in it, no larger than a grain of rice. It has been getting closer. Heaven-grade guardian relic. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="3" />
+    <part Name="QebArtifact" Item="LastWinterPearl" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_KiteStringBracer" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|kite-string bracer}}" Tile="QEB/Arsenal/KiteStringBracer.png" ColorString="&amp;R" DetailColor="y" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="Forty turns of waxed string. The other end went up in a storm and has not come down. Earth-grade spirit bracer. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Arm" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="KiteStringBracer" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SecondHandCuff" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|cuff of the other hand}}" Tile="QEB/Arsenal/SecondHandCuff.png" ColorString="&amp;M" DetailColor="K" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="Under a lamp the arm that wears it throws two shadows. One of them is quicker. Sky-grade spirit bracer. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Arm" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="SecondHandCuff" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_RedThreadBracer" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|bracer of the red thread}}" Tile="QEB/Arsenal/RedThreadBracer.png" ColorString="&amp;O" DetailColor="r" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="The thread was tied around your wrist at birth, by somebody you have not met yet. Heaven-grade spirit bracer. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Arm" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="RedThreadBracer" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_FarmerHat" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|farmer's straw hat}}" Tile="QEB/Arsenal/FarmerHat.png" ColorString="&amp;W" DetailColor="m" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="There is room under it for one head and, in a hard rain, for two. Mortal-grade spirit crown. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Head" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="FarmerHat" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_AntlerCrown" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|antler crown}}" Tile="QEB/Arsenal/AntlerCrown.png" ColorString="&amp;Y" DetailColor="w" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="The antlers were shed, not taken. In spring they itch. Sky-grade spirit crown. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Head" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="AntlerCrown" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SevenBoltCrown" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|crown of the seven bolts}}" Tile="QEB/Arsenal/SevenBoltCrown.png" ColorString="&amp;W" DetailColor="m" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="It has seven points. Six of them have been struck, and the seventh is the tallest. Heaven-grade spirit crown. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Head" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="SevenBoltCrown" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_LaughingMask" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|laughing clay mask}}" Tile="QEB/Arsenal/LaughingMask.png" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="A round clay face, laughing so hard that its eyes are shut. The inside is laughing too. Mortal-grade spirit mask. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Face" />
+    <part Name="Physics" Weight="1" />
+    <part Name="QebArtifact" Item="LaughingMask" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_MinisterMask" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|white-faced minister's mask}}" Tile="QEB/Arsenal/MinisterMask.png" ColorString="&amp;Y" DetailColor="K" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="White is for liars, says the theatre. Whoever puts the mask on has never felt more honest. Sky-grade spirit mask. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Face" />
+    <part Name="Physics" Weight="1" />
+    <part Name="QebArtifact" Item="MinisterMask" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_NobodyMask" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|mask of nobody}}" Tile="QEB/Arsenal/NobodyMask.png" ColorString="&amp;Y" DetailColor="w" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="Smooth as an egg. Afterwards people remember only that somebody was there. Heaven-grade spirit mask. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Face" />
+    <part Name="Physics" Weight="1" />
+    <part Name="QebArtifact" Item="NobodyMask" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_StrawCloak" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|straw rain cloak}}" Tile="QEB/Arsenal/StrawCloak.png" ColorString="&amp;W" DetailColor="r" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="Under it you look like a haystack, and haystacks are seldom attacked. Mortal-grade spirit cloak. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="1" WornOn="Back" />
+    <part Name="Physics" Weight="3" />
+    <part Name="QebArtifact" Item="StrawCloak" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_MessengerCloak" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|scarlet messenger's cloak}}" Tile="QEB/Arsenal/MessengerCloak.png" ColorString="&amp;C" DetailColor="R" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="It is red so that it can be seen from the walls. The news was seldom good. Sky-grade spirit cloak. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="1" WornOn="Back" />
+    <part Name="Physics" Weight="3" />
+    <part Name="QebArtifact" Item="MessengerCloak" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_GapCloak" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|cloak cut from a gap}}" Tile="QEB/Arsenal/GapCloak.png" ColorString="&amp;b" DetailColor="o" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="There was a hole in the sky. Somebody cut along its edge and hemmed what was in the middle. Heaven-grade spirit cloak. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="1" WornOn="Back" />
+    <part Name="Physics" Weight="3" />
+    <part Name="QebArtifact" Item="GapCloak" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_MasonGloves" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|mason's gloves}}" Tile="QEB/Arsenal/MasonGloves.png" ColorString="&amp;C" DetailColor="r" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="Thick leather, grey with lime. They have never let go of anything by accident. Mortal-grade spirit gloves. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Hands" />
+    <part Name="Physics" Weight="1" />
+    <part Name="QebArtifact" Item="MasonGloves" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_PickpocketGloves" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|nine-finger gloves}}" Tile="QEB/Arsenal/PickpocketGloves.png" ColorString="&amp;b" DetailColor="o" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="One finger is sewn shut. That was the one that was caught. Earth-grade spirit gloves. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Hands" />
+    <part Name="Physics" Weight="1" />
+    <part Name="QebArtifact" Item="PickpocketGloves" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_WhitePalmGloves" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|gloves of the great white palm}}" Tile="QEB/Arsenal/WhitePalmGloves.png" ColorString="&amp;Y" DetailColor="w" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="White silk with a single line across it. Fortune-tellers fall silent when they read it. Heaven-grade spirit gloves. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Hands" />
+    <part Name="Physics" Weight="1" />
+    <part Name="QebArtifact" Item="WhitePalmGloves" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_BoneSkates" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|bone skates}}" Tile="QEB/Arsenal/BoneSkates.png" ColorString="&amp;Y" DetailColor="r" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="Two shin bones, polished underneath. They work best where nobody else can stand. Mortal-grade spirit boots. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Feet" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="BoneSkates" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_StiltClogs" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{G|marsh-stilt clogs}}" Tile="QEB/Arsenal/StiltClogs.png" ColorString="&amp;g" DetailColor="w" />
+    <part Name="Commerce" Value="256" />
+    <part Name="Description" Short="Wooden clogs on two teeth as high as a hand. The mud has never met the wearer. Earth-grade spirit boots. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Feet" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="StiltClogs" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_RunningStormBoots" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|boots of the running storm}}" Tile="QEB/Arsenal/RunningStormBoots.png" ColorString="&amp;W" DetailColor="b" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="You see the wearer arrive. Count to three, and you hear the steps. Sky-grade spirit boots. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="1" DV="0" WornOn="Feet" />
+    <part Name="Physics" Weight="2" />
+    <part Name="QebArtifact" Item="RunningStormBoots" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_BeggarSash" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|beggar's seven-knot bag}}" Tile="QEB/Arsenal/BeggarSash.png" ColorString="&amp;o" DetailColor="K" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="Seven knots in the string. In some towns they open more doors than a letter from the governor. Mortal-grade storage sash. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Back" />
+    <part Name="Physics" Weight="1" />
+    <part Name="QebArtifact" Item="BeggarSash" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_GourdSash" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|gourd sash}}" Tile="QEB/Arsenal/GourdSash.png" ColorString="&amp;C" DetailColor="R" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="A gourd no longer than a finger hangs on the sash. An old man is said to live in it, and he does not like visitors. Sky-grade storage sash. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Back" />
+    <part Name="Physics" Weight="1" />
+    <part Name="QebArtifact" Item="GourdSash" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_PotMenderHammer" Inherits="BaseCudgel">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|pot-mender's hammer}}" Tile="QEB/Arsenal/PotMenderHammer.png" ColorString="&amp;C" DetailColor="r" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="It is small, and it is never in a hurry. Pots come to it from three valleys. Mortal-grade forging hammer. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="3" BaseDamage="1d6" PenBonus="0" HitBonus="0" Skill="Cudgel" Stat="Strength" />
+    <part Name="Physics" Weight="10" />
+    <part Name="QebArtifact" Item="PotMenderHammer" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_ThunderMallet" Inherits="BaseCudgel">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|thunder-wedge mallet}}" Tile="QEB/Arsenal/ThunderMallet.png" ColorString="&amp;W" DetailColor="b" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="One face is flat. The other is missing, and that is where the lightning sits. Sky-grade forging hammer. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="7" BaseDamage="2d6" PenBonus="0" HitBonus="0" Skill="Cudgel" Stat="Strength" />
+    <part Name="Physics" Weight="10" />
+    <part Name="QebArtifact" Item="ThunderMallet" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SkyDentHammer" Inherits="BaseCudgel">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:MeleeWeapons" />
+    <removetag Name="DynamicObjectsTable:HumanoidMeleeWeapons" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|hammer that straightened the sky}}" Tile="QEB/Arsenal/SkyDentHammer.png" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="The sky once had a dent, low in the north-west. You can still see where it was knocked out. Heaven-grade forging hammer. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="MeleeWeapon" MaxStrengthBonus="9" BaseDamage="3d6" PenBonus="0" HitBonus="0" Skill="Cudgel" Stat="Strength" />
+    <part Name="Physics" Weight="10" />
+    <part Name="QebArtifact" Item="SkyDentHammer" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_HerbBasket" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{y|herb-gatherer's basket}}" Tile="QEB/Arsenal/HerbBasket.png" ColorString="&amp;W" DetailColor="r" />
+    <part Name="Commerce" Value="51" />
+    <part Name="Description" Short="It is woven so loosely that only what is useful stays in it. Mortal-grade cultivator's tool. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="4" />
+    <part Name="QebArtifact" Item="HerbBasket" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_DewLens" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{C|dew-drop lens}}" Tile="QEB/Arsenal/DewLens.png" ColorString="&amp;B" DetailColor="Y" />
+    <part Name="Commerce" Value="806" />
+    <part Name="Description" Short="A drop of dew in a ring of silver. It has been early morning in there for some years. Sky-grade cultivator's tool. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="4" />
+    <part Name="QebArtifact" Item="DewLens" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_YesterdayMirror" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|mirror of yesterday}}" Tile="QEB/Arsenal/YesterdayMirror.png" ColorString="&amp;W" DetailColor="m" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="It shows you as you were the day before. Most people put it away quickly. Heaven-grade cultivator's tool. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="4" />
+    <part Name="QebArtifact" Item="YesterdayMirror" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SmallSunFurnace" Inherits="BaseArmor">
+    <removetag Name="DynamicObjectsTable:Items" />
+    <removetag Name="DynamicObjectsTable:Armor" />
+    <removetag Name="DynamicObjectsTable:HumanoidArmor" />
+    <removepart Name="Examiner" />
+    <part Name="Render" DisplayName="{{Y|furnace of the small sun}}" Tile="QEB/Arsenal/SmallSunFurnace.png" ColorString="&amp;O" DetailColor="b" />
+    <part Name="Commerce" Value="2684" />
+    <part Name="Description" Short="The sun in it is no larger than a peach stone. It is fed once a year, and nobody has ever been late with it. Heaven-grade cultivator's tool. Anyone can use it as an ordinary thing of its kind; it wakes only for a Human Cultivator who has it equipped." />
+    <part Name="Armor" AV="0" DV="0" WornOn="Floating Nearby" />
+    <part Name="Physics" Weight="4" />
+    <part Name="QebArtifact" Item="SmallSunFurnace" />
+    <tag Name="QebEco" />
+    <tag Name="NeverStack" Value="1" />
+    <stag Name="Floating" />
+    <tag Name="QebEcoKind" Value="artifact" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalLightRain" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{y|light-rain talisman}}" Tile="QEB/Arsenal/TalLightRain.png" ColorString="&amp;W" DetailColor="m" />
+    <part Name="Commerce" Value="14" />
+    <part Name="Description" Short="Good for small wounds, dusty roads and bad moods. Mortal-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalLightRain" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalStoneFist" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{y|stone-fist talisman}}" Tile="QEB/Arsenal/TalStoneFist.png" ColorString="&amp;W" DetailColor="r" />
+    <part Name="Commerce" Value="14" />
+    <part Name="Description" Short="Crumple it in one hand and think of a hill. Do not open the hand too early. Mortal-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalStoneFist" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="1" />
+    <tag Name="Tier" Value="2" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalRedHound" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{G|red-hound talisman}}" Tile="QEB/Arsenal/TalRedHound.png" ColorString="&amp;R" DetailColor="W" />
+    <part Name="Commerce" Value="88" />
+    <part Name="Description" Short="Let it sniff at your sleeve first, so that it knows whom to leave alone. Earth-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalRedHound" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalShadowNail" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{G|shadow-nail talisman}}" Tile="QEB/Arsenal/TalShadowNail.png" ColorString="&amp;W" DetailColor="m" />
+    <part Name="Commerce" Value="88" />
+    <part Name="Description" Short="Aim at the shadow. The rest will notice soon enough. Earth-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalShadowNail" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalCrosswind" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{G|crosswind talisman}}" Tile="QEB/Arsenal/TalCrosswind.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="88" />
+    <part Name="Description" Short="An archer had the first one written, on the day after meeting a better archer. Earth-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalCrosswind" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="2" />
+    <tag Name="Tier" Value="4" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalMoonGate" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{C|moon-gate talisman}}" Tile="QEB/Arsenal/TalMoonGate.png" ColorString="&amp;M" DetailColor="W" />
+    <part Name="Commerce" Value="279" />
+    <part Name="Description" Short="A circle in one stroke. It must be drawn while nobody is looking, the moon included. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalMoonGate" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalFrostBirds" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{C|frost-bird talisman}}" Tile="QEB/Arsenal/TalFrostBirds.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="279" />
+    <part Name="Description" Short="Fold it along the lines and open the window. The birds leave by themselves. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalFrostBirds" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalGoldBell" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{C|golden-bell talisman}}" Tile="QEB/Arsenal/TalGoldBell.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="279" />
+    <part Name="Description" Short="It covers you like a bell. Expect it to be struck. Sky-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalGoldBell" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="3" />
+    <tag Name="Tier" Value="6" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalSpareSuns" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{Y|spare-suns talisman}}" Tile="QEB/Arsenal/TalSpareSuns.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="668" />
+    <part Name="Description" Short="There were ten of them once, and nine had to go somewhere. Heaven-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalSpareSuns" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalStepOutside" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{Y|step-outside talisman}}" Tile="QEB/Arsenal/TalStepOutside.png" ColorString="&amp;M" DetailColor="W" />
+    <part Name="Commerce" Value="668" />
+    <part Name="Description" Short="It takes you out of the room and out of the quarrel. What stays behind looks very much like you. Heaven-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalStepOutside" />
+    <tag Name="QebEcoKind" Value="talisman" />
+    <tag Name="QebEcoGrade" Value="4" />
+    <tag Name="Tier" Value="8" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_TalWhitePage" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="{{Y|white-page talisman}}" Tile="QEB/Arsenal/TalWhitePage.png" ColorString="&amp;O" DetailColor="Y" />
+    <part Name="Commerce" Value="668" />
+    <part Name="Description" Short="There is nothing written on it. That is not a mistake. Heaven-grade spirit talisman. Used once, from the inventory, by a Human Cultivator; it costs some spiritual energy." />
+    <part Name="QebTalisman" Item="TalWhitePage" />
     <tag Name="QebEcoKind" Value="talisman" />
     <tag Name="QebEcoGrade" Value="4" />
     <tag Name="Tier" Value="8" />
@@ -1437,8 +2814,71 @@
     <part Name="Render" DisplayName="jade slip: What Heaven Forged" Tile="QEB/Arsenal/SlipArsHeaven.png" ColorString="&amp;W" DetailColor="Y" />
     <part Name="Physics" Weight="1" Category="Books" />
     <part Name="Commerce" Value="200" />
-    <part Name="Description" Short="Sets out every artifact and talisman of the Heaven grade, and the opening of an artifact's veins. It also teaches the Vein Opening refinement, layer 3. Study it from the inventory: it teaches 17 formulae and is used up. What you learn stays with this game." />
+    <part Name="Description" Short="Sets out the older artifacts and talismans of the Heaven grade, and the opening of an artifact's veins. It also teaches the Vein Opening refinement, layer 3. Study it from the inventory: it teaches 17 formulae and is used up. What you learn stays with this game." />
     <part Name="QebManual" Manual="SlipArsHeaven" />
+    <tag Name="QebEcoKind" Value="manual" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SlipArsBlades2" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="jade slip: Spirit Blades, Second Volume" Tile="QEB/Arsenal/SlipArsBlades2.png" ColorString="&amp;O" DetailColor="c" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="90" />
+    <part Name="Description" Short="Sets out the Earth and Sky spirit swords and sabres that the first volume does not know. Study it from the inventory: it teaches 7 formulae and is used up. What you learn stays with this game." />
+    <part Name="QebManual" Manual="SlipArsBlades2" />
+    <tag Name="QebEcoKind" Value="manual" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SlipArsSpears2" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="jade slip: Spirit Spears, Second Volume" Tile="QEB/Arsenal/SlipArsSpears2.png" ColorString="&amp;G" DetailColor="m" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="50" />
+    <part Name="Description" Short="Sets out the Earth and Sky spirit spears that the first volume does not know. Study it from the inventory: it teaches 3 formulae and is used up. What you learn stays with this game." />
+    <part Name="QebManual" Manual="SlipArsSpears2" />
+    <tag Name="QebEcoKind" Value="manual" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SlipArsFlying2" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="jade slip: Swords That Fly, Second Volume" Tile="QEB/Arsenal/SlipArsFlying2.png" ColorString="&amp;B" DetailColor="W" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="60" />
+    <part Name="Description" Short="Sets out the Earth and Sky flying swords that the first volume does not know, and one that is not a sword. Study it from the inventory: it teaches 4 formulae and is used up. What you learn stays with this game." />
+    <part Name="QebManual" Manual="SlipArsFlying2" />
+    <tag Name="QebEcoKind" Value="manual" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SlipArsGuards2" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="jade slip: Guardian Treasures, Second Volume" Tile="QEB/Arsenal/SlipArsGuards2.png" ColorString="&amp;O" DetailColor="c" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="100" />
+    <part Name="Description" Short="Sets out the Earth and Sky shields, armour, robes and guardian relics that the first volume does not know. Study it from the inventory: it teaches 8 formulae and is used up. What you learn stays with this game." />
+    <part Name="QebManual" Manual="SlipArsGuards2" />
+    <tag Name="QebEcoKind" Value="manual" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SlipArsWorn2" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="jade slip: Worn Pieces and Tools, Second Volume" Tile="QEB/Arsenal/SlipArsWorn2.png" ColorString="&amp;G" DetailColor="c" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="130" />
+    <part Name="Description" Short="Sets out the Earth and Sky worn pieces and cultivator's tools that the first volume does not know. Study it from the inventory: it teaches 11 formulae and is used up. What you learn stays with this game." />
+    <part Name="QebManual" Manual="SlipArsWorn2" />
+    <tag Name="QebEcoKind" Value="manual" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SlipArsTalismans2" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="jade slip: Red Ink, Yellow Paper, Second Volume" Tile="QEB/Arsenal/SlipArsTalismans2.png" ColorString="&amp;R" DetailColor="c" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="80" />
+    <part Name="Description" Short="Sets out the Earth and Sky spirit talismans that the first volume does not know. Study it from the inventory: it teaches 6 formulae and is used up. What you learn stays with this game." />
+    <part Name="QebManual" Manual="SlipArsTalismans2" />
+    <tag Name="QebEcoKind" Value="manual" />
+    <tag Name="ExcludeFromDynamicEncounters" />
+  </object>
+  <object Name="QEB_Ars_SlipArsHeaven2" Inherits="QEB_Ars_Base">
+    <part Name="Render" DisplayName="jade slip: What Heaven Forged, Second Volume" Tile="QEB/Arsenal/SlipArsHeaven2.png" ColorString="&amp;W" DetailColor="c" />
+    <part Name="Physics" Weight="1" Category="Books" />
+    <part Name="Commerce" Value="230" />
+    <part Name="Description" Short="Sets out the younger artifacts and talismans of the Heaven grade. Study it from the inventory: it teaches 21 formulae and is used up. What you learn stays with this game." />
+    <part Name="QebManual" Manual="SlipArsHeaven2" />
     <tag Name="QebEcoKind" Value="manual" />
     <tag Name="ExcludeFromDynamicEncounters" />
   </object>
