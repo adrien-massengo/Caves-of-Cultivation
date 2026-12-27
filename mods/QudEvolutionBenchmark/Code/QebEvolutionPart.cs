@@ -198,7 +198,7 @@ namespace XRL.World.Parts {
   public string CurrentAncestry {get{try{return Catalog.Ancestry(Catalog.Form(EffectiveForm));}catch{return "";}}}
   public string CurrentAlignment {get{try{return Catalog.Alignment(Catalog.Form(EffectiveForm));}catch{return "";}}}
   public override bool WantEvent(int ID,int Cascade) {
-   return ID==AfterGameLoadedEvent.ID || ID==CommandEvent.ID || ID==GetLevelUpPointsEvent.ID || ID==StatChangeEvent.ID || ID==EndTurnEvent.ID || ID==TookDamageEvent.ID || ID==AfterLevelGainedEvent.ID
+   return ID==AfterGameLoadedEvent.ID || ID==CommandEvent.ID || ID==GetLevelUpPointsEvent.ID || ID==EndTurnEvent.ID || ID==TookDamageEvent.ID || ID==AfterLevelGainedEvent.ID
 #if !VERSION_1_0
     || ID==PooledEvent<GetWaterRitualReputationAmountEvent>.ID
 #endif
@@ -297,7 +297,7 @@ namespace XRL.World.Parts {
   public override bool HandleEvent(TookDamageEvent E) {RestTurns=0; return base.HandleEvent(E);}
   public override bool HandleEvent(EndTurnEvent E) {if(ParentObject.IsPlayer()) {QudEvolutionBenchmark.QebEvoAnim.WarmUp();Ready();QudEvolutionBenchmark.QebMonsterGuide.Begin(ParentObject);RestTurns=ParentObject.AreHostilesNearby()?0:Math.Min(10,RestTurns+1);} return base.HandleEvent(E);}
   public override bool HandleEvent(CommandEvent E) {if(E.Command=="qeb.cmd.evolve") {Menu();return false;} return base.HandleEvent(E);}
-  public override void Register(GameObject Object,IEventRegistrar Registrar) {base.Register(Object,Registrar);Registrar.Register("qeb.cmd.evolve");}
+  public override void Register(GameObject Object,IEventRegistrar Registrar) {base.Register(Object,Registrar);Registrar.Register("qeb.cmd.evolve");Registrar.Register(StatChangeEvent.ID);} // a stat tells its changes to registered handlers only (Statistic.NotifyChange)
   public override bool FireEvent(Event E) {if(E.ID=="qeb.cmd.evolve") {Menu();return false;} return base.FireEvent(E);}
   // IsAlive describes biological classification in this build; check actual actor state.
   static bool ActorAvailable(GameObject actor) {return GameObject.Validate(actor) && !actor.IsInGraveyard() && actor.GetStat("Hitpoints")!=null && actor.GetStat("Hitpoints").Value>0;}

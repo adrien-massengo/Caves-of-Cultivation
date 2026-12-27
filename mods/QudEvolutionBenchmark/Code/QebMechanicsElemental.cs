@@ -532,6 +532,11 @@ namespace QudEvolutionBenchmark
                 if (c.Facts != null) return c.Note("cells", want, "turns", turns);
                 n += Water(c, "floodwater", want, turns, ref why);
             }
+            if (mode == "spring" && c.Ultimate && c.Facts == null)
+            {
+                int all = QebMx.Clamp(QebElem.Num(c, a, "springs", 3), 1, 18);      // "Twelve springs erupt across 9 cells over three beats"
+                return n + QebSpawnFactory.Ring(c, "spring", c.Share(all), all, 3 * (c.Beat + 1), QebMx.Clamp(QebElem.Num(c, a, "spring_turns", "turns", 20), 2, 60), o => o.RequirePart<QebSpringPulse>().Policy = (int)c.Policy, ref why);
+            }
             if (mode == "spring")
             {
                 int want = QebMx.Clamp(QebElem.Num(c, a, "springs", 1), 1, 2); if (law) want = 1;
@@ -722,6 +727,11 @@ namespace QudEvolutionBenchmark
             want = QebMx.Clamp(want, 1, 4);
             if (law) want = Math.Min(want, QebMx.Clamp(QebElem.Num(c, a, "spires_per_beat", 1), 1, 1));
             int turns = QebMx.Clamp(QebElem.Num(c, a, "spire_turns", "stone_turns", 20), 3, 40), n = 0; string why = null;
+            if (c.Ultimate && c.Facts == null)      // "Eight stone spires rise on the rim", or a number with each beat, on the ring of that beat
+            {
+                int each = QebElem.Num(c, a, "spires_per_beat", 0), all = each > 0 ? 3 * each : QebMx.Clamp(QebElem.Num(c, a, "spires", QebElem.Num(c, a, "stones", 3)), 1, 12); var radii = c.Tech.Params.Ints("ring_radii");
+                return QebSpawnFactory.Ring(c, "spire", each > 0 ? each : c.Share(all), all, radii != null && radii.Length > c.Beat ? radii[c.Beat] : c.Radius, turns, null, ref why);
+            }
             int lo = 2 + c.Stage, hi = 4 + 2 * c.Stage; if (a.Params.Has("damage")) QebMx.Range(c, a, "damage", 4 + c.Stage, 8 + 2 * c.Stage, out lo, out hi);
             if (c.Facts != null) return c.Note("count", want, "turns", turns, "damage", c.Span(lo, hi));
             if (c.Policy != QebPolicy.Protective)

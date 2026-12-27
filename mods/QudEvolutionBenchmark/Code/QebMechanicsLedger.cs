@@ -268,7 +268,8 @@ namespace QudEvolutionBenchmark
                     if (QebMx.RunOn(c, exec, h) > 0) { n++; continue; }
                 }
                 int amt = c.Roll(lo, hi) * (2 + tier) / 3;   // tiers 1/2/3 -> 100/133/167%
-                if (c.Strike(h, type, amt, pen) > 0) n++;
+                if (QebNamedMark.Has(c.Actor, h, "Indicted") || QebNamedMark.Has(c.Actor, h, "Sentenced")) QebNamedMark.Paid = h;   // it has paid its mark with the higher sentence
+                try { if (c.Strike(h, type, amt, pen) > 0) n++; } finally { QebNamedMark.Paid = null; }
             }
             return n;
         }

@@ -95,8 +95,8 @@ namespace QudEvolutionBenchmark
                 int amt = c.Roll(lo, hi);
                 if (spend > spent) { int add = Math.Min(perCap, spend - spent); amt += add; spent += add; if (firstOnly) spend = spent; }
                 if (cfMult > 100 && IsCounterfeit(h)) amt = amt * cfMult / 100;
-                if (inMult > 100 && QebNamedMark.Has(actor, h, "Indicted")) amt = amt * inMult / 100;
-                if (c.Strike(h, type, amt, pen) > 0) n++;
+                if (inMult > 100 && QebNamedMark.Has(actor, h, "Indicted")) { amt = amt * inMult / 100; QebNamedMark.Paid = h; }
+                try { if (c.Strike(h, type, amt, pen) > 0) n++; } finally { QebNamedMark.Paid = null; }
             }
             if (spent > 0) QebVital.ReserveAdd(actor, -spent, 200);
             // structural packets only at the technique's terrain tier (G-TIER), resolver casts only
@@ -164,7 +164,7 @@ namespace QudEvolutionBenchmark
             string mode = c.Str(a, "mode", null) ?? (a.Raw == "release" ? "release" : a.Raw == "excise" ? "expire" : "expire");
             if (QebMx.ListHas(mode, "release")) return Release(c, a);
             bool annihilate = QebMx.ListHas(mode, "annihilate");
-            int cap = Math.Max(1, QebHvs.Law(c) ? QebHvs.Num(c, a, "counterfeit_per_beat", c.Cap) : c.Cap), n = 0;
+            int cap = Math.Max(1, QebHvs.Law(c) && !c.Ultimate ? QebHvs.Num(c, a, "counterfeit_per_beat", c.Cap) : c.Cap), n = 0;
             int pct = QebHvs.Num(c, a, "counterfeit_expire_at_hp_pct", 100);
             int lo, hi; if (!QebHvs.Damage(c, a, DamageKeys, out lo, out hi)) { lo = 4 + c.Stage; hi = 8 + 2 * c.Stage; }
             if (c.Facts != null) return c.Note("threshold", pct, "removed", annihilate ? 3 : 1, "damage", annihilate ? c.Span(lo, hi) : new QebSpan(0, 0), "each_beat", QebHvs.Law(c) ? cap : 0);

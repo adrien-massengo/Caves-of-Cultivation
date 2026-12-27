@@ -352,7 +352,7 @@ namespace QudEvolutionBenchmark
             if (bad != null) return Fail(c, bad);
             // Save: kept in place and the shear is halved (the strike rider then skips it).
             string save = c.Str(a, "save", null);
-            if (hostile && !NoSave(save) && c.Charge(QebCharge.Effects) && LawCombat.Save(actor, t, save, Dc(c, a), c.Label))
+            if (hostile && !NoSave(save) && c.Charge(QebCharge.Effects) && c.Resists(t, save, Dc(c, a)))
             {
                 int lo, hi;
                 if (QebMechRead.Range(c, a, "damage", out lo, out hi)) c.Strike(t, c.DamageType(a), Math.Max(1, c.Roll(lo, hi) / 2), c.Pen(4));
@@ -476,7 +476,7 @@ namespace QudEvolutionBenchmark
                 plan.Add(dest);
             }
         }
-        static int RelocCap(QebMechContext c, QebMechAtom a) { return Math.Max(1, Math.Min(48, QebMechRead.First(c, a, RelocCapKeys, c.Cap))); }
+        static int RelocCap(QebMechContext c, QebMechAtom a) { return c.Ultimate ? c.Cap : Math.Max(1, Math.Min(48, QebMechRead.First(c, a, RelocCapKeys, c.Cap))); }
         internal static ApexShape RelocShape(QebMechContext c, Cell cursor)
         {
             var a = c.Tech.Atoms[0]; cursor = cursor ?? c.Origin;
@@ -520,7 +520,7 @@ namespace QudEvolutionBenchmark
             {
                 var m = order[i]; var dest = plan[i]; if (dest == null || !ApexCombat.Alive(m)) continue;
                 if (law && !QebMechanics.Gate(actor, QebMechanics.KMove, m, 1)) continue;   // once per creature per turn (G-LEDGER)
-                if (saves && c.Charge(QebCharge.Effects) && LawCombat.Save(actor, m, save, dc, c.Label)) continue;
+                if (saves && c.Charge(QebCharge.Effects) && c.Resists(m, save, dc)) continue;
                 if (DestRefusal(m, dest, centre.ParentZone, c.Policy == QebPolicy.Indiscriminate) != null) continue;   // world changed under the plan
                 if (Teleport(c, m, dest, true) == null) moved++;
                 if (!QebWorld.Can(QebCharge.Relocations, c.Budget, c.Zone)) break;
@@ -623,7 +623,7 @@ namespace QudEvolutionBenchmark
             int lo, hi, amount = QebMechRead.Range(c, a, "damage", out lo, out hi) ? c.Roll(lo, hi) : WeaponDamage(c, a);
             amount = Math.Max(1, amount * pct / 100);
             string save = c.Str(a, "save", null), effect = c.Str(a, "save_effect", null);
-            if (!NoSave(save) && effect != null && effect.IndexOf("half", StringComparison.OrdinalIgnoreCase) >= 0 && LawCombat.Save(c.Actor, foe, save, Dc(c, a), c.Label))
+            if (!NoSave(save) && effect != null && effect.IndexOf("half", StringComparison.OrdinalIgnoreCase) >= 0 && c.Resists(foe, save, Dc(c, a)))
                 amount = Math.Max(1, amount / 2);
             return c.Strike(foe, c.DamageType(a), amount, c.Pen(3 + Math.Max(0, QebMechRead.First(c, a, PenKeys, 0))));
         }

@@ -200,7 +200,7 @@ namespace QudEvolutionBenchmark
         static readonly Dictionary<string, QebSpawnKind> kinds = new Dictionary<string, QebSpawnKind>(StringComparer.Ordinal);
         static readonly Dictionary<string, string> kindAlias = new Dictionary<string, string>(StringComparer.Ordinal);
         static readonly Dictionary<string, int> groupCaps = new Dictionary<string, int>(StringComparer.Ordinal)
-        { { "drones", 8 }, { "shades", 3 }, { "echoes", 4 /* M7 (run mech-a8): was 2, below the rows' own stated caps (time echo: 3 at rank 5; echo.demonic "2-4") */ }, { "plants", 6 }, { "lightning", 3 }, { "terrain", 4 }, { "fields", 6 } };
+        { { "drones", 8 }, { "shades", 5 /* v1.3.0: was 3, below the 4 and 5 that the bound shades state for ranks 4 and 5 */ }, { "echoes", 4 /* M7 (run mech-a8): was 2, below the rows' own stated caps (time echo: 3 at rank 5; echo.demonic "2-4") */ }, { "plants", 6 }, { "lightning", 3 }, { "terrain", 4 }, { "fields", 6 } };
         static void K(string id, string name, string bp, string group, int turns, byte ai, bool creature, bool blocking = false, string behaviour = "", string onExpire = "", bool onCreature = false)
         {
             kinds[id] = new QebSpawnKind { Id = id, Name = name, Blueprint = bp, Group = group, Turns = turns, Ai = ai, Creature = creature, Blocking = blocking, Behaviour = behaviour, OnExpire = onExpire, OnCreature = onCreature };
@@ -302,13 +302,14 @@ namespace QudEvolutionBenchmark
             for (int i = 0; i < live2.Count; i++) { var o = live2[i]; if (QebFxBus.Active) QebFxEmit.Spawn(false, owner, o, KindOf(o), null, 0, null, true); var t = o.GetPart<XRL.World.Parts.Temporary>(); if (t != null) t.Expire(true); else o.Obliterate(null, true); }
             live2.Clear(); QebMechanics.SpawnClear(owner); return n;
         }
-        static GameObject Oldest(List<GameObject> l, string group)
+        static GameObject Oldest(List<GameObject> l, string group, string tech = null)
         {
             GameObject best = null; int at = int.MaxValue;
             for (int i = 0; i < l.Count; i++)
             {
                 var o = l[i]; if (!QebWorld.Valid(o)) continue;
                 if (group != null) { var k = KindOf(o); if (k == null || k.Group != group) continue; }
+                if (tech != null && !string.Equals(o.GetStringProperty(TechProp), tech, StringComparison.Ordinal)) continue;
                 int b = o.GetIntProperty(BornProp, 0); if (b < at) { at = b; best = o; }
             }
             return best;
@@ -330,7 +331,20 @@ namespace QudEvolutionBenchmark
             if (k.Blocking && !ExitSafe(cell.ParentZone, cell, placed)) return ApexShape.RejSolid;
             return 0;
         }
-        static readonly List<Cell> rim = new List<Cell>(64);
+        static readonly List<Cell> rim = new List<Cell>(64), around = new List<Cell>(48);
+        /// <summary>What an ultimate raises in a stated number stands evenly on a ring around the caster: "want" of it with this front, each front beside the places of the others.</summary>
+        internal static int Ring(QebMechContext c, string kind, int want, int all, int radius, int turns, Action<GameObject> made, ref string why)
+        {
+            var k = Kind(kind); if (k == null || want <= 0) return 0; int n = 0; around.Clear(); Candidates(c, k, "ring", c.Origin, radius, 3 * want, around, null);
+            for (int pass = 0; pass < 3 && n < want; pass++)
+                for (int i = (c.Beat + pass) % 3; i < around.Count && n < want; i += 3)
+                {
+                    string r; var o = Create(c.Actor, kind, around[i], turns, c.Policy, ref c.Budget, out r, c.Tech.Id, null, all);
+                    if (o == null) { why = why ?? r; if (r != null && r.IndexOf("missing blueprint", StringComparison.Ordinal) >= 0) { around.Clear(); return n; } continue; }
+                    if (made != null) made(o); n++;
+                }
+            around.Clear(); return n;
+        }
         // Fills `into` (not cleared) with up to `want` valid cells. rule: adjacent | target | ring | victims.
         public static int Candidates(QebMechContext c, QebSpawnKind k, string rule, Cell center, int radius, int want, List<Cell> into, ApexShape sink)
         {
@@ -413,18 +427,19 @@ namespace QudEvolutionBenchmark
         }
 
         // ---------------- creation (one object) ----------------
-        public static GameObject Create(GameObject owner, string kind, Cell cell, int turns, QebPolicy policy, ref QebBudget b, out string reason, string techId = null, string variant = null)
+        public static GameObject Create(GameObject owner, string kind, Cell cell, int turns, QebPolicy policy, ref QebBudget b, out string reason, string techId = null, string variant = null, int room = 0, bool free = false)
         {
             reason = null; var k = Kind(kind); if (k == null) { reason = "unknown spawn kind '" + kind + "'."; return null; }
             if (owner == null || cell == null) { reason = "nowhere to place it."; return null; }
             var oc = owner.CurrentCell; if (oc == null || cell.ParentZone != oc.ParentZone) { reason = "choose a cell in this zone."; return null; }
             if (PlaceRefusal(owner, k, cell, cell, null) != 0) { reason = "there is no room for the " + k.Name + "."; return null; }
             string bp = Blueprint(k, variant); if (bp == null) { reason = "the " + k.Name + " cannot take shape (missing blueprint)."; return null; }
+            // room: an ultimate that states more of a kind than its group holds counts its own only. free: the hold of stopped time, one for each foe, whatever their number.
             QebMechanics.SpawnLive(owner, live2); int total = live2.Count, inGroup = 0;
-            for (int i = 0; i < live2.Count; i++) { var kk = KindOf(live2[i]); if (kk != null && kk.Group == k.Group) inGroup++; }
+            for (int i = 0; i < live2.Count; i++) { var kk = KindOf(live2[i]); if (kk != null && kk.Group == k.Group && (room == 0 || string.Equals(live2[i].GetStringProperty(TechProp), techId, StringComparison.Ordinal))) inGroup++; }
             live2.Clear();
-            if (inGroup >= GroupCap(k.Group) || total >= TotalCap) { reason = "you already hold as many " + k.Name + "s as you can."; return null; }
-            if (!QebWorld.Charge(QebCharge.Spawns, ref b, cell.ParentZone)) { reason = "the working is spent for now."; return null; }
+            if (!free && (inGroup >= Math.Max(room, GroupCap(k.Group)) || total >= TotalCap)) { reason = "you already hold as many " + k.Name + "s as you can."; return null; }
+            if (!free && !QebWorld.Charge(QebCharge.Spawns, ref b, cell.ParentZone)) { reason = "the working is spent for now."; return null; }
             var o = Make(owner, k, bp, cell, turns, techId, 0, 0, 0, null, policy, 0, 1, null, 0, 0);
             if (o == null) reason = "the " + k.Name + " could not take shape.";
             return o;
@@ -482,6 +497,7 @@ namespace QudEvolutionBenchmark
         // ---------------- handler: spawn ----------------
         static readonly string[] CountKeys = { "count", "buds_by_rank", "plants", "balls", "clouds", "past_selves", "node_echoes", "witnesses", "shade_trees", "sinkholes", "wells", "orbit_balls", "plant_nodes", "sprouts", "po_shades", "echoes_from_kills", "summons_per_beat" };
         static readonly string[] CapKeys = { "cap", "cap_by_rank", "anchors_max_by_rank", "cap_alive_by_rank", "echo_cap" };
+        static readonly string[] RoomKeys = { "group_room" };      // an ultimate that states more of a kind than the group holds (seven po shades)
         static readonly string[] TurnKeys = { "turns", "duration", "lifetime", "plant_turns", "ball_turns", "cloud_turns", "echo_turns", "tree_turns", "sinkhole_turns", "anchor_duration", "past_self_turns", "shade_turns" };
         static readonly string[] DamageKeys = { "burst_damage", "bolt_damage", "damage" };
         static readonly string[] PlaceKeys = { "spawn_range", "place_within", "anchor_radius_place" };
@@ -560,7 +576,7 @@ namespace QudEvolutionBenchmark
         }
         static int CapFor(QebMechContext c, QebMechAtom a, QebSpawnKind k)
         {
-            int cap = GroupCap(k.Group), own = QebMechRead.First(c, a, CapKeys, -1);
+            int cap = Math.Max(GroupCap(k.Group), QebMechRead.First(c, a, RoomKeys, 0)), own = QebMechRead.First(c, a, CapKeys, -1);
             if (c.Boon != null && c.Boon.Count > 0) cap += c.Boon.Count;   // M7f: a bought spawn is not eaten by the group cap
             return own >= 0 ? Math.Min(cap, own) : cap;
         }
@@ -579,9 +595,16 @@ namespace QudEvolutionBenchmark
                     for (int i = 0; i < v.Count && into.Count < want; i++) { var vc = v[i] == null ? null : v[i].CurrentCell; if (vc != null) Candidates(c, k, "adjacent", vc, 2, 1, into, sink); }
                     // M7f (run mech-f2): one cell per victim left a row that states two plants with one when it struck a
                     // single creature. The rest of an explicit cast's count goes beside the first victim.
+                    if (into.Count < want && c.Ultimate) Candidates(c, k, "ring", c.Origin, Math.Max(1, c.Radius - 3), want - into.Count, into, sink);      // the stated number comes, however few were struck
                     if (into.Count < want && !LawPhase(c)) { var vc0 = v[0] == null ? null : v[0].CurrentCell; if (vc0 != null) Candidates(c, k, "adjacent", vc0, 2, want - into.Count, into, sink); }
                     return into.Count;
                 }
+            }
+            if (c.Ultimate && rule == "ring" && sink == null)      // each front beside the places of the others: evenly around the caster at the end
+            {
+                around.Clear(); Candidates(c, k, rule, center, radius, 3 * want, around, null);
+                for (int pass = 0; pass < 3; pass++) for (int i = (c.Beat + pass) % 3; i < around.Count && into.Count < want; i += 3) into.Add(around[i]);
+                around.Clear(); return into.Count;
             }
             Candidates(c, k, rule, center, radius, want, into, sink);
             return into.Count;
@@ -692,10 +715,13 @@ namespace QudEvolutionBenchmark
             int inGroup = 0, byTech = 0;
             for (int i = 0; i < live.Count; i++)
             {
-                var kk = KindOf(live[i]); if (kk != null && kk.Group == k.Group) inGroup++;
+                var kk = KindOf(live[i]); if (kk == null || kk.Group != k.Group) continue; inGroup++;
                 if (string.Equals(live[i].GetStringProperty(TechProp), c.Tech.Id, StringComparison.Ordinal)) byTech++;
             }
-            if (law) want = Math.Min(Math.Min(want - byTech, cap - inGroup), Math.Max(1, QebMechRead.First(c, a, PerBeatKeys, 2)));   // top up, never evict
+            // A technique's own cap counts what that technique made, the cap of the group counts all of the kind: a caster with several
+            // organs must not lose the shades of one to the lower cap of another (v1.3.0).
+            int room = Math.Max(GroupCap(k.Group), QebMechRead.First(c, a, RoomKeys, 0)) + (c.Boon != null ? Math.Max(0, c.Boon.Count) : 0);
+            if (law) want = Math.Min(Math.Min(Math.Min(want, cap) - byTech, room - inGroup), Math.Max(1, QebMechRead.First(c, a, PerBeatKeys, 2)));   // top up, never evict
             else want = Math.Min(want, cap);
             want = Math.Min(want, Math.Max(0, c.Budget.Spawns));
             if (cost > 0) want = Math.Min(want, QebMechanics.CounterGet(actor, "Brood") / cost);
@@ -706,7 +732,9 @@ namespace QudEvolutionBenchmark
             // Explicit cast at the cap: the oldest of the group (then of all spawns) expires first.
             if (!law)
             {
-                int over = inGroup + cells.Count - cap;
+                int mine = byTech + cells.Count - cap, gone = 0;
+                for (; gone < mine; gone++) { var own = Oldest(live, k.Group, c.Tech.Id); if (own == null) break; live.Remove(own); Expire(own, false); }
+                int over = Math.Min(cells.Count, inGroup - gone + cells.Count - room);      // never more than come
                 for (int i = 0; i < over; i++) { var old = Oldest(live, k.Group); if (old == null) break; live.Remove(old); Expire(old, false); }
                 over = live.Count + cells.Count - TotalCap;
                 for (int i = 0; i < over; i++) { var old = Oldest(live, null); if (old == null) break; live.Remove(old); Expire(old, false); }

@@ -8,7 +8,7 @@ absorbs Qi and breaks through seven realms.
 > **Unofficial fan mod.** Caves of Cultivation is not made, endorsed or supported by Freehold Games or the game's publisher, and it is
 > not a Freehold Games product. You need your own copy of **Caves of Qud**. No file of the game is included here.
 
-**Download:** [the latest release](../../releases/latest) (version 1.2.0). **Install:** [INSTALL.md](INSTALL.md).
+**Download:** [the latest release](../../releases/latest) (version 1.2.1). **Install:** [INSTALL.md](INSTALL.md).
 Back up your saves first. It is tested by programs and scripted runs of the real game on Windows; nobody has played it from beginning to end yet.
 
 ## What it is
@@ -78,7 +78,7 @@ Mods that change genotypes, mutations or the character sheet may conflict. Detai
 
 ## Roadmap
 
-1.2.0 is the last step of the road planned since 0.5.4; each step is in the [CHANGELOG](CHANGELOG.md) and the [ROADMAP](ROADMAP.md). Nothing further is promised.
+1.2.1 is the last step of the road planned since 0.5.4; each step is in the [CHANGELOG](CHANGELOG.md) and the [ROADMAP](ROADMAP.md). Nothing further is promised.
 
 ## Documentation and links
 

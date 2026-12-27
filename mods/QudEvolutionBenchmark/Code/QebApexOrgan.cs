@@ -171,9 +171,9 @@ namespace XRL.World.Parts.Mutation
                 lines.Add((stage >= t.Unlock ? "[unlocked] " : "[transformation " + t.Unlock + "] ") + t.Name + " - " + ApexLaw.For(l.Key).Summary(t.Slot) + " Energy " + t.Energy + ", cooldown " + (t.Slot == "d" ? string.Join("/", t.Cooldown) : t.Cooldown[0].ToString()) + ".");
             var d = l.Domain;
             lines.Add("Every Dao Domain is a sovereign disc centred on you (radius " + QebDomain.Radius(3, false) + "/" + QebDomain.Radius(4, false) + "/" + QebDomain.Radius(5, false) + ", " + QebDomain.EnhancedRadius + " Enhanced; walls belong to it" + (l.Pierce ? " and its law passes through them" : "; creatures need line of sight from its centre") + "). You choose only the facing of its law's pattern; every other cell of the disc is base ground that still strikes for " + QebDomain.BasePercent + "%. " + (l.Follow ? "It moves with you." : "It stays anchored where it rose (dormant beyond its radius + " + QebDomain.TetherSlack + ", gone if you leave the zone).") + " Policy: " + QebDomain.PolicyName(d.Policy) + (d.Terrain > 0 ? ", terrain tier " + d.Terrain : "") + ".");
-            lines.Add("Transformation 4 develops the Domain (larger disc, more beats and targets). OMP training adds bounded potency; evolution resets rank to 1 without removing techniques.");
+            lines.Add("Transformation 4 develops the Domain (larger disc, more beats). OMP training adds bounded potency; evolution resets rank to 1 without removing techniques.");
             var spec = ApexModes.Passive(l.Key);
-            lines.Add((stage >= ApexModes.PassiveUnlock ? "[unlocked] " : "[transformation 5] ") + "Enhanced Domain - at transformation 5 the Domain manifests Enhanced: " + ApexLaw.For(l.Key).EnhancedSummary() + " (radius " + QebDomain.EnhancedRadius + ", up to " + QebDomain.EnhancedCap + " targets per beat, " + QebDomain.EnhancedBeats + "+ beats, +25% beat damage; a Domain-assisted ultimate drawing it reaches " + QebDomain.AssistedUltimateRadius + " and gains +" + QebDomain.EnhancedAssistedExtraTargets + " targets, +15% damage).");
+            lines.Add((stage >= ApexModes.PassiveUnlock ? "[unlocked] " : "[transformation 5] ") + "Enhanced Domain - at transformation 5 the Domain manifests Enhanced: " + ApexLaw.For(l.Key).EnhancedSummary() + " (radius " + QebDomain.EnhancedRadius + ", everyone in it each beat, " + QebDomain.EnhancedBeats + "+ beats, +25% beat damage; a Domain-assisted ultimate drawing it reaches " + QebDomain.AssistedUltimateRadius + " and gains +15% damage).");
             if (spec != null) lines.Add((stage >= ApexModes.PassiveUnlock ? "[unlocked] " : "[transformation 5] ") + ApexModes.PassiveLabel + " (" + spec.Name + ") - a native ON/OFF toggle: while ON, " + spec.Effect + ". Suspended while a Domain or ultimate is active; it resumes two turns after. Toggling is free and never pulses.");
             return string.Join("\n", lines);
         }
@@ -306,7 +306,7 @@ namespace XRL.World.Parts.Mutation
         }
         static string PassiveDescription(ApexPassiveSpec spec)
         {
-            return "Toggle " + spec.Name + " ON or OFF. While ON and you are not sustaining a Domain or ultimate, " + spec.Effect + ". The aura is a radius-" + spec.Radius + " disc that follows you and is far weaker than your Domain. Effective mastery 3+ adds one more target (one more per further 6 mastery, at most +3) and mastery adds up to +5 damage. Toggling costs no energy and never triggers a pulse; the preference persists through saves. Inactive on the world map.";
+            return "Toggle " + spec.Name + " ON or OFF. While ON and you are not sustaining a Domain or ultimate, " + spec.Effect + ". The aura is a radius-" + spec.Radius + " disc that follows you and is far weaker than your Domain. Mastery adds up to +5 damage. Toggling costs no energy and never triggers a pulse; the preference persists through saves. Inactive on the world map.";
         }
         void RemovePassive(GameObject owner)
         {
@@ -452,7 +452,7 @@ namespace XRL.World.Parts.Mutation
             // The same geometry the AoE preview draws (K3); cast-only identity, ledger and budget are added here.
             var f = PlanField(c, anchor, facingPoint);
             f.FieldId = Guid.NewGuid().ToString("N"); f.Source = QebDomainLedger.NewSource(); f.Ledger = QebDomainLedger.For(c.Actor);
-            f.BeatsLeft = f.BeatsTotal; f.Budget = QebDomain.BeatBudget(f.TargetCap);
+            f.BeatsLeft = f.BeatsTotal; f.Budget = QebDomain.BeatBudget(QebDomain.Cap(f.Tier, f.Enhanced));
             bool enhanced = f.Enhanced;
             if (f.Shape.Cells.Count < 4) return ApexOutcome.Reject("not enough ground around you for the Domain.");
             QebDomain.TerrainCells(f.Shape, f.Terrain, ApexShape.AnyRole, f.TerrainCells);
@@ -460,7 +460,7 @@ namespace XRL.World.Parts.Mutation
             lastCell = c.Origin;
             QebSafeFx.Post("apex.track", () => QebApexVisuals.Track(this));
             QebSafeFx.Post("apex.domain.open", () => { if (QebFxBus.Active) { QebFxEmit.ApexDomainOpened(c, f); QebFxEmit.ApexPassive(this, false); } });   // H02, then H08: the Domain suspends the rim at once
-            return new ApexOutcome { Committed = true, Shape = f.Shape, Field = f, Message = f.Name + " claims the ground around you (radius " + f.Radius + ", " + f.Shape.Cells.Count + " cells, " + f.BeatsTotal + " beats, up to " + f.TargetCap + " per beat, " + QebDomain.PolicyName(f.Policy) + (f.Follow ? "; it moves with you" : "") + ")" + (enhanced && PassivePreferred ? "; your passive Domain is suspended until it ends" : "") + ". The first beat follows your next action." };
+            return new ApexOutcome { Committed = true, Shape = f.Shape, Field = f, Message = f.Name + " claims the ground around you (radius " + f.Radius + ", " + f.Shape.Cells.Count + " cells, " + f.BeatsTotal + " beats, everyone in it each beat, " + QebDomain.PolicyName(f.Policy) + (f.Follow ? "; it moves with you" : "") + ")" + (enhanced && PassivePreferred ? "; your passive Domain is suspended until it ends" : "") + ". The first beat follows your next action." };
         }
         // ---------------- shared Domain/ultimate builders (cast AND preview; pure: no RNG, no events, no state) ----------------
         string DomainRefusal(ApexCast c, Cell facingPoint)
@@ -490,7 +490,7 @@ namespace XRL.World.Parts.Mutation
                 // C-02 (SCALING.md row 3): K2 already enlarged disc/targets/beats by tier, so E adds at most +3 beats
                 // and a modest DomainPct on the beat roll (no second stage multiplier).
                 BeatsTotal = Math.Max(t.ByTier(t.Beats, tier) + (enhanced ? ApexModes.EnhancedExtraBeats : 0), QebDomain.Beats(tier, enhanced)) + QebScale.DomainBeats(c.Rank),
-                TargetCap = Math.Max(t.ByTier(t.Caps, tier) + (enhanced ? ApexModes.EnhancedExtraTargets : 0), QebDomain.Cap(tier, enhanced)),
+                TargetCap = QebDomain.NoLimit,
                 Low = ApexModes.Percent(t.ByTier(t.Low, tier) + c.Bonus(1, 3), QebScale.DomainPct(c.Rank)), High = ApexModes.Percent(t.ByTier(t.High, tier) + c.Bonus(1, 3), QebScale.DomainPct(c.Rank)), Enhanced = enhanced,
                 Radius = QebDomain.Radius(tier, enhanced), Policy = t.Policy, Terrain = t.Terrain, Element = string.IsNullOrEmpty(t.Element) ? "Physical" : t.Element,
                 Pierce = l.Pierce, Follow = l.Follow
@@ -507,17 +507,12 @@ namespace XRL.World.Parts.Mutation
             if (Windup != null) return "a technique is already gathering.";
             return target == null || target.ParentZone != c.Zone || ApexGeo.Dist(c.Origin, target) > reach || !ApexGeo.Clear(c.Origin, target) ? "choose a visible point within " + reach + "." : null;
         }
-        int UltimateCap(ApexTechnique t, bool assisted, bool enhanced) { return assisted ? Math.Max(t.FieldCap, QebDomain.AssistedUltimateTargets) + (enhanced ? QebDomain.EnhancedAssistedExtraTargets : 0) : Math.Max(t.SoloCap, QebDomain.SoloUltimateTargets); }
         ApexShape UltimatePlan(ApexCast c, Cell target, bool assisted, bool enhanced)
         {
             var t = c.Technique;
-            int cells = assisted ? Field.Shape.Cells.Count + (enhanced ? ApexModes.Percent(t.FieldCells, ApexModes.EnhancedUltimateCellPercent) : t.FieldCells) : Math.Max(Math.Max(30, t.FieldCells * 2 / 3), QebDomain.DiscArea(QebDomain.SoloUltimateRadius));
-            var shape = new ApexShape(c.Zone, cells);
+            var shape = QebDomain.Ground(c.Origin, assisted ? QebDomain.AssistedUltimateRadius : QebDomain.SoloUltimateRadius, c.Lineage.Pierce, assisted ? Field.Shape : null);
             Law.UltimateShape(c, target, assisted ? Field : null, shape);
-            // A Domain-assisted finale spends the prepared field itself: its whole visible territory joins the
-            // strike (v0.4 excluded its Safe cells; there are none now).
-            if (assisted) foreach (var cell in Field.Shape.Cells) if (Field.Shape.Sees(cell)) shape.Add(cell, ApexShape.Second);
-            return shape;
+            return QebDomain.Close(shape);   // v1.2.1: the whole circle; the pattern only gives the cells their roles
         }
 
         // ---------------- AoE preview requests (K3, ARCHITECTURE 2.6) ----------------
@@ -530,7 +525,7 @@ namespace XRL.World.Parts.Mutation
             var t = c.Technique; var anchor = c.Origin;
             bool enhanced = c.Stage >= ApexModes.PassiveUnlock; int tier = Math.Max(3, Math.Min(5, c.Stage));
             var q = new QebAreaRequest { Actor = c.Actor, Label = t.Name + ": choose its facing (it rises from your tile)", Range = 8, Visible = false, Facing = true,
-                Policy = t.Policy, Terrain = t.Terrain, Cap = Math.Max(t.ByTier(t.Caps, tier) + (enhanced ? ApexModes.EnhancedExtraTargets : 0), QebDomain.Cap(tier, enhanced)), Nearest = true,
+                Policy = t.Policy, Terrain = t.Terrain, Cap = QebDomain.NoLimit, Nearest = true,
                 Build = cur => PlanField(c, anchor, cur).Shape, Check = cur => DomainRefusal(c, cur) };
             q.Roles(QebCellClass.Guaranteed, QebCellClass.Secondary, QebCellClass.Secondary, QebCellClass.Secondary, QebCellClass.Secondary)
              .Notes("main pattern (lineage law)", "second pattern (lineage law)", "node (lineage law)", "crossing (lineage law)", "Domain ground, base pass " + QebDomain.BasePercent + "% if the law spared it");
@@ -540,8 +535,8 @@ namespace XRL.World.Parts.Mutation
         {
             var t = c.Technique; bool assisted = UltimateAssisted(c), enhanced = assisted && Field.Enhanced;
             int reach = assisted ? QebDomain.AssistedUltimateRadius : QebDomain.SoloUltimateRadius;
-            var q = new QebAreaRequest { Actor = c.Actor, Label = t.Name + (assisted ? " (drawing your Domain)" : ""), Range = reach, Visible = true, Policy = t.Policy, Terrain = t.Terrain,
-                Cap = UltimateCap(t, assisted, enhanced), Timing = "falls after your next action",
+            var q = new QebAreaRequest { Actor = c.Actor, Label = t.Name + (assisted ? " (drawing your Domain)" : ""), Range = reach, Visible = true, Terrain = t.Terrain,
+                Policy = QebPolicy.Discriminating, FoesOnly = true, Timing = "falls after your next action",
                 Build = cur => UltimatePlan(c, cur, assisted, enhanced), Check = cur => UltimateRefusal(c, cur, reach) };
             q.Notes("impact", assisted ? "drawn Domain ground" : "front", "node", "crossing", "ground");
             return q;
@@ -562,14 +557,14 @@ namespace XRL.World.Parts.Mutation
         void DomainBeat(ApexCast c, QebApexField f)
         {
             var actor = c.Actor;
-            f.Budget = QebDomain.BeatBudget(f.TargetCap); f.BeatHit.Clear();
+            f.Budget = QebDomain.BeatBudget(QebDomain.Cap(f.Tier, f.Enhanced)); f.BeatHit.Clear();
             if (f.Follow && actor.CurrentCell != f.Anchor && actor.CurrentCell.ParentZone == f.Zone) Recentre(c, f, actor.CurrentCell);
-            QebDomain.Census(f.Shape, QebDomain.ScanSlack, f.Census);
+            QebDomain.Census(f.Shape, QebDomain.ScanSlack, f.Census); QebDomain.Room(ref f.Budget, f.Census.Count);
             Law.Beat(c, f);
             int room = f.TargetCap - f.BeatHit.Count;
             if (room > 0)
             {
-                var ground = QebDomain.Targets(actor, f.Shape, f.Census, room, f.Policy, ApexShape.Bit(ApexShape.Body), f.Ledger, f.Source);
+                var ground = QebDomain.Targets(actor, f.Shape, f.Census, room, f.Policy, ApexShape.AnyRole, f.Ledger, f.Source);   // v1.2.1: whoever the pattern has not struck, on whatever cell he stands: no safe ground in the circle
                 for (int i = 0; i < ground.Count; i++)
                 {
                     var t = ground[i]; if (f.BeatHit.Contains(t) || !ApexCombat.Alive(t)) continue;
@@ -602,7 +597,7 @@ namespace XRL.World.Parts.Mutation
             if (shape.Cells.Count == 0) return ApexOutcome.Reject("no open ground in reach.");
             int pct = enhanced ? ApexModes.EnhancedUltimateDamagePercent : 100;
             var w = new QebApexWindup { Shape = shape, Assisted = assisted, Enhanced = enhanced, ResolveAt = serial + 2,
-                Cap = UltimateCap(t, assisted, enhanced),
+                Cap = QebDomain.NoLimit,
                 // C-02 (SCALING.md row 4): mastery multiplies the ultimate roll (the technique exists only at stage 5).
                 Low = ApexModes.Percent(ApexModes.Percent(t.Low[0] + c.Bonus(3, 9), pct), QebScale.UltimatePct(c.Rank)), High = ApexModes.Percent(ApexModes.Percent(t.High[0] + c.Bonus(3, 9), pct), QebScale.UltimatePct(c.Rank)), Target = target, Center = assisted ? Field.Anchor : target, Label = t.Name };
             QebCast.Effect();
@@ -633,12 +628,13 @@ namespace XRL.World.Parts.Mutation
         {
             var c = Context(3); var u = c.Technique; var policy = u.Policy;
             // v0.5.0: creatures admitted by the ultimate's policy (destructive: Indiscriminate by default), once each.
-            var targets = ApexCombat.Affected(actor, w.Shape, w.Cap, policy);
-            var b = QebDomain.BeatBudget(w.Cap);
+            // Foes only, friends and bystanders are spared: nobody can aim a full circle around them (v1.2.1).
+            var targets = ApexCombat.Affected(actor, w.Shape, w.Cap, QebPolicy.Discriminating, unseen: true); ApexCombat.AtCentre(actor, w.Shape, QebPolicy.Discriminating, targets); targets.RemoveAll(x => !QebWorld.Hostile(actor, x));
+            var b = QebDomain.BeatBudget(!w.Assisted ? QebDomain.SoloUltimateTargets : QebDomain.AssistedUltimateTargets + (w.Enhanced ? QebDomain.EnhancedAssistedExtraTargets : 0)); QebDomain.Room(ref b, targets.Count);
             int hit = 0;
             foreach (var target in targets)
             {
-                if (!ApexCombat.Alive(target) || !w.Shape.Contains(target.CurrentCell)) continue;
+                if (!ApexCombat.Alive(target) || !w.Shape.Contains(target.CurrentCell) && target.CurrentCell != w.Shape.Center) continue;
                 Law.UltimatePrelude(c, target, w);
                 if (!ApexCombat.Alive(target)) continue;
                 int dealt = ApexCombat.Strike(actor, target, Law.DamageFor(c, w.Shape, target, u.Damage), ApexCombat.Roll(w.Low, w.High), 6 + c.Stage + QebScale.PenBonus(c.Rank), w.Label, policy, ref b);
@@ -650,7 +646,7 @@ namespace XRL.World.Parts.Mutation
             {
                 var ground = new List<Cell>(64); int cursor = 0;
                 QebDomain.TerrainCells(w.Shape, u.Terrain, ApexShape.AnyRole, ground);
-                if (ground.Count > 0) QebDomain.TerrainPass(actor, ground, ref cursor, u.Terrain, string.IsNullOrEmpty(u.Element) ? "Physical" : u.Element, ApexCombat.Roll(w.Low, w.High), policy, ref b);
+                if (ground.Count > 0) QebDomain.TerrainPass(actor, ground, ref cursor, u.Terrain, string.IsNullOrEmpty(u.Element) ? "Physical" : u.Element, ApexCombat.Roll(w.Low, w.High), policy, ref b, x => x.IsImportant() || !QebWorld.Hostile(actor, x));
             }
             ApexCombat.Note(actor, w.Label + " resolves: " + targets.Count + " creatures in the marked ground, " + hit + " wounded.");
             QebSafeFx.Post("apex.resolve", () => { if (!QebFxBus.Active || (QebFxEmit.ApexFront(c, w, targets) & QebFxTake.UltimateParticles) == 0) QebApexVisuals.Resolve(c, w); });   // H06

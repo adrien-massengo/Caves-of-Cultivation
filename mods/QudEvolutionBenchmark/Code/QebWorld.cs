@@ -82,8 +82,8 @@ namespace QudEvolutionBenchmark
     {
         public const int MaxAmount = 20000;
         // Zone ceiling per game turn (HYP defaults, R3 4.2; shared by every caster in the zone).
-        public const int ZoneTemps = 192, ZoneIgnites = 32, ZoneDamage = 256, ZoneStructural = 24, ZoneSpawns = 12, ZonePushes = 24;
-        public const int ZoneRelocations = 32, ZoneEffects = 256, ZoneLiquids = 48;   // K-2
+        public const int ZoneTemps = 192, ZoneIgnites = 32, ZoneDamage = 1024 /* v1.2.1: was 256, about 128 foes in a turn; circles have no limit of targets */, ZoneStructural = 24, ZoneSpawns = 12, ZonePushes = 96 /* v1.2.1: was 24 */;
+        public const int ZoneRelocations = 96, ZoneEffects = 2048, ZoneLiquids = 48;   // K-2
         public static int Skipped, Refused, Deferred, Dropped, Writes, Packets, Crossings;
         public static int Depth;
         public static bool Busy { get { return Depth > 0; } }
@@ -276,6 +276,8 @@ namespace QudEvolutionBenchmark
         {
             if (!KnownType(type)) throw new InvalidOperationException("Unknown QEB damage type '" + type + "' in " + where + ".");
         }
+        /// <summary>Damage that asks the mind first: it wounds only whose mind it has broken into.</summary>
+        public static bool OfMind(string type) { string r = Route(type); return r == "Soul" || r == "Mental"; }
         static string Route(string type) { if (type == null) return null; int sp = type.IndexOf(' '); return sp < 0 ? type : type.Substring(0, sp); }
 
         // ---------------- K-4 reaction families ----------------
@@ -336,6 +338,7 @@ namespace QudEvolutionBenchmark
             // C-02: a deferred packet keeps the organ scope (stage, E) in the queue entry's unused Min/Max slots.
             if (Depth > 0) { Defer(KStrike, actor, target, type, amount, pen, label, policy, QebScale.RawStage, QebScale.RawRank, fam); return 0; }
             if (!CanStrike(actor, target, policy)) return 0;
+            if (fam == FamNone && !settling) { int more = XRL.World.Effects.QebNamedMark.BonusPct(actor, target); if (more > 0) amount += Math.Max(1, amount * more / 100); }   // v1.3.0: what every named mark says
             var hp = target.GetStat("Hitpoints");
             Roll(ZoneOf(target, actor));
             // Moved damage was already taken away from its first victim (see Transfer): a spent budget must not make it vanish.
@@ -603,7 +606,17 @@ namespace QudEvolutionBenchmark
             if (!Take(ref b.Pushes, ref zPushes, ref b)) return false;
             bool moved;
             Depth++;
-            try { moved = ph.Push(direction, force, Math.Max(1, maxDistance), IgnoreGravity: false, Involuntary: true, Actor: actor); }
+            try
+            {
+                moved = ph.Push(direction, force, Math.Max(1, maxDistance), IgnoreGravity: false, Involuntary: true, Actor: actor);
+                // v1.3.0: a native push is one cell (Physics.Push: MaxDistance only bounds the chain through others). The further cells one by one, and only into free ones.
+                for (int k = 1; k < maxDistance && moved; k++)
+                {
+                    var at = target.CurrentCell; if (at == null || at == from || at.ParentZone != from.ParentZone) break;
+                    var next = at.GetCellFromDirection(direction); if (next == null || next.ParentZone != at.ParentZone || next.IsSolid() || next.HasObjectWithPart("Combat") || next.HasStairs() || next.HasSwimmingDepthLiquid()) break;
+                    if (!ph.Push(direction, force, 1, IgnoreGravity: false, Involuntary: true, Actor: actor) || target.CurrentCell == at) break;
+                }
+            }
             finally { Depth--; }
             return moved && target.CurrentCell != from;
         }

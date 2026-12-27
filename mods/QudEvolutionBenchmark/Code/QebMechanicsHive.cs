@@ -157,7 +157,7 @@ namespace QudEvolutionBenchmark
             bool innate = c.Phase == QebMechPhase.Passive;
             int pct = innate ? QebHvs.Pct(c, a, "shared_wound_fraction_by_stage", QebHvs.Pct(c, a, "share_pct", 20)) : QebHvs.Pct(c, a, "shared_wound_fraction", QebHvs.Pct(c, a, "share_pct", 50));
             int turns = innate ? 0 : QebMx.Clamp(QebHvs.Num(c, a, "duration", 8), 1, 20);
-            pct = QebMx.Clamp(pct, 0, 50);   // library guard: at most 50% of the core's damage is shared
+            pct = QebMx.Clamp(pct, 0, innate ? 50 : 80);   // at most 50% of the core's damage is shared, 80% for the time of the ultimate that says so
             int link = QebMx.Clamp(QebHvs.Num(c, a, "link_range", 8 + c.Stage), 1, 16), sever = QebMx.Clamp(QebHvs.Num(c, a, "severance_damage", 1 + c.Stage), 0, 12), ward = innate ? 0 : QebHvs.Num(c, a, "brood_ward", 0);
             if (c.Facts != null) return c.Note("share", pct, "turns", turns, "link", link, "sever", sever, "ward", ward > 0 ? c.Scale(ward) : 0);
             var p = Pulse(c, "collective", turns); if (p == null) return 0;
@@ -350,10 +350,13 @@ namespace QudEvolutionBenchmark
             if (h == null || h.CurrentCell == null || !QebMx.Harm(c, h)) return QebHvs.Fail(c, "choose a hostile.");
             int amt = c.Roll(lo, hi);
             if (QebNamedMark.Has(c.Actor, h, "Named")) amt += amt * bonus / 100;
+            QebNamedMark.Paid = h;
+            try {
             int dealt = c.Strike(h, "Holy", amt, c.Pen(4)); if (dealt <= 0) return 1;
             int jewels = Math.Min(max, QebLattice.Seeing(c.Actor, h.CurrentCell)), n = 1;
             for (int i = 0; i < jewels && ApexCombat.Alive(h) && h.CurrentCell != null; i++) if (c.Strike(h, "Holy", Math.Max(1, dealt * pct / 100), c.Pen(4)) > 0) n++;
             return n;
+            } finally { QebNamedMark.Paid = null; }
         }
         internal static string CoalesceCheck(QebMechContext c, QebMechAtom a, Cell cursor)
         {
@@ -372,7 +375,7 @@ namespace QudEvolutionBenchmark
             int over = law ? 6 : lc == null ? 2 : After(c, lc, Math.Max(0, lc.IndexOf('+')), 2);
             string st = QebHvs.Text(c, a, "save") ?? QebHvs.Text(c, a, "living.save") ?? QebHvs.Text(c, a, "assimilation");
             int dc = Dc(c, st, law ? 18 : 13 + c.Stage) + QebScale.DcBonus(c.Rank);
-            int cap = law ? QebMx.Clamp(QebHvs.Num(c, a, "target_cap", 20), 1, 24) : 1, n = 0;
+            int cap = law ? c.Cap : 1, n = 0;
             const int corpseBrood = 3; int lo, hi; string os = QebHvs.Text(c, a, "living.on_save");
             if (os != null && os.IndexOf("d6", StringComparison.Ordinal) >= 0 || !QebHvs.Damage(c, a, OnSave, out lo, out hi)) { lo = 1 + c.Stage; hi = 6 + c.Stage; }
             if (c.Facts != null) return c.Note("reach", reach, "threshold", pct, "levels", over, "dc", dc, "count", law ? cap : 0, "damage", law ? new QebSpan(0, 0) : c.Span(lo, hi), "brood", corpseBrood);
@@ -579,7 +582,7 @@ namespace QudEvolutionBenchmark
             var actor = c.Actor; if (actor == null && c.Facts == null || c.Phase == QebMechPhase.Passive || c.Phase == QebMechPhase.Reaction) return 0;
             bool law = QebHvs.Law(c); if (c.Phase == QebMechPhase.UltimateFront && c.Beat > 0) return 0;
             int turns = law && c.Phase == QebMechPhase.UltimateFront ? 6 : QebMx.Clamp(QebHvs.Num(c, a, "bound_turns_by_rank", 3), 1, 8);
-            int cap = QebMx.Clamp(QebHvs.Num(c, a, "target_cap_by_rank", law ? 24 : 8), 1, 24);
+            int cap = c.Ultimate ? c.Cap : QebMx.Clamp(QebHvs.Num(c, a, "target_cap_by_rank", law ? 24 : 8), 1, 24);
             int blo, bhi; if (!QebHvs.Damage(c, a, BoundHoly, out blo, out bhi)) { blo = 10 + 3 * c.Stage; bhi = 14 + 5 * c.Stage; }
             int rlo, rhi; bool resistDamage = QebHvs.Damage(c, a, ResistHoly, out rlo, out rhi); const int speed = 10;
             if (c.Facts != null) return c.Note("turns", turns, "count", cap, "damage", c.Span(blo, bhi), "resisted", !law && resistDamage ? c.Span(rlo, rhi) : new QebSpan(0, 0), "speed", law ? 0 : speed);
@@ -939,7 +942,7 @@ namespace XRL.World.Effects
             QebHive.Drones(Object, ds, here, Link);
             for (int i = ds.Count - 1; i >= 0; i--) if (ds[i] == attacker) ds.RemoveAt(i);
             int n = Math.Min(8, ds.Count); if (n == 0) { ds.Clear(); return; }
-            int cut = d.Amount * Math.Min(50, Share) / 100; if (cut <= 0) { ds.Clear(); return; }
+            int cut = d.Amount * Math.Min(Passive ? 50 : 80, Share) / 100; if (cut <= 0) { ds.Clear(); return; }
             int per = cut / n, rest = cut - per * n, nearest = 0, nd = int.MaxValue;
             for (int i = 0; i < n; i++) { int dist = ApexGeo.Dist(here, ds[i].CurrentCell); if (dist < nd) { nd = dist; nearest = i; } }
             for (int i = 0; i < n; i++)

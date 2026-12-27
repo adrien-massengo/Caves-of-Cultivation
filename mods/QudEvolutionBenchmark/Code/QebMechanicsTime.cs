@@ -376,7 +376,7 @@ namespace QudEvolutionBenchmark
             QebTime.Note(c, spent, 0);
             // Resolver: the gathered friends (self, or allies of a Protective disc). Rider: the caster, or the friends of a
             // Protective technique (beneficial inversion rule).
-            bool friends = c.AtomIndex == 0 || c.Policy == QebPolicy.Protective;
+            bool friends = c.AtomIndex == 0 || c.Policy == QebPolicy.Protective || c.Str(a, "target", null) == "friends";
             string src = QebTps.Key(c, ".haste"); int n = 0;
             if (!friends) return QebMechShift.Grant(c.Actor, c.Actor, src, "{{C|hasted}}", "Speed", speed, turns) ? 1 : 0;
             var list = QebMx.Friends(c); int cap = Math.Max(1, c.Cap + 1);
@@ -516,13 +516,13 @@ namespace QudEvolutionBenchmark
             int baseTurns = QebTps.Num(c, a, "stasis_turns", QebTps.Num(c, a, "turns", QebTps.Num(c, a, "basin_stasis_turns", QebTps.Num(c, a, "hostile_stasis_turns", 2))));
             int selfRank = QebTps.Num(c, a, "self_allowed_from_rank", 99);
             bool hold = QebTps.HasAtom(c.Tech, "stasis.hold");
-            int cap = Math.Max(1, QebTps.LawPhase(c) ? 1 : c.Cap), n = 0;
+            int cap = Math.Max(1, c.Ultimate ? c.Cap : QebTps.LawPhase(c) ? 1 : c.Cap), n = 0; string only = QebTps.Str(c, a, "marked", null);      // an ultimate stops the time of everyone (v1.2.1); "marked": of the marked only
             if (c.Facts != null) return c.Note("ally_turns", QebMx.Clamp(baseTurns, 1, 2), "player_turns", 1, "turns", QebMx.Clamp(baseTurns, 1, 3), "held", cap, "heal", QebTps.AmountSpan(c, a, "release_heal"), "self_rank", selfRank, "dc", QebMx.Dc(c, QebTps.Src(c, a, "save"), "Willpower", 14 + c.Stage));
             for (int pass = 0; pass < 2 && n < cap; pass++)
             {
                 // pass 0: allies (ally/any modes); pass 1: hostiles (encase/hostile/any modes)
                 bool allyPass = pass == 0;
-                if (allyPass && (mode == "encase" || mode == "hostile")) continue;
+                if (allyPass && (mode == "encase" || mode == "hostile" || c.Phase == QebMechPhase.UltimateFront)) continue;   // "Allies are not held"
                 if (!allyPass && mode == "ally") continue;
                 var list = allyPass ? c.Friends : c.Victims;
                 for (int i = 0; i < list.Count && n < cap; i++)
@@ -537,7 +537,8 @@ namespace QudEvolutionBenchmark
                     else
                     {
                         if (!QebMx.Harm(c, h, mode == "hostile")) continue;   // "hostile": no strangers either
-                        if (QebMx.Saves(c, QebTps.Src(c, a, "save"), h, "Willpower", 14 + c.Stage)) continue;
+                        if (only != null && !XRL.World.Effects.QebNamedMark.Has(c.Actor, h, only)) continue;
+                        if (!c.Flag(a, "no_save", false) && QebMx.Saves(c, QebTps.Src(c, a, "save"), h, "Willpower", 14 + c.Stage)) continue;
                     }
                     int turns = QebMx.Clamp(baseTurns, 1, allyPass ? (h.IsPlayer() ? 1 : 2) : 3);
                     if (!c.Charge(QebCharge.Effects)) return n;
@@ -548,7 +549,7 @@ namespace QudEvolutionBenchmark
                         pre = QebStasisHold.Grant(h, c, allyPass ? 0 : 1, turns, c.Scale(hlo), c.Scale(hhi));
                     }
                     string why;
-                    var field = QebSpawnFactory.Create(c.Actor, "stasisfield", h.CurrentCell, turns, c.Policy, ref c.Budget, out why, c.Tech.Id);
+                    var field = QebSpawnFactory.Create(c.Actor, "stasisfield", h.CurrentCell, turns, c.Policy, ref c.Budget, out why, c.Tech.Id, null, 0, c.Ultimate);
                     if (field == null || !h.IsInStasis())
                     {
                         if (pre != null) { pre.Cancelled = true; h.RemoveEffect(pre); }

@@ -286,7 +286,7 @@ namespace QudEvolutionBenchmark
             // hostile: a single-target row may also take an ally in (no roll; ally rules)
             if (QebMx.Single(c) && c.Target != null && QebMx.Help(c, c.Target) && c.Target != c.Actor)
                 return QebVeilGuard.Grant(c.Target, c.Actor, c.Tech.Id, "escort", turns, 3) != null ? 1 : 0;
-            var victims = c.Victims; int cap2 = Math.Max(1, QebTps.LawPhase(c) ? 24 : c.Cap);
+            var victims = c.Victims; int cap2 = Math.Max(1, c.Cap);
             for (int i = 0; i < victims.Count && n < cap2; i++)
             {
                 var h = victims[i];
@@ -312,7 +312,7 @@ namespace QudEvolutionBenchmark
             if (c.Facts != null) return c.Note("turns", turns, "damage", QebTps.Spread(crush, c.Rank, c.Stage), "release", QebTps.Spread(release, c.Rank, c.Stage), "dc", QebTps.Mentions(c, a, "penetration", "QebMental") ? 0 : QebMx.Dc(c, QebTps.Src(c, a, "save"), null, 14 + c.Stage));
             bool mental = QebTps.Mentions(c, a, "penetration", "QebMental") || !QebTps.Has(c, a, "save");
             var list = c.Victims; int cap = Math.Max(1, c.Cap), n = 0;
-            if (QebTps.LawPhase(c))
+            if (QebTps.LawPhase(c) && !c.Ultimate)      // an ultimate immures everyone (v1.2.1)
             {
                 // Domain: the most wounded hostile beside a wall, once per beat.
                 GameObject pick = null; int worst = int.MaxValue;
@@ -328,8 +328,8 @@ namespace QudEvolutionBenchmark
             }
             for (int i = 0; i < list.Count && n < cap; i++)
             {
-                var h = list[i]; if (!Eligible(c, h)) continue;
-                bool resisted = mental ? !QebMental.Penetrates(c.Actor, h, c.Stage, c.Rank) : QebMx.Saves(c, QebTps.Src(c, a, "save"), h, "Strength", 14 + c.Stage);
+                var h = list[i]; if (!Eligible(c, h) || c.Flag(a, "foes", false) && !QebWorld.Hostile(c.Actor, h)) continue;
+                bool resisted = !c.Flag(a, "no_save", false) && (mental ? !QebMental.Penetrates(c.Actor, h, c.Stage, c.Rank) : QebMx.Saves(c, QebTps.Src(c, a, "save"), h, "Strength", 14 + c.Stage));
                 if (resisted) continue;
                 if (!c.Charge(QebCharge.Effects)) break;
                 if (QebImmured.Grant(h, c, turns, crush, release)) n++;

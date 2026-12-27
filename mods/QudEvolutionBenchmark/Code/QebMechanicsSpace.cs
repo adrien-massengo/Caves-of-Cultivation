@@ -473,7 +473,7 @@ namespace QudEvolutionBenchmark
             if (!QebHvs.Damage(c, a, CloseKeys, out clo, out chi)) { clo = 4 + 2 * c.Stage; chi = 8 + 3 * c.Stage; }
             int pen = c.Pen(4); string type = QebHvs.ArmorRule(c, a, "Physical", false, ref pen);
             int drain = QebMx.Clamp(QebHvs.Pct(c, a, "owner_drain_pct", 0), 0, 50);
-            int cap = law ? QebMx.Clamp(QebHvs.Num(c, a, "oubliettes_per_beat", 1), 1, 8) : mass ? Math.Min(48, c.Cap) : 1;
+            int cap = c.Ultimate ? c.Cap : law ? QebMx.Clamp(QebHvs.Num(c, a, "oubliettes_per_beat", 1), 1, 8) : mass ? Math.Min(48, c.Cap) : 1;
             if (c.Facts != null) return c.Note("turns", turns, "damage", law ? new QebSpan(0, 0) : c.Span(clo, chi), "crush", crush ? c.Span(klo, khi) : new QebSpan(0, 0), "share", drain, "count", cap, "dc", law || QebMx.SaveStat(QebHvs.Text(c, a, "save"), null) == null ? 0 : QebMx.Dc(c, a, null, 14 + c.Stage));
             var list = law ? c.Victims : c.Foes; int n = 0;
             if (!law && !mass && c.Target != null && !list.Contains(c.Target) && QebMx.Harm(c, c.Target)) list.Insert(0, c.Target);
@@ -639,7 +639,9 @@ namespace QudEvolutionBenchmark
                 else if (weapon) { int wp; amt = c.Scale(QebHvs.WeaponRoll(actor, out wp)) + XRL.Rules.Stat.Random(1, 4); }
                 else amt = c.Roll(lo, hi);
                 if (!accusedMode && accused && mult > 100) amt = amt * mult / 100;
-                if (c.Strike(h, type, amt, pen) <= 0) continue;
+                if (accused && (accusedMode || mult > 100)) QebNamedMark.Paid = h;
+                int hurt; try { hurt = c.Strike(h, type, amt, pen); } finally { QebNamedMark.Paid = null; }
+                if (hurt <= 0) continue;
                 n++;
                 if (gapped > 0 && ApexCombat.Alive(h) && c.Charge(QebCharge.Effects))
                 {

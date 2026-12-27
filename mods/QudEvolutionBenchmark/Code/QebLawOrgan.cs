@@ -51,8 +51,9 @@ namespace QudEvolutionBenchmark
     public sealed class LawWindup
     {
         public ApexShape Shape; public readonly List<List<Cell>> Fronts = new List<List<Cell>>();
-        public int Front, ResolveAt, Cap, Low, High, Hits; public bool Assisted, Enhanced; public string Label;
-        public readonly HashSet<GameObject> Struck = new HashSet<GameObject>();   // one hit per target per ultimate
+        public int Front, ResolveAt, Cap, Low, High, Hits, Dealt; public bool Assisted, Enhanced; public string Label;
+        public readonly HashSet<GameObject> Struck = new HashSet<GameObject>(), Saved = new HashSet<GameObject>();   // one hit per target per ultimate; who has halved it by a save
+        public readonly Dictionary<GameObject, int> Given = new Dictionary<GameObject, int>();   // healed so far out of the damage dealt: a cap holds for the whole ultimate
         // v0.5.0: world policy and terrain of the ultimate slot; Ground = terrain candidates (the drawn Domain's
         // territory when assisted, a radius-3 disc at the impact point otherwise).
         public QebPolicy Policy; public int Terrain, TerrainCursor; public QebBudget Budget;
@@ -211,10 +212,10 @@ namespace XRL.World.Parts.Mutation
                 case "s": return "reach " + t.ByStage(t.Reach, s) + ", up to " + t.ByStage(t.Caps, s) + " creatures (" + Policy(p.Policy[0], 0) + "), " + t.ByStage(t.Low, s) + "-" + t.ByStage(t.High, s) + " " + p.Damage.ToLower() + (p.Holy ? "; marks judgment" : p.Demonic ? "; writes a debt" : "") + ". Energy " + t.Energy + ", cooldown " + t.Cooldown + ".";
                 case "p": return "ward " + t.ByStage(t.Pool, s) + " (" + p.Ward + ")" + (t.ByStage(t.Step, s) > 0 ? ", checked step up to " + t.ByStage(t.Step, s) : "") + (p.Holy ? "; shares half with one adjacent ally" : p.Demonic ? "; brands one adjacent foe" : "") + ". Cooldown " + t.Cooldown + ".";
                 case "d":
-                    var d = p.DomainAt(stage, stage >= t.Unlock ? Math.Max(1, e) : 1); int radius = d.Radius, cap = d.Cap, beats = d.Beats;   // v0.9.4: the numbers of the cast itself
-                    return "sovereign disc of radius " + radius + " centred on you (" + QebDomain.DiscArea(radius) + " cells; " + (p.Follow ? "it moves with you" : "anchored where you cast it") + (p.Pierce ? "; its law passes through walls" : "; creatures need line of sight from its centre") + "): " + p.Primitive + " pattern roles inside, base ground everywhere else (no safe cells). " + beats + " beats, up to " + cap + " creatures per beat (" + Policy(p.Policy[2], p.Terrain[2]) + "), " + d.Low + "-" + d.High + " per beat (base ground " + QebDomain.BodyPercent + "%), save DC " + d.DC + ". Stage 4 adds the second role; stage 5 manifests Enhanced (radius " + QebDomain.EnhancedRadius + "). Cooldown " + string.Join("/", t.DomainCooldown) + ".";
-                case "u": return "three announced fronts, reach " + UltimateReach(p, false) + ", up to " + Math.Max(p.UltCap, QebDomain.SoloUltimateTargets) + " creatures (" + Policy(p.Policy[3], p.Terrain[3]) + "), " + p.UltLow + "-" + p.UltHigh + "; drawing a live Domain (consumed once): reach " + UltimateReach(p, true) + ", up to " + Math.Max(p.AssistCap, QebDomain.AssistedUltimateTargets) + " creatures, the whole territory joins, +" + p.AssistLow + "-" + p.AssistHigh + ". Each creature is struck once. Cooldown " + t.Cooldown + " / " + t.AssistCooldown + " assisted.";
-                default: return "passive Domain toggle, OFF by default: every " + p.PassiveInterval + " turns up to " + Math.Max(QebDomain.PassiveTargets, 2 * p.PassiveCap) + " hostile creatures (" + Policy(p.Policy[4], 0) + ") within a radius-" + Math.Max(QebDomain.PassiveRadius, p.PassiveReach) + " disc that follows you take " + p.PassiveLow + "-" + p.PassiveHigh + ". Suspended while a Domain or ultimate is active.";
+                    var d = p.DomainAt(stage, stage >= t.Unlock ? Math.Max(1, e) : 1); int radius = d.Radius, beats = d.Beats;   // v0.9.4: the numbers of the cast itself
+                    return "sovereign disc of radius " + radius + " centred on you (" + QebDomain.DiscArea(radius) + " cells; " + (p.Follow ? "it moves with you" : "anchored where you cast it") + (p.Pierce ? "; its law passes through walls" : "; creatures need line of sight from its centre") + "): " + p.Primitive + " pattern roles inside, base ground everywhere else (no safe cells). " + beats + " beats, every creature in it each beat (" + Policy(p.Policy[2], p.Terrain[2]) + "), " + d.Low + "-" + d.High + " per beat (base ground " + QebDomain.BodyPercent + "%), save DC " + d.DC + ". Stage 4 adds the second role; stage 5 manifests Enhanced (radius " + QebDomain.EnhancedRadius + "). Cooldown " + string.Join("/", t.DomainCooldown) + ".";
+                case "u": return "three announced fronts over the whole circle of radius " + UltimateReach(p, false) + " around you, on everyone there (" + (FoesOnly(p) ? "foes only; friends and bystanders are spared" : Policy(p.Policy[3], p.Terrain[3])) + (p.Pierce ? "; through walls" : "; line of sight from you") + "), " + p.UltLow * Blows(t) + "-" + p.UltHigh * Blows(t) + Terms(t) + "; drawing a live Domain (consumed once): radius " + UltimateReach(p, true) + " and the whole ground of the Domain, +" + p.AssistLow * Blows(t) + "-" + p.AssistHigh * Blows(t) + ". Each creature is struck once. Cooldown " + t.Cooldown + " / " + t.AssistCooldown + " assisted.";
+                default: return "passive Domain toggle, OFF by default: every " + p.PassiveInterval + " turns every hostile creature (" + Policy(p.Policy[4], 0) + ") within a radius-" + Math.Max(QebDomain.PassiveRadius, p.PassiveReach) + " disc that follows you take " + p.PassiveLow + "-" + p.PassiveHigh + ". Suspended while a Domain or ultimate is active.";
             }
         }
 
@@ -404,8 +405,8 @@ namespace XRL.World.Parts.Mutation
             var hit = passiveHit ?? (passiveHit = new List<GameObject>(8)); hit.Clear();
             QebDomain.Census(aura, 0, census);
             if (passiveSource == 0) passiveSource = QebDomainLedger.NewSource();
-            int e = E, cap = Math.Max(QebDomain.PassiveTargets, 2 * p.PassiveCap) + QebScale.PassiveTargets(e), n = 0;
-            var b = QebDomain.BeatBudget(cap); var policy = p.Policy[4];
+            int e = E, cap = QebDomain.NoLimit, n = 0;
+            var b = QebDomain.BeatBudget(QebDomain.PassiveTargets); QebDomain.Room(ref b, census.Count); var policy = p.Policy[4];
             // review-kernel-fix F1: the unaimed passive admits hostile creatures only, whatever PassivePolicy says.
             var targets = QebDomain.Targets(owner, aura, census, cap, policy, ApexShape.AnyRole, QebDomainLedger.For(owner), passiveSource, hostileOnly: true);
             for (int i = 0; i < targets.Count; i++)
@@ -711,19 +712,18 @@ namespace XRL.World.Parts.Mutation
             if (Windup != null) return "a technique is already gathering.";
             return ApexGeo.Dist(origin, target) > reach || !ApexGeo.Clear(origin, target) ? "choose a visible point within " + reach + "." : null;
         }
-        int UltimateCap(bool assisted, bool enhanced) { var p = Profile; return assisted ? Math.Max(p.AssistCap, QebDomain.AssistedUltimateTargets) + (enhanced ? QebDomain.EnhancedAssistedExtraTargets : 0) : Math.Max(p.UltCap, QebDomain.SoloUltimateTargets); }
+        static int UltimatePace(bool assisted, bool enhanced) { return !assisted ? QebDomain.SoloUltimateTargets : QebDomain.AssistedUltimateTargets + (enhanced ? QebDomain.EnhancedAssistedExtraTargets : 0); }   // measure of the budgets, no limit of targets
+        /// <summary>The ultimate strikes foes only: its text speaks of hostiles and spares friends and bystanders. In a full circle nobody can aim around them.</summary>
+        static bool FoesOnly(LawProfile p) { var m = p.Techniques[3].Mech; return m == null || m.Params.Flag("foes_only"); }
+        static QebPolicy UltimatePolicy(LawProfile p) { return p.Techniques[3].Mech == null ? QebPolicy.Discriminating : p.Policy[3]; }
+        int UltimateRadius(bool assisted) { var m = Profile.Techniques[3].Mech; return UltimateReach(Profile, assisted) + (m != null && m.Params.Has("flying_bonus") && ParentObject.IsFlying ? 2 : 0); }
         ApexShape UltimateShape(Cell origin, Cell target, bool assisted, bool enhanced, int reach)
         {
             var p = Profile;
-            int cells = assisted ? Math.Max(p.AssistCells, Field.Shape.Cells.Count + 160) : Math.Max(p.UltCells, QebDomain.DiscArea(QebDomain.SoloUltimateRadius));
-            if (enhanced) cells = ApexModes.Percent(cells, ApexModes.EnhancedUltimateCellPercent);
-            var shape = new ApexShape(origin.ParentZone, cells);
+            var shape = QebDomain.Ground(origin, UltimateRadius(assisted), p.Pierce, assisted ? Field.Shape : null);
             ApexShapes.Build(shape, p.Primitive, new LawFrame(origin, ApexGeo.Angle(origin, target == origin ? origin : target), reach), 5, 2);
             ApexGeo.Disk(shape, target, 2, ApexShape.Main);
-            // The drawn Domain's whole visible territory joins the strike (v0.4 excluded its Safe cells; none remain).
-            if (assisted) foreach (var c in Field.Shape.Cells) if (Field.Shape.Sees(c)) shape.Add(c, ApexShape.Second);
-            shape.Remove(origin);
-            return shape;
+            return QebDomain.Close(shape);
         }
 
         // ---------------- AoE preview requests (K3, ARCHITECTURE 2.6) ----------------
@@ -784,8 +784,8 @@ namespace XRL.World.Parts.Mutation
         {
             var o = ParentObject; var p = Profile; var t = p.Techniques[3]; var origin = o.CurrentCell;
             bool assisted = UltimateAssisted(origin), enhanced = assisted && Field.Enhanced; int reach = UltimateReach(p, assisted);
-            var q = new QebAreaRequest { Actor = o, Label = t.Name + (assisted ? " (drawing your Domain)" : ""), Range = reach, Visible = true, Policy = p.Policy[3], Terrain = p.Terrain[3],
-                Cap = UltimateCap(assisted, enhanced), Law = p, Timing = "three fronts by distance over the next turns",
+            var q = new QebAreaRequest { Actor = o, Label = t.Name + (assisted ? " (drawing your Domain)" : ""), Range = reach, Visible = true, Policy = UltimatePolicy(p), FoesOnly = FoesOnly(p), Guilty = Guilty, Terrain = p.Terrain[3],
+                Law = p, Timing = "three fronts by distance over the next turns",
                 Build = cur => UltimateShape(origin, cur, assisted, enhanced, reach), Check = cur => UltimateRefusal(origin, cur, reach) };
             q.Notes("impact", assisted ? "drawn Domain ground" : "front", "node (control rider: " + p.Save + " save)", "crossing", "ground");
             return q;
@@ -876,7 +876,7 @@ namespace XRL.World.Parts.Mutation
                 BeatsTotal = d.Beats, Cap = d.Cap, Low = d.Low, High = d.High, DC = d.DC, Enhanced = enhanced,
                 Radius = d.Radius, Policy = p.Policy[2], Terrain = p.Terrain[2], Pierce = p.Pierce, Follow = p.Follow, Source = QebDomainLedger.NewSource()
             };
-            f.BeatsLeft = f.BeatsTotal; f.HitCap = f.BeatsTotal * f.Cap; f.TokensSeen = TokensGained; f.Budget = QebDomain.BeatBudget(f.Cap);
+            f.BeatsLeft = f.BeatsTotal; f.HitCap = f.BeatsTotal * f.Cap; f.TokensSeen = TokensGained; f.Budget = QebDomain.BeatBudget(QebDomain.Cap(tier, enhanced));
             f.Frame = new LawFrame(anchor, f.Facing, f.Radius);
             f.Shape = DomainDisc(f.Frame, f.Radius, stage);   // the same builder the AoE preview draws (K3)
             if (f.Shape.Cells.Count < 4) return LawOutcome.Reject("there is no ground here to claim.");
@@ -884,7 +884,7 @@ namespace XRL.World.Parts.Mutation
             QebCast.Effect(); Field = f; QebSafeFx.Post("law.track", () => QebLawVisuals.Track(this));
             QebSafeFx.Post("law.domain.open", () => { if (QebFxBus.Active) { QebFxEmit.LawDomainOpened(this, f, t); QebFxEmit.LawPassive(this, false); } });   // H02, then H08: the Domain suspends the rim at once
             return new LawOutcome { Committed = true, Shape = f.Shape,
-                Message = f.Name + " claims the ground around you (radius " + f.Radius + ", " + f.Shape.Cells.Count + " cells, " + f.BeatsTotal + " beats, up to " + f.Cap + " per beat, " + QebDomain.PolicyName(f.Policy) + (f.Follow ? "; it moves with you" : "; anchored here") + (PassivePreferred ? "; passive suspended" : "") + "). The first beat follows your next action." };
+                Message = f.Name + " claims the ground around you (radius " + f.Radius + ", " + f.Shape.Cells.Count + " cells, " + f.BeatsTotal + " beats, everyone in it each beat, " + QebDomain.PolicyName(f.Policy) + (f.Follow ? "; it moves with you" : "; anchored here") + (PassivePreferred ? "; passive suspended" : "") + "). The first beat follows your next action." };
         }
         static double DefaultFacing(GameObject o)
         {
@@ -909,9 +909,9 @@ namespace XRL.World.Parts.Mutation
         void Beat(LawField f)
         {
             var o = ParentObject; var p = Profile; int stage = Stage, e = E, pen = 5 + f.Tier + QebScale.DomainPen(e);
-            f.BeatStrikes = 0; f.Struck.Clear(); f.Budget = QebDomain.BeatBudget(f.Cap);
+            f.BeatStrikes = 0; f.Struck.Clear(); f.Budget = QebDomain.BeatBudget(QebDomain.Cap(f.Tier, f.Enhanced));
             if (f.Follow && o.CurrentCell != f.Anchor && o.CurrentCell.ParentZone == f.Zone) Recentre(f, o.CurrentCell);
-            QebDomain.Census(f.Shape, QebDomain.ScanSlack, f.Census);
+            QebDomain.Census(f.Shape, QebDomain.ScanSlack, f.Census); QebDomain.Room(ref f.Budget, f.Census.Count);
             var ledger = QebDomainLedger.For(o);
             Interact(f);
             var targets = QebDomain.Targets(o, f.Shape, f.Census, f.Cap, f.Policy, ApexShape.AnyRole, ledger, f.Source);
@@ -973,7 +973,7 @@ namespace XRL.World.Parts.Mutation
             int tokenBonus = 0;
             if (Taotie && assisted) { var spent = new HashSet<string>(); while (Tokens.Count > 0 && spent.Count < 3) { string k = TakeToken(); if (spent.Add(k)) tokenBonus += 4; } }
             var w = new LawWindup { Shape = shape, Assisted = assisted, Enhanced = enhanced, ResolveAt = serial + 2, Label = t.Name, Policy = p.Policy[3], Terrain = p.Terrain[3],
-                Cap = UltimateCap(assisted, enhanced),
+                Cap = QebDomain.NoLimit,
                 Low = ApexModes.Percent(low + tokenBonus, pct), High = ApexModes.Percent(high + tokenBonus, pct) };
             if (w.Terrain > 0)
             {
@@ -981,7 +981,7 @@ namespace XRL.World.Parts.Mutation
                 else { var g = ApexShape.Disc(target, 3, p.Pierce); QebDomain.Fill(g); QebDomain.TerrainCells(g, w.Terrain, ApexShape.AnyRole, w.Ground); }
             }
             // Three announced fronts by distance from the caster: beats +2, +3, +4.
-            var ordered = shape.Cells.OrderBy(c => ApexGeo.Dist(origin, c)).ToList(); int per = Math.Max(1, (ordered.Count + 2) / 3);
+            var ordered = shape.Cells.Where(c => !c.IsSolid() && shape.Sees(c)).OrderBy(c => ApexGeo.Dist(origin, c)).ToList(); int per = Math.Max(1, (ordered.Count + 2) / 3);
             for (int i = 0; i < 3; i++) w.Fronts.Add(ordered.Skip(i * per).Take(i == 2 ? int.MaxValue : per).ToList());
             QebCast.Effect(); if (assisted) { Field.Consumed = true; EndField("consumed by " + t.Name, false); }
             Windup = w; QebSafeFx.Post("law.track", () => QebLawVisuals.Track(this));
@@ -1000,34 +1000,74 @@ namespace XRL.World.Parts.Mutation
                 if (w.Front >= 3) { Windup = null; QebLawVisuals.Forget(this); ApexCombat.Note(o, w.Label + " resolves: " + w.Struck.Count + " creatures struck once each."); QebSafeFx.Post("law.ended", () => { if (QebFxBus.Active) QebFxEmit.UltimateEnded(o, w.FxId, QebFxEnd.Resolved); }); }
             }
         }
+        // A foe, or a bystander whom the caster has marked for a deed ("Neutrals are spared unless Indicted").
+        static int Blows(LawTechnique t) { return t.Mech == null ? 1 : Math.Max(1, t.Mech.Params.At("blows", 5, 1)); }
+        static string Terms(LawTechnique t)
+        {
+            if (t.Mech == null) return ""; var m = t.Mech.Params; string half = m.Str("save_half"); int kin = m.At("ally_damage_pct", 5, 100), others = m.At("others_pct", 5, 100);
+            return (half == null ? "" : ", half on a " + half + " save") + (kin < 100 ? ", " + kin + "% to friends" : "") + (others < 100 ? ", " + others + "% to foes without a deed or a mark" : "");
+        }
+        // What the row of an ultimate says about a blow (v1.2.1): friends take a share, those without a deed or a mark take a share, a save halves it. "blows": the text gives the
+        // damage of each beat; everyone is struck once, for all beats together.
+        int Blow(LawWindup w, LawProfile p, QebMechParams m, GameObject h, int amount)
+        {
+            var o = ParentObject; int stage = Math.Max(3, Stage); amount *= Math.Max(1, m.At("blows", stage, 1));
+            if (QebWorld.Ally(o, h)) { int share = m.At("ally_damage_pct", stage, 100); if (share < 100) amount = Math.Max(1, amount * share / 100); }
+            int others = m.At("others_pct", stage, 100); if (others < 100 && !QebWorld.Ally(o, h) && QebLedger.Sum(o, h) <= 0 && XRL.World.Effects.QebNamedMark.BonusPct(o, h) <= 0) amount = Math.Max(1, amount * others / 100);
+            string half = m.Str("save_half"); bool bound = m.Flag("no_save_marked") && XRL.World.Effects.QebNamedMark.Has(o, h, "Indicted");
+            if (half != null && !bound && LawCombat.Save(o, h, half, p.SaveDC(stage) + QebScale.DcBonus(E), p.Techniques[3].Name)) { w.Saved.Add(h); amount = Math.Max(1, amount / 2); }
+            // What the creature is recorded to have done comes on top, whole: no save halves the written part.
+            int back = m.At("deed_pct", stage, 0); if (back > 0) amount += Math.Min(m.At("deed_cap", stage, 100), QebLedger.Sum(o, h) * back / 100);
+            return amount;
+        }
+        // Whoever this ultimate reaches where he stands: what it spares it must not burn or freeze with the ground either.
+        bool Spares(GameObject h) { var p = Profile; return h.IsImportant() || !LawCombat.Eligible(p, h, false) || !QebWorld.Affects(ParentObject, h, UltimatePolicy(p)) || FoesOnly(p) && !Guilty(h); }
+        bool Guilty(GameObject h) { var m = Profile.Techniques[3].Mech; return QebWorld.Hostile(ParentObject, h) || m != null && XRL.World.Effects.QebNamedMark.BonusPct(ParentObject, h, m.Params, Math.Max(3, Stage)) > 0; }
         void StrikeFront(LawWindup w, GameObject o, LawProfile p)
         {
             // review-kernel-fix F6: per-turn front resolution reuses organ-owned scratch (shape, hit and affected
             // lists) instead of allocating them every turn of the windup.
-            var front = w.Fronts[w.Front]; var hit = frontHit ?? (frontHit = new List<GameObject>(16)); hit.Clear();
-            w.Budget = QebDomain.BeatBudget(w.Cap);
+            var front = w.Fronts[w.Front]; var hit = frontHit ?? (frontHit = new List<GameObject>(16)); hit.Clear(); var reached = new List<GameObject>(16);
+            w.Budget = QebDomain.BeatBudget(UltimatePace(w.Assisted, w.Enhanced));
             var frontShape = frontScratch;
             if (frontShape == null || frontShape.Zone != w.Shape.Zone) frontShape = frontScratch = new ApexShape(w.Shape.Zone, Math.Max(64, front.Count + 1));
             else frontShape.Reset(null, 0);
             frontShape.Cap = Math.Max(frontShape.Cap, front.Count + 1);
             for (int i = 0; i < front.Count; i++) frontShape.Add(front[i], w.Shape.Role(front[i]));
             var affected = frontAffected ?? (frontAffected = new List<GameObject>(16));
-            ApexCombat.AffectedInto(o, frontShape, w.Cap, w.Policy, affected);
+            // The last front finds everyone the first two have missed: whoever changed places meanwhile, or stands inside a wall.
+            ApexCombat.AffectedInto(o, w.Front == 2 ? w.Shape : frontShape, w.Cap, UltimatePolicy(p), affected, unseen: true); if (w.Front == 2) ApexCombat.AtCentre(o, w.Shape, UltimatePolicy(p), affected); QebDomain.Room(ref w.Budget, affected.Count); bool foesOnly = FoesOnly(p); string raised = p.Techniques[3].Mech == null ? null : p.Techniques[3].Mech.Id;
+            int frontDealt = 0; var row = p.Techniques[3].Mech;
             for (int ai = 0; ai < affected.Count; ai++)
             {
                 var h = affected[ai];
-                if (w.Hits >= w.Cap || !LawCombat.Eligible(p, h, false) || !w.Struck.Add(h)) continue;
+                if (!LawCombat.Eligible(p, h, false) || foesOnly && !Guilty(h) || raised != null && h.GetStringProperty(QebSpawnFactory.TechProp) == raised && h.GetStringProperty(QebSpawnFactory.OwnerProp) == o.ID || !w.Struck.Add(h)) continue;   // nor what this very ultimate has raised
                 int amount = ApexCombat.Roll(w.Low, w.High);
                 if (p.Holy && MarkOf(h) > 0) amount += amount * Spend(h) / 4;
                 else if (p.Demonic && MarkOf(h) > 0) amount += 4 * Spend(h);
-                int dealt = ApexCombat.Strike(o, h, p.Damage, amount, 6 + Math.Max(3, Stage) + QebScale.PenBonus(E), w.Label, w.Policy, ref w.Budget);
-                w.Hits++;
-                if (dealt > 0) { hit.Add(h); Rider(h, 0, control: frontShape.Role(h.CurrentCell) == ApexShape.Node || w.Front == 2, w.Enhanced ? 1 : 0); }
+                int more = row == null ? 0 : XRL.World.Effects.QebNamedMark.BonusPct(o, h, row.Params, Math.Max(3, Stage)), dealt; if (more > 0) amount += Math.Max(1, amount * more / 100);
+                if (row != null) amount = Blow(w, p, row.Params, h, amount);
+                if (row != null) XRL.World.Effects.QebNamedMark.Paid = h;
+                try { dealt = ApexCombat.Strike(o, h, p.Damage, amount, 6 + Math.Max(3, Stage) + QebScale.PenBonus(E), w.Label, w.Policy, ref w.Budget); } finally { XRL.World.Effects.QebNamedMark.Paid = null; }
+                w.Hits++; if (ApexCombat.Alive(h) || dealt > 0) reached.Add(h);      // armour that stops the blow stops neither time nor law
+                if (dealt > 0) { frontDealt += dealt; hit.Add(h); Rider(h, 0, control: frontShape.Role(h.CurrentCell) == ApexShape.Node || w.Front == 2, w.Enhanced ? 1 : 0); }
             }
             // M4b K-5: mechanic riders of the ultimate row on this front's struck set (new lineages only).
-            var um = p.Techniques[3].Mech;
-            if (um != null) QebMechanics.LawRiders(o, this, um, Math.Max(3, Stage), E, QebMechPhase.UltimateFront, frontShape, o.CurrentCell, hit, affected, p.Verbs, w.Front, ref w.Budget);
-            if (w.Terrain > 0 && w.Ground.Count > 0) QebDomain.TerrainPass(o, w.Ground, ref w.TerrainCursor, w.Terrain, p.Damage, ApexCombat.Roll(w.Low, w.High), w.Policy, ref w.Budget);
+            var um = row; int before = w.Dealt; w.Dealt += frontDealt;
+            // The census of a front holds only who is struck, so the friends are looked for here: the caster and every ally in reach of the
+            // ultimate, on the pattern or not. The kernel resolves none of the law's verbs in a front, so nothing is left out (v1.3.0; before,
+            // no older ultimate reached a friend, and ward, push, pull, mark and seal of the row's own law never happened).
+            if (um != null && ApexCombat.Alive(o) && o.CurrentCell != null)      // a blow thrown back may have killed the caster in this very front
+            {
+                int reach = UltimateReach(p, w.Assisted); var helped = new List<GameObject>(8) { o }; var near = new List<GameObject>(16); QebDomain.Census(ApexShape.Disc(o.CurrentCell, reach, p.Pierce), 0, near);
+                foreach (var a in near) if (a != o && a.Brain != null && ApexCombat.Alive(a) && ApexCombat.Ally(o, a) && ApexGeo.Dist(o.CurrentCell, a.CurrentCell) <= reach) helped.Add(a);
+                QebMechanics.LawRiders(o, this, um, Math.Max(3, Stage), E, QebMechPhase.UltimateFront, frontShape, o.CurrentCell, QebWorld.OfMind(p.Damage) ? hit : reached, affected, null, w.Front, ref w.Budget, helped, frontDealt, before, w.Given,      // of the soul: who has withstood the blow has withstood its hold
+                    row.Params.Has("one_save") ? w.Saved : null);
+                // "Any left at 15% health or less are sentenced and fall": after the last wave. Never the player: no wild caster ends a game unannounced.
+                int fall = w.Front == 2 ? row.Params.At("fall_pct", Math.Max(3, Stage), 0) : 0;
+                if (fall > 0) foreach (var h in new List<GameObject>(w.Struck)) if (ApexCombat.Alive(o) && ApexCombat.Alive(h) && !h.IsPlayer() && h.HasStat("Hitpoints") && !h.IsImportant() && QebWorld.Hostile(o, h) && h.CurrentZone == o.CurrentZone && (long)h.GetStat("Hitpoints").Value * 100 <= (long)QebVital.MaxHP(h) * fall) ApexCombat.Strike(o, h, "Shear", h.GetStat("Hitpoints").Value + 1, 20, w.Label, w.Policy, ref w.Budget);
+            }
+            if (w.Terrain > 0 && w.Ground.Count > 0) QebDomain.TerrainPass(o, w.Ground, ref w.TerrainCursor, w.Terrain, p.Damage, ApexCombat.Roll(w.Low, w.High), w.Policy, ref w.Budget, Spares);
             if (o.IsPlayer()) ApexCombat.Note(o, w.Label + " front " + (w.Front + 1) + "/3: " + hit.Count + " struck.");
             QebSafeFx.Post("law.front", () => { if (!QebFxBus.Active || (QebFxEmit.LawFront(this, w, front, hit) & QebFxTake.UltimateParticles) == 0) QebLawVisuals.Front(this, w, front, hit); });   // H06
         }

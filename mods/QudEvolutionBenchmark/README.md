@@ -1,4 +1,4 @@
-# Caves of Cultivation 1.2.0
+# Caves of Cultivation 1.2.1
 
 An unofficial, fan-made cultivation overhaul for Caves of Qud. It is not a Freehold Games product and needs your own copy of the game.
 

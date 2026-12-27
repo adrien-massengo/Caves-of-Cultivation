@@ -272,7 +272,7 @@ namespace XRL.World.Parts.Mutation
             if (o != null && E.Actor != null && E.Actor != o && E.Damage != null && E.Damage.Amount > 0) QebMechanics.EchoReact(o, E.Actor);
             return base.HandleEvent(E);
         }
-        public override bool HandleEvent(BeforeDeathRemovalEvent E) { var o = ParentObject; if (o != null && E.Dying == o) QebMechanics.NotifyDeath(o); return base.HandleEvent(E); }
+        public override bool HandleEvent(BeforeDeathRemovalEvent E) { var o = ParentObject; if (o != null && E.Dying == o) QebMechanics.NotifyDeath(o, this); return base.HandleEvent(E); }
 
         // ---------------- IQebTechniqueOrgan ----------------
         public override bool Quiescent { get { return base.Quiescent && !acting && QebMechanics.EvolutionRefusal(ParentObject) == null; } }
@@ -335,7 +335,7 @@ namespace XRL.World.Parts.Mutation
 
         // ---------------- passives (innate rows, Passive="1" rows) ----------------
         // Post-commit only. Re-applied after every committed evolution (the Evolve hook first removes the creature's
-        // own C-EFFECT self effects), on load and on Sync; passive handlers must therefore be idempotent (refresh).
+        // own C-EFFECT self effects), when lasting effects are missing (v1.3.0), on load and on Sync; passive handlers must therefore be idempotent (refresh).
         // Returns false when nothing could be evaluated yet (no owner, dead, inside a transaction).
         bool ApplyPassives(GameObject owner)
         {
@@ -344,7 +344,7 @@ namespace XRL.World.Parts.Mutation
             var list = Techniques;
             if (list != null) for (int i = 0; i < list.Length; i++) if (list[i].Passive && stage >= list[i].Unlock) RunPassive(owner, list[i], stage, e);
             if (IsCore) { var l = Lineage; for (int i = 0; i < l.Innates.Length; i++) if (stage >= l.Innates[i].Unlock) RunPassive(owner, l.Innates[i], stage, e); }
-            return true;
+            QebMechanics.NoteLasting(owner); return true;
         }
         void RunPassive(GameObject owner, QebMechTech t, int stage, int e)
         {

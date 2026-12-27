@@ -78,9 +78,9 @@ namespace QudEvolutionBenchmark
             for (int i = 0; i < list.Count && n < cap; i++)
             {
                 var h = list[i]; if (!QebMx.Harm(c, h) || PlayerShield(c, h) || h.IsFlying) continue;   // fliers are immune unless grounded
-                if (QebMx.Saves(c, a, h, "Strength", 14 + c.Stage)) continue;
+                int held = QebMx.Saves(c, a, h, "Strength", 14 + c.Stage) ? c.SavedTurns : turns; if (held <= 0) continue;
                 if (!c.Charge(QebCharge.Effects)) break;
-                if (!QebRooted.Grant(h, c.Actor, c.Tech.Id, turns, brk, coil, mode)) continue;
+                if (!QebRooted.Grant(h, c.Actor, c.Tech.Id, held, brk, coil, mode)) continue;
                 n++; if (crush > 0 && c.Charge(QebCharge.Effects)) QebAffliction.Add(h, c.Actor, c.Tech.Id, "crushed", 1, 1, turns, dv, c.Scale(crush), c.Scale(crush), "Shear", c.Stage, c.Rank, out full);
             }
             return n;
@@ -112,7 +112,7 @@ namespace QudEvolutionBenchmark
             if (c.Facts != null) return c.Note("turns", turns, "lockout", lockout, "dc", QebMx.Dc(c, a, "Willpower", 14 + c.Stage));
             for (int i = 0; i < list.Count; i++)
             {
-                var h = list[i]; if (!QebMx.Harm(c, h) || PlayerShield(c, h)) continue;
+                var h = list[i]; if (!QebMx.Harm(c, h) || PlayerShield(c, h) || c.Tech.Params.At("allies_stall", c.Stage, 1) == 0 && QebWorld.Ally(c.Actor, h)) continue;
                 if (QebMechanics.Locked(h, "stall")) continue;                       // G-ENERGY: no stun-lock (C-WINDOW)
                 if (QebMx.Saves(c, a, h, "Willpower", 14 + c.Stage)) continue;
                 if (!c.Charge(QebCharge.Effects)) break;
@@ -300,7 +300,7 @@ namespace QudEvolutionBenchmark
                 // Hostile creatures only, regardless of the technique policy (section 6); never the player or player-led.
                 if (!ApexCombat.Alive(h) || h == c.Actor || h.IsPlayer() || h.IsPlayerLed() || !QebWorld.Hostile(c.Actor, h) || QebWorld.Ally(c.Actor, h)) continue;
                 if (chance < 100 && XRL.Rules.Stat.Random(1, 100) > chance) continue;
-                if (QebMx.Saves(c, a, h, null, 13 + c.Stage)) continue;
+                if (c.Saved == null && QebMx.Saves(c, a, h, null, 13 + c.Stage)) continue;      // in an ultimate the save is for the blow: the item rusts all the same
                 equipped.Clear();
                 try
                 {

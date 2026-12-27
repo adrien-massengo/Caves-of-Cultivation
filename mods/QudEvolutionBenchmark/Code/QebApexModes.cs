@@ -57,24 +57,24 @@ namespace QudEvolutionBenchmark
             {
                 specs = new Dictionary<string, ApexPassiveSpec>
                 {
-                    { "slime", new ApexPassiveSpec { Name = "Reagent Seep", Damage = "Acid", Effect = "acid seeps into up to 4 foes within 5 every second turn (2-4 acid, AV -1 for 1 turn)",
+                    { "slime", new ApexPassiveSpec { Name = "Reagent Seep", Damage = "Acid", Effect = "acid seeps into every foe within 5 every second turn (2-4 acid, AV -1 for 1 turn)",
                         Rider = (c, t) => ApexCombat.Hinder(c.Actor, t, "Seeped armor", 1, av: -1) } },
-                    { "goblin", new ApexPassiveSpec { Name = "Murmured Edict", Damage = "Mental", Effect = "a murmured edict tests up to 4 foes within 5 every second turn (2-4 mental vs native mental armor, DV -1 for 1 turn)",
+                    { "goblin", new ApexPassiveSpec { Name = "Murmured Edict", Damage = "Mental", Effect = "a murmured edict tests every foe within 5 every second turn (2-4 mental vs native mental armor, DV -1 for 1 turn)",
                         Rider = (c, t) => ApexCombat.Hinder(c.Actor, t, "Murmured edict", 1, dv: -1) } },
-                    { "kobold", new ApexPassiveSpec { Name = "Ember Hearth", Damage = "Heat", Low = 3, High = 5, Effect = "hearth heat scorches up to 4 foes within 5 every second turn (3-5 heat; no burning, no terrain heat)" } },
-                    { "skeleton", new ApexPassiveSpec { Name = "Silent Witness", Damage = "Mental", Low = 1, High = 3, Effect = "a silent witness weighs on up to 4 foes within 5 every second turn (1-3 mental vs native mental armor, MA -1 for 1 turn)",
+                    { "kobold", new ApexPassiveSpec { Name = "Ember Hearth", Damage = "Heat", Low = 3, High = 5, Effect = "hearth heat scorches every foe within 5 every second turn (3-5 heat; no burning, no terrain heat)" } },
+                    { "skeleton", new ApexPassiveSpec { Name = "Silent Witness", Damage = "Mental", Low = 1, High = 3, Effect = "a silent witness weighs on every foe within 5 every second turn (1-3 mental vs native mental armor, MA -1 for 1 turn)",
                         Rider = (c, t) => ApexCombat.Hinder(c.Actor, t, "Silent witness", 1, ma: -1) } },
-                    { "snake", new ApexPassiveSpec { Name = "Coil Drift", Damage = "Physical", GroundedOnly = true, Effect = "a drifting coil grinds up to 4 grounded foes within 5 every second turn (2-4 physical vs native AV, MoveSpeed +15 for 1 turn)",
+                    { "snake", new ApexPassiveSpec { Name = "Coil Drift", Damage = "Physical", GroundedOnly = true, Effect = "a drifting coil grinds every grounded foe within 5 every second turn (2-4 physical vs native AV, MoveSpeed +15 for 1 turn)",
                         Rider = (c, t) => ApexCombat.Hinder(c.Actor, t, "Coil drag", 1, move: 15) } },
-                    { "water", new ApexPassiveSpec { Name = "Slack Undertow", Damage = "Physical", ShoveMode = 1, Effect = "an undertow pushes up to 4 foes within 5 one step away every second turn; a foe that cannot move takes 2-4 physical instead" } },
-                    { "wind", new ApexPassiveSpec { Name = "Lee Breeze", Damage = "Physical", ShoveMode = 3, Low = 1, High = 3, Effect = "a crosswind shoves up to 4 foes within 5 one step sideways every second turn; a foe that cannot move takes 1-3 physical instead" } },
-                    { "fire", new ApexPassiveSpec { Name = "Corona Glow", Damage = "Heat", Effect = "a low corona scorches up to 4 foes within 5 every second turn (2-4 heat, DV -1 for 1 turn on a failed mental save)",
+                    { "water", new ApexPassiveSpec { Name = "Slack Undertow", Damage = "Physical", ShoveMode = 1, Effect = "an undertow pushes every foe within 5 one step away every second turn; a foe that cannot move takes 2-4 physical instead" } },
+                    { "wind", new ApexPassiveSpec { Name = "Lee Breeze", Damage = "Physical", ShoveMode = 3, Low = 1, High = 3, Effect = "a crosswind shoves every foe within 5 one step sideways every second turn; a foe that cannot move takes 1-3 physical instead" } },
+                    { "fire", new ApexPassiveSpec { Name = "Corona Glow", Damage = "Heat", Effect = "a low corona scorches every foe within 5 every second turn (2-4 heat, DV -1 for 1 turn on a failed mental save)",
                         Rider = (c, t) => { if (QebMental.Penetrates(c.Actor, t, c.Stage, c.Rank)) ApexCombat.Hinder(c.Actor, t, "Glare", 1, dv: -1); } } },
-                    { "earth", new ApexPassiveSpec { Name = "Footing of Mountains", Damage = "Physical", GroundedOnly = true, Effect = "the ground answers you: up to 4 grounded foes within 5 take 2-4 physical every second turn and stumble (MoveSpeed +10) unless they win a strength contest",
+                    { "earth", new ApexPassiveSpec { Name = "Footing of Mountains", Damage = "Physical", GroundedOnly = true, Effect = "the ground answers you: every grounded foe within 5 takes 2-4 physical every second turn and stumbles (MoveSpeed +10) unless they win a strength contest",
                         Rider = (c, t) => { if (t.Stat("Strength") + XRL.Rules.Stat.Random(1, 10) < c.Actor.Stat("Strength") + 4) ApexCombat.Hinder(c.Actor, t, "Unsteady footing", 1, move: 10); } } },
-                    { "ice", new ApexPassiveSpec { Name = "Rime Breath", Damage = "Cold", Effect = "rime breath chills up to 4 foes within 5 every second turn (2-4 cold vs native resistance, MoveSpeed +10 for 1 turn)",
+                    { "ice", new ApexPassiveSpec { Name = "Rime Breath", Damage = "Cold", Effect = "rime breath chills every foe within 5 every second turn (2-4 cold vs native resistance, MoveSpeed +10 for 1 turn)",
                         Rider = (c, t) => ApexCombat.Hinder(c.Actor, t, "Rimed", 1, move: 10) } },
-                    { "gravity", new ApexPassiveSpec { Name = "Minor Weight", Damage = "Physical", ShoveMode = 2, Effect = "a minor weight draws up to 4 foes within 5 one step toward you every second turn; a foe that cannot move takes 2-4 physical instead" } },
+                    { "gravity", new ApexPassiveSpec { Name = "Minor Weight", Damage = "Physical", ShoveMode = 2, Effect = "a minor weight draws every foe within 5 one step toward you every second turn; a foe that cannot move takes 2-4 physical instead" } },
                 };
             }
             ApexPassiveSpec s; return specs.TryGetValue(key ?? "", out s) ? s : null;
@@ -101,11 +101,10 @@ namespace QudEvolutionBenchmark
         {
             // C-02 (SCALING.md row 9): c.Rank is the effective mastery E; the v0.4 terms (+1 target at rank 3,
             // +min(2,(rank-1)/2) damage) are the floors of PassiveTargets/PassiveBonus (at most +3 targets, +5 damage).
-            int cap = spec.Cap + QebScale.PassiveTargets(c.Rank);
             int bonus = QebScale.PassiveBonus(c.Rank);
-            int n = 0; var b = QebDomain.BeatBudget(cap);
+            int n = 0; var b = QebDomain.BeatBudget(spec.Cap); QebDomain.Room(ref b, census.Count);
             // review-kernel-fix F1: an unaimed aura admits hostile creatures only (neutrals and villagers are never struck).
-            var targets = QebDomain.Targets(c.Actor, aura, census, cap, QebPolicy.Discriminating, ApexShape.AnyRole, ledger, source, hostileOnly: true);
+            var targets = QebDomain.Targets(c.Actor, aura, census, QebDomain.NoLimit, QebPolicy.Discriminating, ApexShape.AnyRole, ledger, source, hostileOnly: true);
             for (int i = 0; i < targets.Count; i++)
             {
                 var t = targets[i];

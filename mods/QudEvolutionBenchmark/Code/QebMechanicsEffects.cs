@@ -147,7 +147,7 @@ namespace QudEvolutionBenchmark
         public static bool Saves(QebMechContext c, QebMechAtom a, GameObject h, string defStat, int defDc)
         {
             string stat = SaveStat(c.Str(a, "save", null), defStat); if (stat == null) return false;
-            return LawCombat.Save(c.Actor, h, stat, Dc(c, a, defStat, defDc), c.Label);
+            return c.Resists(h, stat, Dc(c, a, defStat, defDc));
         }
         // The save difficulty Saves uses; 0 = this row grants no save.
         public static int Dc(QebMechContext c, QebMechAtom a, string defStat, int defDc) { return SaveStat(c.Str(a, "save", null), defStat) == null ? 0 : Num(c, a, "dc", defDc) + QebScale.DcBonus(c.Rank); }
@@ -959,6 +959,17 @@ namespace XRL.World.Effects
             var fx = obj.Effects;
             for (int i = 0, n = fx.Count; i < n; i++) { var m = fx[i] as QebNamedMark; if (m != null && m != this && m.Name == Name && m.CasterID == CasterID) return false; }
             return true;
+        }
+        // An ability that states a figure of its own for a marked foe has paid the mark already while it strikes that foe.
+        [NonSerialized] public static GameObject Paid;
+        /// <summary>Percent that a technique of this caster deals more to the marked creature: the best of its marks.
+        /// row: an ultimate that states a figure of its own for the foes it finds marked or guilty ("The Indicted take +35%") counts by that figure.</summary>
+        public static int BonusPct(GameObject caster, GameObject target, QebMechParams row = null, int stage = 0)
+        {
+            if (caster == null || target == null || caster == target || target == Paid) return 0; var fx = target.Effects; int best = 0; string cid = null;
+            for (int i = 0, n = fx.Count; i < n; i++) { var m = fx[i] as QebNamedMark; if (m == null || m.Duration <= 0) continue; int more = m.Bonus; if (row != null) { more = row.At(m.Name.ToLowerInvariant() + "_bonus_pct", stage, m.Name == "Verdict" || m.Name == "Witnessed" ? row.At("guilty_bonus_pct", stage, more) : more); } if (more <= best) continue; if (cid == null) cid = caster.ID; if (m.CasterID == cid) best = more; }
+            if (row != null && row.Has("guilty_bonus_pct") && QebLedger.Sum(caster, target) > 0) best = Math.Max(best, row.At("guilty_bonus_pct", stage, 0));
+            return Math.Min(100, best);
         }
         public static bool Has(GameObject caster, GameObject target, string name = null)
         {

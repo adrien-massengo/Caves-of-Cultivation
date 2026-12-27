@@ -109,9 +109,11 @@ organ's page shows the next rank's values, the techniques it unlocks and what is
   they may damage. Before an Indiscriminate effect would hit a friendly or neutral creature, the game asks again.
   Important world characters and engine objects are protected.
 - **Dao Domains** are discs centred on you (design values: radius 6, 8, 10 and 13 for the Enhanced Stage 5). Each
-  beat strikes the creatures inside; the pattern cells hit hardest. A Domain ends on death, zone change or load.
+  beat strikes every creature inside that its policy admits, without a limit of targets; the pattern cells hit hardest.
+  A Domain ends on death, zone change or load.
   The **Dao Domain – Passive** toggle (off by default) keeps a small aura around you.
-- **Ultimates** are telegraphed and resolve after your next action; cast inside your own Domain they consume it.
+- **Ultimates** are telegraphed and come in three waves after your next actions. Together they strike the whole circle of
+  9 cells around you, everyone in it once; cast inside your own Domain they consume it and take its ground too.
 
 ## Heat and cold
 
@@ -147,7 +149,7 @@ members; killing members, water rituals with the sentient ones and your Holy or 
 ## Cultivation combat (0.6.3)
 
 Wild Monsters now fight with their lineage techniques; from stage 3 they can raise a Dao Domain and at stage 5 they
-gather a telegraphed ultimate (marked ground, announced: step out of it). They only ever target creatures hostile to
+gather a telegraphed ultimate (marked ground, announced: it fills a circle of 9 cells; leave it, find a wall, or strike first). They only ever target creatures hostile to
 them. Look at a creature to read its techniques. See [CULTIVATION_COMBAT.md](CULTIVATION_COMBAT.md).
 
 ## Spiritual hunting (0.6.2)

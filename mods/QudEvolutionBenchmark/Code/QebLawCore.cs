@@ -68,7 +68,7 @@ namespace QudEvolutionBenchmark
             {
                 Tier = tier, Enhanced = enhanced, Low = ApexModes.Percent(Tier(Low, tier) + g, pct), High = ApexModes.Percent(Tier(High, tier) + g, pct), DC = SaveDC(tier) + QebScale.DcBonus(e),
                 Beats = Math.Max(Tier(Beats, tier) + (enhanced ? ApexModes.EnhancedExtraBeats : 0), QebDomain.Beats(tier, enhanced)) + QebScale.DomainBeats(e),
-                Cap = Math.Max(Tier(Caps, tier) + (enhanced ? ApexModes.EnhancedExtraTargets : 0), QebDomain.Cap(tier, enhanced)), Radius = QebDomain.Radius(tier, enhanced), Refuge = ApexModes.Percent(3 + tier, pct)
+                Cap = QebDomain.NoLimit, Radius = QebDomain.Radius(tier, enhanced), Refuge = ApexModes.Percent(3 + tier, pct)
             };
             if (enhanced) { d.Low = ApexModes.Percent(d.Low, ApexModes.EnhancedDamagePercent); d.High = ApexModes.Percent(d.High, ApexModes.EnhancedDamagePercent); }
             return d;

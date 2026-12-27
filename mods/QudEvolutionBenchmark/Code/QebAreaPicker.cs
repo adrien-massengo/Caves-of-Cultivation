@@ -36,6 +36,8 @@ namespace QudEvolutionBenchmark
         public bool Facing;               // the cursor only orients a disc centred on the origin: draw the arrow
         public QebPolicy Policy; public int Terrain; public int Cap = 9999;
         public bool Nearest;              // target cap applied nearest-first (Domain census) instead of shape order
+        public Func<GameObject, bool> Guilty;   // with FoesOnly: who counts as a foe beside the hostile ones
+        public bool FoesOnly;             // friends and bystanders are spared, whatever the policy says
         public LawProfile Law;            // non-null: LawCombat.Eligible flight policy applies
         public string Timing;             // optional banner note (delayed resolution)
         public Func<Cell, ApexShape> Build;   // the resolution builder: same code path, pure
@@ -141,7 +143,7 @@ namespace QudEvolutionBenchmark
                             who = o;
                             // The caster is never in its own hit set (ApexCombat.Gather skips it, even under Protective).
                             if (o == actor) why = WCaster;
-                            else if (!QebWorld.Affects(actor, o, q.Policy)) { who = terrain; if (terrain == null) why = WRole; }   // spared: keep the terrain note
+                            else if (!QebWorld.Affects(actor, o, q.Policy) || q.FoesOnly && !(q.Guilty != null ? q.Guilty(o) : QebWorld.Hostile(actor, o))) { who = terrain; if (terrain == null) why = WRole; }   // spared: keep the terrain note
                             else if (q.Policy != QebPolicy.Precise && o.IsImportant()) why = WImportant;
                             // Resolution caps before the flight filter (Affected/Targets, then Eligible): it takes a slot.
                             else if (q.Law != null && !LawCombat.Eligible(q.Law, o, false)) { why = WAirborne; candidates.Add(planCells.Count); }

@@ -52,15 +52,21 @@ namespace QudEvolutionBenchmark
         }
         // One library heal (G-HP heal cap: 25% of max HP per target per game turn from all library sources). Returns HP
         // restored. overflowToWard: the part beyond missing HP tops an existing QebApexWard pool (at most +20).
-        public static int Heal(GameObject healer, GameObject t, int amount, bool overflowToWard = false)
+        /// <summary>Healing out of what an ultimate deals: brings the creature to "due" in all, over the fronts. The stated share comes whole: the bound of a quarter of the health for each turn does not hold here (the user, 2026-12-27: "the life drains should heal their stated share").</summary>
+        public static int HealUpTo(QebMechContext c, GameObject t, int due)
+        {
+            int had = 0; if (c.Given != null) c.Given.TryGetValue(t, out had); if (due <= had) return 0;
+            int got = Heal(c.Actor, t, due - had, false, true); if (got > 0 && c.Given != null) c.Given[t] = had + got; return got;
+        }
+        public static int Heal(GameObject healer, GameObject t, int amount, bool overflowToWard = false, bool whole = false)
         {
             if (amount <= 0 || !ApexCombat.Alive(t)) return 0;
             var hp = t.GetStat("Hitpoints"); if (hp == null) return 0;
             Roll(); int used; healed.TryGetValue(t.BaseID, out used);
-            int room = Math.Max(1, MaxHP(t) / 4) - used; if (room <= 0) return 0;
+            int room = whole ? amount : Math.Max(1, MaxHP(t) / 4) - used; if (room <= 0) return 0;
             int want = Math.Min(amount, room), missing = Math.Max(0, MaxHP(t) - hp.Value), got = 0;
             if (missing > 0) got = Math.Max(0, t.Heal(Math.Min(want, missing), false, true, false));
-            healed[t.BaseID] = used + want;
+            if (!whole) healed[t.BaseID] = used + want;
             if (overflowToWard && want > got) { var w = t.GetEffect<QebApexWard>(); if (w != null) w.Pool += Math.Min(20, want - got); }
             return got;
         }
@@ -194,14 +200,31 @@ namespace QudEvolutionBenchmark
             bool overflow = c.Flag(a, "overflow", false);
             if (c.Facts != null) return c.Note("amount", pct > 0 ? 0 : cap > 0 ? Math.Min(cap, amount) : amount, "share", pct, "most", cap, "regen", regenTurns > 0 ? c.Scale(regen) : 0, "regen_turns", regen > 0 ? regenTurns : 0);
             int n = 0, targets = c.Tech.Geometry == QebMechGeo.Self && c.Radius == 0 ? 1 : c.Cap + 4; var list = QebMx.Friends(c);
+            // What the ultimates state (v1.3.0): of = "dealt" (pct of what this front dealt, shared among all), "wounds" (pct of what each lacks),
+            // "kills" (amount for each kill of this front, at most three), "springs" (amount for each spring within 2); target = "brood": own drones only.
+            string of = c.Str(a, "of", null); int kills = of == "kills" ? Math.Min(3, c.FrontKills) : 0, share = of == "dealt" ? (c.DealtBefore + c.FrontDealt) * pct / 100 / Math.Max(1, list.Count) : 0;
+            if (of == "dealt") { foreach (var f in list) if (QebMx.Help(c, f) && QebVital.HealUpTo(c, f, cap > 0 ? Math.Min(cap, share) : share) > 0) n++; return n; }   // the cap holds for the whole ultimate
+            if (of == "kills" && kills == 0) return 0;
+            if (c.Str(a, "target", null) == "brood") { list = new List<GameObject>(16); QebMechanics.SpawnLive(c.Actor, list); }
+            if (pct >= 100 && c.Str(a, "target", null) == "brood") { foreach (var d in list) if (QebMx.Help(c, d) && d.GetStat("Hitpoints").Penalty > 0) { d.Heal(d.GetStat("Hitpoints").Penalty, false, true, false); n++; } return n; }   // "your whole brood is healed": drones know no quarter a turn
             for (int i = 0; i < list.Count && n < targets; i++)
             {
                 var f = list[i]; if (!QebMx.Help(c, f)) continue;   // never hostiles (beneficial inversion)
-                int amt = pct > 0 ? QebVital.MaxHP(f) * pct / 100 : amount; if (cap > 0) amt = Math.Min(cap, amt);
+                int amt = pct > 0 ? QebVital.MaxHP(f) * pct / 100 : amount;
+                if (of == "wounds") amt = f.GetStat("Hitpoints").Penalty * pct / 100; else if (of == "kills") amt = amount * kills; else if (of == "springs") amt = amount * Springs(f.CurrentCell);
+                if (cap > 0) amt = Math.Min(cap, amt); if (of != null && amt <= 0) continue;
+                if (c.Phase == QebMechPhase.UltimateFront && c.Flag(a, "spread", false)) { int quarter = Math.Max(1, QebVital.MaxHP(f) / 4); amt = Math.Min(quarter, amt - quarter * c.Beat); if (amt <= 0) continue; }   // more than the quarter that a turn can heal: the rest with the next fronts
                 bool did = QebVital.Heal(c.Actor, f, amt, overflow) > 0;
                 if (regen > 0 && regenTurns > 0 && c.Charge(QebCharge.Effects) && QebMechRegen.Grant(f, c.Actor, c.Tech.Id, c.Scale(regen), regenTurns)) did = true;
                 if (did) n++;
             }
+            return n;
+        }
+
+        static int Springs(Cell at)
+        {
+            int n = 0; if (at == null) return 0;
+            for (int dy = -2; dy <= 2; dy++) for (int dx = -2; dx <= 2; dx++) { var cell = ApexGeo.At(at.ParentZone, at.X + dx, at.Y + dy); if (cell != null && QebSpawnFactory.KindAt(cell, "spring") != null) n++; }
             return n;
         }
 
@@ -298,6 +321,14 @@ namespace QudEvolutionBenchmark
                 return n;
             }
             int gained = 0;
+            // "You heal 25% of the damage dealt, at most ...": of all that the ultimate has dealt so far; what one turn does not let in comes with the next front (v1.2.1).
+            if (c.Ultimate && a.Params.Has("share"))
+            {
+                int part = QebMx.Clamp(c.Int(a, "share", 0), 0, 100), most = c.Int(a, "most", 0), of = c.Int(a, "most_pct", 0);
+                if (c.Facts != null) return c.Note("share", part, "most", most, "most_pct", of);
+                int due = (int)Math.Min(int.MaxValue, (long)(c.DealtBefore + c.FrontDealt) * part / 100); if (most > 0) due = Math.Min(due, c.Flag(a, "each_beat", false) ? most * (c.Beat + 1) : most); if (of > 0) due = Math.Min(due, QebVital.MaxHP(c.Actor) * of / 100);
+                return QebVital.HealUpTo(c, c.Actor, due) > 0 ? 1 : 0;
+            }
             if (LawPhase(c))
             {
                 // The law kernel already dealt this beat's damage: a fixed per-victim draught instead (no second packet).
@@ -468,13 +499,13 @@ namespace QudEvolutionBenchmark
                 // v0.9.4 (void vessel.holy signature): allies in the shape heal for a share of what the blow spent.
                 int share = n > 0 ? QebMx.Clamp(QebMx.Pct(c, a, "ally_heal_fraction_of_spent", 0), 0, 100) : 0;
                 if (share > 0) for (int i = 0; i < c.Friends.Count; i++) if (c.Friends[i] != c.Actor && QebMx.Help(c, c.Friends[i])) QebVital.Heal(c.Actor, c.Friends[i], used * share / 100);
-                if (n == 0)
+                if (n == 0 && c.Phase != QebMechPhase.UltimateFront)      // an ultimate heals by a figure of its own; the Reserve waits for a front that strikes
                 {
                     int healPct = QebMx.Clamp(QebMx.Num(c, a, "ally_heal_pct", 100), 0, 100);
                     var fr = QebMx.Friends(c);
                     for (int i = 0; i < fr.Count && used < spend; i++) { if (!QebMx.Help(c, fr[i])) continue; int got = QebVital.Heal(c.Actor, fr[i], (spend - used) * healPct / 100); if (got > 0) { used += got; n++; } }
                 }
-                if (used == 0 && c.Phase == QebMechPhase.Cast) return 0;   // v0.9.4: nobody was struck or healed, nothing is poured out
+                if (used == 0 && (c.Phase == QebMechPhase.Cast || c.Phase == QebMechPhase.UltimateFront)) return 0;   // v0.9.4: nobody was struck or healed, nothing is poured out
                 QebVital.ReserveAdd(c.Actor, -Math.Max(used, Math.Min(have, spend)), cap);
                 return n;
             }
@@ -562,7 +593,7 @@ namespace QudEvolutionBenchmark
         }
         static int BloodPrice(QebMechContext c, QebMechAtom a)
         {
-            if (c.Phase == QebMechPhase.Passive) return 0;
+            if (c.Phase == QebMechPhase.Passive || c.Later) return 0;      // an ultimate is paid once, not with each front (v1.2.1)
             int pct = QebMx.Clamp(QebMx.Num(c, a, "hp_cost", QebMx.Num(c, a, "hp_cost_pct_current", QebMx.Num(c, a, "blood_price_pct_current_hp", 10))), 1, 50), bonus = QebMx.Clamp(QebMx.Num(c, a, "bonus", 200), 0, 400), n = 0;
             // v0.9.4 (soul pressure.demonic support): the price buys a sharper mind: +2 Ego per point of attack bonus, and QebSoulModule leaves the target's Willpower out while it lasts.
             int edge = QebMx.Clamp(QebMx.Num(c, a, "attack_bonus", 0), 0, 3), keen = QebMx.Clamp(QebMx.Num(c, a, "window_turns", 5), 1, 10);
@@ -829,8 +860,12 @@ namespace XRL.World.Effects
             e.Bind(caster, source, turns <= 0); if (turns > 0) e.Duration = turns;
             return f.ApplyEffect(e, caster);
         }
+        // By the id of the caster, who may be elsewhere at this moment.
+        bool MarkedBy(GameObject att, string name) { var fx = att.Effects; for (int i = 0; i < fx.Count; i++) { var m = fx[i] as QebNamedMark; if (m != null && m.Duration > 0 && m.Name == name && m.CasterID == CasterID) return true; } return false; }
+        // A row that reflects only the blows of marked foes names the mark (retaliate "marked"); read from the row, so nothing new is saved.
+        static string OnlyMarked(string source) { var t = QebMechCatalog.Tech(source); if (t != null) foreach (var a in t.Atoms) if (a.Id == "retaliate") return a.Params.Str("marked", null); return null; }
         public override int GetEffectType() { return TYPE_GENERAL; }
-        public override string GetDetails() { return "Returns " + Pct + "% of " + (MeleeOnly ? "melee " : "") + "damage taken (up to " + Cap + ") to the attacker."; }
+        public override string GetDetails() { return "Returns " + Pct + "% of " + (MeleeOnly ? "melee " : "") + "damage taken (up to " + Cap + ") to the attacker" + (OnlyMarked(Source) == null ? "." : ", if it is " + OnlyMarked(Source) + "."); }
         public override bool WantEvent(int ID, int cascade) { return ID == TookDamageEvent.ID || base.WantEvent(ID, cascade); }
         public override bool HandleEvent(TookDamageEvent E)
         {
@@ -838,6 +873,7 @@ namespace XRL.World.Effects
             if (Duration > 0 && att != null && att != Object && d != null && d.Amount > 0 && !QebWorld.InFamily(QebWorld.FamRetaliate) && ApexCombat.Alive(att) && Object.CurrentCell != null && att.CurrentCell != null)
             {
                 int dist = ApexGeo.Dist(att.CurrentCell, Object.CurrentCell);
+                string only = OnlyMarked(Source); if (only != null && !MarkedBy(att, only)) return base.HandleEvent(E);
                 long now = XRLCore.CurrentTurn; if (turn != now) { turn = now; used = 0; }
                 if (dist <= 8 && (!MeleeOnly || (E.Projectile == null && dist <= 1)) && used < PerTurn)
                 {

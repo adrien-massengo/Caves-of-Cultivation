@@ -7,6 +7,9 @@ Some statements here were true then and are not now.
 
 ## Updating to an earlier version
 
+Updating to 1.2.0: replace `Mods/QudEvolutionBenchmark` with the 1.2.0 folder and, if you use it, `Mods/QebXuanhuanVisual` with the 0.8.1 folder
+(`Mods/QebCelestialFx` 0.5.4.2 is unchanged). Saves of 1.1.0 and older load. To go back, restore the older folders and the backup of your saves.
+
 Updating to 1.1.0: replace `Mods/QudEvolutionBenchmark` with the 1.1.0 folder (the companions 0.8.0 and 0.5.4.2 are unchanged). Saves of
 1.0.0 and older load. To go back, restore the older folder and the backup of your saves from before the update.
 

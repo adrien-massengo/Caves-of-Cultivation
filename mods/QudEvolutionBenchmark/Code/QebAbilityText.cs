@@ -77,7 +77,7 @@ namespace QudEvolutionBenchmark
         static QebFacts Probe(QebMechTech t, int stage, int e)
         {
             var c = Context(t, stage, e); var f = c.Facts; t.InheritDamage();
-            var p = t.Law ? LawData.ForOrgan(t.Owner) : null; if (p != null && (t.Slot == "d" || t.Slot == "u")) c.Skip = p.Verbs;
+            var p = t.Law ? LawData.ForOrgan(t.Owner) : null; if (p != null && t.Slot == "d") c.Skip = p.Verbs;
             for (int i = 0; i < t.Atoms.Length; i++)
             {
                 var a = t.Atoms[i]; var info = a.Info;

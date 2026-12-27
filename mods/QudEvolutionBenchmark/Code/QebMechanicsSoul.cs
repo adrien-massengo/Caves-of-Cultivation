@@ -209,7 +209,8 @@ namespace QudEvolutionBenchmark
                 var h = list[i]; if (!QebMx.Harm(c, h)) continue;
                 tried++;
                 if (!QebMechanics.Gate(c.Actor, QebDomain.KCtl, h, 1, 0x7E31)) continue;   // G-LEDGER: once per target per turn
-                if (!QebMental.Penetrates(c.Actor, h, c.Stage, c.Rank)) continue;
+                // In an ultimate the blow has already broken into the mind of everyone here: no second contest.
+                if (c.Phase != QebMechPhase.UltimateFront && !QebMental.Penetrates(c.Actor, h, c.Stage, c.Rank)) continue;
                 n++; PenNote(c, h, 1);
                 if (stacks > 0 && c.Charge(QebCharge.Effects)) pressed += QebSoulPressed.Add(h, c.Actor, c.Tech.Id, stacks, pmax, pturns);
                 if (forfeit && ApexCombat.Alive(h)) QebMx.RunOn(c, QebMx.Synth(a, 2, "stall", "mode", "forfeit"), h);

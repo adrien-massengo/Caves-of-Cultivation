@@ -1,7 +1,7 @@
 # Showcase
 
 Caves of Qud, with a second world folded into it: beasts that become something else, people who refine themselves for centuries, and the houses, tombs and treasures they leave behind. All pictures are from the running
-game with version 1.2.0; some scenes were set up for them.
+game with version 1.2.1; some scenes were set up for them.
 
 ## Become something else
 

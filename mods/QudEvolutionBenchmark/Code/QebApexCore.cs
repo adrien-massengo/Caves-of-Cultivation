@@ -136,6 +136,7 @@ namespace QudEvolutionBenchmark
         public int Clipped;
         public bool Territory, Pierce;
         public Cell Center; public int Radius;
+        public ApexShape Joined;   // the ground of a Domain drawn into an ultimate: part of a second circle
         Dictionary<Cell, bool> sight;
         // v0.5.0 (K3, DL-08): optional per-cell rejection sink for the AoE preview (QebAreaPicker). Recording is
         // raised only around a preview Build, so resolution shapes keep Rejected == null and pay one null test.
@@ -174,7 +175,7 @@ namespace QudEvolutionBenchmark
         public bool Add(Cell c, byte role)
         {
             if (c == null || c.ParentZone != Zone) return false;
-            if (Territory) { if (Center != null && !QebDomain.InDisc(c.X - Center.X, c.Y - Center.Y, Radius)) return false; }
+            if (Territory) { if (Center != null && !QebDomain.InDisc(c.X - Center.X, c.Y - Center.Y, Radius) && (Joined == null || !Joined.Contains(c))) return false; }
             else if (c.IsSolid()) { Reject(c, RejSolid); return false; }
             if (role == Safe) role = Body;
             byte old;
@@ -205,7 +206,7 @@ namespace QudEvolutionBenchmark
             bool v;
             if (sight == null) sight = new Dictionary<Cell, bool>(Math.Min(Cap, 512));
             else if (sight.TryGetValue(c, out v)) return v;
-            v = ApexGeo.Reach(Center, c); sight[c] = v; return v;
+            v = QebDomain.InDisc(c.X - Center.X, c.Y - Center.Y, Radius) && ApexGeo.Reach(Center, c) || Joined != null && Joined.Sees(c); sight[c] = v; return v;
         }
     }
 
@@ -508,19 +509,24 @@ namespace QudEvolutionBenchmark
         {
             var list = new List<GameObject>(); Gather(actor, shape, cap, QebPolicy.Discriminating, ApexShape.AnyRole, filter, beat, list); return list;
         }
-        public static List<GameObject> Affected(GameObject actor, ApexShape shape, int cap, QebPolicy policy, int mask = ApexShape.AnyRole)
+        public static List<GameObject> Affected(GameObject actor, ApexShape shape, int cap, QebPolicy policy, int mask = ApexShape.AnyRole, bool unseen = false)
         {
-            var list = new List<GameObject>(); Gather(actor, shape, cap, policy, mask, null, true, list); return list;
+            var list = new List<GameObject>(); Gather(actor, shape, cap, policy, mask, null, true, list, unseen); return list;
         }
         // Non-allocating form of Affected for per-turn paths (caller-owned list, cleared here).
-        public static void AffectedInto(GameObject actor, ApexShape shape, int cap, QebPolicy policy, List<GameObject> into, int mask = ApexShape.AnyRole)
+        public static void AffectedInto(GameObject actor, ApexShape shape, int cap, QebPolicy policy, List<GameObject> into, int mask = ApexShape.AnyRole, bool unseen = false)
         {
-            into.Clear(); Gather(actor, shape, cap, policy, mask, null, true, into);
+            into.Clear(); Gather(actor, shape, cap, policy, mask, null, true, into, unseen);
+        }
+        // The caster's cell at the cast is no part of the marked ground; whoever has stepped into it since is found all the same (v1.2.1).
+        public static void AtCentre(GameObject actor, ApexShape shape, QebPolicy policy, List<GameObject> into)
+        {
+            foreach (var o in Creatures(shape.Center, actor)) if (!into.Contains(o) && QebWorld.Affects(actor, o, QebWorld.AreaPolicy(policy)) && !o.IsImportant()) into.Add(o);
         }
         static readonly HashSet<GameObject> gatherSeen = new HashSet<GameObject>();
         // Precise is a single-target policy: an area gather reads it as Discriminating (review-kernel-fix F3), so
         // allies and important creatures inside an area are never admitted through a mis-set technique policy.
-        static void Gather(GameObject actor, ApexShape shape, int cap, QebPolicy policy, int mask, Func<Cell, bool> filter, bool noImportant, List<GameObject> into)
+        static void Gather(GameObject actor, ApexShape shape, int cap, QebPolicy policy, int mask, Func<Cell, bool> filter, bool noImportant, List<GameObject> into, bool unseen = false)      // unseen: an ultimate finds those too whom the player does not see (v1.2.1)
         {
             policy = QebWorld.AreaPolicy(policy);
             gatherSeen.Clear();
@@ -533,7 +539,7 @@ namespace QudEvolutionBenchmark
                     foreach (var o in Creatures(c, actor))
                     {
                         if (into.Count >= cap) break;
-                        if (gatherSeen.Add(o) && Seen(actor, o) && QebWorld.Affects(actor, o, policy) && !(noImportant && o.IsImportant())) into.Add(o);
+                        if (gatherSeen.Add(o) && (unseen || Seen(actor, o)) && QebWorld.Affects(actor, o, policy) && !(noImportant && o.IsImportant())) into.Add(o);
                     }
                 }
             }
@@ -595,6 +601,14 @@ namespace QudEvolutionBenchmark
             }
             QebCast.Effect(); return target.ApplyEffect(new QebApexHinder(kind, actor.ID, turns, move, dv, av, ma), actor);
         }
+        /// <summary>The ward of an ultimate: where a lesser ward stands (the refuge of the own Domain), it takes that ward's place instead of failing (also of a larger one that is nearly over). Never a sum of both.</summary>
+        public static bool WardOver(GameObject actor, GameObject target, string label, string family, int pool, int turns)
+        {
+            var old = Alive(target) ? target.GetEffect<QebApexWard>() : null; if (old == null) return Ward(actor, target, label, family, pool, turns);
+            // What each is still worth: health times the turns it lasts, half for a ward against one kind of harm.
+            if ((long)old.Pool * Math.Min(old.Duration, turns) / (old.Family == "All" ? 1 : 2) >= (long)pool * turns) return false;
+            target.RemoveEffect(old); return Ward(actor, target, label, family, pool, turns);
+        }
         public static bool Ward(GameObject actor, GameObject target, string label, string family, int pool, int turns, int av = 0, int heat = 0, int cold = 0, int move = 0)
         {
             if (!Alive(target) || pool <= 0 || target.HasEffect<QebApexWard>()) return false;
@@ -650,6 +664,19 @@ namespace QudEvolutionBenchmark
         public const int KCtl = 1, KMove = 2, KAbsorb = 3, KRefuge = 4, KEcho = 5, KLawWard = 6,
             KShelter = 16, KSeal = 17, KBarrier = 18, KProbe = 19, KSeatGuard = 20, KWake = 21, KStumble = 22, KHold = 23, KWeight = 24,
             KMantle = 25, KAegis = 26, KTemperArmor = 27;
+        // v1.2.1 (the user, 2026-12-27): Domains and ultimates are full circles and strike everyone in them. Cap() below is no limit of
+        // targets any more, only the measure of the budgets of a beat (terrain, fires, pushes).
+        public const int NoLimit = 9999;
+        /// <summary>The ground of an ultimate: the whole circle around the caster, and the circle of the Domain drawn into it. The pattern of the law is laid into it as roles; close it with Close.</summary>
+        public static ApexShape Ground(Cell origin, int radius, bool pierce, ApexShape drawn)
+        {
+            var s = ApexShape.Disc(origin, radius, pierce); if (drawn != null) { s.Joined = drawn; s.Cap += drawn.Cells.Count; } return s;
+        }
+        public static ApexShape Close(ApexShape s)
+        {
+            if (s.Joined != null) foreach (var c in s.Joined.Cells) if (s.Joined.Sees(c)) s.Add(c, ApexShape.Second);
+            Fill(s); s.Remove(s.Center); return s;
+        }
         public static int Radius(int tier, bool enhanced) { return enhanced ? EnhancedRadius : radii[T(tier)]; }
         public static int Cap(int tier, bool enhanced) { return enhanced ? EnhancedCap : caps[T(tier)]; }
         public static int Beats(int tier, bool enhanced) { return enhanced ? EnhancedBeats : beats[T(tier)]; }
@@ -665,6 +692,8 @@ namespace QudEvolutionBenchmark
         }
         // Per-beat world budget sized so one beat can pay its target cap twice (main strikes + law packets).
         public static QebBudget BeatBudget(int cap) { return QebBudget.Scaled(Math.Max(100, (cap * 200 + 95) / 96)); }
+        // Room for one blow and its riders on everyone present; terrain and fires keep the measure of the beat.
+        public static void Room(ref QebBudget b, int present) { b.Damage = Math.Max(b.Damage, 3 * present); b.Effects = Math.Max(b.Effects, 6 * present); }
 
         // ---------------- policy defaults (DL-05; slot 0 signature, 1 support, 2 Domain, 3 ultimate, 4 passive) ----------------
         public static bool Destructive(string type)
@@ -728,15 +757,9 @@ namespace QudEvolutionBenchmark
         }
         static readonly ByDistance byDistance = new ByDistance();
 
-        // Rotating pool of target lists for lineage-law beats: a lease stays valid for the next 15 leases, so
-        // callers iterate it immediately and never keep it across beats.
-        static readonly List<GameObject>[] leases = new List<GameObject>[16];
-        static int nextLease;
-        public static List<GameObject> Lease()
-        {
-            var l = leases[nextLease] ?? (leases[nextLease] = new List<GameObject>(32));
-            nextLease = (nextLease + 1) & 15; l.Clear(); return l;
-        }
+        // A list of its own for every caller (v1.2.1). Before, 16 lists were passed round: a law with an echo borrows one for each creature it
+        // strikes, so that after 16 echoes the list a beat was walking was overwritten, and the beat skipped foes and struck others again.
+        public static List<GameObject> Lease() { return new List<GameObject>(32); }
 
         // Domain targets: census creatures on disc cells with a role in mask, visible from the centre unless
         // Pierce, admitted by the policy, not quest-important (destructive packets), claimed in the caster
@@ -830,7 +853,7 @@ namespace QudEvolutionBenchmark
         // One bounded terrain pass (Objective D): rotates through the candidates, TerrainCellsPerBeat per beat.
         // Heat and Cold write native temperature (ignition/freezing are native); other destructive types deal
         // native damage to tier 1..tier terrain through QebWorld.Terrain (owned, border and heritage rules there).
-        public static int TerrainPass(GameObject actor, List<Cell> cells, ref int cursor, int tier, string type, int amount, QebPolicy policy, ref QebBudget b)
+        public static int TerrainPass(GameObject actor, List<Cell> cells, ref int cursor, int tier, string type, int amount, QebPolicy policy, ref QebBudget b, Func<GameObject, bool> spares = null)
         {
             if (tier <= 0 || cells.Count == 0 || amount <= 0 || policy == QebPolicy.Protective || QebWorld.Busy) return 0;
             int n = 0, visits = Math.Min(cells.Count, TerrainCellsPerBeat), start = cursor % cells.Count;
@@ -840,6 +863,7 @@ namespace QudEvolutionBenchmark
             for (int k = 0; k < visits; k++)
             {
                 var c = cells[(start + k) % cells.Count];
+                if (spares != null) { bool spared = false; foreach (var x in ApexCombat.Creatures(c, actor)) if (spares(x)) { spared = true; break; } if (spared) continue; }
                 // review-kernel-fix F2: the cell heat honours the same owned (X10), zone-edge (X7) and tier gates as
                 // QebWorld.Terrain (terrainTier argument), so a thermal Domain never ignites what Physical would spare.
                 if (type == "Heat") n += QebWorld.Heat(actor, c, delta, policy, ref b, null, max, false, tier);

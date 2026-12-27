@@ -480,6 +480,13 @@ namespace QudEvolutionBenchmark
         public int Dealt, Affected, Resolved, Cooldown = -1, Beat;
         public string Reason, Message;
         public object Tag;
+        public bool Later;             // the second or third front of an ultimate: friends were helped with the first (see HelpsOnce)
+        public HashSet<GameObject> Saved;   // an ultimate whose text knows one save for blow and effect: who has made it
+        /// <summary>A save against an effect. Where the text ties blow and effect to one save (one_save=1) the roll of the blow counts; one_save=2: the effect comes all the same.</summary>
+        public bool Resists(GameObject h, string stat, int dc) { return Saved != null ? Tech.Params.At("one_save", Stage, 1) == 1 && Saved.Contains(h) : LawCombat.Save(Actor, h, stat, dc, Label); }
+        /// <summary>How long an effect still holds who has made the save of the ultimate ("shortens the bind to 1 turn"); 0: not at all.</summary>
+        public int SavedTurns { get { return Saved == null ? 0 : Tech.Params.At("saved_turns", Stage, 0); } }
+        public Dictionary<GameObject, int> Given; public int FrontDealt, FrontKills, DealtBefore;   // what this front of an ultimate dealt and killed, before any rider
         public HashSet<string> Skip;   // law phases: law verbs the kernel already resolved (the profile's Verbs)
         internal bool InUse;
         // v0.9.4: a probe (QebAbilityText) runs a handler marked QebMechFlags.Notes without a world to learn the numbers its
@@ -494,7 +501,7 @@ namespace QudEvolutionBenchmark
         internal void Reset()
         {
             Facts = null;
-            Actor = null; Organ = null; Tech = null; Atom = null; AtomIndex = 0; Stage = 0; Rank = 1; Policy = QebPolicy.Discriminating; Terrain = 0; Skip = null;
+            Saved = null; Actor = null; Organ = null; Tech = null; Atom = null; AtomIndex = 0; Stage = 0; Rank = 1; Policy = QebPolicy.Discriminating; Terrain = 0; Skip = null; Later = false; FrontDealt = FrontKills = DealtBefore = 0; Given = null;
             Phase = QebMechPhase.Cast; Family = QebMechFamily.Starter; Origin = Cursor = Second = null; Zone = null; Target = null; Shape = null;
             Foes.Clear(); Friends.Clear(); Struck.Clear(); Cells.Clear(); Budget = QebBudget.Beat(); Dealt = Affected = Resolved = Beat = 0; Cooldown = -1; BoonPoints = BoonPct = BoonPen = 0; BoonArmed = false; Boon = BoonPrev = null; BoonRoot = null;
             Reason = Message = null; Tag = null;
@@ -503,7 +510,12 @@ namespace QudEvolutionBenchmark
         public int G { get { return Math.Min(4, Math.Max(0, Rank - 1)); } }
         public int Range { get { return Tech.Range(Stage); } }
         public int Radius { get { return Tech.Radius(Stage); } }
-        public int Cap { get { return Tech.Cap(Stage) + (Family == QebMechFamily.Signature ? QebScale.TargetBonus(Rank) : 0); } }
+        public int Cap { get { return Whole ? Math.Max(Tech.Cap(Stage), Math.Max(Struck.Count, Friends.Count)) : Tech.Cap(Stage) + (Family == QebMechFamily.Signature ? QebScale.TargetBonus(Rank) : 0); } }
+        /// <summary>Domains and ultimates act on everyone they strike (v1.2.1).</summary>
+        public bool Whole { get { return Phase == QebMechPhase.DomainBeat || Phase == QebMechPhase.UltimateFront; } }
+        public bool Ultimate { get { return Phase == QebMechPhase.UltimateFront; } }
+        /// <summary>Of a number that an ultimate states in all, the share of this front: 12 make 4, 4 and 4; 8 make 2, 3 and 3.</summary>
+        public int Share(int all) { return all * (Beat + 1) / 3 - all * Beat / 3; }
         public bool ResolverDamages { get { var i = Tech == null || Tech.Atoms.Length == 0 ? null : Tech.Atoms[0].Info; return i != null && i.Has(QebMechFlags.Damage); } }
         // What a harmful rider should iterate: the creatures the resolver damaged, or (non-damaging resolver) the admitted foes.
         public List<GameObject> Victims { get { return ResolverDamages || Phase == QebMechPhase.DomainBeat || Phase == QebMechPhase.UltimateFront ? Struck : Foes; } }
@@ -556,7 +568,7 @@ namespace QudEvolutionBenchmark
 
     public static class QebMechanics
     {
-        public const int MaxAtoms = 6, MaxDepth = 3;
+        public const int MaxAtoms = 8, MaxDepth = 3;
         // G-LEDGER kinds for library riders (QebDomain.Key compatible: law organ 1-15 and Apex 16-47 are taken).
         public const int KAfflict = 7, KMove = 8, KDrain = 9, KSpawn = 10;
         public static int Version { get; private set; }
@@ -701,7 +713,7 @@ namespace QudEvolutionBenchmark
             return null;
         }
 
-        sealed class State { public string Form; public Zone Zone; public long Turn = long.MinValue; public int Evolutions; public bool Loaded, Dead; }
+        sealed class State { public string Form; public Zone Zone; public long Turn = long.MinValue; public int Evolutions, Lasting; public bool Loaded, Dead, KillWatch; public object Herald; }
         static readonly QebPerCreature<State> states = new QebPerCreature<State>();
         static XRLGame lastGame;
         static State StateOf(GameObject o)
@@ -712,14 +724,15 @@ namespace QudEvolutionBenchmark
         static string FormOf(GameObject o) { var evo = o.GetPart<XRL.World.Parts.QebEvolutionPart>(); return evo == null ? null : evo.FormId; }
         // Called by mechanic organs at end of turn (and before a cast): fires Evolve once per committed form change
         // (post-commit, never inside the evolution transaction) and ZoneChange once per zone change. Allocation-free
-        // after the first call; deduplicated per creature per turn. Returns the creature's evolution serial so each
-        // organ can re-apply its own passive rows once per evolution.
+        // after the first call; deduplicated per creature per turn. Returns a serial: when it has risen, each organ puts its
+        // own passive rows on again (after an evolution, or when lasting effects are missing).
         public static int Observe(GameObject o)
         {
             if (o == null) return 0;
             var s = StateOf(o); long now = XRLCore.CurrentTurn;
             if (s.Turn == now) return s.Evolutions;
-            s.Turn = now;
+            s.Turn = now; int before = s.Evolutions;
+            if (s.Dead && ApexCombat.Alive(o)) s.Dead = false;   // v1.3.0: brought back to life; its next death is a death again
             string form = FormOf(o);
             if (!string.Equals(form, s.Form, StringComparison.Ordinal))
             {
@@ -728,8 +741,31 @@ namespace QudEvolutionBenchmark
             }
             var z = o.CurrentZone;
             if (z != s.Zone) { bool first = s.Zone == null; s.Zone = z; if (!first) Fire(QebMechHookKind.ZoneChange, o); }
+            // v1.3.0: fewer lasting effects than after the last look means that somebody else took them off (another mod, at a return from death).
+            // What loading and evolving put on comes back here, what the organs put on through the serial.
+            if (s.Evolutions == before && s.Lasting > 0 && LastingEffects(o) < s.Lasting && ApexCombat.Alive(o))
+            {
+                s.Evolutions++; if (s.KillWatch) XRL.World.Effects.QebKillWatch.Ensure(o); ApplyPathDeltas(o);
+            }
+            CountLasting(o, s);
             return s.Evolutions;
         }
+        // The effects without an end that organs, loading and evolving put on their owner (Passive in our four effect classes).
+        static int LastingEffects(GameObject o)
+        {
+            int n = 0; var fx = o.Effects;
+            for (int i = 0, m = fx.Count; i < m; i++)
+            {
+                var e = fx[i]; var a = e as XRL.World.Effects.QebMechFx; if (a != null) { if (a.Passive) n++; continue; }
+                var b = e as XRL.World.Effects.QebMechShift; if (b != null) { if (b.Passive) n++; continue; }
+                var c = e as XRL.World.Effects.QebTpsFx; if (c != null) { if (c.Passive) n++; continue; }
+                var d = e as XRL.World.Effects.QebMechLight; if (d != null && d.Passive) n++;
+            }
+            return n;
+        }
+        static void CountLasting(GameObject o, State s) { s.Lasting = LastingEffects(o); s.KillWatch = s.Lasting > 0 && XRL.World.Effects.QebMechFx.Find<XRL.World.Effects.QebKillWatch>(o, null) != null; }
+        // An organ has put its passive rows on: from here on they are expected.
+        public static void NoteLasting(GameObject o) { if (o != null) CountLasting(o, StateOf(o)); }
         public static void NotifyLoad(GameObject o)
         {
             if (o == null) return;
@@ -737,11 +773,13 @@ namespace QudEvolutionBenchmark
             s.Loaded = true; s.Form = FormOf(o); s.Zone = o.CurrentZone;
             Fire(QebMechHookKind.Load, o);
         }
-        public static void NotifyDeath(GameObject o)
+        // Every organ reports the death; the first one counts. v1.3.0: when that same organ reports again, it is another death (the creature
+        // was brought back and fell again before it ended a turn).
+        public static void NotifyDeath(GameObject o, object herald = null)
         {
             if (o == null) return;
-            var s = StateOf(o); if (s.Dead) return;
-            s.Dead = true; Fire(QebMechHookKind.Death, o);
+            var s = StateOf(o); if (s.Dead && (herald == null || herald != s.Herald)) return;
+            s.Dead = true; s.Herald = herald; Fire(QebMechHookKind.Death, o);
         }
         public static void CancelOwner(GameObject o, string reason) { if (o != null) Fire(QebMechHookKind.Cancel, o); }
         // M4-followups: the <pathdelta> *_mechanic reader (QebMechCatalog.PathDelta). Resolved as Passive rows on the
@@ -1089,9 +1127,18 @@ namespace QudEvolutionBenchmark
             if (c.Phase == QebMechPhase.DomainBeat || c.Phase == QebMechPhase.UltimateFront)
             {
                 if (info.Has(QebMechFlags.Damage)) return true;   // the law kernel already dealt this beat's damage
+                if (c.Later && HelpsOnce(a, info)) return true;
+                if (c.Phase == QebMechPhase.UltimateFront && c.Facts == null && c.Beat < 2 && a.Params.Flag("last_front")) return true;
                 if (c.Skip != null && c.Skip.Contains(a.Id == "law.absorb" ? "absorb" : a.Id)) return true;   // law verb: the kernel resolved it
             }
             return info.Has(QebMechFlags.Passive) && c.Phase != QebMechPhase.Passive && a.Index > 0;
+        }
+        // An ultimate falls in three fronts. What strikes acts on whoever each front struck; what helps comes once, with the first front.
+        // Of the row: "once" for a part that both helps and harms, "each_front" for help that is stated for each beat, "last_front".
+        static bool HelpsOnce(QebMechAtom a, QebMechInfo info)
+        {
+            if (a.Params.Flag("once")) return true;
+            return info.Has(QebMechFlags.Beneficial) && !info.Has(QebMechFlags.Harmful) && !info.Has(QebMechFlags.Spawns) && a.Id != "devour" && a.Id != "law.absorb" && !a.Params.Flag("each_front") && !a.Params.Flag("last_front");
         }
         // Resolver then riders on the shared hit set, budget and policy. Returns the resolver's result (< 0 refused).
         public static int Resolve(QebMechContext c)
@@ -1144,20 +1191,25 @@ namespace QudEvolutionBenchmark
 
         // K-5 law dispatch: the mechanic atoms of a law Domain/ultimate row on the law kernel's struck set for one beat
         // or front. Damage atoms and the profile's own law verbs (skip) are not repeated; the beat budget is shared
-        // (copied in and back out). Friends = caster + allied creatures of the census inside the shape (max 16).
+        // (copied in and back out). Friends = caster + allied creatures of the census inside the shape (all of them, v1.2.1).
         // Allocation-free (pooled context). Returns the number of creatures/cells the riders affected.
+        // helped (v1.3.0): who is helped, when the caller knows it better than the census; it stands instead of caster and census. dealt: by this front.
         public static int LawRiders(GameObject actor, BaseMutation organ, QebMechTech tech, int stage, int rank, QebMechPhase phase, ApexShape shape, Cell anchor,
-            List<GameObject> hits, List<GameObject> census, HashSet<string> skip, int beat, ref QebBudget budget)
+            List<GameObject> hits, List<GameObject> census, HashSet<string> skip, int beat, ref QebBudget budget, List<GameObject> helped = null, int dealt = 0, int before = 0, Dictionary<GameObject, int> given = null, HashSet<GameObject> saved = null)
         {
             if (tech == null || actor == null || !ApexCombat.Alive(actor)) return 0;
             var c = Begin(actor, tech, organ, stage, rank, phase, phase == QebMechPhase.UltimateFront ? QebMechFamily.Ultimate : QebMechFamily.Domain);
             try
             {
                 c.Shape = shape; c.Cursor = anchor ?? c.Origin; c.Beat = beat; c.Skip = skip; c.Budget = budget;
+                c.Later = phase == QebMechPhase.UltimateFront && beat > 0; c.FrontDealt = dealt; c.DealtBefore = before; c.Given = given; c.Saved = saved; if (phase == QebMechPhase.UltimateFront && hits != null) { c.Budget.Pushes += hits.Count; c.Budget.Relocations += hits.Count; QebDomain.Room(ref c.Budget, hits.Count); }   // "every" foe is moved, not the first six
+                if (phase == QebMechPhase.UltimateFront && beat == 0 && helped != null) c.Budget.Effects += 6 * helped.Count;   // walls and springs of the same front must not use up the help
+                if (hits != null) for (int i = 0; i < hits.Count; i++) if (!ApexCombat.Alive(hits[i])) c.FrontKills++;
                 if (hits != null) for (int i = 0; i < hits.Count; i++) { var h = hits[i]; if (h != null && h != actor && ApexCombat.Alive(h)) { c.Struck.Add(h); c.Foes.Add(h); } }
-                c.Friends.Add(actor);
-                if (census != null)
-                    for (int i = 0; i < census.Count && c.Friends.Count < 17; i++)
+                if (helped != null) { for (int i = 0; i < helped.Count; i++) c.Friends.Add(helped[i]); }
+                else c.Friends.Add(actor);
+                if (census != null && helped == null)
+                    for (int i = 0; i < census.Count; i++)
                     {
                         var o = census[i];
                         if (o != null && o != actor && o.Brain != null && ApexCombat.Alive(o) && ApexCombat.Ally(actor, o) && (shape == null || shape.Contains(o.CurrentCell))) c.Friends.Add(o);
@@ -1455,7 +1507,8 @@ namespace QudEvolutionBenchmark
             static int Ward(QebMechContext c, QebMechAtom a)
             {
                 int pool = c.Int(a, "pool", c.Int(a, "ward", 0)); if (pool <= 0) pool = 4 + 2 * c.Stage;
-                pool = c.Scale(pool);
+                int each = c.Int(a, "per_rank", 0); pool = each > 0 ? pool + each * c.Rank : c.Scale(pool);      // "10 + 3 per effective rank" is a sum of its own
+                string purse = c.Str(a, "purse", null); int held = purse == null || c.Facts != null ? 0 : Math.Max(0, QebMechanics.CounterGet(c.Actor, purse)); pool += held;   // "plus 1 per Hoard, all of it is spent" (below, when a ward stands)
                 int turns = Math.Max(1, c.Int(a, "turns", 3)); string family = c.Str(a, "family", "All");
                 if (c.Str(a, "mode", null) == "one-charge") turns = Math.Max(turns, 5);
                 int cap = c.Tech.Geometry == QebMechGeo.Self && c.Radius == 0 ? 1 : Cap(c, a, "ward_targets"), n = 0;
@@ -1463,11 +1516,13 @@ namespace QudEvolutionBenchmark
                 if (c.Facts != null) return c.Note("pool", pool, "turns", turns, "allies", cap - 1, "ally_pool", Math.Max(1, pool * Math.Max(1, c.Int(a, "ally_pct", 100)) / 100));
                 if (c.Friends.Count == 0 && c.Phase != QebMechPhase.Reaction) c.Friends.Add(c.Actor);
                 if (petition) return QebPour.Petition(c, a, cap);
-                for (int i = 0; i < c.Friends.Count && n < cap; i++)
+                bool over = c.Phase == QebMechPhase.UltimateFront; var list = c.Friends; if (c.Str(a, "target", null) == "brood") { list = new List<GameObject>(16); QebHive.Drones(c.Actor, list, null, -1); }
+                for (int i = 0; i < list.Count && n < cap; i++)
                 {
-                    var f = c.Friends[i]; if (!c.Charge(QebCharge.Effects)) break;
-                    if (ApexCombat.Ward(c.Actor, f, c.Label, family, f == c.Actor ? pool : Math.Max(1, pool * Math.Max(1, c.Int(a, "ally_pct", 100)) / 100), turns)) n++;
+                    var f = list[i]; if (!c.Charge(QebCharge.Effects)) break; int mine = f == c.Actor ? pool : Math.Max(1, pool * Math.Max(1, c.Int(a, "ally_pct", 100)) / 100);
+                    if (over ? ApexCombat.WardOver(c.Actor, f, c.Label, family, mine, turns) : ApexCombat.Ward(c.Actor, f, c.Label, family, mine, turns)) n++;
                 }
+                if (held > 0 && n > 0) QebMechanics.CounterSpend(c.Actor, purse, held);
                 return n;
             }
             static int Mark(QebMechContext c, QebMechAtom a)
@@ -1488,23 +1543,52 @@ namespace QudEvolutionBenchmark
             {
                 int dist = Math.Max(1, Math.Min(6, c.Int(a, "distance", c.Int(a, "cells", 1)))), force = Math.Max(100, c.Int(a, "force", 500));
                 if (c.Facts != null) return c.Note("cells", dist);
-                int cap = Cap(c, a, "move_targets"), n = 0; var from = c.Shape != null && c.Shape.Center != null && !c.Tech.SelfCentred ? c.Shape.Center : c.Origin;
+                int cap = c.Phase == QebMechPhase.UltimateFront ? Math.Max(1, c.Victims.Count) : Cap(c, a, "move_targets"), n = 0; var from = c.Shape != null && c.Shape.Center != null && !c.Tech.SelfCentred ? c.Shape.Center : c.Origin;
                 if (c.Str(a, "mode", null) == "gale") from = c.Origin;
+                if (c.Str(a, "mode", null) == "furniture") return Lurch(c, dist, force);
+                bool rim = c.Str(a, "mode", null) == "rim";      // dragged outwards, and only who carries metal
                 var list = c.Victims;
                 for (int i = 0; i < list.Count && n < cap; i++)
                 {
                     var h = list[i]; var hc = h.CurrentCell; if (h == c.Actor || hc == null || h.IsFlying || h.IsImportant()) continue;
                     if (pull && c.Str(a, "mode", null) == "haul") { if (Haul(c, h, dist, force)) n++; continue; }
-                    if (pull && ApexGeo.Dist(hc, c.Origin) <= 1) continue;
-                    string dir = pull ? ApexCombat.Toward(hc, c.Origin) : ApexCombat.Toward(from == hc ? c.Origin : from, hc);
+                    if (rim && !Metallic(h) || c.Str(a, "mode", null) == "line" && c.Shape != null && c.Shape.Cells.Contains(hc)) continue;      // "onto the nearest line": who stands on one stays there
+                    if (pull && !rim && ApexGeo.Dist(hc, c.Origin) <= 1) continue;
+                    string dir = pull && !rim ? ApexCombat.Toward(hc, c.Origin) : ApexCombat.Toward(from == hc ? c.Origin : from, hc);
                     if (dir == null) continue;
                     // M7 (run mech-b1): only into free cells. A native push into an occupied cell shoves the occupant on,
                     // and in a packed line that chain reached the caster: five hostiles each slid one cell and the caster
                     // was carried to the far end of the line (kirin.aurous and draconic.abyss.demonic signatures).
-                    int room = 0; var step = hc;
-                    for (int k = 0; k < dist; k++) { step = step.GetCellFromDirection(dir); if (step == null || step == c.Origin || step.IsSolid() || step.HasObjectWithPart("Combat")) break; room++; }
-                    if (room == 0) continue;
+                    int room = 0, far = c.Saved != null && c.Saved.Contains(h) ? Math.Min(dist, c.Tech.Params.At("saved_move", c.Stage, dist)) : dist; var step = hc;
+                    for (int k = 0; k < far; k++) { step = step.GetCellFromDirection(dir); if (step == null || step == c.Origin || step.IsSolid() || step.HasObjectWithPart("Combat")) break; room++; }
+                    if (rim) { int edge = c.Tech.Params.At("radius", c.Stage, 9) - ApexGeo.Dist(hc, c.Origin); if (room > edge) room = edge; }
+                    if (room <= 0) continue;
                     if (QebWorld.Push(c.Actor, h, dir, force, room, c.Policy, ref c.Budget)) n++;
+                }
+                return n;
+            }
+            static bool Metallic(GameObject h)
+            {
+                if (h.HasPart<XRL.World.Parts.Metal>()) return true; bool found = false;
+                if (h.Body != null) h.Body.ForeachEquippedObject(e => { if (e != null && e.HasPart<XRL.World.Parts.Metal>()) found = true; });
+                return found;
+            }
+            // mode="furniture": up to six loose pieces of furniture, two in each front, on this front's ground lurch toward the nearest foe it struck.
+            static int Lurch(QebMechContext c, int dist, int force)
+            {
+                if (c.Shape == null || c.Victims.Count == 0) return 0; var loose = new List<GameObject>(2);
+                for (int i = 0; i < c.Shape.Cells.Count && loose.Count < 2; i++)
+                {
+                    var objs = c.Shape.Cells[i].Objects;
+                    for (int j = 0; j < objs.Count && loose.Count < 2; j++) { var o = objs[j]; if (o.Brain == null && !o.IsOwned() && QebWorld.TerrainTier(o) == 1 && !o.HasPart("PlantProperties") && !QebWorld.Protected(o, true) && o.GetBlueprint().DescendsFrom("Furniture")) loose.Add(o); }
+                }
+                int n = 0;
+                foreach (var o in loose)
+                {
+                    GameObject near = null; foreach (var h in c.Victims) if (h.CurrentCell != null && (near == null || ApexGeo.Dist(o.CurrentCell, h.CurrentCell) < ApexGeo.Dist(o.CurrentCell, near.CurrentCell))) near = h;
+                    if (near == null || ApexGeo.Dist(o.CurrentCell, near.CurrentCell) <= 1) continue; string dir = ApexCombat.Toward(o.CurrentCell, near.CurrentCell); int room = 0; var step = o.CurrentCell;
+                    for (int k = 0; k < dist; k++) { step = step.GetCellFromDirection(dir); if (step == null || step == c.Origin || step.IsSolid() || step.HasObjectWithPart("Combat")) break; room++; }
+                    if (room > 0 && QebWorld.Push(c.Actor, o, dir, force, room, c.Policy, ref c.Budget)) n++;
                 }
                 return n;
             }
@@ -1537,7 +1621,7 @@ namespace QudEvolutionBenchmark
                 {
                     var h = list[i]; if (h == c.Actor || !ApexCombat.Alive(h) || h.IsImportant() || !c.Charge(QebCharge.Effects)) continue;
                     bool applied = p != null ? LawCombat.Control(c.Actor, h, p, Math.Max(3, c.Stage), c.Label, 1 + QebScale.DcBonus(c.Rank))
-                        : !LawCombat.Save(c.Actor, h, save, dc, c.Label) && ApexCombat.Hinder(c.Actor, h, kind, 1, move: slow, dv: less);
+                        : !c.Resists(h, save, dc) && ApexCombat.Hinder(c.Actor, h, kind, 1, move: slow, dv: less);
                     if (applied) n++;
                 }
                 return n;
@@ -1553,6 +1637,11 @@ namespace QudEvolutionBenchmark
             static int Absorb(QebMechContext c, QebMechAtom a)
             {
                 if (QebSoulModule.Gathers(c, a)) return QebSoulModule.Gather(c, a);   // soul rend's support
+                if (c.Phase == QebMechPhase.UltimateFront)      // "You heal half of what you eat": of what this front dealt
+                {
+                    int share = Math.Max(0, Math.Min(100, c.Int(a, "heal_pct", 0))), top = Math.Max(1, Math.Min(100, c.Int(a, "heal_cap_pct", 50))); if (c.Facts != null) return c.Note("share", share, "most", top);
+                    int limit = QebVital.MaxHP(c.Actor) * top / 100, due = Math.Min((c.DealtBefore + c.FrontDealt) * share / 100, limit); return QebVital.HealUpTo(c, c.Actor, due) > 0 ? 1 : 0;
+                }
                 const int most = 6, turns = 2;
                 if (c.Facts != null) return c.Note("pool", most, "turns", turns);
                 if (c.Dealt <= 0) return 0;
@@ -1581,12 +1670,17 @@ namespace QudEvolutionBenchmark
             {
                 string stat = c.Str(a, "stat", null); int amount = c.Int(a, "amount", 0);
                 if (c.Facts == null && (stat == null || amount == 0)) return 0;
-                int turns = c.Phase == QebMechPhase.Passive ? 0 : Math.Max(0, c.Int(a, "turns", 0) + (amount < 0 ? QebScale.SeverityTurns(c.Stage, c.Rank) : 0));
+                int turns = c.Phase == QebMechPhase.Passive ? 0 : Math.Max(0, c.Int(a, "turns", 0) + (amount < 0 && c.Str(a, "target", null) != "self" ? QebScale.SeverityTurns(c.Stage, c.Rank) : 0));
                 string target = c.Str(a, "target", amount > 0 ? "self" : "hostile");
                 if (c.Phase == QebMechPhase.Passive) target = "self";
                 if (c.Facts != null) return c.Note("amount", stat == null ? 0 : amount, "turns", target == "self" ? turns : Math.Max(1, turns));
-                int n = 0, cap = Cap(c, a, "shift_targets");
-                if (target == "self") return QebMechShift.Grant(c.Actor, c.Actor, c.Tech.Id, c.Label, stat, amount, turns) ? 1 : 0;
+                int cap = Cap(c, a, "shift_targets");
+                if (stat.IndexOf(',') >= 0) { int all = 0; foreach (var one in stat.Split(',')) all += ShiftAll(c, a, target, one.Trim(), amount, turns, cap); return all; }
+                return ShiftAll(c, a, target, stat, amount, turns, cap);
+            }
+            static int ShiftAll(QebMechContext c, QebMechAtom a, string target, string stat, int amount, int turns, int cap)
+            {
+                int n = 0; if (target == "self") return QebMechShift.Grant(c.Actor, c.Actor, c.Tech.Id, c.Label, stat, amount, turns) ? 1 : 0;
                 var list = target == "ally" ? c.Friends : c.Victims;
                 for (int i = 0; i < list.Count && n < cap; i++)
                 {
@@ -1614,8 +1708,8 @@ namespace QudEvolutionBenchmark
                 for (int i = 0; i < list.Count; i++)
                 {
                     var h = list[i]; if (h == c.Actor || !ApexCombat.Alive(h) || h.HasEffect<XRL.World.Effects.Blind>() || !c.Charge(QebCharge.Effects)) continue;
-                    if (LawCombat.Save(c.Actor, h, save, dc, c.Label)) continue;
-                    if (h.ApplyEffect(new XRL.World.Effects.Blind(turns), c.Actor)) n++;
+                    int left = c.Resists(h, save, dc) ? c.SavedTurns : turns; if (left <= 0) continue;
+                    if (h.ApplyEffect(new XRL.World.Effects.Blind(left), c.Actor)) n++;
                 }
                 return n;
             }

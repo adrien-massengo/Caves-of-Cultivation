@@ -90,6 +90,11 @@ namespace QudEvolutionBenchmark
             if (law) want = 1;   // U-22: one spawn per beat
             if (c.Facts != null) return c.Note("count", want, "turns", turns);
             string mode = PrintMode(c, a); int n = 0;
+            if (c.Ultimate)      // "Twelve embers ring the disc"
+            {
+                int all = QebMx.Clamp(QebElem.Num(c, a, "embers", 3), 1, 12); string why = null;
+                return QebSpawnFactory.Ring(c, "hoofprint", c.Share(all), all, c.Radius, turns, o => { var p = o.RequirePart<QebHoofPulse>(); p.Mode = mode; p.Stage = c.Stage; }, ref why);
+            }
             if (c.Shape != null)
                 for (int i = 0; i < c.Shape.Cells.Count && n < want; i++)
                 {
@@ -175,6 +180,7 @@ namespace QudEvolutionBenchmark
             int level = QebMx.Clamp(QebElem.Num(c, a, "footing", QebElem.Num(c, a, "owner_footing", 3)), 1, 3);
             int turns = c.Phase == QebMechPhase.Passive ? 0 : QebMx.Clamp(QebElem.Num(c, a, "duration", "turns", 10), 1, 30);
             if (c.Facts != null) return c.Note("level", level, "turns", turns);
+            if (c.Str(a, "target", null) == "friends") { int n = 0; foreach (var f in QebMx.Friends(c)) if (QebMx.Help(c, f) && c.Charge(QebCharge.Effects) && QebFooting.Grant(f, c.Actor, c.Tech.Id, level, turns)) n++; return n; }
             return QebFooting.Grant(c.Actor, c.Actor, c.Tech.Id, level, turns) ? 1 : 0;
         }
 

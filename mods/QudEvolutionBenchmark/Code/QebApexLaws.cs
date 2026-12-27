@@ -45,13 +45,14 @@ namespace QudEvolutionBenchmark
             ApexLaw law; if (!laws.TryGetValue(key ?? "", out law)) throw new InvalidOperationException("Unknown Apex law " + key); return law;
         }
         public abstract string Summary(string slot);
+        protected static readonly string Whole = " Strikes every foe in the whole circle of " + QebDomain.SoloUltimateRadius + " cells around you once; friends and bystanders are spared. A live Domain is drawn into it: " + QebDomain.AssistedUltimateRadius + " cells and all of its ground.";
         // Enhanced (transformation 5) Domain law, one line per lineage.
         public abstract string EnhancedSummary();
         // Native ability text: Domains state their player origin and Enhanced law.
         public string Text(string slot)
         {
             if (slot != "d") return Summary(slot);
-            return "Rises from your own tile; you choose only its facing. " + Summary(slot) + " Transformation 5 (Enhanced): " + EnhancedSummary();
+            return "Rises from your own tile; you choose only its facing. The whole circle strikes everyone in it each beat, and the pattern of its law strikes harder. " + Summary(slot) + " Transformation 5 (Enhanced): " + EnhancedSummary();
         }
         protected const double PI = Math.PI;
 
@@ -266,7 +267,7 @@ namespace QudEvolutionBenchmark
                 case "s": return "Acid line that forks at its end; a reaction chain links up to three nearby foes. One packet per foe; 4/6/8/8/10 targets.";
                 case "p": return "Thermal (acid/heat/cold) ward on yourself or an adjacent ally; inside a Reagent Sea pool it is stronger and feeds one charge.";
                 case "d": return "Reagent Sea: 2/3/4 connected gel pools. Hostile hits on you while connected convert to charges; each beat a charge splashes acid across occupied pools. Allies on pools gain one thermal shelter.";
-                default: return "Tide of Tenfold Dissolution: two acid fronts (solo) or branches from every pool (Domain); 52-70 acid and two-turn armor erosion. Consumes the Reagent Sea.";
+                default: return "Tide of Tenfold Dissolution: acid floods out from you, 52-70 acid and two-turn armor erosion. Consumes the Reagent Sea." + Whole;
             }
         }
         public override ApexShape SignatureShape(ApexCast c, Cell o, Cell target)
@@ -356,7 +357,7 @@ namespace QudEvolutionBenchmark
                 case "s": return "Verdict chain: strike a visible foe, then link to the nearest foes within 3 (or any foe exposed by your Court). Each link rolls native mental penetration; 4/6/7/8/10 links.";
                 case "p": return "Seal of the Broken Gate: declare Physical, Elemental or Mental; you and up to two allies within 2 gain a large ward against that family. Your next Verdict gains one link.";
                 case "d": return "Court of Broken Seals: 2/3/4 declared lanes. Foes on a lane are sealed once (armor, resistance or mental armor against its family) and take a punitive mental pulse; allies gain one barrier. Seals expose foes to Verdict and Sentence.";
-                default: return "Sentence of Falling Script: three lanes (solo) or the whole court (Domain); 44-64 mental and a separately resisted disorientation; exposed foes are also script-sealed.";
+                default: return "Sentence of Falling Script: the script comes down on the whole court, 44-64 mental and a separately resisted disorientation; exposed foes are also script-sealed." + Whole;
             }
         }
         public override string SignatureRefusal(ApexCast c, Cell target)
@@ -484,7 +485,7 @@ namespace QudEvolutionBenchmark
                 case "s": return "Crucible Charge: drive up to 2 clear cells toward the chosen point, then sweep a 60-degree cone from the final legal position. A forge Temper adds penetration and a stronger follow-through.";
                 case "p": return "Aegis of Dragon Scale: heavy armor and ward for three turns with a cold liability; from transformation 4 one adjacent ally gains a lesser shield. Inside the Court it banks one Temper.";
                 case "d": return "Court of Nine Embers: alternating hot and cool rays from a forge point. Hot rays scorch foes each beat; walking from a cool ray onto a hot ray tempers you (2/3/3 stacks). Allies shelter in the retreat pocket.";
-                default: return "Grand Temper of the Wyrm: one major wedge (solo) or two staggered wedges widened by remaining Temper (Domain); 50-70 physical and a capped shove on a failed strength contest.";
+                default: return "Grand Temper of the Wyrm: the forge breaks open, 50-70 physical and a capped shove on a failed strength contest; remaining Temper is spent." + Whole;
             }
         }
         int ChargeLength(ApexCast c) { return c.Stage >= 4 ? 4 : 3; }
@@ -590,7 +591,7 @@ namespace QudEvolutionBenchmark
                 case "s": return "Bone Procession: a physical rib fan from you and a mental fan from a second seat converge; a foe in both takes one mental packet. Cast beside an Ossuary seat to add a third fan.";
                 case "p": return "Sepulchral Escort: up to two allies within 3 (or yourself) share a three-turn barrier pool.";
                 case "d": return "Ossuary of Returning Voices: 2/3/4 witness seats with rays. Each beat a witnessed foe gains pressure; when two seats witness a foe at full pressure it suffers a major mental probe once. Allies beside a seat draw a guard.";
-                default: return "Verdict of Empty Thrones: two heavy fans (solo) or fans from every seat (Domain); 46-68 mental, a daze on cross-judged foes and a barrier on up to three nearby allies.";
+                default: return "Verdict of Empty Thrones: the thrones speak at once, 46-68 mental, a daze on cross-judged foes and a barrier on up to three nearby allies." + Whole;
             }
         }
         Cell SecondLocus(ApexCast c, Cell target, out bool seat)
@@ -708,8 +709,8 @@ namespace QudEvolutionBenchmark
             {
                 case "s": return "Flood Fang Wave: a 100-degree flood fan (3 cells, 4 from transformation 3). Each foe takes one physical packet and one resisted step away, or a short pressure slow if it cannot move. With the coil active the outer chord near the target joins the wave.";
                 case "p": return "Wyrmwake Crossing: a native ground path of 4/5/6 cells, then a pressure-shedding ward. Starting or ending on the coil adds two cells and wakes allies standing in its gaps.";
-                case "d": return "Coil Around the River Gate: a horseshoe (radius 3), nested coils (4) or two rings with two exits (5). Gaps stay safe. Foes touching or crossing the coil gain burden; two burden slows them, then grants recovery. Every second beat the rails sweep inward.";
-                default: return "Heaven Draws the Coil: one great open arc (solo, 9 foes) or the whole coil drawn inward (Domain, 14 foes); 50-70 physical and one inward displacement, or a heavy slow if blocked.";
+                case "d": return "Coil Around the River Gate: a horseshoe (radius 3), nested coils (4) or two rings with two exits (5). Foes touching or crossing the coil gain burden; two burden slows them, then grants recovery. Every second beat the rails sweep inward.";
+                default: return "Heaven Draws the Coil: the whole coil is drawn inward, 50-70 physical and one inward displacement, or a heavy slow if blocked." + Whole;
             }
         }
         public override ApexShape SignatureShape(ApexCast c, Cell from, Cell target)
@@ -850,7 +851,7 @@ namespace QudEvolutionBenchmark
                 case "s": return "Abyssal Bore: a narrow 4-cell wave that bends 45 degrees toward the larger crowd for 3 (4) more cells; each foe takes one physical packet and one resisted push along the wave. Hollow Sea bands extend it.";
                 case "p": return "Mantle of the Slack Tide: choose an eddy within 4; up to three party members within 2 of it share a large barrier and move faster for four turns.";
                 case "d": return "The Hollow Sea: 2/3/4 dry current bands with slack eddies. Each beat a foe on a band is pushed one cell along its current, or takes a pressure hit if it cannot move; band crossings flag pressure. Allies in eddies are sheltered. No real water.";
-                default: return "Hollow Ocean Falls: two compressed bands (solo) or every current converging on the chosen point (Domain); 50-70 physical and one displacement toward the convergence; allies in eddies gain a countercurrent shield.";
+                default: return "Hollow Ocean Falls: every current converges on the chosen point, 50-70 physical and one displacement toward it; allies in eddies gain a countercurrent shield." + Whole;
             }
         }
         public override ApexOutcome Signature(ApexCast c, ApexAim aim)
@@ -984,7 +985,7 @@ namespace QudEvolutionBenchmark
                 case "s": return "Cyclone Blades: two shear lines cross at the chosen point (a third lateral lane from transformation 4). One physical packet per foe; from transformation 2 a sideways gust shoves without extra damage. Your adjacent lee is never cut.";
                 case "p": return "Ride the Wind Gap: a native path of 4/5/6 cells, then a strong landing ward; inside the Sky a nearby ally shares half of it.";
                 case "d": return "Sky of Severed Vectors: 2/2/3 shear corridors (with a lee wedge at 4). Every second beat the corridors shear: physical damage and one lateral shove. Each beat one LOS-gated barrier forms on you or an ally in the lee. Projectiles are never rerouted.";
-                default: return "Firmament Cleaving: a wide X (solo) or the corridors folded through their intersections (Domain); 49-69 physical and one crosswind displacement, or a ranged-vulnerability window if blocked.";
+                default: return "Firmament Cleaving: the sky is cut across, 49-69 physical and one crosswind displacement, or a ranged-vulnerability window if blocked." + Whole;
             }
         }
         public override ApexShape SignatureShape(ApexCast c, Cell from, Cell target)
@@ -1084,7 +1085,7 @@ namespace QudEvolutionBenchmark
                 case "s": return "Prominence Lances: two diverging heat rays (6 cells, 7 from transformation 3). Inside the Crown they rotate around its lens. One heat packet per foe, no burning or terrain heat.";
                 case "p": return "Corona Exchange: a heavy heat-tempered ward on yourself or an adjacent ally, and a visible heat ring that scorches adjacent foes once. A Crown mark strengthens it.";
                 case "d": return "Crown of First Light: 2/3/4 radiant spokes from a lens with dark shelter wedges between. A foe on a spoke at one beat takes one heat packet at the next; intersections converge. Allies in the dark wedges gain a heat shield.";
-                default: return "Zenith Collapses: two wide rays (solo) or four spoke wedges (Domain); 54-76 heat and one resisted dazzle window. Overlap never adds hits, light or tile heat.";
+                default: return "Zenith Collapses: the zenith comes down, 54-76 heat and one resisted dazzle window. Overlap never adds hits, light or tile heat." + Whole;
             }
         }
         Cell Lens(ApexCast c) { var f = c.Field; return f != null && ApexGeo.Dist(f.Anchor, c.Origin) <= Math.Max(8, f.Radius) ? f.Anchor : c.Origin; }
@@ -1164,7 +1165,7 @@ namespace QudEvolutionBenchmark
                 case "s": return "Peakfall Pulse: a grounded fan toward the point and a shorter one behind you; from transformation 3 a fault leg travels on. One physical packet per foe and one strength-resisted stumble; flying foes are not staggered. Walls are untouched.";
                 case "p": return "Mantle of the Mountain Hosts: you and up to two allies within 3 gain armor and a shared four-turn ward. No real terrain is created.";
                 case "d": return "Assembly of Uprisen Peaks: 2/3/4 projected footholds and 1/2/3 fault legs. Each beat foes beside a foothold or on a fault take a tremor; fault foes stumble once. Allies beside a foothold gain cover. Overlays only.";
-                default: return "Nine Peaks Bow: two broad fans (solo) or three fault legs from every foothold (Domain); 52-72 physical and a stumble on grounded foes.";
+                default: return "Nine Peaks Bow: the peaks bow outward, 52-72 physical and a stumble on grounded foes." + Whole;
             }
         }
         public override ApexShape SignatureShape(ApexCast c, Cell o, Cell target)
@@ -1241,7 +1242,7 @@ namespace QudEvolutionBenchmark
                 case "s": return "Glass Winter Lances: a 45-degree cold wedge (4 cells). Each rime-marked foe cracks and links once to one neighbour, consuming its marks. One cold packet per foe.";
                 case "p": return "Deep Winter Bastion: a heat-focused ward and +25 heat resistance on yourself or an adjacent ally for four turns; a Court rime reserve adds more. Temperature is never altered.";
                 case "d": return "Pale Winter Court: 2/3/3 visible winter bands with a relief wedge facing you. Each beat foes in a band are chilled and gain rime (2/3/3); at the threshold they are winter-held once, then recover. Allies in relief gain a heat shield.";
-                default: return "When Winter Breaks: two ice sheets (solo) or the court's bands fractured in sequence (Domain); 50-72 cold and a severe hold on heavily marked foes, then all rime shatters.";
+                default: return "When Winter Breaks: the bands of winter fracture in sequence, 50-72 cold and a severe hold on heavily marked foes, then all rime shatters." + Whole;
             }
         }
         public override ApexShape SignatureShape(ApexCast c, Cell from, Cell target) { return Shatter(c, from, target, null); }
@@ -1329,7 +1330,7 @@ namespace QudEvolutionBenchmark
                 case "s": return "Periapsis Spear: two trajectories from either side of you converge on the point. One physical packet per foe and a one-cell tug toward the convergence, or a weighted slow if blocked; foes on a Two Thrones seam take extra pressure.";
                 case "p": return "Null-Mass Procession: move along a native path of up to 6 cells, or ward yourself or an adjacent ally with a kinetic shield. Both modes share one cooldown.";
                 case "d": return "Two Thrones of Weight: a heavy lobe (radius 2/3/4) and a light refuge. Each beat foes in the heavy lobe are pulled one step toward its focus or crushed if they cannot move, and weighted once. Allies in the light lobe are shielded.";
-                default: return "Orbit of Falling Stars: one falling lobe (solo) or both lobes and the seam (Domain); one pull toward the focus, then 52-74 physical. No double hit at the seam.";
+                default: return "Orbit of Falling Stars: the stars fall, one pull toward the focus, then 52-74 physical. No double hit at the seam." + Whole;
             }
         }
         public override ApexShape SignatureShape(ApexCast c, Cell o, Cell target)
@@ -1398,7 +1399,6 @@ namespace QudEvolutionBenchmark
                 bool outward = f.Enhanced && f.Shape.Role(t.CurrentCell) == ApexShape.Cross;
                 string dir = outward ? ApexCombat.Toward(f.Anchor, t.CurrentCell) : ApexCombat.Toward(t.CurrentCell, f.Anchor);
                 if (t.CurrentCell == f.Anchor || !ApexCombat.Shove(c.Actor, t, dir, 400 + 100 * f.Tier)) BeatStrike(c, f, t, "Physical");
-                else f.BeatHit.Add(t);   // displaced this beat: the base pass leaves it alone
                 if (ApexCombat.Alive(t) && f.First(QebDomain.KWeight, t)) ApexCombat.Hinder(c.Actor, t, "Weighted", 2, move: 30);
             }
             ShelterOnce(c, f, Second, "All", 8 + 2 * f.Tier, 2, 3, 2);   // allies in the light lobe

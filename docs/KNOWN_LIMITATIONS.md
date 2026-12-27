@@ -1,6 +1,6 @@
 # Known limitations
 
-What does not work, is not finished or has not been tried, as of 1.2.0. Notes on earlier versions are kept in [VERSION_NOTES.md](VERSION_NOTES.md).
+What does not work, is not finished or has not been tried, as of 1.2.1. Notes on earlier versions are kept in [VERSION_NOTES.md](VERSION_NOTES.md).
 
 ## How it was tested
 
@@ -17,6 +17,8 @@ What does not work, is not finished or has not been tried, as of 1.2.0. Notes on
   shows what else is asked.
 - **An evolution stage counts as a realm only in fights with cultivators.** Against everybody else a Monster fights as the base game has it.
 - **Summons of the hive-mind** need free ground beside you.
+- **Some small extras named in the texts of ultimates do not happen yet**, for example that the holy flood dragon holds the guilty for 2 turns. The damage,
+  the circle, saves, healing, wards and the hold of stopped time are as written.
 - **Your Monster keeps its colours at full health** instead of the game's white; the health colours return when you are hurt.
 
 ## Playing a Human Cultivator

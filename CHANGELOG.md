@@ -4,6 +4,23 @@ Versions are those of the gameplay mod (`mods/QudEvolutionBenchmark`) unless a c
 first public release of the project; earlier versions were developed privately and are listed for save-compatibility
 reference only.
 
+## 1.2.1 "Full Circle" (2026-12-27)
+
+A repair of the ultimates and Dao Domains of every start; no new content. Gameplay mod 1.2.1; QEB Xuanhuan Visual Overhaul 0.8.1 and QEB Celestial Effects 0.5.4.2 are the unchanged archives.
+
+- **Ultimates strike the full circle.** Before, only the cells of a pattern were struck, about a fifth of the ground at most, and a limited number of creatures. Now every foe within 9 cells is struck, whatever cell it stands on and whether you see it or not, without a limit of targets. A wall still protects, unless the text says that the ultimate passes walls.
+- **Dao Domains** strike everyone in their circle on every beat, also without a limit of targets. In a large crowd a Domain with an echo skipped some foes and struck others twice; that is repaired.
+- **More of what the texts promise happens.** Healing, wards, cleansing, pushes, pulls, marks and seals of ultimates were left out for many starts or used a small general figure. Friends in reach are helped now. The ultimates that stop time hold every foe, armoured or not. Springs, embers, spires, stones, plants and sinkholes come in the stated number. Life drains heal the stated share, no longer bound to a quarter of your health each turn. Where a text gives the damage of each beat, its sum arrives. The two soul ultimates with a price in blood take it once, 20 % and 15 %. The hive mother's drones carry 80 % of her wounds while her ultimate lasts.
+- **Saves and shares:** where the text says that a save halves the damage, it does now (43 ultimates; you can make that save too), and the same save decides whether you are held. Friends take the half or the quarter that the text names, and foes without a deed against you take less from the ultimates that judge.
+- **Marks** (Verdict, Hunted, Witnessed and the like) add the damage they state.
+- **Ghosts** keep the shades of their other techniques: 2 to 5 by rank, seven from the ultimate.
+- **A creature that is brought back to life** keeps its lasting effects, and mutation points gained in the middle of a turn count at once.
+- **Texts:** the ultimates and Domains of the first starts were written like notes for a programmer. The ultimates are plain sentences now; the Domains say whom they strike, but the description of their laws is still dry.
+
+**Harder too:** wild Monsters of the fifth stage use the same ultimates. A step aside no longer saves you; leave the circle of 9 cells, get behind a wall or strike first.
+
+**Saves:** saves of 1.2.0 and older load.
+
 ## 1.2.0 "Eight Quiet Doors" (2026-12-26)
 
 Gameplay mod 1.2.0 and QEB Xuanhuan Visual Overhaul 0.8.1; QEB Celestial Effects 0.5.4.2 is the unchanged archive. The second step that enlarges the mod: more kinds of things, not more finds.

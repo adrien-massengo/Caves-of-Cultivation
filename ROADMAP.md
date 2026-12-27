@@ -9,7 +9,7 @@ finally, cultivation sects.
 > they are implemented, and **no release dates are promised**. A checked box means the feature has shipped in a
 > release. Released versions are on the [Releases page](../../releases).
 
-Current release: **1.2.0** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
+Current release: **1.2.1** (Body Cultivation; 0.7.1 and 0.6.3.1 were intermediate corrective releases). 0.6.1.5 and its hotfix 0.6.1.6 were compatibility
 releases for the game's Diaspora update; they added no roadmap feature.
 
 | Version | Release | Status |
@@ -171,6 +171,7 @@ Next: a playable Human Cultivator path beside the Monster evolution, built up ov
 | 1.0.0 | Caves of Cultivation | **Released** |
 | 1.1.0 | Fourteen Houses | **Released** |
 | 1.2.0 | Eight Quiet Doors | **Released** |
+| 1.2.1 | Full Circle (ultimates and Domains repaired, no new content) | **Released** |
 
 ### 0.8.2 - Latest Game Update Compatibility
 
@@ -317,5 +318,12 @@ Status: **Released** · Builds on: 1.1.0
 
 - [x] Eight new ancient inheritances, each with a rule of its own.
 - [x] Twice as many artifacts, goods, formulae and jade slips; free techniques, scriptures, body methods and body arts.
+
+### 1.2.1 - Full Circle
+
+Status: **Released** · Builds on: 1.2.0
+
+- [x] Every ultimate and every Dao Domain strikes the whole circle, without a limit of targets.
+- [x] Ultimates heal, hold, shield, push and summon as their texts say; plain texts for the first starts.
 
 <!-- END CYCLE-HC -->
